@@ -53,6 +53,21 @@ and "clear round winner" screens, and the session board. Choices marked *(person
   volley stay until the next one fires.
 - **Projectiles:** Granata (normal, unlimited), Teška bomba (big blast, 1 per round), Kasetna (splits into small bombs
   at the top of its arc, 1 per round). The phone shows what is left. Exact blast sizes and damage left to the builder.
+- **More projectiles *(person, 2026-11-29)*:**
+  - Rovokopač: digs a deep tunnel where it lands; a tank above drops into it. Little damage.
+  - Zemljana bomba: piles up a mound of earth (a wall, or buries a tank: no damage, the tank still fires out of it).
+  - Odskočna: bounces off the ground twice, then explodes.
+  - Kotrljajuća: on landing it rolls downhill and explodes when it stops or touches a tank.
+  - Napalm: spreads fire along the ground; tanks in it lose HP now and once more at the next volley, then it goes out.
+  - Atomska: one huge blast; only from rewards, and rarer than the rest.
+  - Navođena: after the top of its arc it turns toward the nearest other tank; weaker than a Granata.
+  - Vatromet: splits into a wide spray of small sparks, each doing a little damage.
+- **Weapons for damage *(person, 2026-11-29)*:** every 50 damage you deal to other tanks earns one random special
+  weapon (any of the ten above except Granata; Atomska rarer). The TV shows "+ Napalm" by your tank after the volley,
+  and your phone adds it. Self damage earns nothing. Every round starts again with Granata, 1 Teška bomba and 1
+  Kasetna; leftovers don't carry over.
+- **Phone picker:** shows Granata and only the weapons you have, each with its count, sized so 3 to 11 tiles fit at
+  360×640 with Pucaj still on screen.
 - **Maps *(person)*:** host setting Zemlja, Mjesec, Mars or Nasumično (random each round).
   - Zemlja: normal gravity; wind changes every turn.
   - Mjesec: low gravity, no wind, dark sky with the Earth on it; shots fly long and high.
@@ -63,7 +78,7 @@ and "clear round winner" screens, and the session board. Choices marked *(person
   round points.
 - **Drop-outs:** a disconnected player's tank stays on the board and doesn't fire; they can come back and play the
   next turn.
-- Left out for now: bots, moving tanks, more projectile types.
+- Left out for now: bots, moving tanks, crates.
 
 ## Both games
 

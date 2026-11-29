@@ -1065,3 +1065,10 @@ Spec: `docs/specs/2026-11-27-action-games-design.md` (all rules there). Each gam
 - [x] **Task 55: Sumo** (joystick + Dash, ring shrinks, Klasični / Led, power-ups Težak, Velik, Brz).
 - [x] **Task 57: Points to win** (added 2026-11-27, person request): host setting "Bodova do pobjede" in Curve and Sumo: Automatski (10 × (players − 1), default) or 10, 20, 30, 50, 70, 100; fixed at match start; shown on the TV settings panel and the Sumo top bar target. Tests first (target from the setting, Automatski unchanged, remembered across restarts); QA one short match each.
 - [x] **Task 56: Tenkovi** (angle, power, projectile, Pucaj; all fire at once with no hints; 100 HP; Zemlja / Mjesec / Mars with wind and gravity).
+
+### Task 58: Tenkovi weapons (added 2026-11-29, person request)
+
+Spec: `2026-11-27-action-games-design.md`, Tenkovi, "More projectiles", "Weapons for damage", "Phone picker".
+- [ ] Eight new projectiles (Rovokopač, Zemljana bomba, Odskočna, Kotrljajuća, Napalm, Atomska, Navođena, Vatromet) and one random special weapon per 50 damage dealt to others; round start loadout unchanged.
+- [ ] Boards first for the phone picker (3 and 11 tiles at 360×640 and 390×844) and the weapon icons + the TV "+ weapon" moment; the person looks. Core rules and physics can start in parallel, tests first (each projectile's effect, reward counting incl. self damage and kills, rarity, reset per round, determinism).
+- [ ] Aim privacy unchanged: the chosen weapon stays hidden until the volley (re-run the identical-bytes/sounds/pixels check with different weapons); rewards show only after the volley. Review; QA on macOS release with 2–8 players, every projectile seen in a real volley.
