@@ -1072,3 +1072,10 @@ Spec: `2026-11-27-action-games-design.md`, Tenkovi, "More projectiles", "Weapons
 - [ ] Eight new projectiles (Rovokopač, Zemljana bomba, Odskočna, Kotrljajuća, Napalm, Atomska, Navođena, Vatromet) and one random special weapon per 50 damage dealt to others; round start loadout unchanged.
 - [ ] Boards first for the phone picker (3 and 11 tiles at 360×640 and 390×844) and the weapon icons + the TV "+ weapon" moment; the person looks. Core rules and physics can start in parallel, tests first (each projectile's effect, reward counting incl. self damage and kills, rarity, reset per round, determinism).
 - [ ] Aim privacy unchanged: the chosen weapon stays hidden until the volley (re-run the identical-bytes/sounds/pixels check with different weapons); rewards show only after the volley. Review; QA on macOS release with 2–8 players, every projectile seen in a real volley.
+
+### Task 59: Curve gaps (added 2026-12-02, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, Curve, "Gaps".
+- [ ] Core, tests first: gap length measured in distance, not time, so a gap is the same length on the board at any speed (speed up/slow down) and any width (fat stacks). A head in a gap does not collide with trails (walls still kill), like ghost. Cheese: many more holes than now (PM: roughly twice as many, tune by eye).
+- [ ] TV drawing: gap edges are square cut across the line (no round caps at a gap), also for fat lines; the collision grid matches what is drawn closely enough that a line passing through a visible gap lives.
+- [ ] Review; QA on macOS release: gaps at normal, sped up, slowed and fat lines look the same length with straight ends; a line crossing a trail inside a gap survives; cheese holes clearly more frequent.

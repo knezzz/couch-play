@@ -134,6 +134,10 @@ Home (one game full screen, QR, players, the "Večeras" strip) → host picks a 
 - Each player is a continuously moving line with their color; steering is left/right only (two big buttons on the phone, hold to turn).
 - Lines leave trails with short random gaps (you can slip through gaps). Hitting any trail or the wall kills you,
   including your own older trail (only the bit you just drew is safe).
+  **Gaps (person, 2026-12-02):** a gap has straight, square-cut edges, not rounded ones. Every gap is the same length
+  on the board, whatever the line's speed or thickness. While a line is in a gap it passes over trails like a ghost
+  (walls still kill). Players can't start a gap themselves; it only helps when a gap happens to come at the right
+  moment. Cheese gives many more holes than now.
 - During the countdown before each round, every player shows as a dot in their color with their name above it, so
   people can find themselves. The names go away when the round starts; the dot stays as the line's head.
   (User request, 2026-11-14.) A short arrow from each dot shows the direction that line will start in.

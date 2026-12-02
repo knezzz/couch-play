@@ -62,6 +62,8 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 | 55 | Sumo: push others off a ring (person, 2026-11-27; spec 2026-11-27-action-games-design.md) | done (cd07b76..6b8f5f3, review + QA 8/4/2 phones; house steppers and shared home art instead of the boards') | lead |
 | 56 | Tenkovi: everyone aims, all fire at once (person, 2026-11-27; same spec) | done (5e06278..ea70735, 0254ed4, 265574c; aim privacy proven by identical bytes/sounds/pixels; dot trails, no smoke) | lead |
 | 57 | Bodova do pobjede in Curve and Sumo (person, 2026-11-27) | done (c447661, 7bc4d98; review clean, QA pass) | lead |
+| 58 | Tenkovi weapons: 8 new projectiles, one random special per 50 damage (person, 2026-11-29) | in progress: core built (434a493, 2c1e9d4), review queued; picker screens wait on the person's 3 board choices | lead |
+| 59 | Curve gaps: square edges, same length at any speed/width, pass over trails while in a gap, more cheese holes (person, 2026-12-02) | todo, routed | lead |
 
 ## Open questions for the person
 
@@ -395,3 +397,5 @@ Added seats running: 3 of 3 (builder-2, content, content-2). Each goes when its 
 - 2026-11-27: Person asked to choose the points to win in Curve and Sumo: Task 57 "Bodovi za pobjedu" (Automatski default + 10/20/30/50/70/100), routed. PM call: Sumo gets its own 3 s countdown (Curve keeps its setting).
 - 2026-11-27: Tasks 55-57 accepted. TV install of 265574c (person: "install on tv as well"): APK 91.0 MB (+0.3), adb Success, not started, TV left on its screensaver, no captures (person stopped them). Not checked yet: the real TV with 8 players at 60 Hz, real-phone feel (joystick, Dash, aim sliders), sounds, Tenkovi edge cases (mutual knockout, draw, Kasetna split, tank drop, self damage, Broj rundi 1/5, host leaving). Feel notes: random-aim Tenkovi rounds 20-49 turns (no turn cap, waiting for a real play); Led Dash softened (375 vs ring 440).
 - 2026-11-29: Person: "tenkovi looks good". Asked for more weapons and a way to earn them. Person's choices: one random special weapon per 50 damage dealt; all 8 new projectiles (Rovokopač, Zemljana bomba, Odskočna, Kotrljajuća, Napalm, Atomska, Navođena, Vatromet). Spec updated, plan Task 58, routed with picker boards first.
+- 2026-12-02: build-lead and check-review restarted fresh on the person's request: their Claude had never started (oh-my-zsh update prompt swallowed the launch command). No context carried over; queue rows kept.
+- 2026-12-02: Person: Curve gaps are wrong. Gaps get straight edges, the same length at any speed or thickness, a line in a gap passes over trails (by luck, not on purpose; walls still kill), cheese gives many more holes. Spec + plan Task 59, routed.
