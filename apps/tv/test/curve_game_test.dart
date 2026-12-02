@@ -81,6 +81,32 @@ void main() {
     });
   }
 
+  // Task 59 review: the sim kills a step (and up to a grid cell) before the drawn edge; a dead
+  // line's end reaches its death point with a round end of the normal half width.
+  for (final (label, deathX, reaches) in [('just past the line end', 200 + 140 / 60, true), ('after a gap', 240.0, false)]) {
+    test('a dead line ends at its death point: $label', () async {
+      const cfg = CurveConfig(countdown: 0);
+      final sim = _FixedSegments([0], [TrailSegment(0, 100, 200, 200, 200, cfg.lineWidth)],
+          config: cfg, random: Random(1), fixedHeads: [CurveHead(0, deathX, 200, 0, false, false)]);
+      final game = CurveGame(sim, const [Color(0xFFFF0000)])
+        ..onGameResize(Vector2(cfg.arenaW.toDouble(), cfg.arenaH.toDouble()));
+      game.update(0);
+      final rec = PictureRecorder();
+      game.render(Canvas(rec));
+      final img = rec.endRecording().toImageSync(cfg.arenaW, cfg.arenaH);
+      addTearDown(img.dispose);
+      final bytes = (await img.toByteData())!;
+      int red(int x, int y) => bytes.getUint8((y * cfg.arenaW + x) * 4);
+      if (reaches) {
+        expect(red(204, 200), 0xFF, reason: 'the deadly step and a round end are drawn');
+        expect(red(207, 200), 0x14, reason: 'no more than the normal half width past the death point');
+      } else {
+        expect(red(203, 200), 0x14, reason: 'a gap end stays square');
+        expect(red(240, 200), 0x14, reason: 'nothing drawn across the gap');
+      }
+    });
+  }
+
   test('a paused game does not tick the sim', () {
     final sim = CurveSim([0, 1], config: const CurveConfig(countdown: 0), random: Random(1));
     var paused = true;
@@ -154,8 +180,11 @@ void main() {
 
 /// Feeds [segments] once, so a test controls exactly where the trail and its gap are.
 class _FixedSegments extends CurveSim {
-  _FixedSegments(super.ids, this.segments, {super.config, super.random});
+  _FixedSegments(super.ids, this.segments, {super.config, super.random, this.fixedHeads});
   List<TrailSegment> segments;
+  final List<CurveHead>? fixedHeads;
+  @override
+  Iterable<CurveHead> get heads => fixedHeads ?? super.heads;
   @override
   List<TrailSegment> takeNewSegments() {
     final s = segments;

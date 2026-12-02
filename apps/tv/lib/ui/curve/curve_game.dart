@@ -148,7 +148,10 @@ class CurveGame extends FlameGame {
         canvas.drawCircle(Offset(hd.x, hd.y), 44,
             _icon..style = PaintingStyle.stroke..strokeWidth = 8..color = const Color(0xFFFFFFFF));
       }
-      if (!hd.alive) continue;
+      if (!hd.alive) {
+        _drawDeathEnd(canvas, hd, base);
+        continue;
+      }
       canvas.drawCircle(Offset(hd.x, hd.y), base * (counting ? 1.6 : 0.8),
           _head..color = counting ? _color(hd.id) : (sim.effectLeft(hd.id, PowerUpKind.ghost) > 0 ? const Color(0x59FFFFFF) : const Color(0xFFFFFFFF)));
       if (counting) _drawArrow(canvas, hd.x, hd.y, hd.heading, base * 8, _color(hd.id));
@@ -158,6 +161,20 @@ class CurveGame extends FlameGame {
     if (counting) _drawHint(canvas, w, h);
     canvas.restore();
     super.render(canvas);
+  }
+
+  /// A dead line's end (Task 59): the deadly step is not a segment, and the grid kills up to a cell before
+  /// the drawn edge, so draw from the line's end to the death point with a round end of the normal half
+  /// width (not the fat width: a fat line must not look as if it overlapped). Skipped when the line's end
+  /// is far away (died in a gap or as a ghost), so gap ends stay square.
+  void _drawDeathEnd(Canvas canvas, CurveHead hd, double base) {
+    final e = _lastEnd[hd.id], p = Offset(hd.x, hd.y);
+    if (e == null || (p - e).distance > base * 2) return;
+    canvas.drawLine(e, p, _icon
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = base
+      ..strokeCap = StrokeCap.round
+      ..color = _color(hd.id));
   }
 
   // Unit arrow along +x, starting at 0.25 (just outside the dot) to the tip at 1.
