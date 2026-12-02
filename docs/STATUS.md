@@ -69,6 +69,8 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 
 - Task 14 Step 5 leftovers: play with 3+ phones at once, including an Android phone in Chrome.
 - TV A/B for the frame-time fix: reconnect adb when convenient (~10 min).
+- Task 58 picker boards: the 3 choices (asked 2026-11-29, again 2026-12-02).
+- Task 59: with holes passing over trails, cheese makes a line trail-proof ~45-60% of the time (60-75% slowed). Kept as is unless the person says otherwise (asked 2026-12-02).
 
 Answered:
 - 2026-11-17: Back on results moves on (next round/game, or home when the game is over); an all-zero game gives
