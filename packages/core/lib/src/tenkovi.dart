@@ -105,6 +105,9 @@ class TenkoviShot {
   int bounces = 0, rollAge = 0;
   bool rolling = false, steering = false;
   double roll = 0;
+
+  /// Navođena: the tank it is steering at (null before the top of its arc).
+  int? target;
 }
 
 /// Napalm on the ground: burns tanks within [half] px of [x] once more at the
@@ -203,6 +206,10 @@ class Tenkovi {
   /// HP of one burn of Napalm, and its half width.
   static const burn = 20;
   static const fireHalf = 60.0;
+
+  /// How far above or below the fire a tank's ground may be and still burn:
+  /// about the height of the flames.
+  static const fireReach = 40.0;
 
   /// Damage dealt to others that earns one weapon.
   static const rewardEvery = 50;
@@ -400,8 +407,7 @@ class TenkoviRound {
           if (p.shell == TenkoviShell.bouncer && p.bounces < 2) {
             p.bounces++;
             p.y = gy;
-            p.vy = p.vy.abs() * 0.65;
-            p.vx *= 0.85;
+            _bounce(p);
             ev.add(TkBounce(p.x, p.y));
           } else if (p.shell == TenkoviShell.roller) {
             p.rolling = true;
@@ -447,7 +453,7 @@ class TenkoviRound {
         fires.add(TenkoviFireZone(p.owner, bx, by, Tenkovi.fireHalf, volleys));
         ev.add(TkFlame(bx, by, Tenkovi.fireHalf));
         for (final t in tanks) {
-          if ((t.x - bx).abs() <= Tenkovi.fireHalf) {
+          if (t.alive && _inFire(t, bx, by, Tenkovi.fireHalf)) {
             dmg[(t.id, p.owner)] = (dmg[(t.id, p.owner)] ?? 0) + Tenkovi.burn;
           }
         }
@@ -473,7 +479,7 @@ class TenkoviRound {
       final burn = <(int, int), int>{};
       for (final z in fires.where((z) => volleys > z.volley)) {
         for (final t in tanks) {
-          if (t.alive && (t.x - z.x).abs() <= z.half) {
+          if (t.alive && _inFire(t, z.x, z.y, z.half)) {
             burn[(t.id, z.owner)] = (burn[(t.id, z.owner)] ?? 0) + Tenkovi.burn;
           }
         }
@@ -502,15 +508,47 @@ class TenkoviRound {
   }
 
   /// Takes the HP: (tank, shooter) -> damage. Only the HP a tank still had
-  /// counts as dealt, and never your own.
+  /// counts as dealt, shared between this tick's shooters in proportion to
+  /// their damage; your own share is taken but never counts.
   void _hurt(Map<(int, int), int> dmg, List<TenkoviEvent> ev) {
+    final total = <int, int>{}, lost = <int, int>{}, sofar = <int, int>{};
     for (final e in dmg.entries) {
-      final t = tank(e.key.$1);
-      final lost = min(t.hp, e.value);
-      t.hp -= lost;
-      if (e.key.$2 != t.id) tank(e.key.$2).dealt += lost;
-      ev.add(TkHurt(t.id, e.value, e.key.$2));
+      total[e.key.$1] = (total[e.key.$1] ?? 0) + e.value;
     }
+    for (final e in total.entries) {
+      lost[e.key] = min(tank(e.key).hp, e.value);
+    }
+    for (final e in dmg.entries) {
+      final (id, by) = e.key;
+      final t = tank(id);
+      final before = sofar[id] ?? 0, after = before + e.value;
+      sofar[id] = after;
+      // Rounded on the running sum, so the shares add up to exactly what was lost.
+      final share = (lost[id]! * after / total[id]!).round() - (lost[id]! * before / total[id]!).round();
+      t.hp -= share;
+      if (by != id) tank(by).dealt += share;
+      ev.add(TkHurt(id, e.value, by));
+    }
+  }
+
+  /// Napalm burns a tank within [half] px sideways whose ground is at most
+  /// [Tenkovi.fireReach] above or below the fire.
+  bool _inFire(TenkoviTank t, double x, double y, double half) =>
+      (t.x - x).abs() <= half && (t.y - y).abs() <= Tenkovi.fireReach;
+
+  /// Odskočna: off the slope under it, losing some speed (on flat ground: up at
+  /// 0.65 of the speed it came down, forward at 0.85). Reflecting off the
+  /// surface, not just flipping vy, keeps an uphill slope from catching it again
+  /// on the next tick.
+  void _bounce(TenkoviShot p) {
+    final gx = p.x.floor();
+    final lo = max(0, gx - 2), hi = min(Tenkovi.w - 1, gx + 2);
+    final slope = (ground[hi] - ground[lo]) / (hi - lo);
+    final l = sqrt(1 + slope * slope);
+    final nx = -slope / l, ny = 1 / l; // the surface normal, pointing up
+    final vn = p.vx * nx + p.vy * ny, tx = p.vx - vn * nx, ty = p.vy - vn * ny;
+    p.vx = tx * 0.85 + vn.abs() * 0.65 * nx;
+    p.vy = ty * 0.85 + vn.abs() * 0.65 * ny;
   }
 
   /// Navođena: turns towards the nearest other living tank.
@@ -526,6 +564,7 @@ class TenkoviRound {
       }
     }
     if (best == null) return;
+    p.target = best.id;
     final d = sqrt(bd);
     p.vx += (best.x - p.x) / d * 900 * dt;
     p.vy += (best.y + 12 - p.y) / d * 900 * dt;

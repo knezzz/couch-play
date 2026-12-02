@@ -134,6 +134,15 @@ void main() {
       expect(r.submit(b.id, const TenkoviAim(45, 50, TenkoviShell.grenade)), isTrue);
     });
 
+    test('a mound stops a shell like a wall', () {
+      final r = _flat(h: 300);
+      _drop(r, TenkoviShell.dirt, 800, 305);
+      // Without the mound this falls to the ground near x=858.
+      final blast = _drop(r, TenkoviShell.grenade, 700, 330, vx: 500, vy: 0).whereType<TkBlast>().single;
+      expect(blast.x, lessThan(800));
+      expect(blast.y, greaterThan(310), reason: 'it hit the side of the mound');
+    });
+
     test('a mound never grows past the top of the screen', () {
       final r = _flat(h: Tenkovi.h - 20.0);
       _drop(r, TenkoviShell.dirt, 800, Tenkovi.h - 15.0);
@@ -152,6 +161,28 @@ void main() {
       expect(blast.x, greaterThan(bounces.last.x));
       expect(ev.indexOf(blast), greaterThan(ev.indexOf(bounces.last)));
     });
+
+    // The shell reaches the hill at x=900 going right and down; the tanks
+    // stand at 400 and 1200, out of its way.
+    for (final s in [0.5, 1.0, 1.2]) {
+      test('bounces twice on a slope of $s too, both bounces in the air for a while', () {
+        final r = _round();
+        for (var x = 0; x < Tenkovi.w; x++) {
+          r.ground[x] = x < 900 ? 300 : 300 + s * (x - 900);
+        }
+        r.projectiles.add(TenkoviShot(0, TenkoviShell.bouncer, 850, 340, 600, -200));
+        final at = <Type, List<int>>{};
+        for (var i = 0; i < 30 * 60 && r.flying; i++) {
+          for (final e in r.tick()) {
+            (at[e.runtimeType] ??= []).add(i);
+          }
+        }
+        final bounces = at[TkBounce]!, blast = at[TkBlast]!.single;
+        expect(bounces.length, 2, reason: 'ticks $at');
+        expect(bounces[1] - bounces[0], greaterThanOrEqualTo(10), reason: 'ticks $at');
+        expect(blast - bounces[1], greaterThanOrEqualTo(10), reason: 'ticks $at');
+      });
+    }
 
     test('explodes at once on a tank', () {
       final r = _flat(h: 300);
@@ -241,6 +272,25 @@ void main() {
       expect(b.hp, Tenkovi.maxHp);
     });
 
+    test('a tank that is already out is not burned again', () {
+      final r = _flat(h: 300);
+      final b = r.tank(1)..hp = 0;
+      final ev = _drop(r, TenkoviShell.napalm, b.x + 0.0, 305);
+      expect(ev.whereType<TkHurt>().where((e) => e.id == b.id), isEmpty);
+    });
+
+    test('a tank on a ledge high above the fire is not burned', () {
+      final r = _flat(h: 300);
+      final b = r.tank(1);
+      for (var x = b.x - 20; x <= b.x + 20; x++) {
+        r.ground[x] = 500;
+      }
+      b.y = 500;
+      _drop(r, TenkoviShell.napalm, b.x + 40.0, 305);
+      expect(r.fires, isNotEmpty);
+      expect(b.hp, Tenkovi.maxHp);
+    });
+
     test('the burn is the shooter\'s damage (it earns weapons)', () {
       final r = _flat(h: 300);
       final b = r.tank(1);
@@ -295,6 +345,28 @@ void main() {
       expect(miss(TenkoviShell.homing), lessThan(miss(TenkoviShell.grenade)));
     });
 
+    test('does not steer on the way up', () {
+      final r = _flat(h: 300);
+      final p = TenkoviShot(0, TenkoviShell.homing, 400, 400, 100, 600);
+      r.projectiles.add(p);
+      while (p.vy > 0) {
+        r.tick();
+        if (p.vy > 0) {
+          expect(p.vx, 100);
+          expect(p.target, isNull);
+        }
+      }
+    });
+
+    test('homes on the nearest OTHER tank, never on its own (3 tanks)', () {
+      final r = _flat(n: 3, h: 300); // tanks at x 267, 800, 1333
+      final near = r.tanks[1], own = r.tanks[2];
+      final p = TenkoviShot(own.id, TenkoviShell.homing, 1300, 700, 0, 0);
+      r.projectiles.add(p);
+      r.tick();
+      expect(p.target, near.id);
+    });
+
     test('never homes on its own tank, and still ends with nobody else to chase', () {
       final r = _flat(h: 300);
       r.tank(1).hp = 0;
@@ -327,6 +399,15 @@ void main() {
 
     test('each spark does only a little damage', () {
       expect(Tenkovi.blast(TenkoviShell.spark).$2, lessThanOrEqualTo(12));
+    });
+
+    test('a spark that lands on a tank hurts it', () {
+      final r = _flat(h: 300);
+      final b = r.tank(1);
+      // Splits at once right above b; the middle spark falls straight onto it.
+      final ev = _drop(r, TenkoviShell.firework, b.x + 0.0, b.y + 300, vy: -1);
+      expect(ev.whereType<TkHurt>().where((e) => e.id == b.id && e.by == 0), isNotEmpty);
+      expect(Tenkovi.maxHp - b.hp, inInclusiveRange(Tenkovi.blast(TenkoviShell.spark).$2, 30));
     });
   });
 
@@ -433,6 +514,30 @@ void main() {
       expect(ev.whereType<TkReward>(), isNotEmpty);
     });
 
+    test('hits in the same tick share the HP that was left (50 left, two direct 50s: 25 each)', () {
+      final r = _flat(n: 3);
+      final b = r.tank(1)..hp = 50;
+      r.projectiles
+        ..add(TenkoviShot(0, TenkoviShell.grenade, b.x + 0.0, b.y + 13, 0, -900))
+        ..add(TenkoviShot(2, TenkoviShell.grenade, b.x + 0.0, b.y + 13, 0, -900));
+      _run(r);
+      expect(b.hp, 0);
+      expect(r.tank(0).dealt, 25);
+      expect(r.tank(2).dealt, 25);
+    });
+
+    test('your own shell in the same tick takes its share but earns nothing', () {
+      final r = _flat();
+      final b = r.tank(1)..hp = 50;
+      r.projectiles
+        ..add(TenkoviShot(b.id, TenkoviShell.grenade, b.x + 0.0, b.y + 13, 0, -900))
+        ..add(TenkoviShot(0, TenkoviShell.grenade, b.x + 0.0, b.y + 13, 0, -900));
+      _run(r);
+      expect(b.hp, 0);
+      expect(r.tank(0).dealt, 25);
+      expect(b.dealt, 0);
+    });
+
     test('a tank that is out gets nothing', () {
       final r = _flat(n: 3);
       final a = r.tank(0);
@@ -478,6 +583,32 @@ void main() {
 
       expect(run(), isNotEmpty);
       expect(run(), run());
+    });
+
+    test('the same seed and aims give the same volley for roller, homing and bouncer', () {
+      List<Object> run() {
+        final r = _round(n: 3, seed: 5);
+        final aims = <int, TenkoviAim>{};
+        for (final (i, s) in [(0, TenkoviShell.roller), (1, TenkoviShell.homing), (2, TenkoviShell.bouncer)]) {
+          final t = r.tanks[i]..give(s);
+          aims[t.id] = TenkoviAim(t.x < 800 ? 50 : 130, 60, s);
+        }
+        return [
+          for (final e in _fireVolley(r, aims))
+            switch (e) {
+              TkBlast(:final x, :final y) => (x, y),
+              TkBounce(:final x, :final y) => ('bounce', x, y),
+              TkHurt(:final id, :final damage, :final by) => (id, damage, by),
+              _ => e.runtimeType,
+            },
+          for (final t in r.tanks) t.hp,
+          ...r.ground,
+        ];
+      }
+
+      final a = run();
+      expect(a.whereType<(double, double)>().length, 3, reason: 'three blasts');
+      expect(run(), a);
     });
 
     test('every round starts again: leftovers and damage dealt do not carry over', () {
