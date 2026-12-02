@@ -38,6 +38,7 @@ class CurveGame extends FlameGame {
   // One Path per (player, width bucket); key = id * 4 + bucket (line width x1 to x4: normal and up to 3 fat stacks).
   final _paths = <int, Path>{};
   final _ends = <int, Offset>{}; // where each key's last segment ended
+  final _lastEnd = <int, Offset>{}; // where each player's last segment ended, any width
   final _names = <int, TextPainter>{}; // laid out once per player
   final _icon = Paint();
   final _trail = Paint()
@@ -96,18 +97,25 @@ class CurveGame extends FlameGame {
     if (sim.takeCleared()) {
       _paths.clear();
       _ends.clear();
+      _lastEnd.clear();
     }
     for (final s in sim.takeNewSegments()) {
       final key = s.id * 4 + _bucket(s.width);
       final path = _paths[key] ??= Path();
       // Continue the subpath unless a gap (or round start) broke the line.
       // Sim computes x1 as x - vx, so ends differ by float rounding: use a tolerance.
-      final e = _ends[key];
-      if (e == null || (e.dx - s.x1).abs() > 0.01 || (e.dy - s.y1).abs() > 0.01) {
-        path.moveTo(s.x1, s.y1);
+      bool at(Offset? e) => e != null && (e.dx - s.x1).abs() <= 0.01 && (e.dy - s.y1).abs() <= 0.01;
+      if (!at(_ends[key])) {
+        if (at(_lastEnd[s.id])) {
+          // A width change, not a gap: start 1 unit back so the two butt ends overlap (no anti-aliased seam).
+          final dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = sqrt(dx * dx + dy * dy);
+          path.moveTo(s.x1 - (len > 0 ? dx / len : 0), s.y1 - (len > 0 ? dy / len : 0));
+        } else {
+          path.moveTo(s.x1, s.y1);
+        }
       }
       path.lineTo(s.x2, s.y2);
-      _ends[key] = Offset(s.x2, s.y2);
+      _ends[key] = _lastEnd[s.id] = Offset(s.x2, s.y2);
     }
   }
 

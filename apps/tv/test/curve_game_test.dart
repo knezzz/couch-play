@@ -55,6 +55,32 @@ void main() {
     });
   }
 
+  // Task 59 review: butt ends of two width buckets meeting off the pixel grid left a darker seam.
+  for (final turn in [0.0, 3.0]) {
+    test('no seam where a line changes width (turn $turn deg)', () async {
+      const cfg = CurveConfig(countdown: 0);
+      final a = turn * pi / 180;
+      const jx = 400.5, jy = 200.0;
+      final ex = jx + 300 * cos(a), ey = jy + 300 * sin(a);
+      final sim = _FixedSegments([0], [
+        TrailSegment(0, 100.5, jy, jx, jy, cfg.lineWidth * 3),
+        TrailSegment(0, jx, jy, ex, ey, cfg.lineWidth * 4), // fat starts: another bucket
+      ], config: cfg, random: Random(1));
+      sim.place(0, 1000, 800, 0);
+      final game = CurveGame(sim, const [Color(0xFFFF0000)])
+        ..onGameResize(Vector2(cfg.arenaW.toDouble(), cfg.arenaH.toDouble()));
+      game.update(0);
+      final rec = PictureRecorder();
+      game.render(Canvas(rec));
+      final img = rec.endRecording().toImageSync(cfg.arenaW, cfg.arenaH);
+      addTearDown(img.dispose);
+      final bytes = (await img.toByteData())!;
+      for (var x = 396; x <= 404; x++) {
+        expect(bytes.getUint8((200 * cfg.arenaW + x) * 4), 0xFF, reason: 'full red at x=$x');
+      }
+    });
+  }
+
   test('a paused game does not tick the sim', () {
     final sim = CurveSim([0, 1], config: const CurveConfig(countdown: 0), random: Random(1));
     var paused = true;
