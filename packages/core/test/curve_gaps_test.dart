@@ -100,6 +100,26 @@ void main() {
       expect(_head(s, 0).alive, isTrue);
     });
 
+    // Slide head 0's start 1 px at a time across the crossing (the reviewer's
+    // measure). 35 px gap - 6 px trail = 29 places where a normal head lives;
+    // a fat one must not lose them to its width.
+    for (final stacks in [0, 1, 3]) {
+      test('${stacks == 0 ? 'a normal' : 'a fat x$stacks'} head lives across most of its gap', () {
+        final lived = <int>[];
+        for (var x0 = 320; x0 <= 370; x0++) {
+          final s = crossing(x0.toDouble());
+          for (var i = 0; i < stacks; i++) {
+            _give(s, 1, PowerUpKind.fatOthers); // head 0 fat, head 1's trail normal
+          }
+          for (var i = stacks; i < 90; i++) {
+            s.tick();
+          }
+          if (_head(s, 0).alive) lived.add(x0);
+        }
+        expect(lived.length, greaterThanOrEqualTo(27), reason: 'lived at $lived');
+      });
+    }
+
     test('the wall still kills in a gap', () {
       final s = crossing(1600 - 157);
       var sawGap = false;

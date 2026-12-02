@@ -676,14 +676,21 @@ class CurveSim implements RoundSim {
     // A ghost or a head in a gap passes trails, not walls.
     if (h.has(PowerUpKind.ghost) || h.inGap) return false;
     if (!fat) return _cellKills(cy * _cols + cx, h);
-    // Fat: every cell under the wide line. Out-of-grid cells (wrap) are empty.
+    // Fat: the cells under the end of the wide line as drawn: its width across,
+    // cut square at the head (half a cell of slack ahead), and back only over
+    // line already painted, never into a gap. Out-of-grid cells (wrap) are empty.
     final r = config.lineWidth * h.widthFactor / 2;
-    final c0 = max(0, ((h.x - r) / cell).floor());
-    final c1 = min(_cols - 1, ((h.x + r) / cell).floor());
-    final r0 = max(0, ((h.y - r) / cell).floor());
-    final r1 = min(_rows - 1, ((h.y + r) / cell).floor());
+    final back = min(r, h.painted);
+    final dx = cos(h.heading), dy = sin(h.heading);
+    final c0 = max(0, ((h.x - r - cell) / cell).floor());
+    final c1 = min(_cols - 1, ((h.x + r + cell) / cell).floor());
+    final r0 = max(0, ((h.y - r - cell) / cell).floor());
+    final r1 = min(_rows - 1, ((h.y + r + cell) / cell).floor());
     for (var y = r0; y <= r1; y++) {
       for (var x = c0; x <= c1; x++) {
+        final px = (x + 0.5) * cell - h.x, py = (y + 0.5) * cell - h.y;
+        final behind = -(px * dx + py * dy);
+        if (behind < -cell / 2 || behind > back || (px * dy - py * dx).abs() > r) continue;
         if (_cellKills(y * _cols + x, h)) return true;
       }
     }
