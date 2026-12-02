@@ -1076,6 +1076,6 @@ Spec: `2026-11-27-action-games-design.md`, Tenkovi, "More projectiles", "Weapons
 ### Task 59: Curve gaps (added 2026-12-02, person request)
 
 Spec: `2026-11-13-couchplay-design.md`, Curve, "Gaps".
-- [ ] Core, tests first: gap length measured in distance, not time, so a gap is the same length on the board at any speed (speed up/slow down) and any width (fat stacks). A head in a gap does not collide with trails (walls still kill), like ghost. Cheese: many more holes than now (PM: roughly twice as many, tune by eye).
-- [ ] TV drawing: gap edges are square cut across the line (no round caps at a gap), also for fat lines; the collision grid matches what is drawn closely enough that a line passing through a visible gap lives.
-- [ ] Review; QA on macOS release: gaps at normal, sped up, slowed and fat lines look the same length with straight ends; a line crossing a trail inside a gap survives; cheese holes clearly more frequent.
+- [x] Core, tests first: gap length measured in distance, not time, so a gap is the same length on the board at any speed (speed up/slow down) and any width (fat stacks). A head in a gap does not collide with trails (walls still kill), like ghost. Cheese: many more holes than now (PM: roughly twice as many, tune by eye).
+- [x] TV drawing: gap edges are square cut across the line (no round caps at a gap), also for fat lines; the collision grid matches what is drawn closely enough that a line passing through a visible gap lives.
+- [x] Review; QA on macOS release: gaps at normal, sped up, slowed and fat lines look the same length with straight ends; a line crossing a trail inside a gap survives; cheese holes clearly more frequent.

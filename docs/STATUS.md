@@ -63,7 +63,7 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 | 56 | Tenkovi: everyone aims, all fire at once (person, 2026-11-27; same spec) | done (5e06278..ea70735, 0254ed4, 265574c; aim privacy proven by identical bytes/sounds/pixels; dot trails, no smoke) | lead |
 | 57 | Bodova do pobjede in Curve and Sumo (person, 2026-11-27) | done (c447661, 7bc4d98; review clean, QA pass) | lead |
 | 58 | Tenkovi weapons: 8 new projectiles, one random special per 50 damage (person, 2026-11-29) | in progress: core built (434a493, 2c1e9d4), review queued; picker screens wait on the person's 3 board choices | lead |
-| 59 | Curve gaps: square edges, same length at any speed/width, pass over trails while in a gap, more cheese holes (person, 2026-12-02) | in progress: core landed (048ed7a: 35 px gaps at any speed/width, pass over trails in a gap, cheese ~2.1 holes/s of the same 35 px, was ~1.05 of ~63 px), in review; TV square ends with app | lead; core + app |
+| 59 | Curve gaps: square edges, same length at any speed/width, pass over trails while in a gap, more cheese holes (person, 2026-12-02) | done (048ed7a, 518744d, 72c0301, 1332f16, 78ca12a; core 571, TV 909 tests; review clean; QA macOS release pass); not on the TV | lead; core + app |
 
 ## Open questions for the person
 
@@ -403,3 +403,4 @@ Added seats running: 3 of 3 (builder-2, content, content-2). Each goes when its 
 - 2026-12-02: Person: Curve gaps are wrong. Gaps get straight edges, the same length at any speed or thickness, a line in a gap passes over trails (by luck, not on purpose; walls still kill), cheese gives many more holes. Spec + plan Task 59, routed.
 - 2026-12-02: Task 58 core review clean (core 545/545); fixes queued for build-core after Task 59. PM call: Zemljana bomba keeps the sim lifting the tank onto the mound (a truly buried barrel would blow up its own shell) and the TV draws it half-sunk so it looks buried; spec unchanged.
 - 2026-12-02: Task 58 core rules done and reviewed clean (434a493, 2c1e9d4, e2e766b). Tuning numbers in packages/core/lib/src/tenkovi.dart (Atomska 160 px / 100 dmg, reward weight 3 vs 10 for the rest; Granata never a reward). Shown to the person with the board questions. Phone picker and TV still wait on the board choices.
+- 2026-12-02: Task 59 accepted. Gaps 35 px at any speed/width with square ends, a line in a gap passes over trails, cheese ~2.1 normal holes/s (so it protects ~half the time; person asked), fat lines collide as drawn, crashed lines drawn up to the death point. Not checked: fat x3 and a real in-gap crossing on screen, real TV, phones. Left out: old bot jog under square turns (~2 lines in bots.dart if the person minds). TV install waits on the person.
