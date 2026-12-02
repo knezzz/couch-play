@@ -14,7 +14,7 @@ void main() {
         countdown: 0,
         gapEveryMin: 1,
         gapEveryMax: 1,
-        gapLength: 0.5,
+        gapLength: 70, // board px since Task 59
       ),
       random: Random(1),
     );
@@ -23,10 +23,37 @@ void main() {
     for (var i = 0; i < 60 * 2; i++) {
       game.update(1 / 60);
     }
-    // ~2 s with one 0.5 s gap: 2 subpaths, not ~90.
+    // ~2 s with one 70 px gap: 2 subpaths, not ~90.
     final n = game.debugSubpathCount(0);
     expect(n, 2);
   });
+
+  // Task 59: a gap is cut square, so nothing of the line pokes into it, at normal and fat width.
+  for (final stacks in [1, 4]) {
+    test('gap ends are square at x$stacks width', () async {
+      const cfg = CurveConfig(countdown: 0);
+      final w = cfg.lineWidth * stacks;
+      final sim = _FixedSegments([0], [
+        TrailSegment(0, 100, 200, 150, 200, w),
+        TrailSegment(0, 150, 200, 200, 200, w), // continuous: one subpath
+        TrailSegment(0, 300, 200, 400, 200, w), // after a 100-unit gap
+      ], config: cfg, random: Random(1));
+      sim.place(0, 1000, 800, 0); // head far from the trail
+      final game = CurveGame(sim, const [Color(0xFFFF0000)])
+        ..onGameResize(Vector2(cfg.arenaW.toDouble(), cfg.arenaH.toDouble())); // scale 1
+      game.update(0); // drains the segments without a tick
+      final rec = PictureRecorder();
+      game.render(Canvas(rec));
+      final img = rec.endRecording().toImageSync(cfg.arenaW, cfg.arenaH);
+      addTearDown(img.dispose);
+      final bytes = (await img.toByteData())!;
+      int red(int x, int y) => bytes.getUint8((y * cfg.arenaW + x) * 4);
+      expect(red(198, 200), 0xFF, reason: 'trail reaches the gap');
+      expect(red(202, 200), 0x14, reason: 'no round cap past the gap start');
+      expect(red(298, 200), 0x14, reason: 'no round cap before the gap end');
+      expect(red(302, 200), 0xFF, reason: 'trail starts at the gap end');
+    });
+  }
 
   test('a paused game does not tick the sim', () {
     final sim = CurveSim([0, 1], config: const CurveConfig(countdown: 0), random: Random(1));
@@ -97,6 +124,18 @@ void main() {
       ..onGameResize(Vector2(1920, 1080));
     game.render(Canvas(PictureRecorder())); // countdown
   });
+}
+
+/// Feeds [segments] once, so a test controls exactly where the trail and its gap are.
+class _FixedSegments extends CurveSim {
+  _FixedSegments(super.ids, this.segments, {super.config, super.random});
+  List<TrailSegment> segments;
+  @override
+  List<TrailSegment> takeNewSegments() {
+    final s = segments;
+    segments = const [];
+    return s;
+  }
 }
 
 class _ClearOnce extends CurveSim {

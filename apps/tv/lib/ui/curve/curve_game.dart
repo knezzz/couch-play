@@ -42,7 +42,7 @@ class CurveGame extends FlameGame {
   final _icon = Paint();
   final _trail = Paint()
     ..style = PaintingStyle.stroke
-    ..strokeCap = StrokeCap.round;
+    ..strokeCap = StrokeCap.butt; // a gap is cut square across the line (Task 59)
   final _head = Paint();
   double _acc = 0;
   double _time = 0; // seconds the game has run: the reverse ring turns with it
