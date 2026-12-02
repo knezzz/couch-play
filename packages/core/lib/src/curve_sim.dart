@@ -13,10 +13,9 @@ class CurveConfig {
     this.cell = 4,
     this.gapEveryMin = 1.5,
     this.gapEveryMax = 3.5,
-    this.gapLength = 0.25,
-    this.cheeseGapEveryMin = 0.3,
-    this.cheeseGapEveryMax = 0.7,
-    this.cheeseGapLength = 0.45,
+    this.gapLength = 35,
+    this.cheeseGapEveryMin = 0.15,
+    this.cheeseGapEveryMax = 0.3,
     this.selfGraceTicks = 12,
     this.tickHz = 60,
     this.countdown = 2.0,
@@ -45,12 +44,13 @@ class CurveConfig {
   final int arenaW, arenaH;
   final double speed, turnRate, lineWidth;
   final int cell;
+  /// Seconds between gaps (min..max); [gapLength] is board distance, so every
+  /// gap is as long at any speed and width.
   final double gapEveryMin, gapEveryMax, gapLength;
 
-  /// While cheese lasts the line has gaps much more often and longer than the
-  /// normal random ones: one every 0.3-0.7 s, each 0.45 s (normal: every
-  /// 1.5-3.5 s, 0.25 s).
-  final double cheeseGapEveryMin, cheeseGapEveryMax, cheeseGapLength;
+  /// While cheese lasts a gap comes every 0.15-0.3 s (normal: every 1.5-3.5 s),
+  /// about twice the holes cheese gave before 2026-12-02.
+  final double cheeseGapEveryMin, cheeseGapEveryMax;
   final int selfGraceTicks, tickHz;
   final double countdown;
 
@@ -184,7 +184,9 @@ class _Head {
   final int id;
   double x = 0, y = 0, heading = 0;
   bool alive = true, inGap = false, left = false, right = false;
-  int gapTicks = 0; // ticks until the gap state toggles
+  int gapTicks = 0; // ticks until the next gap
+  double gapLeft = 0; // board distance left in this gap
+  double painted = 0; // board distance painted since the last gap
   // Ticks left per PowerUpKind index. wrap is global (see _wrapLeft); clear is
   // instant, so those two slots stay 0.
   final Int32List fx = Int32List(PowerUpKind.values.length);
@@ -394,6 +396,7 @@ class CurveSim implements RoundSim {
     for (final h in _heads.values) {
       h.alive = !_gone.contains(h.id);
       h.inGap = false;
+      h.painted = 0;
       h.lastSteer = 0;
       h.pressedLeft = h.pressedRight = false;
       h.fx.fillRange(0, h.fx.length, 0);
@@ -478,6 +481,7 @@ class CurveSim implements RoundSim {
       h.lastSteer = steer;
       h.pressedLeft = h.pressedRight = false;
       final step = config.speed * h.speedFactor * dt;
+      _advanceGap(h, step);
       h.x += cos(h.heading) * step;
       h.y += sin(h.heading) * step;
       if (wrap) {
@@ -500,46 +504,72 @@ class CurveSim implements RoundSim {
       }
     }
     if (_wrapLeft > 0) _wrapLeft--;
-    // Pass 2: survivors paint (unless in a gap) and advance their gap timer.
+    // Pass 2: survivors paint, unless in a gap.
     for (final h in _moved) {
-      if (--h.gapTicks <= 0) {
-        h.inGap = !h.inGap;
-        final cheese = h.has(PowerUpKind.cheese);
-        h.gapTicks = h.inGap
-            ? ((cheese ? config.cheeseGapLength : config.gapLength) * config.tickHz).round()
-            : (cheese ? _nextCheeseGap() : _nextGap());
+      if (h.inGap || h.has(PowerUpKind.ghost)) {
+        h.painted = 0; // a ghost paints nothing
+        continue;
       }
-      if (h.inGap || h.has(PowerUpKind.ghost)) continue; // a ghost paints nothing
       final width = config.lineWidth * h.widthFactor;
       final r = width / 2;
-      final c0 = max(0, ((h.x - r) / config.cell).floor());
-      final c1 = min(_cols - 1, ((h.x + r) / config.cell).floor());
-      final r0 = max(0, ((h.y - r) / config.cell).floor());
-      final r1 = min(_rows - 1, ((h.y + r) / config.cell).floor());
-      for (var cy = r0; cy <= r1; cy++) {
-        for (var cx = c0; cx <= c1; cx++) {
-          final i = cy * _cols + cx;
-          // Own cells are refreshed only while fresh; re-stamping old ones
-          // made a line immune to its own old trail.
-          if (_owner[i] == 0 ||
-              (_owner[i] == h.id + 1 &&
-                  _tick - _paintTick[i] <= _grace(h))) {
-            _owner[i] = h.id + 1;
-            _paintTick[i] = _tick;
-          }
-        }
-      }
+      final step = config.speed * h.speedFactor * dt;
+      final dx = cos(h.heading), dy = sin(h.heading);
+      // Reaching back r over line already painted fills the outside of turns.
+      _stamp(h, dx, dy, step + min(r, h.painted), r);
+      h.painted += step;
       // After a wrap the start lies just outside the arena on the far side,
       // so the segment stays short instead of crossing the whole board.
-      final vx = cos(h.heading) * config.speed * h.speedFactor * dt;
-      final vy = sin(h.heading) * config.speed * h.speedFactor * dt;
-      _segments.add(TrailSegment(h.id, h.x - vx, h.y - vy, h.x, h.y, width));
+      _segments.add(TrailSegment(h.id, h.x - dx * step, h.y - dy * step, h.x, h.y, width));
     }
     // Pass 3: pickups, then spawns (spawn timer runs only after the countdown).
     if (_powerUps.isNotEmpty) _pickups();
     if (config.powerUps && --_spawnLeft <= 0) {
       _spawn();
       _spawnLeft = _nextSpawn();
+    }
+  }
+
+  /// Whether this tick's move is in a gap. A gap is [CurveConfig.gapLength] of
+  /// board distance, to the nearest tick's move.
+  void _advanceGap(_Head h, double step) {
+    if (h.inGap) {
+      if (h.gapLeft <= step / 2) {
+        h.inGap = false;
+        h.gapTicks = h.has(PowerUpKind.cheese) ? _nextCheeseGap() : _nextGap();
+      }
+    } else if (--h.gapTicks <= 0) {
+      h.inGap = true;
+      h.gapLeft = config.gapLength;
+    }
+    if (h.inGap) h.gapLeft -= step;
+  }
+
+  /// Marks the cells under the line just drawn: a band [back] long behind the
+  /// head (direction [dx], [dy]) and a cell wider than the line, cut square at
+  /// both ends. It never reaches ahead of the head, so a gap in the grid is as
+  /// long as the gap drawn (within half a cell).
+  void _stamp(_Head h, double dx, double dy, double back, double r) {
+    final cell = config.cell;
+    final reach = back + r + cell;
+    final across = r + cell / 2;
+    final c0 = max(0, ((h.x - reach) / cell).floor());
+    final c1 = min(_cols - 1, ((h.x + reach) / cell).floor());
+    final r0 = max(0, ((h.y - reach) / cell).floor());
+    final r1 = min(_rows - 1, ((h.y + reach) / cell).floor());
+    for (var cy = r0; cy <= r1; cy++) {
+      for (var cx = c0; cx <= c1; cx++) {
+        final px = (cx + 0.5) * cell - h.x, py = (cy + 0.5) * cell - h.y;
+        final behind = -(px * dx + py * dy);
+        if (behind < 0 || behind > back || (px * dy - py * dx).abs() > across) continue;
+        final i = cy * _cols + cx;
+        // Own cells are refreshed only while fresh; re-stamping old ones
+        // made a line immune to its own old trail.
+        if (_owner[i] == 0 ||
+            (_owner[i] == h.id + 1 && _tick - _paintTick[i] <= _grace(h))) {
+          _owner[i] = h.id + 1;
+          _paintTick[i] = _tick;
+        }
+      }
     }
   }
 
@@ -643,7 +673,8 @@ class CurveSim implements RoundSim {
         }
       }
     }
-    if (h.has(PowerUpKind.ghost)) return false; // passes trails, not walls
+    // A ghost or a head in a gap passes trails, not walls.
+    if (h.has(PowerUpKind.ghost) || h.inGap) return false;
     if (!fat) return _cellKills(cy * _cols + cx, h);
     // Fat: every cell under the wide line. Out-of-grid cells (wrap) are empty.
     final r = config.lineWidth * h.widthFactor / 2;

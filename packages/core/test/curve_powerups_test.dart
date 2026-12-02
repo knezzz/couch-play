@@ -623,14 +623,21 @@ void main() {
       expect(gapStarts(s, 90), greaterThanOrEqualTo(1), reason: 'within 1.5 s');
     });
 
-    test('cheese gaps are longer than the normal gap', () {
+    test('cheese holes are as long as normal ones', () {
       final normal = cheeseSim(gapEvery: 0.3)..place(0, 100, 450, 0);
       final normalLongest = longestGap(normal, 300);
-      expect(normalLongest, lessThanOrEqualTo((const CurveConfig().gapLength * 60).round()));
       final s = cheeseSim(effectSeconds: 5);
       s.placePowerUp(PowerUpKind.cheese, _head(s, 0).x, _head(s, 0).y);
       s.tick();
-      expect(longestGap(s, 280), greaterThan(normalLongest * 1.4));
+      expect(longestGap(s, 280), normalLongest);
+    });
+
+    test('cheese makes about twice as many holes as it used to (about 1 a second then)', () {
+      final s = cheeseSim(effectSeconds: 5);
+      s.placePowerUp(PowerUpKind.cheese, _head(s, 0).x, _head(s, 0).y);
+      s.tick();
+      final holes = gapStarts(s, 280);
+      expect(holes, greaterThanOrEqualTo(8), reason: '$holes holes in 280 ticks');
     });
 
     test('a gap leaves no trail: the cheese line really has holes', () {
