@@ -227,6 +227,45 @@ void main() {
     m.dispose();
   });
 
+  testWidgets('a teleport that lands last in its volley draws the ring where the tank now stands', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon);
+    await _show(t, m, 3);
+    for (var i = 1; i <= 3; i++) {
+      m.onFire(i, const TenkoviFire(90, 5, TenkoviShell.grenade));
+    }
+    m.round.projectiles
+      ..clear()
+      ..add(TenkoviShot(1, TenkoviShell.teleport, 800, m.round.ground[800] + 40.0, 0, -300));
+    var rings = 0;
+    for (var i = 0; i < 120; i++) {
+      await _frame(t);
+      if (_hasRing(t)) rings++;
+    }
+    expect(rings, greaterThan(0));
+    expect(m.round.tank(1).fx, closeTo(800, 1));
+    await t.pump(const Duration(seconds: 3));
+    m.dispose();
+  });
+
+  testWidgets('a teleport shell that leaves the board draws no ring', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon);
+    await _show(t, m, 3);
+    final at = m.round.tank(1).fx;
+    for (var i = 1; i <= 3; i++) {
+      m.onFire(i, const TenkoviFire(90, 5, TenkoviShell.grenade));
+    }
+    m.round.projectiles
+      ..clear()
+      ..add(TenkoviShot(1, TenkoviShell.teleport, 1590, 800, 3000, 0));
+    for (var i = 0; i < 120; i++) {
+      await _frame(t);
+      expect(_hasRing(t), isFalse, reason: 'frame $i');
+    }
+    expect(m.round.tank(1).fx, at, reason: 'the tank did not move');
+    await t.pump(const Duration(seconds: 3));
+    m.dispose();
+  });
+
   testWidgets('8 tanks with long names draw without an exception', (t) async {
     final m = _match(8);
     await t.binding.setSurfaceSize(const Size(1920, 1080));
@@ -255,3 +294,16 @@ int _paragraphs(WidgetTester t) {
 }
 
 PaintPattern _oval(Rect r) => paints..something((name, args) => name == #drawOval && args[0] == r);
+
+/// The teleport ring: a cyan circle outline.
+bool _hasRing(WidgetTester t) {
+  var found = false;
+  expect(_scene(t), paints..everything((name, args) {
+    if (name == #drawCircle) {
+      final c = (args[2] as Paint).color;
+      if ((c.r * 255).round() == 77 && (c.g * 255).round() == 217 && (c.b * 255).round() == 255) found = true;
+    }
+    return true;
+  }));
+  return found;
+}

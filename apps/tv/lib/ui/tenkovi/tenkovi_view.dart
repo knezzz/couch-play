@@ -308,10 +308,7 @@ class _TenkoviViewState extends State<TenkoviView>
 
   /// The volley's weapon names, one per shooter, laid out when it fires (never before).
   final _labels = <int, _Label>{};
-
-  /// Teleport shells in the air last frame; one that is gone has moved its tank.
-  final _teleports = <TenkoviShot>{};
-  final _rings = <_Blast>[]; // a teleported tank's flash
+  final _rings = <_Blast>[]; // a teleported tank's flash, from TkTeleport
 
   @override
   void initState() {
@@ -346,7 +343,6 @@ class _TenkoviViewState extends State<TenkoviView>
     if (m.stage == TenkoviStageTv.fly && !m.paused) {
       busy = true;
       _sampleTrails(m.round);
-      _spotTeleports(m.round);
     }
     // The move phase draws the tanks driving every frame.
     if (m.stage == TenkoviStageTv.move && !m.paused) busy = true;
@@ -382,17 +378,6 @@ class _TenkoviViewState extends State<TenkoviView>
     return _windFx;
   }
 
-  void _spotTeleports(TenkoviRound r) {
-    final now = {for (final p in r.projectiles) if (p.shell == TenkoviShell.teleport) p};
-    for (final p in _teleports.difference(now)) {
-      final t = r.tanks.where((t) => t.id == p.owner).firstOrNull;
-      if (t != null && t.alive) _rings.add(_Blast(t.fx, t.y + 18, 70));
-    }
-    _teleports
-      ..clear()
-      ..addAll(now);
-  }
-
   void _sampleTrails(TenkoviRound r) {
     for (final p in r.projectiles) {
       if (p.wait > 0) continue; // a Granata's 2nd and 3rd shell, still in the barrel
@@ -425,6 +410,8 @@ class _TenkoviViewState extends State<TenkoviView>
           _labels[id] = _Label(shell);
         case TkBlast(:final x, :final y, :final radius):
           _blasts.add(_Blast(x, y, radius));
+        case TkTeleport(:final x, :final y):
+          _rings.add(_Blast(x, y + 18, 70));
         case TkHurt(:final id, :final damage):
           _pops.add(_Pop(id, '−$damage', const Color(0xFFFF6B6B)));
         case TkVolleyDone():
