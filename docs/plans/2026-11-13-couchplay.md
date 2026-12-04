@@ -1083,7 +1083,8 @@ Spec: `2026-11-13-couchplay-design.md`, Curve, "Gaps".
 ### Task 60: Tenkovi moving, 200 HP, random start kit, bigger arsenal (added 2026-12-04, person request)
 
 Spec: `2026-11-27-action-games-design.md`, Tenkovi, "Moving, more HP, bigger arsenal". Builds on Task 58's core; Task 58's phone picker and TV work fold into this task.
-- [ ] Core, tests first: 200 HP; a 5 s move phase every turn for all tanks at once (drive on slopes, jump, steep slopes stop, edges are walls, tanks pass each other), then the firing phase as now; fall damage above a height, also when ground is blown away; random start kit (5–6 kinds, 2–3 each, per tank per round, no Atomska); determinism with the same seed.
-- [ ] Boards first, the person looks: phone move screen (◀ ▶, jump, seconds left) and the picker for ~20 weapon kinds at 360×640 and 390×844, plus the TV move phase. Replaces the Task 58 picker boards.
-- [ ] New weapons only after the person confirms the proposed list in the spec; then core tests per weapon as in Task 58.
+- [ ] Core, tests first: 200 HP; a 5 s move phase every turn for all tanks at once (drive on slopes, jump, steep slopes stop, edges are walls, tanks pass each other), then the firing phase as now; fall damage above a height, also when ground is blown away; determinism with the same seed. (Start kit replaced, same day.)
+- [ ] Core: weapon offer of 3 different random weapons per player per turn by rarity (4 tiers), no stock and no damage rewards; Granata as a weak burst of 3. Tests: offer odds, no duplicates, the shot must be one of the 3 offered, burst damage.
+- [ ] Boards first, the person looks: phone move screen (◀ ▶, jump, seconds left), the 3-card offer with rarity colors at 360×640 and 390×844, the TV move phase. Replaces the Task 58 picker boards.
+- [ ] The 9 new weapons in the spec (confirmed by the person); core tests per weapon as in Task 58.
 - [ ] Protocol, phone and TV; aim privacy unchanged (identical-bytes/sounds/pixels check). Review; QA on macOS release with 2–8 players including movement on real-feel phones (browser), every weapon seen; frame rate with 8 moving tanks noted.

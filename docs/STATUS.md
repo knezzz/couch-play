@@ -63,14 +63,13 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 | 56 | Tenkovi: everyone aims, all fire at once (person, 2026-11-27; same spec) | done (5e06278..ea70735, 0254ed4, 265574c; aim privacy proven by identical bytes/sounds/pixels; dot trails, no smoke) | lead |
 | 57 | Bodova do pobjede in Curve and Sumo (person, 2026-11-27) | done (c447661, 7bc4d98; review clean, QA pass) | lead |
 | 58 | Tenkovi weapons: 8 new projectiles, one random special per 50 damage (person, 2026-11-29) | core done (434a493, 2c1e9d4, e2e766b, reviewed clean); phone picker + TV fold into Task 60 (old boards superseded) | lead |
-| 60 | Tenkovi: 5 s move round (drive, jump, fall damage), 200 HP, random start kit 5–6 kinds x2–3, bigger arsenal (person, 2026-12-04) | in progress: core (move phase, 200 HP, start kit) with build-core, boards with build-app; new weapon list waits on the person | lead; core + app |
+| 60 | Tenkovi: 5 s move round (drive, jump, fall damage), 200 HP, pick 1 of 3 random weapons each turn with 4 rarity tiers, weak Granata burst of 3, 9 new weapons (person, 2026-12-04) | in progress: core with build-core, boards with build-app | lead; core + app |
 | 59 | Curve gaps: square edges, same length at any speed/width, pass over trails while in a gap, more cheese holes (person, 2026-12-02) | done (048ed7a, 518744d, 72c0301, 1332f16, 78ca12a; core 571, TV 909 tests; review clean; QA macOS release pass); on the TV in e16e027 | lead; core + app |
 
 ## Open questions for the person
 
 - Task 14 Step 5 leftovers: play with 3+ phones at once, including an Android phone in Chrome.
 - TV A/B for the frame-time fix: reconnect adb when convenient (~10 min).
-- Task 60: confirm or strike the proposed new Tenkovi weapons (Mina, Zračni napad, Laser, Sačmarica, Bušilica, Ljepljiva bomba, Teleport, Štit, Popravak). The Task 58 picker questions are superseded by the Task 60 boards.
 - Task 59: with holes passing over trails, cheese makes a line trail-proof ~45-60% of the time (60-75% slowed). Kept as is unless the person says otherwise (asked 2026-12-02).
 
 Answered:
@@ -408,3 +407,4 @@ Added seats running: 3 of 3 (builder-2, content, content-2). Each goes when its 
 - 2026-12-04: Person said yes to a TV install of main (for Task 59). Routed to the lead with a check first that Tenkovi is safe with Task 58 core but no picker yet.
 - 2026-12-04: TV install of e16e027 (Task 59 Curve gaps + Task 58 core without picker): APK 91.1 MB (+0.1), adb Success, not started, no captures; adb disconnected. Tenkovi checked safe by reading code: new-type rewards sit unused, a Teška bomba/Kasetna reward is a real extra shot shown only as available.
 - 2026-12-04: Person: Tenkovi more like the classic artillery games. Choices: everyone moves at once for 5 s each turn, then the firing round; drive + jump + fall damage; 200 HP; random start kit of 5–6 weapon kinds, 2–3 each; a bigger arsenal (PM proposed 9, waiting on the person). Spec + plan Task 60; Task 58's picker/TV work folds in, its 3 board questions dropped.
+- 2026-12-04: Person changed Task 60 the same evening: no start kit, stock or damage rewards; each turn every phone privately offers 3 different random weapons, pick one for that shot. Granata only when rolled, now a weak burst of 3 along one arc. 4 rarity tiers (grey/blue/purple/gold). "Add more weapons" taken as yes to the 9 proposed. Spec + plan updated.

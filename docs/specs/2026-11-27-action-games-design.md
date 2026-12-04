@@ -89,15 +89,24 @@ and "clear round winner" screens, and the session board. Choices marked *(person
     applies when a tank's ground is blown away (replaces "no fall damage" above).
   - Then the **firing round**, as before: everyone aims in secret, no timer, the volley fires when all are ready. A
     disconnected tank doesn't move or fire.
-  - **Start kit:** Granata unlimited, plus 5–6 random special weapons per tank, 2–3 of each, rolled per tank per
-    round (Atomska only from rewards, as before). Rewards for damage still add one weapon per 50 damage dealt.
-  - **Bigger arsenal (PM proposal, the person to confirm or strike):** Mina (lands and waits; goes off when a tank
+  - ~~Start kit~~ (replaced the same day, see "Weapon offer").
+  - **Weapon offer *(person, 2026-12-04, replaces the start kit, the round-start Teška bomba/Kasetna, the stock and
+    the "Weapons for damage" rewards)*:** when the firing round starts, each phone privately shows 3 random, different
+    weapons; the player picks one, aims and presses Pucaj. That one shot is all you have this turn; nothing is kept.
+    Granata is not always there: it is only offered when it is rolled. Nothing about the offer shows on the TV before
+    the volley (aim privacy unchanged).
+  - **Rarity, 4 tiers:** common grey, rare blue, epic purple, legendary gold, shown as the tile's border and glow on the
+    phone (and on the weapon's name in the volley on the TV). Atomska is legendary. The builder sets each weapon's tier
+    and the odds (rough start: 55 / 28 / 14 / 3 %) and reports them.
+  - **Granata, weak burst:** a Granata is now a burst of 3 small grenades fired one right after another on the same
+    aim, landing in a short row; each is weak (well under the old 50).
+  - **Bigger arsenal (person said "add more weapons", 2026-12-04: the list below is in):** Mina (lands and waits; goes off when a tank
     drives near), Zračni napad (a row of bombs falls from the sky above where it lands), Laser (straight line, no
     gravity or wind, small damage), Sačmarica (three small shells in a fan), Bušilica (drills through the ground,
     then explodes), Ljepljiva bomba (sticks where it hits, goes off at the next volley), Teleport (your tank jumps to
     where it lands), Štit (instead of a shot: half damage to you this volley), Popravak (instead of a shot: +50 HP).
-  - **Phone picker:** must fit the whole arsenal (about 20 kinds) with Pucaj on screen at 360×640; the Task 58 boards
-    (3 and 11 tiles) are redone for this size.
+  - **Phone picker:** 3 big cards (icon, name, one-line effect, rarity color) above the aim controls, Pucaj on screen
+    at 360×640. Replaces the Task 58 picker boards.
 
 ## Both games
 
