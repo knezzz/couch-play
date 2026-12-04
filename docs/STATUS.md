@@ -113,12 +113,9 @@ Answered:
 | qa | check-qa@couchplay | 2026-11-13 | starting seat |
 | review | check-review@couchplay | 2026-11-13 | starting seat |
 
-| builder-2 | build-builder-2@couchplay | 2026-11-14 | **added**: RTT investigation, while core + app are on Task 5b |
-| design | (removed 2026-11-14) | 2026-11-14 | added for design reviews of Tasks 6, 11, 14, 15; removed when done |
-| content | build-content@couchplay | 2026-11-14 | **added**: Task 13 question packs |
-| content-2 | build-content-2@couchplay | 2026-11-15 | **added**: Task 21 packs (template rigs/seats/content-2.member.yaml) |
+| builder-2 | build-builder-2@couchplay | 2026-12-04 | **added**: Task 60, the 9 new Tenkovi weapons (earlier builder-2, content, content-2 and design seats are gone) |
 
-Added seats running: 3 of 3 (builder-2, content, content-2). Each goes when its work is done.
+Added seats running: 1 of 3 (builder-2, checked with rig ps 2026-12-04). Each goes when its work is done.
 
 ## Changelog
 
@@ -410,3 +407,4 @@ Added seats running: 3 of 3 (builder-2, content, content-2). Each goes when its 
 - 2026-12-04: Person changed Task 60 the same evening: no start kit, stock or damage rewards; each turn every phone privately offers 3 different random weapons, pick one for that shot. Granata only when rolled, now a weak burst of 3 along one arc. 4 rarity tiers (grey/blue/purple/gold). "Add more weapons" taken as yes to the 9 proposed. Spec + plan updated.
 - 2026-12-04: Person added to Task 60: aim by dragging the tank's barrel on the phone (angle only; power slider stays; TV barrels stay still until the volley) and visible wind on the TV map. Spec + plan updated, routed.
 - 2026-12-04: Person added: the phone aim screen shows your position on a whole-map strip and the real ground around your tank, 3 tank lengths wide. Routed to the Task 60 boards.
+- 2026-12-04: Person: "You can spawn more seats if needed". Added build.builder-2 (builder-2.member.yaml) for the 9 new Tenkovi weapons, so build-core keeps the move phase and the weapon offer. Added seats now: 1 of 3.
