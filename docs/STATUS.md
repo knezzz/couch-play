@@ -113,9 +113,9 @@ Answered:
 | qa | check-qa@couchplay | 2026-11-13 | starting seat |
 | review | check-review@couchplay | 2026-11-13 | starting seat |
 
-| builder-2 | build-builder-2@couchplay | 2026-12-04 | **added**: Task 60, the 9 new Tenkovi weapons (earlier builder-2, content, content-2 and design seats are gone) |
+| builder-2 | (removed 2026-12-04) | 2026-12-04 | added for the 9 new Tenkovi weapons (4a1e98d); removed when done, nothing queued |
 
-Added seats running: 1 of 3 (builder-2, checked with rig ps 2026-12-04). Each goes when its work is done.
+Added seats running: 0 of 3.
 
 ## Changelog
 
@@ -411,3 +411,4 @@ Added seats running: 1 of 3 (builder-2, checked with rig ps 2026-12-04). Each go
 - 2026-12-04: Task 60 boards (bda0de7, 12 boards) shown to the person; their answers pending (rarity colours, picking, aim controls, HP bars, wind look). PM calls: Štit/Popravak grey out aim; one-liners checked in HJP first. Core step 1 (move, fall damage, 200 HP, b445754) in review, jump-at-wall fix with build-core; step 2 (offer, rarity, Granata burst, bf995ee) in review: common 55 / rare 28 / epic 14 / legendary 3 %, Granata 3 × 20 damage, Atomska 150. A tank trapped in a crater stays there and can still shoot.
 - 2026-12-04: Task 60 step 2 reviewed, no blocker. **No TV install of main** until the phone/TV wiring lands: until then the TV doesn't enforce the offer (any phone could fire any weapon). PM call: Navođena 35 stays (weaker than a full Granata turn of 3 × 20).
 - 2026-12-04: Task 60 board wording HJP-checked (ef21863, 8ed2836; PM picked the 3 small choices). The 9 new weapons (4a1e98d) reviewed, no blocker, 150 random 8-tank rounds clean. Mina only goes off when a tank drives near it (not on landing next to one), as the spec says. Bušilica beside a tank does ~4 HP; strong only on a direct hit or through a hill.
+- 2026-12-04: Task 60 phone/TV wiring for the move round and offer (265ed1a, 02c523a) in review; TV now refuses weapons not on offer. Core 624, TV 918, phone 395 tests pass (lead's report). Phone can't drive yet: the move screen waits on the person's board answers. Removed builder-2 (work done, queue empty).
