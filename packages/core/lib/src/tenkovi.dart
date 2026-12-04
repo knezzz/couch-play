@@ -64,14 +64,28 @@ class TenkoviAim {
 }
 
 class TenkoviTank {
-  TenkoviTank(this.id, this.x);
+  TenkoviTank(this.id, this.fx);
   final int id;
-  final int x;
+
+  /// Where the tank is across the board; [x] is the ground column under it.
+  double fx;
+  int get x => fx.round().clamp(0, Tenkovi.w - 1);
   int hp = Tenkovi.maxHp;
 
-  /// Ground height under the tank (it follows the terrain).
+  /// Height of the tank's tracks: the ground under it, or higher while in the air.
   double y = 0;
   bool get alive => hp > 0;
+
+  /// Move phase input: -1 left, 0 stop, 1 right. [facing] is the way it last
+  /// drove; a jump goes that way.
+  int drive = 0, facing = 1;
+  bool jumpAsked = false;
+
+  /// In the air (a jump, off a cliff, or its ground blown away): its speed, the
+  /// highest point of this fall, and whose doing the fall is (for the credit).
+  bool airborne = false;
+  double vx = 0, vy = 0, airTop = 0;
+  int fallBy = 0;
 
   /// What is left of every weapon but the Granata (unlimited). A round starts
   /// with 1 Teška bomba and 1 Kasetna; a new round starts again from that.
@@ -169,6 +183,14 @@ class TkKnockout extends TenkoviEvent {
   final int id;
 }
 
+/// The move phase is over (every tank has landed); aiming starts.
+class TkMoveDone extends TenkoviEvent {
+  TkMoveDone(this.over);
+
+  /// One tank or none is left (a fall can knock a tank out).
+  final bool over;
+}
+
 class TkVolleyDone extends TenkoviEvent {
   TkVolleyDone(this.over);
 
@@ -178,7 +200,24 @@ class TkVolleyDone extends TenkoviEvent {
 
 class Tenkovi {
   static const w = 1600, h = 900, tickHz = 60;
-  static const maxHp = 100;
+  static const maxHp = 200;
+
+  /// The move phase: 5 s of driving for everyone at once.
+  static const moveTicks = 5 * tickHz;
+  static const driveSpeed = 60.0; // px/s
+  /// The steepest slope a tank drives up (rise per px, 45 degrees), measured
+  /// [climbLook] px ahead.
+  static const maxClimb = 1.0;
+  static const climbLook = 6;
+  /// A jump: this high on every map (it floats longer on the Moon), at
+  /// [jumpSpeed] px/s the way the tank faces; no steering in the air.
+  static const jumpHeight = 80.0;
+  static const jumpSpeed = 150.0;
+  /// A tank in the air still gets onto ground this far above its tracks.
+  static const ledge = 12.0;
+  /// Falls up to this high cost nothing; above it 1 HP per 2 px.
+  static const safeFall = 100.0;
+  static int fallDamage(double h) => h <= safeFall ? 0 : (h - safeFall) ~/ 2;
   static const tankR = 22.0;
   /// Where a shell leaves: the turret (32 above the ground) plus a barrel of 55.
   static const turretUp = 32.0;
@@ -253,7 +292,9 @@ class TenkoviRound {
     }
     for (var i = 0; i < order.length; i++) {
       final cx = (Tenkovi.w * (i + 0.5) / order.length).round();
-      tanks.add(TenkoviTank(order[i], cx)..y = ground[cx]);
+      tanks.add(TenkoviTank(order[i], cx.toDouble())
+        ..y = ground[cx]
+        ..facing = cx < Tenkovi.w / 2 ? 1 : -1);
     }
     newTurn();
   }
@@ -276,18 +317,51 @@ class TenkoviRound {
   int wind = 0;
   int volleys = 0;
 
-  /// Tanks knocked out, by volley number (1-based); the same number is a tie.
+  /// Tanks knocked out, numbered in the order they went out (a volley, or a
+  /// fall in a move phase); the same number is a tie.
   final outAt = <int, int>{};
 
   /// Bumped for every crater: the TV redraws the ground only when this changes.
   int terrainVersion = 0;
 
-  /// True while shells are in the air.
-  bool get flying => projectiles.isNotEmpty;
+  /// True while shells (or tanks) are in the air.
+  bool get flying => projectiles.isNotEmpty || tanks.any((t) => t.airborne);
+
+  /// The move phase runs from [startMove] until [TkMoveDone]; [moveLeft] is
+  /// the ticks of driving left (0: only landing is left).
+  bool get moving => _moving;
+  bool _moving = false;
+  int moveLeft = 0;
   List<TenkoviTank> get living => [for (final t in tanks) if (t.alive) t];
   bool get over => living.length <= 1;
 
   TenkoviTank tank(int id) => tanks.firstWhere((t) => t.id == id);
+  TenkoviTank? _find(int id) => tanks.where((t) => t.id == id).firstOrNull;
+  int _col(double x) => x.round().clamp(0, Tenkovi.w - 1);
+
+  /// Starts a turn's 5 s of driving (the session calls it before aiming).
+  void startMove() {
+    if (flying || _moving) return;
+    _moving = true;
+    moveLeft = Tenkovi.moveTicks;
+    for (final t in tanks) {
+      t
+        ..drive = 0
+        ..jumpAsked = false;
+    }
+  }
+
+  /// ◀ (-1), nothing (0) or ▶ (1), held until changed.
+  void drive(int id, int dir) {
+    final t = _find(id);
+    if (_moving && t != null) t.drive = dir.sign;
+  }
+
+  /// Jumps on the next tick, if the tank is on the ground.
+  void jump(int id) {
+    final t = _find(id);
+    if (_moving && t != null && !t.airborne) t.jumpAsked = true;
+  }
 
   void newTurn() {
     final (lo, hi) = map.windSteps;
@@ -299,7 +373,7 @@ class TenkoviRound {
   /// in the same turn, a bad value, or a special shell that is used up.
   bool submit(int id, TenkoviAim a) {
     final t = tanks.where((t) => t.id == id).firstOrNull;
-    if (t == null || !t.alive || flying || aims.containsKey(id)) return false;
+    if (t == null || !t.alive || flying || _moving || aims.containsKey(id)) return false;
     if (a.angle < 0 || a.angle > 180 || a.power < 0 || a.power > 100) {
       return false;
     }
@@ -316,7 +390,7 @@ class TenkoviRound {
   /// waited for.
   bool shouldFire(Set<int> connected) {
     final waiting = living.where((t) => connected.contains(t.id));
-    return !flying && waiting.isNotEmpty && waiting.every((t) => aims.containsKey(t.id));
+    return !flying && !_moving && waiting.isNotEmpty && waiting.every((t) => aims.containsKey(t.id));
   }
 
   /// Everything leaves together. Only connected, living tanks fire.
@@ -332,7 +406,7 @@ class TenkoviRound {
       projectiles.add(TenkoviShot(
         t.id,
         a.shell,
-        t.x + cos(r) * Tenkovi.barrel,
+        t.fx + cos(r) * Tenkovi.barrel,
         t.y + Tenkovi.turretUp + sin(r) * Tenkovi.barrel,
         cos(r) * v,
         sin(r) * v,
@@ -344,10 +418,13 @@ class TenkoviRound {
     return ev;
   }
 
-  /// One step of 1/60 s. Returns what happened; [TkVolleyDone] is last.
-  List<TenkoviEvent> tick() {
+  /// One step of 1/60 s of the move phase or the volley. Returns what happened;
+  /// [TkMoveDone] or [TkVolleyDone] is last. In the move phase only tanks in
+  /// [connected] (all if null) drive.
+  List<TenkoviEvent> tick([Set<int>? connected]) {
+    if (_moving) return _moveTick(connected);
     final ev = <TenkoviEvent>[];
-    if (projectiles.isEmpty) return ev;
+    if (!flying) return ev;
     const dt = 1 / Tenkovi.tickHz;
     final g = map.gravity, ax = wind * Tenkovi.windAccel;
     final blasts = <(TenkoviShot, double, double)>[];
@@ -422,7 +499,7 @@ class TenkoviRound {
         for (final t in tanks) {
           // The shooter's own tank is safe for the first instant (the barrel).
           if (t.id == p.owner && p.age < 12) continue;
-          final dx = p.x - t.x, dy = p.y - (t.y + 12);
+          final dx = p.x - t.fx, dy = p.y - (t.y + 12);
           if (dx * dx + dy * dy <= Tenkovi.tankR * Tenkovi.tankR) {
             hit = true;
             break;
@@ -444,7 +521,7 @@ class TenkoviRound {
       final (r, maxD, fall) = Tenkovi.blast(p.shell);
       ev.add(TkBlast(bx, by, r, p.shell));
       for (final t in tanks) {
-        final d = sqrt(pow(bx - t.x, 2) + pow(by - (t.y + 12), 2));
+        final d = sqrt(pow(bx - t.fx, 2) + pow(by - (t.y + 12), 2));
         final f = ((d - Tenkovi.tankR) / fall).clamp(0.0, 1.0);
         final n = (maxD * (1 - f)).round();
         if (n > 0) dmg[(t.id, p.owner)] = (dmg[(t.id, p.owner)] ?? 0) + n;
@@ -469,12 +546,17 @@ class TenkoviRound {
         default:
           _crater(bx, by, Tenkovi.blast(p.shell).$1);
       }
+      for (final t in tanks) {
+        _groundMoved(t, p.owner);
+      }
     }
-    for (final t in tanks) {
-      t.y = ground[t.x]; // a tank drops onto what is left (or rises with a mound)
+    final falls = <(int, int), int>{};
+    for (final t in tanks.where((t) => t.airborne)) {
+      _air(t, falls);
     }
+    _hurt(falls, ev);
 
-    if (projectiles.isEmpty) {
+    if (!flying) {
       // Napalm from an earlier volley burns once more, then goes out.
       final burn = <(int, int), int>{};
       for (final z in fires.where((z) => volleys > z.volley)) {
@@ -486,12 +568,7 @@ class TenkoviRound {
       }
       fires.removeWhere((z) => volleys > z.volley);
       _hurt(burn, ev);
-      for (final t in tanks) {
-        if (!t.alive && !outAt.containsKey(t.id)) {
-          outAt[t.id] = volleys;
-          ev.add(TkKnockout(t.id));
-        }
-      }
+      _bookOuts(ev);
       // One random weapon for every 50 damage dealt to others.
       for (final t in tanks) {
         while (t.alive && t.dealt ~/ Tenkovi.rewardEvery > t.rewarded) {
@@ -505,6 +582,115 @@ class TenkoviRound {
       ev.add(TkVolleyDone(over));
     }
     return ev;
+  }
+
+  List<TenkoviEvent> _moveTick(Set<int>? connected) {
+    final ev = <TenkoviEvent>[];
+    final falls = <(int, int), int>{};
+    final driving = moveLeft > 0;
+    if (driving) moveLeft--;
+    for (final t in tanks) {
+      if (!t.airborne && driving && t.alive && (connected?.contains(t.id) ?? true)) {
+        if (t.drive != 0) t.facing = t.drive;
+        if (t.jumpAsked) {
+          t
+            ..jumpAsked = false
+            ..airborne = true
+            ..vx = t.facing * Tenkovi.jumpSpeed
+            ..vy = sqrt(2 * map.gravity * Tenkovi.jumpHeight)
+            ..airTop = t.y
+            ..fallBy = t.id;
+        } else if (t.drive != 0) {
+          _drive(t);
+        }
+      }
+      if (t.airborne) _air(t, falls);
+    }
+    _hurt(falls, ev);
+    _bookOuts(ev);
+    if (!driving || moveLeft == 0) {
+      if (!tanks.any((t) => t.airborne)) {
+        _moving = false;
+        ev.add(TkMoveDone(over));
+      }
+    }
+    return ev;
+  }
+
+  /// One tick of driving on the ground: up to [Tenkovi.maxClimb], down any
+  /// gentle slope; off a steeper drop it is in the air.
+  void _drive(TenkoviTank t) {
+    final d = t.drive;
+    final rise = ground[_col(t.fx + d * Tenkovi.climbLook)] - ground[t.x];
+    if (rise > Tenkovi.climbLook * Tenkovi.maxClimb) return; // too steep: stuck
+    t.fx = (t.fx + d * Tenkovi.driveSpeed / Tenkovi.tickHz).clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR);
+    final g = ground[t.x];
+    if (g >= t.y - 4) {
+      t.y = g;
+    } else {
+      t
+        ..airborne = true
+        ..vx = d * Tenkovi.driveSpeed
+        ..vy = 0
+        ..airTop = t.y
+        ..fallBy = t.id;
+    }
+  }
+
+  /// After [by]'s shell changed the ground: a mound lifts the tank (no damage),
+  /// a hole under it makes it fall, and the fall is [by]'s doing.
+  void _groundMoved(TenkoviTank t, int by) {
+    final g = ground[t.x];
+    if (g >= t.y) {
+      t
+        ..y = g
+        ..airborne = false
+        ..vx = 0
+        ..vy = 0;
+    } else if (!t.airborne && g < t.y - 0.5) {
+      t
+        ..airborne = true
+        ..vx = 0
+        ..vy = 0
+        ..airTop = t.y
+        ..fallBy = by;
+    }
+  }
+
+  /// One tick in the air under the map's gravity. A wall more than
+  /// [Tenkovi.ledge] above the tracks stops it sideways; landing from higher
+  /// than [Tenkovi.safeFall] costs HP, booked to whoever made it fall.
+  void _air(TenkoviTank t, Map<(int, int), int> falls) {
+    const dt = 1 / Tenkovi.tickHz;
+    t.vy -= map.gravity * dt;
+    final nx = t.fx + t.vx * dt;
+    final edge = nx.clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR).toDouble();
+    if (edge != nx || ground[_col(nx)] > t.y + Tenkovi.ledge) {
+      t.vx = 0;
+    } else {
+      t.fx = nx;
+    }
+    t.y = max(t.y + t.vy * dt, ground[t.x]); // a ledge lifts it on the way up
+    t.airTop = max(t.airTop, t.y);
+    if (t.vy <= 0 && t.y <= ground[t.x]) {
+      final n = Tenkovi.fallDamage(t.airTop - t.y);
+      t
+        ..airborne = false
+        ..vx = 0
+        ..vy = 0;
+      if (n > 0 && t.alive) falls[(t.id, t.fallBy)] = (falls[(t.id, t.fallBy)] ?? 0) + n;
+    }
+  }
+
+  /// Books every tank newly at 0 HP as out, all with the same next number.
+  void _bookOuts(List<TenkoviEvent> ev) {
+    final newly = [for (final t in tanks) if (!t.alive && !outAt.containsKey(t.id)) t];
+    if (newly.isEmpty) return;
+    final n = outAt.values.fold(0, max) + 1;
+    for (final t in newly) {
+      outAt[t.id] = n;
+      ev.add(TkKnockout(t.id));
+    }
   }
 
   /// Takes the HP: (tank, shooter) -> damage. Only the HP a tank still had

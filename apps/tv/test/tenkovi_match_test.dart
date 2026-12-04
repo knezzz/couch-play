@@ -47,7 +47,7 @@ void main() {
     final r = Rig();
     for (final id in r.match.ids) {
       final m = r.last(id);
-      expect([m.stage, m.round, m.rounds, m.hp, m.heavy, m.cluster, m.alive], ['aim', 1, 1, 100, true, true, true]);
+      expect([m.stage, m.round, m.rounds, m.hp, m.heavy, m.cluster, m.alive], ['aim', 1, 1, Tenkovi.maxHp, true, true, true]);
       expect(m.map, TenkoviMap.earth);
       expect(m.wind, r.match.round.wind);
       expect([m.ready, m.total], [0, 3]);
@@ -274,7 +274,7 @@ void main() {
     await t.pump(const Duration(seconds: 3));
     expect(r.match.stage, TenkoviStageTv.aim);
     expect(r.match.roundNo, 2);
-    expect(r.last(1).hp, 100, reason: 'a fresh round');
+    expect(r.last(1).hp, Tenkovi.maxHp, reason: 'a fresh round');
     r.match.dispose();
   });
 

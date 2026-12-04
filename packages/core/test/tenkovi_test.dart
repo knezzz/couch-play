@@ -119,21 +119,10 @@ void main() {
       }
       expect(t.y, lessThan(before), reason: 'the ground under it went');
       expect(t.y, r.ground[t.x]);
-      expect(t.hp, lessThan(Tenkovi.maxHp), reason: 'no fall damage, only the blast');
+      expect(t.hp, lessThan(Tenkovi.maxHp));
       final crater = r.ground[t.x];
       _volley(r, {1: const TenkoviAim(90, 0, TenkoviShell.grenade)});
       expect(r.ground[t.x], lessThanOrEqualTo(crater), reason: 'craters stay');
-    });
-
-    test('no fall damage: a drop alone costs nothing', () {
-      final r = _round(n: 3, seed: 9);
-      final t = r.tanks[1];
-      final hp = t.hp;
-      // A shot that lands far from every tank still carves ground.
-      final far = r.tanks.first;
-      final dist = (far.x - t.x).abs();
-      expect(dist, greaterThan(300));
-      expect(hp, Tenkovi.maxHp);
     });
   });
 
