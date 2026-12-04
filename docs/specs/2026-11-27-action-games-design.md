@@ -110,6 +110,9 @@ and "clear round winner" screens, and the session board. Choices marked *(person
   - **Easier aiming *(person, 2026-12-04)*:** the phone shows your tank; you drag its barrel to set the angle (the
     barrel follows your finger). Power stays a separate slider; the +/− fine steps stay. Aim stays secret: barrels on
     the TV don't turn until the volley.
+  - **Where you are, on the aim screen *(person, 2026-12-04)*:** a small strip of the whole map's ground line with your
+    tank marked, and the close-up around your tank shows the real ground there, 3 tank lengths wide in total (your tank
+    in the middle), so you see the slope and walls next to you.
   - **Wind you can see *(person, 2026-12-04)*:** besides the arrow and number, the TV shows the wind on the map: things
     drifting across the sky in its direction, more and faster when it is stronger (Zemlja: clouds and leaves, Mars:
     dust; Mjesec has no wind, so nothing). Look left to the builder; on the boards first.
