@@ -22,17 +22,17 @@ Future<void> _frame(WidgetTester t) async {
 // Like main.dart: every session change rebuilds the view. The first move phase
 // is run through (nobody drives), and every tank is offered Granata, Teška
 // bomba and Kasetna.
-TenkoviTvMatch _match(int n, {int rounds = 2}) {
+TenkoviTvMatch _match(int n, {int rounds = 2, TenkoviMapPick map = TenkoviMapPick.mars, bool drive = true}) {
   final m = TenkoviTvMatch(
     notify: () => _changes.value++,
     clock: () => _at,
     ids: [for (var i = 1; i <= n; i++) i],
-    settings: GameSettings(tenkoviRounds: rounds, tenkoviMap: TenkoviMapPick.mars),
+    settings: GameSettings(tenkoviRounds: rounds, tenkoviMap: map),
     send: (_, _) {},
     random: Random(3),
     breakTime: const Duration(seconds: 2),
   )..start();
-  for (var i = 0; i < 20 * 60 && m.stage == TenkoviStageTv.move; i++) {
+  for (var i = 0; drive && i < 20 * 60 && m.stage == TenkoviStageTv.move; i++) {
     m.tick();
   }
   for (final t in m.round.living) {
@@ -74,8 +74,8 @@ void main() {
     m.dispose();
   });
 
-  testWidgets('idle during the aim the view asks for no frame; it wakes for the volley and sleeps again', (t) async {
-    final m = _match(3);
+  testWidgets('idle during the aim on Mjesec (no wind) the view asks for no frame; it wakes for the volley and sleeps again', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon);
     await _show(t, m, 3);
     await t.pump(const Duration(milliseconds: 100));
     expect(t.binding.hasScheduledFrame, isFalse, reason: 'nothing moves while players aim');
@@ -101,7 +101,7 @@ void main() {
   });
 
   testWidgets('a hit shows its damage number for a moment: the ticker stays awake for it, then sleeps', (t) async {
-    final m = _match(3);
+    final m = _match(3, map: TenkoviMapPick.moon);
     await _show(t, m, 3);
     for (var i = 1; i <= 3; i++) {
       m.onFire(i, const TenkoviFire(90, 5, TenkoviShell.grenade));
@@ -162,6 +162,71 @@ void main() {
     m.dispose();
   });
 
+  testWidgets('wind you can see: on Mars the sky keeps moving during the aim; Mjesec has no wind to draw', (t) async {
+    final m = _match(3);
+    expect(m.round.wind, isNot(0));
+    await _show(t, m, 3);
+    await t.pump(const Duration(milliseconds: 100));
+    expect(t.binding.hasScheduledFrame, isTrue, reason: 'dust drifts with the wind');
+    expect(_scene(t), paints..something((name, _) => name == #drawRawPoints));
+    m.dispose();
+    await t.pumpWidget(const SizedBox());
+
+    final moon = _match(3, map: TenkoviMapPick.moon);
+    expect(moon.round.wind, 0);
+    await _show(t, moon, 3);
+    await t.pump(const Duration(milliseconds: 100));
+    expect(t.binding.hasScheduledFrame, isFalse);
+    expect(_scene(t), isNot(paints..something((name, _) => name == #drawRawPoints)));
+    moon.dispose();
+  });
+
+  testWidgets('the move phase: "Vožnja" with the seconds, and each tank is drawn where it is (fx), also mid-jump', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon, drive: false);
+    expect(m.stage, TenkoviStageTv.move);
+    final tank = m.round.tank(2);
+    tank.fx = 612.5;
+    await _show(t, m, 3);
+    await t.pump();
+    expect(find.byKey(const ValueKey('tenkovi-drive')), findsOneWidget);
+    expect(find.text(TenkoviText.drive), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+    expect(find.byKey(const ValueKey('tenkovi-wind')), findsNothing);
+    expect(t.binding.hasScheduledFrame, isTrue, reason: 'tanks may drive every frame');
+    final gy = Tenkovi.h - tank.y;
+    // The tank's shadow sits right under it, at its exact (not rounded) x.
+    expect(_scene(t), _oval(Rect.fromCenter(center: Offset(612.5, gy + 2), width: 80, height: 13)));
+    tank
+      ..airborne = true
+      ..y += 60;
+    await _frame(t);
+    final floor = Tenkovi.h - m.round.ground[tank.x];
+    expect(_scene(t), _oval(Rect.fromCenter(center: Offset(612.5, floor + 2), width: 64, height: 13)));
+    m.dispose();
+  });
+
+  testWidgets('weapon names show over the shooters only once the volley flies, never while others aim', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon);
+    await _show(t, m, 3);
+    await t.pump();
+    final names = _paragraphs(t);
+    m.onFire(1, const TenkoviFire(90, 5, TenkoviShell.heavy));
+    m.onFire(2, const TenkoviFire(90, 5, TenkoviShell.cluster));
+    await t.pump();
+    await _frame(t);
+    expect(_paragraphs(t), names, reason: 'two have fired, one still aims: nothing about their weapons');
+    m.onFire(3, const TenkoviFire(90, 5, TenkoviShell.grenade));
+    await t.pump();
+    await _frame(t);
+    expect(m.stage, TenkoviStageTv.fly);
+    expect(_paragraphs(t), names + 3, reason: 'one label per shooter');
+    for (var i = 0; i < 600 && m.stage == TenkoviStageTv.fly; i++) {
+      await _frame(t);
+    }
+    await t.pump(const Duration(seconds: 3));
+    m.dispose();
+  });
+
   testWidgets('8 tanks with long names draw without an exception', (t) async {
     final m = _match(8);
     await t.binding.setSurfaceSize(const Size(1920, 1080));
@@ -173,3 +238,20 @@ void main() {
 }
 
 Object? tester(WidgetTester t) => t.takeException();
+
+/// The scene (ground, tanks, shells): the view's one painter that is not a widget.
+RenderObject _scene(WidgetTester t) => t.renderObject(find.byWidgetPredicate(
+      (w) => w is CustomPaint && w.painter.runtimeType.toString() == '_ScenePainter',
+    ));
+
+/// Texts the scene paints on its canvas (tank names, labels, numbers).
+int _paragraphs(WidgetTester t) {
+  var n = 0;
+  expect(_scene(t), paints..everything((name, _) {
+    if (name == #drawParagraph) n++;
+    return true;
+  }));
+  return n;
+}
+
+PaintPattern _oval(Rect r) => paints..something((name, args) => name == #drawOval && args[0] == r);

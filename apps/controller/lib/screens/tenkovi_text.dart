@@ -37,9 +37,49 @@ class TenkoviStrings {
         TenkoviShell.shield => 'Štit',
         TenkoviShell.repair => 'Popravak',
       };
-  static const none = '0';
-  static const unlimited = '∞';
-  static const one = '1';
+  /// One line of what the weapon does, on its offer card (HJP-checked, board TenkoviWeaponIcons2).
+  static String effect(TenkoviShell s) => switch (s) {
+        TenkoviShell.grenade => '3 male granate u nizu',
+        TenkoviShell.heavy => 'jak i širok prasak',
+        TenkoviShell.cluster || TenkoviShell.bomblet => 'u zraku se raspadne na 5 manjih',
+        TenkoviShell.digger => 'iskopa dubok tunel, malo štete',
+        TenkoviShell.dirt => 'napravi zemljani nasip',
+        TenkoviShell.bouncer => 'dvaput odskoči pa prasne',
+        TenkoviShell.roller => 'kotrlja se nizbrdo pa prasne',
+        TenkoviShell.napalm => 'vatra po tlu, gori i dalje',
+        TenkoviShell.nuke => 'golem prasak',
+        TenkoviShell.homing => 'skrene prema najbližem tenku',
+        TenkoviShell.firework || TenkoviShell.spark => 'rasprsne se u iskre',
+        TenkoviShell.mine => 'čeka, prasne kad tenk priđe',
+        TenkoviShell.airstrike || TenkoviShell.airbomb => 'niz bombi pada odozgo',
+        TenkoviShell.laser => 'ravno, bez vjetra, slabiji',
+        TenkoviShell.shotgun => 'tri male granate u lepezi',
+        TenkoviShell.drill => 'probuši tlo pa prasne',
+        TenkoviShell.sticky => 'zalijepi se, prasne u idućoj paljbi',
+        TenkoviShell.teleport => 'tenk skoči gdje hitac padne',
+        TenkoviShell.shield => 'umjesto hica: pola štete',
+        TenkoviShell.repair => 'umjesto hica: +50 HP',
+      };
+  static String rarity(TenkoviRarity r) => switch (r) {
+        TenkoviRarity.common => 'obično',
+        TenkoviRarity.rare => 'rijetko',
+        TenkoviRarity.epic => 'epsko',
+        TenkoviRarity.legendary => 'legendarno',
+      };
+  static const map = 'Karta';
+  static const dragBarrel = 'povuci cijev';
+  static const pickFirst = 'Pucaj · prvo odaberi oružje';
+
+  // The move phase (boards TenkoviPhoneMove, TenkoviPhoneMoveSmall).
+  static const yourTank = 'Tvoj tenk na TV-u';
+  static const findName = 'traži svoje ime iznad tenka';
+  static const drive = 'Vožnja';
+  static const thenAim = 'zatim nišaniš';
+  static const seconds = ' s';
+  static const jump = 'Skok';
+  static const driveHint = 'Drži strelicu za vožnju · skok preskače mali zid';
+  static const left = 'Vozi lijevo';
+  static const right = 'Vozi desno';
 
   static String lastValues(int a, int p) => '$a°, $p';
   static const lastTimeButton = 'Prošli put';

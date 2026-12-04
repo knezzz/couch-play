@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:core/core.dart';
@@ -40,17 +41,17 @@ class _Blast {
   double age = 0; // seconds
 }
 
-/// A damage number over a tank: laid out once when the hit lands.
+/// A damage number (or a Popravak's +50) over a tank: laid out once when it lands.
 class _Pop {
-  _Pop(this.id, int damage)
+  _Pop(this.id, String text, Color color)
     : tp = TextPainter(
         text: TextSpan(
-          text: '\u2212$damage',
-          style: const TextStyle(
+          text: text,
+          style: TextStyle(
             fontSize: 40,
             fontWeight: FontWeight.w900,
-            color: Color(0xFFFF6B6B),
-            shadows: [
+            color: color,
+            shadows: const [
               Shadow(
                 offset: Offset(0, 2),
                 blurRadius: 6,
@@ -64,6 +65,30 @@ class _Pop {
   final int id;
   final TextPainter tp;
   double age = 0; // seconds
+}
+
+/// A shooter's weapon in the volley (board TenkoviTvVolleyNames): its icon and name in
+/// the rarity colour on a dark pill, with a glow for epic and legendary.
+class _Label {
+  _Label(TenkoviShell shell)
+    : rarity = Tenkovi.rarity(shell),
+      color = tenkoviRarityColors[Tenkovi.rarity(shell)]!,
+      icon = recordTenkoviIcon(shell, 33, tenkoviRarityColors[Tenkovi.rarity(shell)]!, const Color(0xFF14141E)),
+      tp = TextPainter(
+        text: TextSpan(
+          text: TenkoviText.shellName(shell),
+          style: TextStyle(fontSize: 33, fontWeight: FontWeight.w900, color: tenkoviRarityColors[Tenkovi.rarity(shell)]!),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+  final TenkoviRarity rarity;
+  final Color color;
+  final ui.Picture icon;
+  final TextPainter tp;
+  double get width => 14 + 33 + 8 + tp.width + 16;
+  static const height = 50.0;
+
+  void dispose() => icon.dispose();
 }
 
 /// One tank as the board draws it: a hull with tracks and a turret in the
@@ -106,6 +131,129 @@ class _Trail {
   final dots = <Offset>[];
   bool started = false;
   int frames = 0;
+}
+
+/// Wind you can see (boards TenkoviTvWindEarthWeak/Strong, TenkoviTvWindMarsWeak/Strong):
+/// things drift across the sky with the coming turn's wind, more and faster when it is
+/// stronger. Zemlja: clouds and streaks, plus leaves when strong; Mars: dust specks and
+/// streaks, plus a haze band when strong; Mjesec has no wind. At the strongest that is 6
+/// clouds + 24 streaks + 10 leaves on Zemlja, 50 specks + 20 streaks + 1 band on Mars,
+/// drawn in a few batched calls (points and lines), no blur.
+class _Wind {
+  _Wind(this.map, this.wind) {
+    final rnd = Random(wind * 31 + map.index);
+    final f = wind.abs() / (map == TenkoviMap.earth ? 5 : 10);
+    double r(double a, double b) => a + rnd.nextDouble() * (b - a);
+    if (map == TenkoviMap.earth) {
+      clouds = [for (var i = 0; i < 2 + (4 * f).round(); i++) (r(0, 1600), r(70, 300), r(0.8, 1.4))];
+      streaks = [for (var i = 0; i < (24 * f).round(); i++) (r(0, 1600), r(100, 520), r(0.8, 1.2))];
+      leaves = wind.abs() >= 4 ? [for (var i = 0; i < (10 * f).round(); i++) (r(0, 1600), r(50, 220), r(0.8, 1.2))] : const [];
+      _streakLen = 40 + 16 * wind.abs().toDouble();
+    } else {
+      specks = [for (var i = 0; i < (50 * f).round(); i++) (r(0, 1600), r(100, 720), r(0.7, 1.3))];
+      streaks = [for (var i = 0; i < (20 * f).round(); i++) (r(0, 1600), r(200, 690), r(0.8, 1.2))];
+      haze = f >= 0.8;
+      _streakLen = 30 + 8 * wind.abs().toDouble();
+    }
+    _lines = Float32List(streaks.length * 4);
+    _tails = Float32List(streaks.length * 4);
+  }
+
+  final TenkoviMap map;
+  final int wind;
+  List<(double, double, double)> clouds = const [], streaks = const [], leaves = const [], specks = const [];
+  bool haze = false;
+  late final double _streakLen;
+  late final Float32List _lines, _tails;
+
+  /// Particles in sight: what one frame draws (the board's budget).
+  int get count => clouds.length + streaks.length + leaves.length + specks.length + (haze ? 1 : 0);
+
+  static (double, double, double) _move((double, double, double) p, double dx) {
+    var x = p.$1 + dx * p.$3;
+    if (x > 1750) x -= 1900;
+    if (x < -150) x += 1900;
+    return (x, p.$2, p.$3);
+  }
+
+  void advance(double dt) {
+    final s = wind.toDouble(); // signed: px/s scale
+    for (var i = 0; i < clouds.length; i++) {
+      clouds[i] = _move(clouds[i], s * 8 * dt);
+    }
+    for (var i = 0; i < streaks.length; i++) {
+      streaks[i] = _move(streaks[i], s * 70 * dt);
+    }
+    for (var i = 0; i < leaves.length; i++) {
+      leaves[i] = _move(leaves[i], s * 45 * dt);
+    }
+    for (var i = 0; i < specks.length; i++) {
+      specks[i] = _move(specks[i], s * 45 * dt);
+    }
+  }
+
+  static final _cloud = () {
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec);
+    final p = Paint()..color = const Color(0x3DFFFFFF);
+    c.drawOval(Rect.fromCenter(center: Offset.zero, width: 150, height: 56), p);
+    c.drawOval(Rect.fromCenter(center: const Offset(-47, 8), width: 94, height: 44), p);
+    c.drawOval(Rect.fromCenter(center: const Offset(50, 7), width: 104, height: 46), p);
+    return rec.endRecording();
+  }();
+  static final _hazePaint = Paint()
+    ..shader = ui.Gradient.linear(const Offset(0, 430), const Offset(0, 780), const [
+      Color(0x00D9764F),
+      Color(0x33D9764F),
+      Color(0x00D9764F),
+    ], const [0, 0.5, 1]);
+  static final _head = Paint()
+    ..strokeWidth = 3.5
+    ..strokeCap = StrokeCap.round;
+  static final _tail = Paint()
+    ..strokeWidth = 3.5
+    ..strokeCap = StrokeCap.round;
+  static final _dots = Paint()..strokeCap = StrokeCap.round;
+  static const _leafColors = [Color(0xFF8DBE5A), Color(0xFFC8A13A), Color(0xFF6D8F4E)];
+
+  void paint(Canvas canvas, Float64List ground) {
+    if (haze) canvas.drawRect(const Rect.fromLTWH(0, 430, 1600, 350), _hazePaint);
+    for (final (x, y, k) in clouds) {
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.scale(k, k * (wind.abs() >= 4 ? 0.8 : 1));
+      canvas.drawPicture(_cloud);
+      canvas.restore();
+    }
+    // A streak: a bright head toward where the wind blows, a fainter tail behind.
+    final d = wind.sign.toDouble();
+    for (var i = 0; i < streaks.length; i++) {
+      final (x, y, _) = streaks[i];
+      final mid = x - d * _streakLen * 0.45, end = x - d * _streakLen;
+      _lines.setAll(i * 4, [x, y, mid, y]);
+      _tails.setAll(i * 4, [mid, y, end, y]);
+    }
+    final col = map == TenkoviMap.earth ? const Color(0xFFFFFFFF) : const Color(0xFFF0B48C);
+    final a = map == TenkoviMap.earth ? (wind.abs() >= 4 ? 0.45 : 0.32) : 0.45;
+    canvas.drawRawPoints(ui.PointMode.lines, _lines, _head..color = col.withValues(alpha: a));
+    canvas.drawRawPoints(ui.PointMode.lines, _tails, _tail..color = col.withValues(alpha: a * 0.4));
+    if (specks.isNotEmpty) {
+      canvas.drawPoints(
+        ui.PointMode.points,
+        [for (final (x, y, _) in specks) Offset(x, y)],
+        _dots
+          ..strokeWidth = 5
+          ..color = const Color(0xFFF0B48C).withValues(alpha: haze ? 0.55 : 0.4),
+      );
+    }
+    for (var c = 0; c < _leafColors.length; c++) {
+      final pts = <Offset>[
+        for (final (i, (x, dy, _)) in leaves.indexed)
+          if (i % _leafColors.length == c) Offset(x, Tenkovi.h - ground[x.round().clamp(0, Tenkovi.w - 1)] - dy),
+      ];
+      if (pts.isNotEmpty) canvas.drawPoints(ui.PointMode.points, pts, _dots..strokeWidth = 9..color = _leafColors[c]);
+    }
+  }
 }
 
 /// Colors per map: sky top, sky horizon, far hills, ground, ground edge.
@@ -156,6 +304,14 @@ class _TenkoviViewState extends State<TenkoviView>
   final _trails = <TenkoviShot, _Trail>{};
   List<Offset> _oldDots = const []; // the faint dots of the last volley
   final _blasts = <_Blast>[];
+  _Wind? _windFx;
+
+  /// The volley's weapon names, one per shooter, laid out when it fires (never before).
+  final _labels = <int, _Label>{};
+
+  /// Teleport shells in the air last frame; one that is gone has moved its tank.
+  final _teleports = <TenkoviShot>{};
+  final _rings = <_Blast>[]; // a teleported tank's flash
 
   @override
   void initState() {
@@ -176,6 +332,7 @@ class _TenkoviViewState extends State<TenkoviView>
     for (final f in [..._bodies.values, ..._wrecks.values]) {
       f.dispose();
     }
+    _clearLabels();
     super.dispose();
   }
 
@@ -189,24 +346,56 @@ class _TenkoviViewState extends State<TenkoviView>
     if (m.stage == TenkoviStageTv.fly && !m.paused) {
       busy = true;
       _sampleTrails(m.round);
+      _spotTeleports(m.round);
+    }
+    // The move phase draws the tanks driving every frame.
+    if (m.stage == TenkoviStageTv.move && !m.paused) busy = true;
+    final wind = _windOf(m);
+    if (wind != null && !m.paused) {
+      busy = true;
+      wind.advance(min(dt, 0.1));
     }
     _drain(m);
-    for (final b in _blasts) {
+    for (final b in [..._blasts, ..._rings]) {
       b.age += dt;
     }
     _blasts.removeWhere((b) => b.age > 0.6);
+    _rings.removeWhere((b) => b.age > 0.8);
     for (final p in _pops) {
       p.age += dt;
     }
     _pops.removeWhere((p) => p.age > 1.4);
     _repaint.value++;
-    // Nothing in the air and no blast left: stop asking for frames (the aim can
-    // last minutes; the TV must be idle then).
-    if (!busy && _blasts.isEmpty && _pops.isEmpty) _ticker.stop();
+    // Nothing moving, no wind, no blast left: stop asking for frames (the aim can last
+    // minutes; on Mjesec, or with no wind, the TV is idle then).
+    if (!busy && _blasts.isEmpty && _pops.isEmpty && _rings.isEmpty) _ticker.stop();
+  }
+
+  /// The wind to draw now, or null (Mjesec, no wind, or the round card is up).
+  _Wind? _windOf(TenkoviTvMatch m) {
+    final r = m.round;
+    if (r.map == TenkoviMap.moon || r.wind == 0 || m.stage == TenkoviStageTv.end || m.stage == TenkoviStageTv.over) {
+      return null;
+    }
+    final w = _windFx;
+    if (w == null || w.map != r.map || w.wind != r.wind) _windFx = _Wind(r.map, r.wind);
+    return _windFx;
+  }
+
+  void _spotTeleports(TenkoviRound r) {
+    final now = {for (final p in r.projectiles) if (p.shell == TenkoviShell.teleport) p};
+    for (final p in _teleports.difference(now)) {
+      final t = r.tanks.where((t) => t.id == p.owner).firstOrNull;
+      if (t != null && t.alive) _rings.add(_Blast(t.fx, t.y + 18, 70));
+    }
+    _teleports
+      ..clear()
+      ..addAll(now);
   }
 
   void _sampleTrails(TenkoviRound r) {
     for (final p in r.projectiles) {
+      if (p.wait > 0) continue; // a Granata's 2nd and 3rd shell, still in the barrel
       final t = _trails[p] ??= _Trail(_colorOf(p.owner));
       final y = Tenkovi.h - p.y;
       if (!t.started) {
@@ -228,20 +417,31 @@ class _TenkoviViewState extends State<TenkoviView>
     if (m.events.isEmpty) return;
     for (final e in m.events) {
       switch (e) {
-        case TkFired():
+        case TkFired(:final id, :final shell):
           // A new volley wipes the faint dots of the last one.
           if (_trails.isEmpty) _oldDots = const [];
+          if (shell == TenkoviShell.repair) _pops.add(_Pop(id, TenkoviText.heal, const Color(0xFF3DDC84)));
+          _labels.remove(id)?.dispose();
+          _labels[id] = _Label(shell);
         case TkBlast(:final x, :final y, :final radius):
           _blasts.add(_Blast(x, y, radius));
         case TkHurt(:final id, :final damage):
-          _pops.add(_Pop(id, damage));
+          _pops.add(_Pop(id, '−$damage', const Color(0xFFFF6B6B)));
         case TkVolleyDone():
           _oldDots = [for (final t in _trails.values) ...t.dots];
           _trails.clear();
+          _clearLabels();
         default:
       }
     }
     m.events.clear();
+  }
+
+  void _clearLabels() {
+    for (final l in _labels.values) {
+      l.dispose();
+    }
+    _labels.clear();
   }
 
   // --- cached layers ---
@@ -254,8 +454,10 @@ class _TenkoviViewState extends State<TenkoviView>
       _trails.clear();
       _oldDots = const [];
       _blasts.clear();
+      _rings.clear();
       _pops.clear();
       _names.clear();
+      _clearLabels();
       for (final f in [..._bodies.values, ..._wrecks.values]) {
         f.dispose();
       }
@@ -404,7 +606,7 @@ class _TenkoviViewState extends State<TenkoviView>
   Widget build(BuildContext context) {
     final m = widget.match;
     _ensureCaches(m);
-    if ((m.stage == TenkoviStageTv.fly && !m.paused) ||
+    if (((m.stage == TenkoviStageTv.fly || m.stage == TenkoviStageTv.move || _windOf(m) != null) && !m.paused) ||
         _blasts.isNotEmpty ||
         _pops.isNotEmpty) {
       _wake();
@@ -455,7 +657,8 @@ class _TenkoviViewState extends State<TenkoviView>
 
     final living = r.living.where((t) => m.connected.contains(t.id)).length;
     final readyN = m.ready.where(m.connected.contains).length;
-    final turn = r.volleys + (m.stage == TenkoviStageTv.aim ? 1 : 0);
+    // The move phase is part of the coming turn.
+    final turn = r.volleys + (m.stage == TenkoviStageTv.aim || m.stage == TenkoviStageTv.move ? 1 : 0);
     return Scaffold(
       backgroundColor: tvBg,
       // The scene and the texts share one 16:9 box, so they line up in any window.
@@ -507,14 +710,26 @@ class _TenkoviViewState extends State<TenkoviView>
                           Positioned(
                             left: 660,
                             top: 10,
-                            child: _WindPill(wind: r.wind),
+                            child: m.stage == TenkoviStageTv.move
+                                ? _DrivePill(left: r.moveLeft)
+                                : _WindPill(wind: r.wind),
                           ),
                           Positioned(
                             right: 40,
                             top: 0,
                             height: 100,
                             child: Center(
-                              child: m.stage == TenkoviStageTv.fly
+                              child: m.stage == TenkoviStageTv.move
+                                  ? const Text(
+                                      TenkoviText.thenAim,
+                                      key: ValueKey('tenkovi-then-aim'),
+                                      style: TextStyle(
+                                        fontSize: 40,
+                                        fontWeight: FontWeight.w700,
+                                        color: Color(0xFFC9C9D8),
+                                      ),
+                                    )
+                                  : m.stage == TenkoviStageTv.fly
                                   ? const Text(
                                       TenkoviText.volley,
                                       style: TextStyle(
@@ -584,6 +799,52 @@ class _TenkoviViewState extends State<TenkoviView>
       ),
     );
   }
+}
+
+/// The move phase (board TenkoviTvMove): "Vožnja 3" and a bar draining over the 5 s.
+class _DrivePill extends StatelessWidget {
+  const _DrivePill({required this.left});
+
+  /// Ticks of driving left.
+  final int left;
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('tenkovi-drive'),
+    height: 80,
+    padding: const EdgeInsets.symmetric(horizontal: 32),
+    decoration: BoxDecoration(
+      color: const Color(0xB814141E),
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Text(
+          TenkoviText.drive,
+          style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: tvText),
+        ),
+        const SizedBox(width: 22),
+        Text(
+          '${(left / Tenkovi.tickHz).ceil()}',
+          key: const ValueKey('tenkovi-drive-seconds'),
+          style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w900, height: 1, color: Color(0xFFFFB020)),
+        ),
+        const SizedBox(width: 22),
+        Container(
+          width: 220,
+          height: 14,
+          decoration: BoxDecoration(color: const Color(0xFF2A2A3A), borderRadius: BorderRadius.circular(7)),
+          alignment: Alignment.centerLeft,
+          child: FractionallySizedBox(
+            widthFactor: (left / Tenkovi.moveTicks).clamp(0.0, 1.0),
+            child: Container(
+              decoration: BoxDecoration(color: const Color(0xFFFFB020), borderRadius: BorderRadius.circular(7)),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// "Vjetar" and the wind of the coming turn: an arrow and a number.
@@ -706,6 +967,34 @@ class _ScenePainter extends CustomPainter {
   static final _barrel = Paint()
     ..strokeWidth = 9
     ..strokeCap = StrokeCap.round;
+  static final _barTick = Paint()
+    ..strokeWidth = 2
+    ..color = const Color(0xFF14141E);
+  static final _speed = Paint()
+    ..strokeWidth = 4
+    ..strokeCap = StrokeCap.round
+    ..color = const Color(0x99C9C9D8);
+  static final _shieldFill = Paint()..color = const Color(0x293D8BFF);
+  static final _shieldLine = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 5
+    ..color = const Color(0xCC3D8BFF);
+  static final _stickyRing = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3
+    ..color = const Color(0xFFF4F4F8);
+  static final _beam = Paint()
+    ..strokeWidth = 10
+    ..strokeCap = StrokeCap.round;
+  static final _beamCore = Paint()
+    ..strokeWidth = 4
+    ..strokeCap = StrokeCap.round
+    ..color = const Color(0xFFFFFFFF);
+  static final _labelBg = Paint()..color = const Color(0xE614141E);
+  static final _labelLine = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3;
+  static final _glow = Paint()..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12);
 
   static const _check = [Offset(-8, 0), Offset(-2, 7), Offset(10, -7)];
 
@@ -733,22 +1022,40 @@ class _ScenePainter extends CustomPainter {
     }
 
     final aiming = m.stage == TenkoviStageTv.aim;
+    final moving = m.stage == TenkoviStageTv.move;
+    final flying = m.stage == TenkoviStageTv.fly;
     final ending =
         m.stage == TenkoviStageTv.end || m.stage == TenkoviStageTv.over;
     final ready = m.ready;
+    if (!ending) s._windFx?.paint(canvas, r.ground);
+
+    // Mines wait on the ground (they landed in a volley everyone saw).
+    for (final mine in r.mines) {
+      final c = Offset(mine.x, fy(mine.y));
+      canvas.drawArc(Rect.fromCircle(center: c, radius: 12), pi, pi, true, _paint..color = s._colorOf(mine.owner));
+      canvas.drawCircle(c + const Offset(0, -6), 3.5, _paint..color = const Color(0xFFFF4D4D));
+    }
     for (final t in r.tanks) {
       final p = byId[t.id];
       final color = playerColors[(p?.colorIndex ?? 0) % playerColors.length];
       final gy = fy(t.y);
-      final tx = t.x.toDouble();
-      // The hull follows the slope under it.
+      final tx = t.fx;
+      // The hull follows the slope under it; level while in the air.
       final l = r.ground[max(0, t.x - 24)],
           rt = r.ground[min(Tenkovi.w - 1, t.x + 24)];
-      final tilt = -atan2(rt - l, 48);
+      final tilt = t.airborne ? 0.0 : -atan2(rt - l, 48);
+      final floor = fy(r.ground[t.x]);
       canvas.drawOval(
-        Rect.fromCenter(center: Offset(tx, gy + 2), width: 80, height: 13),
+        Rect.fromCenter(center: Offset(tx, (t.airborne ? floor : gy) + 2), width: t.airborne ? 64 : 80, height: 13),
         _shadow,
       );
+      // Speed lines behind a tank that drives.
+      if (moving && t.alive && !t.airborne && t.drive != 0 && r.moveLeft > 0 && m.connected.contains(t.id)) {
+        for (final (i, dy) in const [(0, 10.0), (1, 18.0), (2, 26.0)]) {
+          final x0 = tx - t.drive * (52 + i * 4);
+          canvas.drawLine(Offset(x0, gy - dy), Offset(x0 - t.drive * 22, gy - dy), _speed);
+        }
+      }
       canvas.save();
       canvas.translate(tx, gy);
       canvas.rotate(tilt);
@@ -766,9 +1073,16 @@ class _ScenePainter extends CustomPainter {
       canvas.restore();
       if (!t.alive) continue;
 
+      // Štit: a dome over the tank until the volley is over.
+      if (t.shield) {
+        final dome = Rect.fromCenter(center: Offset(tx, gy - 8), width: 124, height: 104);
+        canvas.drawArc(dome, pi, pi, true, _shieldFill);
+        canvas.drawArc(dome, pi, pi, false, _shieldLine);
+      }
+
       // Barrel: only for a volley that has already fired.
       final a = m.volleyAims[t.id];
-      if (a != null && m.stage == TenkoviStageTv.fly) {
+      if (a != null && flying) {
         final rad = a.angle * pi / 180;
         final from = Offset(tx, gy - Tenkovi.turretUp);
         final to = from + Offset(cos(rad), -sin(rad)) * Tenkovi.barrel;
@@ -776,7 +1090,8 @@ class _ScenePainter extends CustomPainter {
         canvas.drawLine(from, to, _barrel..color = color);
       }
 
-      // The HP bar and the name above the tank (not under the round card).
+      // The HP bar (full is 200, the tick is 100) and the name above the tank (not under
+      // the round card).
       if (ending) continue;
       final f = t.hp / Tenkovi.maxHp;
       final bar = RRect.fromRectAndRadius(
@@ -792,10 +1107,11 @@ class _ScenePainter extends CustomPainter {
           ? const Color(0xFFFFB020)
           : const Color(0xFFFF4D6D);
       canvas.drawRect(Rect.fromLTWH(tx - 53, gy - 92, 107 * f, 17), _paint);
+      canvas.drawLine(Offset(tx, gy - 92), Offset(tx, gy - 75), _barTick);
       canvas.restore();
       canvas.drawRRect(bar, _barLine);
       final np = s._names[t.id];
-      if (np != null) np.paint(canvas, Offset(tx - np.width / 2, gy - 138));
+      if (np != null) np.paint(canvas, Offset((tx - np.width / 2).clamp(4.0, Tenkovi.w - 4 - np.width), gy - 138));
       if (aiming && ready.contains(t.id)) {
         canvas.save();
         canvas.translate(tx + 62, gy - 58);
@@ -806,22 +1122,44 @@ class _ScenePainter extends CustomPainter {
       }
     }
 
-    for (final p in r.projectiles) {
-      final big = p.shell == TenkoviShell.heavy;
-      final small = p.shell == TenkoviShell.bomblet;
-      _headRing
-        ..strokeWidth = small ? 3.3 : 4.2
-        ..color = s._trails[p]?.color ?? s._colorOf(p.owner);
-      final c = Offset(p.x, fy(p.y));
-      final rad = big
-          ? 14.0
-          : small
-          ? 8.0
-          : 10.0;
-      canvas.drawCircle(c, rad, _head);
-      canvas.drawCircle(c, rad, _headRing);
+    // Ljepljive bombe: on a tank (they ride with it) or on the ground, till the next volley.
+    for (final b in r.stuck) {
+      final on = b.stuckTo == null ? null : r.tanks.where((t) => t.id == b.stuckTo).firstOrNull;
+      final c = on == null ? Offset(b.x, fy(b.y)) : Offset(on.fx + b.stickDx, fy(on.y + b.stickDy));
+      canvas.drawCircle(c, 10, _paint..color = s._colorOf(b.owner));
+      canvas.drawCircle(c, 10, _stickyRing);
     }
-    // Damage numbers over the hit tanks: they rise and fade.
+
+    for (final p in r.projectiles) {
+      if (p.wait > 0) continue; // still in the barrel: drawn once it leaves
+      final c = Offset(p.x, fy(p.y));
+      final col = s._trails[p]?.color ?? s._colorOf(p.owner);
+      switch (p.shell) {
+        case TenkoviShell.laser:
+          // A short bright beam along its way.
+          final v = Offset(p.vx, -p.vy);
+          final back = c - v / max(1, v.distance) * 46;
+          canvas.drawLine(back, c, _beam..color = col);
+          canvas.drawLine(back, c, _beamCore);
+        case TenkoviShell.airbomb:
+          canvas.drawOval(Rect.fromCenter(center: c, width: 14, height: 22), _head);
+          canvas.drawOval(Rect.fromCenter(center: c, width: 14, height: 22), _headRing
+            ..strokeWidth = 3.3
+            ..color = col);
+        default:
+          final rad = switch (p.shell) {
+            TenkoviShell.heavy || TenkoviShell.nuke => 14.0,
+            TenkoviShell.bomblet || TenkoviShell.spark => 8.0,
+            _ => 10.0,
+          };
+          _headRing
+            ..strokeWidth = rad < 9 ? 3.3 : 4.2
+            ..color = col;
+          canvas.drawCircle(c, rad, _head);
+          canvas.drawCircle(c, rad, _headRing);
+      }
+    }
+    // Damage numbers (and a Popravak's +50) over the tanks: they rise and fade.
     for (final pop in s._pops) {
       final t = r.tank(pop.id);
       final k = (pop.age / 1.4).clamp(0.0, 1.0);
@@ -831,7 +1169,7 @@ class _ScenePainter extends CustomPainter {
       );
       pop.tp.paint(
         canvas,
-        Offset(t.x - pop.tp.width / 2, fy(t.y) - 195 - 50 * k),
+        Offset(t.fx - pop.tp.width / 2, fy(t.y) - 195 - 50 * k),
       );
       canvas.restore();
     }
@@ -847,6 +1185,45 @@ class _ScenePainter extends CustomPainter {
         ..strokeWidth = 4
         ..color = Color.fromRGBO(255, 255, 255, 0.8 * (1 - k));
       canvas.drawCircle(Offset(b.x, fy(b.y)), b.r * (0.8 + 0.8 * k), _blast);
+    }
+    // A teleported tank: a ring where it lands.
+    for (final b in s._rings) {
+      final k = (b.age / 0.8).clamp(0.0, 1.0);
+      _blast
+        ..strokeWidth = 6
+        ..color = Color.fromRGBO(77, 217, 255, 1 - k);
+      canvas.drawCircle(Offset(b.x, fy(b.y)), b.r * (0.4 + k), _blast);
+    }
+
+    // The volley: each shooter's weapon over its tank, in its rarity colour. Only while it
+    // flies (the labels exist only from the volley's TkFired); a label that would cover
+    // another goes up a row.
+    if (flying && s._labels.isNotEmpty) {
+      final shooters = [for (final t in r.tanks) if (s._labels.containsKey(t.id)) t]..sort((a, b) => a.fx.compareTo(b.fx));
+      final placed = <Rect>[];
+      for (final t in shooters) {
+        final lab = s._labels[t.id]!;
+        final w = lab.width;
+        final left = (t.fx - w / 2).clamp(10.0, Tenkovi.w - 10 - w);
+        var top = fy(t.y) - 200;
+        // Up a row while it would cover a label already placed (at most 8 shooters).
+        while (placed.any((p) => p.overlaps(Rect.fromLTWH(left - 4, top - 4, w + 8, _Label.height + 8)))) {
+          top -= 58;
+        }
+        top = top.clamp(70.0, Tenkovi.h - 60.0);
+        placed.add(Rect.fromLTWH(left, top, w, _Label.height));
+        final box = RRect.fromRectAndRadius(Rect.fromLTWH(left, top, w, _Label.height), const Radius.circular(14));
+        if (lab.rarity.index >= TenkoviRarity.epic.index) {
+          canvas.drawRRect(box, _glow..color = lab.color.withValues(alpha: 0.55));
+        }
+        canvas.drawRRect(box, _labelBg);
+        canvas.drawRRect(box, _labelLine..color = lab.color);
+        canvas.save();
+        canvas.translate(left + 14, top + (_Label.height - 33) / 2);
+        canvas.drawPicture(lab.icon);
+        canvas.restore();
+        lab.tp.paint(canvas, Offset(left + 14 + 33 + 8, top + (_Label.height - lab.tp.height) / 2));
+      }
     }
   }
 

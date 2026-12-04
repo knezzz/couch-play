@@ -15,4 +15,31 @@ class TenkoviText {
   static const wind = 'Vjetar';
   static const noWind = 'Bez vjetra';
   static const draw = 'Neriješeno';
+  static const drive = 'Vožnja';
+  static const thenAim = 'zatim nišanite';
+  static const heal = '+${Tenkovi.repairHp}';
+
+  /// The weapon's name over the shooter's tank in the volley (board TenkoviTvVolleyNames).
+  static String shellName(TenkoviShell s) => switch (s) {
+        TenkoviShell.grenade => 'Granata',
+        TenkoviShell.heavy => 'Teška bomba',
+        TenkoviShell.cluster || TenkoviShell.bomblet => 'Kasetna',
+        TenkoviShell.digger => 'Rovokopač',
+        TenkoviShell.dirt => 'Zemljana bomba',
+        TenkoviShell.bouncer => 'Odskočna',
+        TenkoviShell.roller => 'Kotrljajuća',
+        TenkoviShell.napalm => 'Napalm',
+        TenkoviShell.nuke => 'Atomska',
+        TenkoviShell.homing => 'Navođena',
+        TenkoviShell.firework || TenkoviShell.spark => 'Vatromet',
+        TenkoviShell.mine => 'Mina',
+        TenkoviShell.airstrike || TenkoviShell.airbomb => 'Zračni napad',
+        TenkoviShell.laser => 'Laser',
+        TenkoviShell.shotgun => 'Sačmarica',
+        TenkoviShell.drill => 'Bušilica',
+        TenkoviShell.sticky => 'Ljepljiva bomba',
+        TenkoviShell.teleport => 'Teleport',
+        TenkoviShell.shield => 'Štit',
+        TenkoviShell.repair => 'Popravak',
+      };
 }
