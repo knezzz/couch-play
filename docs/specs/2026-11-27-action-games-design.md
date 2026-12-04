@@ -78,7 +78,26 @@ and "clear round winner" screens, and the session board. Choices marked *(person
   round points.
 - **Drop-outs:** a disconnected player's tank stays on the board and doesn't fire; they can come back and play the
   next turn.
-- Left out for now: bots, moving tanks, crates.
+- Left out for now: bots, crates.
+- **Moving, more HP, bigger arsenal *(person, 2026-12-04; replaces "No moving", 100 HP and the round-start kit
+  above)*:** more like the classic artillery games, but still all at once.
+  - **HP:** 200 per tank.
+  - **Move round:** every turn starts with 5 s of driving for everyone at the same time, live on the TV. The phone
+    shows big ◀ ▶ buttons and a jump button, with the seconds left. Tanks climb gentle slopes, steep ones stop them;
+    jump hops over small walls and mounds. Tanks don't block each other. The board edges are walls.
+  - **Fall damage:** falling from high up costs HP (a short drop costs nothing; tuned by the builder). This now also
+    applies when a tank's ground is blown away (replaces "no fall damage" above).
+  - Then the **firing round**, as before: everyone aims in secret, no timer, the volley fires when all are ready. A
+    disconnected tank doesn't move or fire.
+  - **Start kit:** Granata unlimited, plus 5–6 random special weapons per tank, 2–3 of each, rolled per tank per
+    round (Atomska only from rewards, as before). Rewards for damage still add one weapon per 50 damage dealt.
+  - **Bigger arsenal (PM proposal, the person to confirm or strike):** Mina (lands and waits; goes off when a tank
+    drives near), Zračni napad (a row of bombs falls from the sky above where it lands), Laser (straight line, no
+    gravity or wind, small damage), Sačmarica (three small shells in a fan), Bušilica (drills through the ground,
+    then explodes), Ljepljiva bomba (sticks where it hits, goes off at the next volley), Teleport (your tank jumps to
+    where it lands), Štit (instead of a shot: half damage to you this volley), Popravak (instead of a shot: +50 HP).
+  - **Phone picker:** must fit the whole arsenal (about 20 kinds) with Pucaj on screen at 360×640; the Task 58 boards
+    (3 and 11 tiles) are redone for this size.
 
 ## Both games
 

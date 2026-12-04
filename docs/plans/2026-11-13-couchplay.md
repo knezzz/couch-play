@@ -1079,3 +1079,11 @@ Spec: `2026-11-13-couchplay-design.md`, Curve, "Gaps".
 - [x] Core, tests first: gap length measured in distance, not time, so a gap is the same length on the board at any speed (speed up/slow down) and any width (fat stacks). A head in a gap does not collide with trails (walls still kill), like ghost. Cheese: many more holes than now (PM: roughly twice as many, tune by eye).
 - [x] TV drawing: gap edges are square cut across the line (no round caps at a gap), also for fat lines; the collision grid matches what is drawn closely enough that a line passing through a visible gap lives.
 - [x] Review; QA on macOS release: gaps at normal, sped up, slowed and fat lines look the same length with straight ends; a line crossing a trail inside a gap survives; cheese holes clearly more frequent.
+
+### Task 60: Tenkovi moving, 200 HP, random start kit, bigger arsenal (added 2026-12-04, person request)
+
+Spec: `2026-11-27-action-games-design.md`, Tenkovi, "Moving, more HP, bigger arsenal". Builds on Task 58's core; Task 58's phone picker and TV work fold into this task.
+- [ ] Core, tests first: 200 HP; a 5 s move phase every turn for all tanks at once (drive on slopes, jump, steep slopes stop, edges are walls, tanks pass each other), then the firing phase as now; fall damage above a height, also when ground is blown away; random start kit (5–6 kinds, 2–3 each, per tank per round, no Atomska); determinism with the same seed.
+- [ ] Boards first, the person looks: phone move screen (◀ ▶, jump, seconds left) and the picker for ~20 weapon kinds at 360×640 and 390×844, plus the TV move phase. Replaces the Task 58 picker boards.
+- [ ] New weapons only after the person confirms the proposed list in the spec; then core tests per weapon as in Task 58.
+- [ ] Protocol, phone and TV; aim privacy unchanged (identical-bytes/sounds/pixels check). Review; QA on macOS release with 2–8 players including movement on real-feel phones (browser), every weapon seen; frame rate with 8 moving tanks noted.
