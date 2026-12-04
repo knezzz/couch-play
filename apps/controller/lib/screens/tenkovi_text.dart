@@ -26,6 +26,16 @@ class TenkoviStrings {
         TenkoviShell.homing => 'Navođena',
         TenkoviShell.firework => 'Vatromet',
         TenkoviShell.spark => 'Vatromet',
+        TenkoviShell.mine => 'Mina',
+        TenkoviShell.airstrike => 'Zračni napad',
+        TenkoviShell.airbomb => 'Zračni napad',
+        TenkoviShell.laser => 'Laser',
+        TenkoviShell.shotgun => 'Sačmarica',
+        TenkoviShell.drill => 'Bušilica',
+        TenkoviShell.sticky => 'Ljepljiva bomba',
+        TenkoviShell.teleport => 'Teleport',
+        TenkoviShell.shield => 'Štit',
+        TenkoviShell.repair => 'Popravak',
       };
   static const none = '0';
   static const unlimited = '∞';

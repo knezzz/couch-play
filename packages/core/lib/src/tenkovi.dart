@@ -8,7 +8,8 @@ import 'dart:typed_data';
 enum TenkoviMap { earth, moon, mars }
 
 /// The first four keep their index (the phone sends it); new ones go last.
-/// [bomblet] and [spark] are only ever born from a Kasetna and a Vatromet.
+/// [bomblet], [spark] and [airbomb] are only ever born from a Kasetna, a
+/// Vatromet and a Zračni napad. [shield] and [repair] are never shot.
 enum TenkoviShell {
   grenade,
   heavy,
@@ -23,6 +24,16 @@ enum TenkoviShell {
   homing,
   firework,
   spark,
+  mine,
+  airstrike,
+  laser,
+  shotgun,
+  drill,
+  sticky,
+  teleport,
+  shield,
+  repair,
+  airbomb,
 }
 
 /// How often a weapon turns up in the offer (the phone's tile color).
@@ -75,6 +86,9 @@ class TenkoviTank {
   int get x => fx.round().clamp(0, Tenkovi.w - 1);
   int hp = Tenkovi.maxHp;
 
+  /// Štit: half damage until this volley is over.
+  bool shield = false;
+
   /// Height of the tank's tracks: the ground under it, or higher while in the air.
   double y = 0;
   bool get alive => hp > 0;
@@ -118,6 +132,16 @@ class TenkoviShot {
 
   /// Navođena: the tank it is steering at (null before the top of its arc).
   int? target;
+
+  /// Bušilica: px drilled through the ground so far (-1: not in it yet).
+  double drilled = -1;
+
+  /// Ljepljiva bomba: the volley it stuck in, the tank it rides on (null: the
+  /// ground) at this offset from the tracks, and [boom] once it goes off.
+  int volley = 0;
+  int? stuckTo;
+  double stickDx = 0, stickDy = 0;
+  bool boom = false;
 }
 
 /// Napalm on the ground: burns tanks within [half] px of [x] once more at the
@@ -229,7 +253,38 @@ class Tenkovi {
         TenkoviShell.homing => (30, 35, 55), // weaker than a Granata
         TenkoviShell.firework => (40, 50, 70), // never explodes itself
         TenkoviShell.spark => (14, 12, 30),
+        TenkoviShell.mine => (40, 60, 70),
+        TenkoviShell.airstrike => (0, 0, 1), // never explodes itself
+        TenkoviShell.laser => (10, 25, 15),
+        TenkoviShell.shotgun => (20, 18, 35), // one of 3
+        TenkoviShell.drill => (45, 55, 70),
+        TenkoviShell.sticky => (45, 60, 80),
+        TenkoviShell.teleport => (0, 0, 1), // never explodes
+        TenkoviShell.shield => (0, 0, 1), // never shot
+        TenkoviShell.repair => (0, 0, 1), // never shot
+        TenkoviShell.airbomb => (30, 30, 50), // one of a Zračni napad's row
       };
+
+  /// Popravak: HP back.
+  static const repairHp = 50;
+
+  /// Mina: goes off when a tank's middle is this close sideways (and its
+  /// tracks within [mineReach] up or down).
+  static const mineReach = 30.0;
+
+  /// Zračni napad: this many bombs, this far apart, dropped from the top.
+  static const airstrikeBombs = 5;
+  static const airstrikeGap = 60.0;
+
+  /// Laser: px/s whatever the power; moved 1 px at a time so it can't skip a tank.
+  static const laserSpeed = 1500.0;
+
+  /// Sačmarica: the outer shells this many degrees off the aim.
+  static const shotgunSpread = 8;
+
+  /// Bušilica: drills this far at [drillSpeed] px/s, straight on, then explodes.
+  static const drillDepth = 70.0;
+  static const drillSpeed = 300.0;
 
   /// HP of one burn of Napalm, and its half width.
   static const burn = 20;
@@ -257,6 +312,15 @@ class Tenkovi {
     TenkoviShell.nuke,
     TenkoviShell.homing,
     TenkoviShell.firework,
+    TenkoviShell.mine,
+    TenkoviShell.airstrike,
+    TenkoviShell.laser,
+    TenkoviShell.shotgun,
+    TenkoviShell.drill,
+    TenkoviShell.sticky,
+    TenkoviShell.teleport,
+    TenkoviShell.shield,
+    TenkoviShell.repair,
   ];
 
   static TenkoviRarity rarity(TenkoviShell s) => switch (s) {
@@ -266,10 +330,22 @@ class Tenkovi {
         TenkoviShell.bouncer ||
         TenkoviShell.homing ||
         TenkoviShell.bomblet ||
-        TenkoviShell.spark =>
+        TenkoviShell.spark ||
+        TenkoviShell.airbomb ||
+        TenkoviShell.laser ||
+        TenkoviShell.shotgun ||
+        TenkoviShell.shield =>
           TenkoviRarity.common,
-        TenkoviShell.heavy || TenkoviShell.cluster || TenkoviShell.roller || TenkoviShell.firework => TenkoviRarity.rare,
-        TenkoviShell.napalm => TenkoviRarity.epic,
+        TenkoviShell.heavy ||
+        TenkoviShell.cluster ||
+        TenkoviShell.roller ||
+        TenkoviShell.firework ||
+        TenkoviShell.mine ||
+        TenkoviShell.drill ||
+        TenkoviShell.teleport ||
+        TenkoviShell.repair =>
+          TenkoviRarity.rare,
+        TenkoviShell.napalm || TenkoviShell.airstrike || TenkoviShell.sticky => TenkoviRarity.epic,
         TenkoviShell.nuke => TenkoviRarity.legendary,
       };
 
@@ -327,6 +403,13 @@ class TenkoviRound {
 
   /// Napalm still burning.
   final fires = <TenkoviFireZone>[];
+
+  /// Mines lying on the ground, and Ljepljive bombe waiting for the next volley.
+  final mines = <TenkoviShot>[];
+  final stuck = <TenkoviShot>[];
+
+  /// From [fire] until [TkVolleyDone], even when nothing flies (Štit, Popravak).
+  bool _volley = false;
 
   /// The aims waiting for the volley; never leave the TV before it fires.
   final aims = <int, TenkoviAim>{};
@@ -395,7 +478,7 @@ class TenkoviRound {
     if (a.angle < 0 || a.angle > 180 || a.power < 0 || a.power > 100) {
       return false;
     }
-    if (a.shell == TenkoviShell.bomblet || a.shell == TenkoviShell.spark) return false;
+    if (!Tenkovi.offerable.contains(a.shell)) return false;
     if (t.offer.isNotEmpty && !t.offer.contains(a.shell)) return false;
     aims[id] = a;
     return true;
@@ -418,21 +501,35 @@ class TenkoviRound {
       final t = tank(e.key);
       if (!t.alive || !connected.contains(t.id)) continue;
       final a = e.value;
-      final r = a.angle * pi / 180;
-      final v = a.power * Tenkovi.powerToSpeed;
-      final burst = a.shell == TenkoviShell.grenade ? Tenkovi.burstSpeed : const [1.0];
-      for (var i = 0; i < burst.length; i++) {
+      ev.add(TkFired(t.id, a.shell));
+      if (a.shell == TenkoviShell.shield) {
+        t.shield = true;
+        continue;
+      }
+      if (a.shell == TenkoviShell.repair) {
+        t.hp = min(Tenkovi.maxHp, t.hp + Tenkovi.repairHp);
+        continue;
+      }
+      final v = a.shell == TenkoviShell.laser ? Tenkovi.laserSpeed : a.power * Tenkovi.powerToSpeed;
+      // (degrees off the aim, speed factor, ticks of waiting) per shell.
+      final shells = switch (a.shell) {
+        TenkoviShell.grenade => [for (var i = 0; i < 3; i++) (0, Tenkovi.burstSpeed[i], i * Tenkovi.burstGap)],
+        TenkoviShell.shotgun => [for (final d in [-1, 0, 1]) (d * Tenkovi.shotgunSpread, 1.0, 0)],
+        _ => [(0, 1.0, 0)],
+      };
+      for (final (d, k, wait) in shells) {
+        final r = (a.angle + d) * pi / 180;
         projectiles.add(TenkoviShot(
           t.id,
           a.shell,
           t.fx + cos(r) * Tenkovi.barrel,
           t.y + Tenkovi.turretUp + sin(r) * Tenkovi.barrel,
-          cos(r) * v * burst[i],
-          sin(r) * v * burst[i],
-        )..wait = i * Tenkovi.burstGap);
+          cos(r) * v * k,
+          sin(r) * v * k,
+        )..wait = wait);
       }
-      ev.add(TkFired(t.id, a.shell));
     }
+    _volley = true;
     aims.clear();
     for (final t in tanks) {
       t.offer = const [];
@@ -447,7 +544,7 @@ class TenkoviRound {
   List<TenkoviEvent> tick([Set<int>? connected]) {
     if (_moving) return _moveTick(connected);
     final ev = <TenkoviEvent>[];
-    if (!flying) return ev;
+    if (!flying && !_volley) return ev;
     const dt = 1 / Tenkovi.tickHz;
     final g = map.gravity, ax = wind * Tenkovi.windAccel;
     final blasts = <(TenkoviShot, double, double)>[];
@@ -463,7 +560,35 @@ class TenkoviRound {
         continue;
       }
       var hit = false;
-      if (p.rolling) {
+      if (p.boom) {
+        hit = true;
+      } else if (p.shell == TenkoviShell.laser) {
+        // Straight on, 1 px at a time: no gravity, no wind.
+        final ux = p.vx / Tenkovi.laserSpeed, uy = p.vy / Tenkovi.laserSpeed;
+        for (var k = 0; k < Tenkovi.laserSpeed / Tenkovi.tickHz && !hit; k++) {
+          p
+            ..x += ux
+            ..y += uy;
+          if (p.x < 0 || p.x >= Tenkovi.w || p.y > Tenkovi.h) break;
+          hit = p.y <= ground[p.x.floor()] || _touching(p) != null;
+        }
+        if (!hit && (p.x < 0 || p.x >= Tenkovi.w || p.y > Tenkovi.h)) {
+          p.age = -1; // gone, no blast
+          continue;
+        }
+      } else if (p.drilled >= 0) {
+        // Bušilica in the ground: straight on, the way it went in.
+        final v = sqrt(p.vx * p.vx + p.vy * p.vy), step = Tenkovi.drillSpeed * dt;
+        p
+          ..x += p.vx / v * step
+          ..y += p.vy / v * step
+          ..drilled += step;
+        if (p.x < 0 || p.x >= Tenkovi.w) {
+          p.age = -1;
+          continue;
+        }
+        hit = p.drilled >= Tenkovi.drillDepth || p.y <= 0;
+      } else if (p.rolling) {
         final gx = p.x.floor();
         final lo = max(0, gx - 2), hi = min(Tenkovi.w - 1, gx + 2);
         final slope = (ground[hi] - ground[lo]) / (hi - lo);
@@ -517,25 +642,43 @@ class TenkoviRound {
             p.rolling = true;
             p.y = gy;
             p.roll = p.vx * 0.6;
+          } else if (p.shell == TenkoviShell.drill) {
+            p.drilled = 0;
           } else {
             hit = true;
           }
         }
       }
-      if (!hit) {
-        for (final t in tanks) {
-          // The shooter's own tank is safe for the first instant (the barrel).
-          if (t.id == p.owner && p.age < 12) continue;
-          final dx = p.x - t.fx, dy = p.y - (t.y + 12);
-          if (dx * dx + dy * dy <= Tenkovi.tankR * Tenkovi.tankR) {
-            hit = true;
-            break;
-          }
-        }
-      }
+      final on = hit ? null : _touching(p);
+      if (on != null) hit = true;
       if (hit) {
-        blasts.add((p, p.x, p.y));
         p.age = -1;
+        switch (p.shell) {
+          case TenkoviShell.airstrike:
+            ev.add(TkSplit(p.x, p.y));
+            for (var i = 0; i < Tenkovi.airstrikeBombs; i++) {
+              final x = p.x + (i - (Tenkovi.airstrikeBombs - 1) / 2) * Tenkovi.airstrikeGap;
+              born.add(TenkoviShot(p.owner, TenkoviShell.airbomb, x, Tenkovi.h.toDouble(), 0, -200));
+            }
+          case TenkoviShell.teleport:
+            _teleport(p);
+          case TenkoviShell.sticky when !p.boom:
+            p
+              ..volley = volleys
+              ..stuckTo = on?.id;
+            if (on != null) {
+              p
+                ..stickDx = p.x - on.fx
+                ..stickDy = p.y - on.y;
+            } else {
+              p.y = ground[_col(p.x)];
+            }
+            stuck.add(p);
+          case TenkoviShell.mine when on == null:
+            mines.add(p..y = ground[_col(p.x)]);
+          default:
+            blasts.add((p, p.x, p.y));
+        }
       }
     }
     projectiles
@@ -545,14 +688,8 @@ class TenkoviRound {
     // All damage of this tick is worked out before any ground goes.
     final dmg = <(int, int), int>{}; // (tank, shooter) -> damage
     for (final (p, bx, by) in blasts) {
-      final (r, maxD, fall) = Tenkovi.blast(p.shell);
-      ev.add(TkBlast(bx, by, r, p.shell));
-      for (final t in tanks) {
-        final d = sqrt(pow(bx - t.fx, 2) + pow(by - (t.y + 12), 2));
-        final f = ((d - Tenkovi.tankR) / fall).clamp(0.0, 1.0);
-        final n = (maxD * (1 - f)).round();
-        if (n > 0) dmg[(t.id, p.owner)] = (dmg[(t.id, p.owner)] ?? 0) + n;
-      }
+      ev.add(TkBlast(bx, by, Tenkovi.blast(p.shell).$1, p.shell));
+      _blastDamage(p, bx, by, dmg);
       if (p.shell == TenkoviShell.napalm) {
         fires.add(TenkoviFireZone(p.owner, bx, by, Tenkovi.fireHalf, volleys));
         ev.add(TkFlame(bx, by, Tenkovi.fireHalf));
@@ -565,18 +702,7 @@ class TenkoviRound {
     }
     _hurt(dmg, ev);
     for (final (p, bx, by) in blasts) {
-      final under = [for (final t in tanks) ground[t.x]];
-      switch (p.shell) {
-        case TenkoviShell.digger:
-          _tunnel(bx, 28, 110);
-        case TenkoviShell.dirt:
-          _mound(bx, Tenkovi.blast(p.shell).$1, 55);
-        default:
-          _crater(bx, by, Tenkovi.blast(p.shell).$1);
-      }
-      for (var i = 0; i < tanks.length; i++) {
-        _groundMoved(tanks[i], p.owner, ground[tanks[i].x] < under[i]);
-      }
+      _shape(p, bx, by);
     }
     final falls = <(int, int), int>{};
     for (final t in tanks.where((t) => t.airborne)) {
@@ -585,6 +711,26 @@ class TenkoviRound {
     _hurt(falls, ev);
 
     if (!flying) {
+      // Ljepljive bombe from an earlier volley go off now; the volley ends
+      // after them.
+      final due = [for (final s in stuck) if (s.volley < volleys) s];
+      if (due.isNotEmpty) {
+        stuck.removeWhere(due.contains);
+        for (final s in due) {
+          final t = s.stuckTo == null ? null : tank(s.stuckTo!);
+          if (t != null) {
+            s
+              ..x = t.fx + s.stickDx
+              ..y = t.y + s.stickDy;
+          } else {
+            s.y = min(s.y, ground[_col(s.x)]);
+          }
+          projectiles.add(s
+            ..boom = true
+            ..age = 0);
+        }
+        return ev;
+      }
       // Napalm from an earlier volley burns once more, then goes out.
       final burn = <(int, int), int>{};
       for (final z in fires.where((z) => volleys > z.volley)) {
@@ -597,6 +743,10 @@ class TenkoviRound {
       fires.removeWhere((z) => volleys > z.volley);
       _hurt(burn, ev);
       _bookOuts(ev);
+      for (final t in tanks) {
+        t.shield = false;
+      }
+      _volley = false;
       newTurn();
       ev.add(TkVolleyDone(over));
     }
@@ -626,6 +776,7 @@ class TenkoviRound {
       if (t.airborne) _air(t, falls);
     }
     _hurt(falls, ev);
+    _mines(ev);
     _bookOuts(ev);
     if (!driving || moveLeft == 0) {
       if (!tanks.any((t) => t.airborne)) {
@@ -715,12 +866,85 @@ class TenkoviRound {
     }
   }
 
-  /// Takes the HP: (tank, shooter) -> damage, never below 0.
+  /// Takes the HP: (tank, shooter) -> damage, never below 0; halved behind a Štit.
   void _hurt(Map<(int, int), int> dmg, List<TenkoviEvent> ev) {
     for (final e in dmg.entries) {
       final t = tank(e.key.$1);
-      t.hp = max(0, t.hp - e.value);
-      ev.add(TkHurt(e.key.$1, e.value, e.key.$2));
+      final n = t.shield ? e.value ~/ 2 : e.value;
+      if (n == 0) continue;
+      t.hp = max(0, t.hp - n);
+      ev.add(TkHurt(e.key.$1, n, e.key.$2));
+    }
+  }
+
+  /// Adds [p]'s blast at [bx], [by] to [dmg]: full at a direct hit, less with distance.
+  void _blastDamage(TenkoviShot p, double bx, double by, Map<(int, int), int> dmg) {
+    final (_, maxD, fall) = Tenkovi.blast(p.shell);
+    for (final t in tanks) {
+      final d = sqrt(pow(bx - t.fx, 2) + pow(by - (t.y + 12), 2));
+      final f = ((d - Tenkovi.tankR) / fall).clamp(0.0, 1.0);
+      final n = (maxD * (1 - f)).round();
+      if (n > 0) dmg[(t.id, p.owner)] = (dmg[(t.id, p.owner)] ?? 0) + n;
+    }
+  }
+
+  /// What [p]'s blast does to the ground, and the tanks on it.
+  void _shape(TenkoviShot p, double bx, double by) {
+    final under = [for (final t in tanks) ground[t.x]];
+    switch (p.shell) {
+      case TenkoviShell.digger:
+        _tunnel(bx, 28, 110);
+      case TenkoviShell.dirt:
+        _mound(bx, Tenkovi.blast(p.shell).$1, 55);
+      default:
+        _crater(bx, by, Tenkovi.blast(p.shell).$1);
+    }
+    for (var i = 0; i < tanks.length; i++) {
+      _groundMoved(tanks[i], p.owner, ground[tanks[i].x] < under[i]);
+    }
+  }
+
+  /// The tank [p] is touching, if any. The shooter's own tank is safe for the
+  /// first instant (the barrel).
+  TenkoviTank? _touching(TenkoviShot p) {
+    for (final t in tanks) {
+      if (t.id == p.owner && p.age < 12) continue;
+      final dx = p.x - t.fx, dy = p.y - (t.y + 12);
+      if (dx * dx + dy * dy <= Tenkovi.tankR * Tenkovi.tankR) return t;
+    }
+    return null;
+  }
+
+  /// Teleport: the shooter's tank is put down where the shot landed.
+  void _teleport(TenkoviShot p) {
+    final t = _find(p.owner);
+    if (t == null || !t.alive) return;
+    t
+      ..fx = p.x.clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR)
+      ..airborne = false
+      ..vx = 0
+      ..vy = 0;
+    t.y = ground[t.x];
+  }
+
+  /// Move phase: a mine goes off when a living tank comes near it.
+  void _mines(List<TenkoviEvent> ev) {
+    for (final m in mines) {
+      m.y = min(m.y, ground[_col(m.x)]); // sinks with a crater under it
+    }
+    bool near(TenkoviShot m) => living.any(
+        (t) => (t.fx - m.x).abs() <= Tenkovi.mineReach && (t.y - m.y).abs() <= Tenkovi.mineReach);
+    final boom = mines.where(near).toList();
+    if (boom.isEmpty) return;
+    mines.removeWhere(boom.contains);
+    final dmg = <(int, int), int>{};
+    for (final m in boom) {
+      ev.add(TkBlast(m.x, m.y, Tenkovi.blast(m.shell).$1, m.shell));
+      _blastDamage(m, m.x, m.y, dmg);
+    }
+    _hurt(dmg, ev);
+    for (final m in boom) {
+      _shape(m, m.x, m.y);
     }
   }
 
