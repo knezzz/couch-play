@@ -565,6 +565,7 @@ class TenkoviRound {
     }
     _hurt(dmg, ev);
     for (final (p, bx, by) in blasts) {
+      final under = [for (final t in tanks) ground[t.x]];
       switch (p.shell) {
         case TenkoviShell.digger:
           _tunnel(bx, 28, 110);
@@ -573,8 +574,8 @@ class TenkoviRound {
         default:
           _crater(bx, by, Tenkovi.blast(p.shell).$1);
       }
-      for (final t in tanks) {
-        _groundMoved(t, p.owner);
+      for (var i = 0; i < tanks.length; i++) {
+        _groundMoved(tanks[i], p.owner, ground[tanks[i].x] < under[i]);
       }
     }
     final falls = <(int, int), int>{};
@@ -659,8 +660,9 @@ class TenkoviRound {
   }
 
   /// After [by]'s shell changed the ground: a mound lifts the tank (no damage),
-  /// a hole under it makes it fall, and the fall is [by]'s doing.
-  void _groundMoved(TenkoviTank t, int by) {
+  /// a hole under it makes it fall. The fall is the doing of whoever [lowered]
+  /// the ground under it last, also while it is already falling.
+  void _groundMoved(TenkoviTank t, int by, bool lowered) {
     final g = ground[t.x];
     if (g >= t.y) {
       t
@@ -668,7 +670,9 @@ class TenkoviRound {
         ..airborne = false
         ..vx = 0
         ..vy = 0;
-    } else if (!t.airborne && g < t.y - 0.5) {
+    } else if (t.airborne) {
+      if (lowered) t.fallBy = by;
+    } else if (g < t.y - 0.5) {
       t
         ..airborne = true
         ..vx = 0
@@ -679,18 +683,15 @@ class TenkoviRound {
   }
 
   /// One tick in the air under the map's gravity. A wall more than
-  /// [Tenkovi.ledge] above the tracks stops it sideways; landing from higher
+  /// [Tenkovi.ledge] above the tracks stops this tick's sideways move only, so
+  /// a jump keeps pushing and gets on top once it is high enough; landing from higher
   /// than [Tenkovi.safeFall] costs HP, booked to whoever made it fall.
   void _air(TenkoviTank t, Map<(int, int), int> falls) {
     const dt = 1 / Tenkovi.tickHz;
     t.vy -= map.gravity * dt;
     final nx = t.fx + t.vx * dt;
     final edge = nx.clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR).toDouble();
-    if (edge != nx || ground[_col(nx)] > t.y + Tenkovi.ledge) {
-      t.vx = 0;
-    } else {
-      t.fx = nx;
-    }
+    if (edge == nx && ground[_col(nx)] <= t.y + Tenkovi.ledge) t.fx = nx;
     t.y = max(t.y + t.vy * dt, ground[t.x]); // a ledge lifts it on the way up
     t.airTop = max(t.airTop, t.y);
     if (t.vy <= 0 && t.y <= ground[t.x]) {

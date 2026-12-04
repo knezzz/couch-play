@@ -78,8 +78,9 @@ void main() {
       _drop(r, TenkoviShell.digger, b.x + 0.0, b.y + 13);
       expect(r.ground[b.x], lessThanOrEqualTo(300 - 80));
       expect(b.y, r.ground[b.x], reason: 'the tank drops into it');
-      // The blast is small; most of the rest is the fall into the tunnel.
-      expect(Tenkovi.maxHp - b.hp, inInclusiveRange(1, 15 + Tenkovi.fallDamage(110)));
+      // The blast, then the fall to the bottom of the tunnel.
+      expect(Tenkovi.fallDamage(110), greaterThan(0));
+      expect(Tenkovi.maxHp - b.hp, Tenkovi.blast(TenkoviShell.digger).$2 + Tenkovi.fallDamage(110)); // 12 + 5
     });
   });
 

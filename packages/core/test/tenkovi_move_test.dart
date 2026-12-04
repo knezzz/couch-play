@@ -6,8 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 // Task 60: 200 HP, a 5 s move phase every turn, fall damage.
 
 /// Flat ground at [h]; tank i stands at [xs][i]; no wind.
-TenkoviRound _flat({List<double> xs = const [400, 1200], double h = 300, int seed = 1}) {
-  final r = TenkoviRound([for (var i = 0; i < xs.length; i++) i], TenkoviMap.earth, Random(seed));
+TenkoviRound _flat(
+    {List<double> xs = const [400, 1200], double h = 300, int seed = 1, TenkoviMap map = TenkoviMap.earth}) {
+  final r = TenkoviRound([for (var i = 0; i < xs.length; i++) i], map, Random(seed));
   r.wind = 0;
   r.ground.fillRange(0, Tenkovi.w, h);
   for (var i = 0; i < xs.length; i++) {
@@ -178,6 +179,20 @@ void main() {
       expect(t.fx, greaterThan(640), reason: 'over the mound and on');
     });
 
+    for (final map in TenkoviMap.values) {
+      test('hold right, jump when stuck: climbs a 55 px wall (${map.name})', () {
+        final r = _flat(map: map)..startMove();
+        r.ground.fillRange(500, 560, 300 + 55);
+        r.drive(0, 1);
+        _ticks(r, 120);
+        final t = r.tank(0);
+        expect(t.fx, inInclusiveRange(490, 500), reason: 'stopped at the foot of the wall');
+        r.jump(0);
+        _moveOut(r);
+        expect(t.fx, greaterThan(560), reason: 'up the wall and on, on ${map.name}');
+      });
+    }
+
     test('a high wall stops a jump too', () {
       final r = _flat()..startMove();
       r.ground.fillRange(500, 540, 300 + 150);
@@ -296,6 +311,23 @@ void main() {
       expect(hurts.length, 2, reason: 'the blast, then the fall');
       expect(hurts.every((e) => e.by == a.id), isTrue);
       expect(hurts.last.damage, greaterThan(0));
+    });
+
+    test('ground lowered again while the tank falls: the fall is the last shooter\'s', () {
+      final r = _flat(xs: [300, 800, 1300]);
+      final b = r.tank(1);
+      r.projectiles.add(TenkoviShot(0, TenkoviShell.digger, b.fx, b.y + 13, 0, -900));
+      final ev = <TenkoviEvent>[];
+      while (!b.airborne) {
+        ev.addAll(r.tick());
+      }
+      r.projectiles.add(TenkoviShot(2, TenkoviShell.digger, b.fx, b.y + 13, 0, -900));
+      for (var i = 0; i < 20 * 60 && r.flying; i++) {
+        ev.addAll(r.tick());
+      }
+      final fall = ev.whereType<TkHurt>().where((e) => e.id == b.id).last;
+      expect(fall.damage, greaterThan(Tenkovi.blast(TenkoviShell.digger).$2), reason: 'a deep fall');
+      expect(fall.by, 2);
     });
 
     test('a tank in its own crater hurts only itself', () {
