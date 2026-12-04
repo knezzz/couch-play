@@ -389,4 +389,116 @@ void main() {
       expect(r.points(), {a.id: 0, b.id: 1, c.id: 2});
     });
   });
+
+  group('the pit jump (QA B): out of a hole with straight walls', () {
+    /// Real terrain on [map]; [shots] fired straight down at x 800 with the
+    /// tank parked away, then the tank put on the lowest column of the hole.
+    (TenkoviRound, List<double>) hole(TenkoviMap map, int seed, List<TenkoviShell> shots) {
+      final r = TenkoviRound([0, 1], map, Random(seed));
+      r.wind = 0;
+      r.tank(0).fx = 100;
+      r.tank(1).fx = 50;
+      for (final t in r.tanks) {
+        t.y = r.ground[t.x];
+      }
+      final before = List<double>.of(r.ground);
+      for (final s in shots) {
+        r.fire({});
+        r.projectiles.add(TenkoviShot(1, s, 800, r.ground[800] + 40, 0, -400));
+        for (var i = 0; i < 1200 && r.flying; i++) {
+          r.tick();
+        }
+        r.wind = 0;
+      }
+      var lo = 650;
+      for (var x = 650; x <= 950; x++) {
+        if (r.ground[x] < r.ground[lo]) lo = x;
+      }
+      r.tank(0)
+        ..fx = lo.toDouble()
+        ..y = r.ground[lo];
+      return (r, before);
+    }
+
+    /// One move phase of "drive [d], jump when stuck": the tick it got out
+    /// (standing outside every lowered column), or null.
+    int? escape(TenkoviRound r, List<double> before, int d) {
+      final t = r.tank(0);
+      final cols = [for (var x = 0; x < Tenkovi.w; x++) if (r.ground[x] < before[x] - 1) x];
+      r.startMove();
+      var still = 0, last = t.fx;
+      for (var i = 0; r.moving; i++) {
+        r.drive(0, d);
+        if (!t.airborne && (t.fx - last).abs() < 0.01) {
+          if (++still >= 3) {
+            r.jump(0);
+            still = 0;
+          }
+        } else {
+          still = 0;
+        }
+        last = t.fx;
+        r.tick();
+        if (!t.airborne && (t.x < cols.first - 2 || t.x > cols.last + 2)) return i + 1;
+      }
+      return null;
+    }
+
+    const stuck = {
+      'Rovokopač + Bušilica into it': [TenkoviShell.digger, TenkoviShell.drill],
+      '2 Bušilice on the same spot': [TenkoviShell.drill, TenkoviShell.drill],
+      'Rovokopač + Bušilica + Rovokopač': [TenkoviShell.digger, TenkoviShell.drill, TenkoviShell.digger],
+    };
+    for (final map in TenkoviMap.values) {
+      for (final e in stuck.entries) {
+        test('${map.name}: ${e.key}: out within one move phase, either way', () {
+          for (final seed in [1, 2, 3]) {
+            for (final d in [-1, 1]) {
+              final (r, before) = hole(map, seed, e.value);
+              expect(before[800] - r.ground[800], greaterThan(180), reason: 'a deep hole');
+              expect(escape(r, before, d), isNotNull, reason: 'seed $seed, driving $d');
+            }
+          }
+        });
+      }
+    }
+
+    /// The peak of one jump facing [d] from x 800, above where it started.
+    double peak(TenkoviRound r, int d) {
+      final t = r.tank(0)
+        ..fx = 800
+        ..facing = d;
+      t.y = r.ground[t.x];
+      final y0 = t.y;
+      r
+        ..startMove()
+        ..jump(0);
+      var top = y0;
+      for (var i = 0; i < 300 && r.moving; i++) {
+        r.tick();
+        top = max(top, t.y);
+      }
+      return top - y0;
+    }
+
+    test('a normal jump is unchanged: about 80 px (77.4 in 60 Hz steps), the same on a hill', () {
+      for (final map in TenkoviMap.values) {
+        final flat = peak(_flat(xs: [300, 1300], map: map), 1);
+        expect(flat, closeTo(Tenkovi.jumpHeight, 3), reason: '$map flat');
+        final hill = _flat(xs: [300, 1300], map: map);
+        _mound(hill, 800, 200, 120);
+        expect(peak(hill, 1), flat, reason: '$map hill');
+      }
+    });
+
+    test('a hole with one low side (50 px) keeps the normal jump, either way', () {
+      for (final d in [-1, 1]) {
+        final r = _flat(xs: [300, 1300]);
+        r.ground.fillRange(650, 750, 350); // the low side: 50 px up
+        r.ground.fillRange(750, 850, 300); // the floor
+        r.ground.fillRange(850, 950, 500); // the high side: 200 px up
+        expect(peak(r, d), peak(_flat(xs: [300, 1300]), d), reason: 'facing $d');
+      }
+    });
+  });
 }

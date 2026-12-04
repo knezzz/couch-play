@@ -230,6 +230,9 @@ class Tenkovi {
   static const jumpSpeed = 150.0;
   /// A tank in the air still gets onto ground this far above its tracks.
   static const ledge = 12.0;
+  /// In a pit (the ground within this many px on both sides is more than
+  /// [jumpHeight] above the tank), a jump clears the rim it faces (+[ledge]).
+  static const pitLook = 100;
   /// Falls up to this high cost nothing; above it 1 HP per 2 px.
   static const safeFall = 100.0;
   static int fallDamage(double h) => h <= safeFall ? 0 : (h - safeFall) ~/ 2;
@@ -781,7 +784,7 @@ class TenkoviRound {
             ..jumpAsked = false
             ..airborne = true
             ..vx = t.facing * Tenkovi.jumpSpeed
-            ..vy = sqrt(2 * map.gravity * Tenkovi.jumpHeight)
+            ..vy = sqrt(2 * map.gravity * _jumpHeight(t))
             ..airTop = t.y
             ..fallBy = t.id;
         } else if (t.drive != 0) {
@@ -803,6 +806,16 @@ class TenkoviRound {
       }
     }
     return ev;
+  }
+
+  /// [Tenkovi.jumpHeight], or in a pit with straight walls (QA B) enough to
+  /// clear the rim on the side the tank faces.
+  double _jumpHeight(TenkoviTank t) {
+    double rim(int d) =>
+        [for (var k = 1; k <= Tenkovi.pitLook; k++) ground[_col(t.fx + d * k)]].reduce(max) - t.y;
+    final left = rim(-1), right = rim(1);
+    if (left <= Tenkovi.jumpHeight || right <= Tenkovi.jumpHeight) return Tenkovi.jumpHeight;
+    return (t.facing < 0 ? left : right) + Tenkovi.ledge;
   }
 
   /// One tick of driving on the ground: up to [Tenkovi.maxClimb], down any
