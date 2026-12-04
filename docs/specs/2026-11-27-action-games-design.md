@@ -107,6 +107,12 @@ and "clear round winner" screens, and the session board. Choices marked *(person
     where it lands), Štit (instead of a shot: half damage to you this volley), Popravak (instead of a shot: +50 HP).
   - **Phone picker:** 3 big cards (icon, name, one-line effect, rarity color) above the aim controls, Pucaj on screen
     at 360×640. Replaces the Task 58 picker boards.
+  - **Easier aiming *(person, 2026-12-04)*:** the phone shows your tank; you drag its barrel to set the angle (the
+    barrel follows your finger). Power stays a separate slider; the +/− fine steps stay. Aim stays secret: barrels on
+    the TV don't turn until the volley.
+  - **Wind you can see *(person, 2026-12-04)*:** besides the arrow and number, the TV shows the wind on the map: things
+    drifting across the sky in its direction, more and faster when it is stronger (Zemlja: clouds and leaves, Mars:
+    dust; Mjesec has no wind, so nothing). Look left to the builder; on the boards first.
 
 ## Both games
 
