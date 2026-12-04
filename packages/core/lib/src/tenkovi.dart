@@ -25,6 +25,9 @@ enum TenkoviShell {
   spark,
 }
 
+/// How often a weapon turns up in the offer (the phone's tile color).
+enum TenkoviRarity { common, rare, epic, legendary }
+
 /// The host's choice of map: one of the three, or a new one every round.
 enum TenkoviMapPick { earth, moon, mars, random }
 
@@ -82,29 +85,19 @@ class TenkoviTank {
   bool jumpAsked = false;
 
   /// In the air (a jump, off a cliff, or its ground blown away): its speed, the
-  /// highest point of this fall, and whose doing the fall is (for the credit).
+  /// highest point of this fall, and whose doing the fall is (TkHurt.by).
   bool airborne = false;
   double vx = 0, vy = 0, airTop = 0;
   int fallBy = 0;
 
-  /// What is left of every weapon but the Granata (unlimited). A round starts
-  /// with 1 Teška bomba and 1 Kasetna; a new round starts again from that.
-  final stock = <TenkoviShell, int>{TenkoviShell.heavy: 1, TenkoviShell.cluster: 1};
+  /// This turn's 3 weapons, dealt when the firing round starts; gone with the
+  /// volley. Private: the TV sends it only to this tank's phone.
+  List<TenkoviShell> offer = const [];
 
-  /// HP taken from OTHER tanks this round, and how many 50s of it have already
-  /// been paid out as a weapon.
-  int dealt = 0, rewarded = 0;
-
-  bool has(TenkoviShell s) => s == TenkoviShell.grenade || (stock[s] ?? 0) > 0;
-  void give(TenkoviShell s) => stock[s] = (stock[s] ?? 0) + 1;
-  void use(TenkoviShell s) {
-    if (s != TenkoviShell.grenade) stock[s] = (stock[s] ?? 1) - 1;
-  }
-
-  bool get heavyLeft => has(TenkoviShell.heavy);
-  set heavyLeft(bool v) => stock[TenkoviShell.heavy] = v ? 1 : 0;
-  bool get clusterLeft => has(TenkoviShell.cluster);
-  set clusterLeft(bool v) => stock[TenkoviShell.cluster] = v ? 1 : 0;
+  // shortcut: with no offer (a turn without a move phase, as the TV still runs
+  // it) any weapon fires; drop these with build-app's protocol change.
+  bool get heavyLeft => offer.isEmpty || offer.contains(TenkoviShell.heavy);
+  bool get clusterLeft => offer.isEmpty || offer.contains(TenkoviShell.cluster);
 }
 
 class TenkoviShot {
@@ -113,6 +106,9 @@ class TenkoviShot {
   final TenkoviShell shell;
   double x, y, vx, vy;
   int age = 0;
+
+  /// Ticks it still waits in the barrel (the 2nd and 3rd shell of a Granata burst).
+  int wait = 0;
 
   /// Odskočna: ground touches so far. Kotrljajuća: rolling along the ground at
   /// [roll] px/s for [rollAge] ticks. Navođena: past the top, now steering.
@@ -155,13 +151,6 @@ class TkBounce extends TenkoviEvent {
 class TkFlame extends TenkoviEvent {
   TkFlame(this.x, this.y, this.half);
   final double x, y, half;
-}
-
-/// A weapon earned by damage; arrives with the end of the volley.
-class TkReward extends TenkoviEvent {
-  TkReward(this.id, this.shell);
-  final int id;
-  final TenkoviShell shell;
 }
 
 class TkBlast extends TenkoviEvent {
@@ -227,7 +216,7 @@ class Tenkovi {
 
   /// (blast radius, damage at a direct hit, falloff distance) per shell.
   static (double, int, double) blast(TenkoviShell s) => switch (s) {
-        TenkoviShell.grenade => (40, 50, 70),
+        TenkoviShell.grenade => (26, 20, 45), // one of a burst of 3
         TenkoviShell.heavy => (70, 75, 100),
         TenkoviShell.cluster => (40, 50, 70), // never explodes itself
         TenkoviShell.bomblet => (22, 20, 40),
@@ -236,7 +225,7 @@ class Tenkovi {
         TenkoviShell.bouncer => (36, 45, 60),
         TenkoviShell.roller => (40, 50, 70),
         TenkoviShell.napalm => (24, 0, 1), // the fire does the damage
-        TenkoviShell.nuke => (160, 100, 240),
+        TenkoviShell.nuke => (160, 150, 240),
         TenkoviShell.homing => (30, 35, 55), // weaker than a Granata
         TenkoviShell.firework => (40, 50, 70), // never explodes itself
         TenkoviShell.spark => (14, 12, 30),
@@ -250,30 +239,59 @@ class Tenkovi {
   /// about the height of the flames.
   static const fireReach = 40.0;
 
-  /// Damage dealt to others that earns one weapon.
-  static const rewardEvery = 50;
+  /// A Granata is a burst: 3 shells this many ticks apart, at these speeds
+  /// (a short row on the ground).
+  static const burstGap = 6;
+  static const burstSpeed = [0.975, 1.0, 1.025];
 
-  /// The random weapon for 50 damage: any special but never the Granata;
-  /// Atomska is rarer than the others.
-  static TenkoviShell reward(Random rng) {
-    const weights = <TenkoviShell, int>{
-      TenkoviShell.heavy: 10,
-      TenkoviShell.cluster: 10,
-      TenkoviShell.digger: 10,
-      TenkoviShell.dirt: 10,
-      TenkoviShell.bouncer: 10,
-      TenkoviShell.roller: 10,
-      TenkoviShell.napalm: 10,
-      TenkoviShell.homing: 10,
-      TenkoviShell.firework: 10,
-      TenkoviShell.nuke: 3,
-    };
-    var n = rng.nextInt(weights.values.fold(0, (a, b) => a + b));
-    for (final e in weights.entries) {
-      if (n < e.value) return e.key;
-      n -= e.value;
+  /// Every weapon a tank can be offered (never bomblets or sparks).
+  static const offerable = [
+    TenkoviShell.grenade,
+    TenkoviShell.heavy,
+    TenkoviShell.cluster,
+    TenkoviShell.digger,
+    TenkoviShell.dirt,
+    TenkoviShell.bouncer,
+    TenkoviShell.roller,
+    TenkoviShell.napalm,
+    TenkoviShell.nuke,
+    TenkoviShell.homing,
+    TenkoviShell.firework,
+  ];
+
+  static TenkoviRarity rarity(TenkoviShell s) => switch (s) {
+        TenkoviShell.grenade ||
+        TenkoviShell.digger ||
+        TenkoviShell.dirt ||
+        TenkoviShell.bouncer ||
+        TenkoviShell.homing ||
+        TenkoviShell.bomblet ||
+        TenkoviShell.spark =>
+          TenkoviRarity.common,
+        TenkoviShell.heavy || TenkoviShell.cluster || TenkoviShell.roller || TenkoviShell.firework => TenkoviRarity.rare,
+        TenkoviShell.napalm => TenkoviRarity.epic,
+        TenkoviShell.nuke => TenkoviRarity.legendary,
+      };
+
+  /// Percent chance of each tier for one card of the offer.
+  static const rarityOdds = {
+    TenkoviRarity.common: 55,
+    TenkoviRarity.rare: 28,
+    TenkoviRarity.epic: 14,
+    TenkoviRarity.legendary: 3,
+  };
+
+  /// 3 different weapons: each card rolls a tier, then a weapon of it that is
+  /// not in the offer yet (a tier with none left rolls again).
+  static List<TenkoviShell> offer(Random rng) {
+    final out = <TenkoviShell>[];
+    while (out.length < 3) {
+      var n = rng.nextInt(100);
+      final tier = TenkoviRarity.values.firstWhere((t) => (n -= rarityOdds[t]!) < 0);
+      final pool = [for (final s in offerable) if (rarity(s) == tier && !out.contains(s)) s];
+      if (pool.isNotEmpty) out.add(pool[rng.nextInt(pool.length)]);
     }
-    return TenkoviShell.heavy;
+    return out;
   }
 }
 
@@ -378,7 +396,7 @@ class TenkoviRound {
       return false;
     }
     if (a.shell == TenkoviShell.bomblet || a.shell == TenkoviShell.spark) return false;
-    if (!t.has(a.shell)) return false;
+    if (t.offer.isNotEmpty && !t.offer.contains(a.shell)) return false;
     aims[id] = a;
     return true;
   }
@@ -400,20 +418,25 @@ class TenkoviRound {
       final t = tank(e.key);
       if (!t.alive || !connected.contains(t.id)) continue;
       final a = e.value;
-      t.use(a.shell);
       final r = a.angle * pi / 180;
       final v = a.power * Tenkovi.powerToSpeed;
-      projectiles.add(TenkoviShot(
-        t.id,
-        a.shell,
-        t.fx + cos(r) * Tenkovi.barrel,
-        t.y + Tenkovi.turretUp + sin(r) * Tenkovi.barrel,
-        cos(r) * v,
-        sin(r) * v,
-      ));
+      final burst = a.shell == TenkoviShell.grenade ? Tenkovi.burstSpeed : const [1.0];
+      for (var i = 0; i < burst.length; i++) {
+        projectiles.add(TenkoviShot(
+          t.id,
+          a.shell,
+          t.fx + cos(r) * Tenkovi.barrel,
+          t.y + Tenkovi.turretUp + sin(r) * Tenkovi.barrel,
+          cos(r) * v * burst[i],
+          sin(r) * v * burst[i],
+        )..wait = i * Tenkovi.burstGap);
+      }
       ev.add(TkFired(t.id, a.shell));
     }
     aims.clear();
+    for (final t in tanks) {
+      t.offer = const [];
+    }
     volleys++;
     return ev;
   }
@@ -430,6 +453,10 @@ class TenkoviRound {
     final blasts = <(TenkoviShot, double, double)>[];
     final born = <TenkoviShot>[];
     for (final p in projectiles) {
+      if (p.wait > 0) {
+        p.wait--;
+        continue;
+      }
       p.age++;
       if (p.age > 1500) {
         p.age = -1; // a shot that never lands (25 s): gone, no blast
@@ -569,15 +596,6 @@ class TenkoviRound {
       fires.removeWhere((z) => volleys > z.volley);
       _hurt(burn, ev);
       _bookOuts(ev);
-      // One random weapon for every 50 damage dealt to others.
-      for (final t in tanks) {
-        while (t.alive && t.dealt ~/ Tenkovi.rewardEvery > t.rewarded) {
-          t.rewarded++;
-          final s = Tenkovi.reward(_rng);
-          t.give(s);
-          ev.add(TkReward(t.id, s));
-        }
-      }
       newTurn();
       ev.add(TkVolleyDone(over));
     }
@@ -611,6 +629,9 @@ class TenkoviRound {
     if (!driving || moveLeft == 0) {
       if (!tanks.any((t) => t.airborne)) {
         _moving = false;
+        for (final t in living) {
+          t.offer = Tenkovi.offer(_rng); // the firing round starts
+        }
         ev.add(TkMoveDone(over));
       }
     }
@@ -693,27 +714,12 @@ class TenkoviRound {
     }
   }
 
-  /// Takes the HP: (tank, shooter) -> damage. Only the HP a tank still had
-  /// counts as dealt, shared between this tick's shooters in proportion to
-  /// their damage; your own share is taken but never counts.
+  /// Takes the HP: (tank, shooter) -> damage, never below 0.
   void _hurt(Map<(int, int), int> dmg, List<TenkoviEvent> ev) {
-    final total = <int, int>{}, lost = <int, int>{}, sofar = <int, int>{};
     for (final e in dmg.entries) {
-      total[e.key.$1] = (total[e.key.$1] ?? 0) + e.value;
-    }
-    for (final e in total.entries) {
-      lost[e.key] = min(tank(e.key).hp, e.value);
-    }
-    for (final e in dmg.entries) {
-      final (id, by) = e.key;
-      final t = tank(id);
-      final before = sofar[id] ?? 0, after = before + e.value;
-      sofar[id] = after;
-      // Rounded on the running sum, so the shares add up to exactly what was lost.
-      final share = (lost[id]! * after / total[id]!).round() - (lost[id]! * before / total[id]!).round();
-      t.hp -= share;
-      if (by != id) tank(by).dealt += share;
-      ev.add(TkHurt(id, e.value, by));
+      final t = tank(e.key.$1);
+      t.hp = max(0, t.hp - e.value);
+      ev.add(TkHurt(e.key.$1, e.value, e.key.$2));
     }
   }
 

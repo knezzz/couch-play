@@ -150,7 +150,7 @@ void main() {
     expect(s.tenkovi!.paused, isFalse);
     fireAll(2);
     expect(s.tenkovi!.stage, TenkoviStageTv.fly);
-    expect(s.tenkovi!.round.projectiles.length, 2, reason: 'the dropped tank did not fire');
+    expect(s.tenkovi!.round.projectiles.length, 2 * Tenkovi.burstSpeed.length, reason: 'the dropped tank did not fire');
     await advance(t, 8000);
     await back(t, 2);
     expect(s.paused, isFalse);

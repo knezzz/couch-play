@@ -94,7 +94,7 @@ void main() {
     expect(r.last(3).ready, 2);
     r.match.onFire(3, _up);
     expect(r.match.stage, TenkoviStageTv.fly);
-    expect(r.match.round.projectiles.length, 3);
+    expect(r.match.round.projectiles.length, 3 * Tenkovi.burstSpeed.length, reason: 'a Granata is a burst');
     expect(r.match.events.whereType<TkFired>().length, 3);
     r.match.dispose();
   });
@@ -106,7 +106,7 @@ void main() {
     expect(r.match.stage, TenkoviStageTv.aim);
     r.match.onFire(2, _up);
     expect(r.match.stage, TenkoviStageTv.fly);
-    expect(r.match.round.projectiles.length, 2, reason: 'tank 3 stayed silent');
+    expect(r.match.events.whereType<TkFired>().map((e) => e.id).toSet(), {1, 2}, reason: 'tank 3 stayed silent');
     r.fly();
     expect(r.match.stage, TenkoviStageTv.aim);
     r.match.setAway(3, false);
@@ -125,17 +125,11 @@ void main() {
     r.match.dispose();
   });
 
-  testWidgets('a second Pucaj and a used-up special shell are refused', (t) async {
+  testWidgets('a second Pucaj is refused', (t) async {
     final r = Rig();
     r.match.onFire(1, const TenkoviFire(90, 5, TenkoviShell.heavy));
     r.match.onFire(1, const TenkoviFire(10, 10, TenkoviShell.grenade));
     expect(r.last(1).sent, [90, 5, TenkoviShell.heavy.index]);
-    r.match.onFire(2, _up);
-    r.match.onFire(3, _up);
-    r.fly();
-    expect(r.last(1).heavy, isFalse);
-    r.match.onFire(1, const TenkoviFire(90, 5, TenkoviShell.heavy));
-    expect(r.match.ready, isNot(contains(1)));
     r.match.dispose();
   });
 

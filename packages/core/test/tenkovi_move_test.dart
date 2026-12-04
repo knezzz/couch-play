@@ -63,7 +63,7 @@ void main() {
       expect(ev.last, isA<TkMoveDone>());
       expect((ev.last as TkMoveDone).over, isFalse);
       expect(r.moving, isFalse);
-      expect(r.submit(0, const TenkoviAim(45, 50, TenkoviShell.grenade)), isTrue);
+      expect(r.submit(0, TenkoviAim(45, 50, r.tank(0).offer.first)), isTrue);
     });
 
     test('drives at the set speed on flat ground, both ways', () {
@@ -268,7 +268,7 @@ void main() {
       expect(fall(150), (150 - Tenkovi.safeFall) ~/ 2);
     });
 
-    test('driving off a cliff is your own fall: it hurts you and credits nobody', () {
+    test('driving off a cliff is your own fall: it hurts only you', () {
       final r = _flat()..startMove();
       _cliff(r, 450, 500, 300);
       r.tank(0).y = 500;
@@ -277,10 +277,9 @@ void main() {
       final hurt = ev.whereType<TkHurt>().single;
       expect(hurt.id, 0);
       expect(hurt.by, 0);
-      expect(r.tanks.every((t) => t.dealt == 0), isTrue);
     });
 
-    test('ground blown away under a tank: it falls, and the fall counts for the shooter', () {
+    test('ground blown away under a tank: it falls, and the fall is booked to the shooter', () {
       final r = _flat();
       final a = r.tank(0), b = r.tank(1);
       r.projectiles.add(TenkoviShot(a.id, TenkoviShell.nuke, b.fx, b.y + 13, 0, -900));
@@ -297,7 +296,6 @@ void main() {
       expect(hurts.length, 2, reason: 'the blast, then the fall');
       expect(hurts.every((e) => e.by == a.id), isTrue);
       expect(hurts.last.damage, greaterThan(0));
-      expect(a.dealt, 200 - b.hp);
     });
 
     test('a tank in its own crater hurts only itself', () {
@@ -308,7 +306,7 @@ void main() {
         r.tick();
       }
       expect(a.hp, lessThan(200 - Tenkovi.blast(TenkoviShell.nuke).$2), reason: 'blast plus fall');
-      expect(a.dealt, 0);
+      expect(r.tank(1).hp, 200);
     });
 
     test('a Zemljana bomba mound still lifts the tank, without damage', () {

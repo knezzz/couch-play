@@ -127,7 +127,7 @@ void main() {
   });
 
   group('damage', () {
-    test('a direct hit is about 50 and falls off with distance', () {
+    test('a direct hit does the full damage and falls off with distance', () {
       int hpLost(double dist) {
         final r = _round(seed: 6);
         final a = r.tanks[0], b = r.tanks[1];
@@ -141,9 +141,10 @@ void main() {
         return Tenkovi.maxHp - b.hp;
       }
 
-      expect(hpLost(0), 50);
-      final near = hpLost(40), far = hpLost(70);
-      expect(near, lessThan(50));
+      final full = Tenkovi.blast(TenkoviShell.grenade).$2;
+      expect(hpLost(0), full);
+      final near = hpLost(25), far = hpLost(45);
+      expect(near, lessThan(full));
       expect(far, lessThan(near));
       expect(hpLost(200), 0);
     });
@@ -173,7 +174,7 @@ void main() {
     TenkoviRound duel() {
       final r = _round(seed: 8);
       for (final t in r.tanks) {
-        t.hp = 30;
+        t.hp = 15;
       }
       return r;
     }
@@ -242,39 +243,6 @@ void main() {
   });
 
   group('projectile limits and the Kasetna', () {
-    test('Teška bomba and Kasetna: one each per round', () {
-      final r = _round(n: 3, seed: 2);
-      expect(r.submit(0, const TenkoviAim(80, 50, TenkoviShell.heavy)), isTrue);
-      expect(r.submit(1, const TenkoviAim(80, 50, TenkoviShell.cluster)), isTrue);
-      r.fire({0, 1, 2});
-      while (r.flying) {
-        r.tick();
-      }
-      expect(r.submit(0, const TenkoviAim(80, 50, TenkoviShell.heavy)), isFalse);
-      expect(r.aims, isEmpty);
-      expect(r.submit(0, const TenkoviAim(80, 50, TenkoviShell.cluster)), isTrue);
-      expect(r.submit(1, const TenkoviAim(80, 50, TenkoviShell.cluster)), isFalse);
-      expect(r.submit(1, const TenkoviAim(80, 50, TenkoviShell.grenade)), isTrue);
-    });
-
-    test('a new round refills them', () {
-      final m = TenkoviMatch([0, 1], seed: 1)..start();
-      m.round!.tank(0).heavyLeft = false;
-      final next = m.start();
-      expect(next.tank(0).heavyLeft, isTrue);
-    });
-
-    test('the Granata is unlimited', () {
-      final r = _round(n: 3, seed: 2);
-      // Three Granata volleys from the same tank (aimed at the ground far off).
-      final s = r.tanks.first.id;
-      for (var i = 0; i < 3; i++) {
-        _volley(r, {s: const TenkoviAim(90, 5, TenkoviShell.grenade)});
-        r.tank(s).hp = 100; // keep it alive: only the ammo is under test
-      }
-      expect(r.submit(s, const TenkoviAim(90, 5, TenkoviShell.grenade)), isTrue);
-    });
-
     test('the Kasetna splits into 5 small bombs at the top of its arc', () {
       final r = _round(n: 2, seed: 3);
       r.wind = 0;
