@@ -104,6 +104,10 @@ class TenkoviTank {
   double vx = 0, vy = 0, airTop = 0;
   int fallBy = 0;
 
+  /// In the air on a pit jump: its landing costs no HP (the player can't see
+  /// past the rim). Cleared when it lands.
+  bool pitJump = false;
+
   /// This turn's 3 weapons, dealt when the firing round starts; gone with the
   /// volley. Private: the TV sends it only to this tank's phone.
   List<TenkoviShell> offer = const [];
@@ -780,11 +784,13 @@ class TenkoviRound {
       if (!t.airborne && driving && t.alive && (connected?.contains(t.id) ?? true)) {
         if (t.drive != 0) t.facing = t.drive;
         if (t.jumpAsked) {
+          final h = _jumpHeight(t);
           t
             ..jumpAsked = false
             ..airborne = true
+            ..pitJump = h > Tenkovi.jumpHeight
             ..vx = t.facing * Tenkovi.jumpSpeed
-            ..vy = sqrt(2 * map.gravity * _jumpHeight(t))
+            ..vy = sqrt(2 * map.gravity * h)
             ..airTop = t.y
             ..fallBy = t.id;
         } else if (t.drive != 0) {
@@ -849,6 +855,7 @@ class TenkoviRound {
       t
         ..y = g
         ..airborne = false
+        ..pitJump = false
         ..vx = 0
         ..vy = 0;
     } else if (t.airborne) {
@@ -882,11 +889,12 @@ class TenkoviRound {
     t.airTop = max(t.airTop, t.y);
     if (t.vy <= 0 && t.y <= ground[t.x]) {
       final n = Tenkovi.fallDamage(t.airTop - t.y);
+      if (n > 0 && t.alive && !t.pitJump) falls[(t.id, t.fallBy)] = (falls[(t.id, t.fallBy)] ?? 0) + n;
       t
         ..airborne = false
+        ..pitJump = false
         ..vx = 0
         ..vy = 0;
-      if (n > 0 && t.alive) falls[(t.id, t.fallBy)] = (falls[(t.id, t.fallBy)] ?? 0) + n;
     }
   }
 

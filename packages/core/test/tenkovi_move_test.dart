@@ -491,6 +491,68 @@ void main() {
       }
     });
 
+    group('a pit jump lands without fall damage (review guard a)', () {
+      /// Floor 100 at x 770-830; a 300 px wall on the left; on the right a
+      /// 40 px wide wall 200 px up, then [beyond] (ground heights from x 870).
+      TenkoviRound pit(void Function(TenkoviRound r) beyond) {
+        final r = _flat(xs: [800, 100], h: 0);
+        r.ground.fillRange(0, 770, 400);
+        r.ground.fillRange(770, 830, 100);
+        r.ground.fillRange(830, 870, 300);
+        beyond(r);
+        r.tank(0)
+          ..y = 100
+          ..facing = 1;
+        r.tank(1).y = r.ground[100];
+        return r;
+      }
+
+      test('over the rim into a deep hole beyond: 0 damage (it cost ~105)', () {
+        final r = pit((r) => r.ground.fillRange(870, Tenkovi.w, 0));
+        r
+          ..startMove()
+          ..jump(0);
+        final ev = _moveOut(r);
+        expect(r.tank(0).x, greaterThan(870), reason: 'over the wall, down the other side');
+        expect(r.tank(0).y, 0);
+        expect(ev.whereType<TkHurt>(), isEmpty);
+        expect(r.tank(0).hp, Tenkovi.maxHp);
+      });
+
+      test('after it lands, a later fall in the same move phase still hurts', () {
+        final r = pit((r) {
+          r.ground.fillRange(870, 1150, 150);
+          r.ground.fillRange(1150, Tenkovi.w, 0);
+        });
+        r
+          ..startMove()
+          ..jump(0);
+        r.tick(); // the jump starts
+        while (r.tank(0).airborne) {
+          r.tick();
+        }
+        expect(r.tank(0).y, 150, reason: 'on the platform beyond the wall');
+        expect(r.tank(0).hp, Tenkovi.maxHp, reason: 'the pit jump cost nothing');
+        r.drive(0, 1);
+        _moveOut(r);
+        expect(r.tank(0).y, 0, reason: 'drove off the 150 px drop');
+        expect(r.tank(0).hp, Tenkovi.maxHp - Tenkovi.fallDamage(150));
+      });
+
+      test('a normal jump off a ledge still takes fall damage', () {
+        final r = _flat(xs: [790, 100], h: 400);
+        r.ground.fillRange(810, Tenkovi.w, 100);
+        r.tank(0).facing = 1;
+        r
+          ..startMove()
+          ..jump(0);
+        _moveOut(r);
+        expect(r.tank(0).y, 100);
+        expect(r.tank(0).hp, lessThan(Tenkovi.maxHp - Tenkovi.fallDamage(300) + 1));
+        expect(r.tank(0).hp, greaterThan(Tenkovi.maxHp - Tenkovi.fallDamage(400)));
+      });
+    });
+
     test('a hole with one low side (50 px) keeps the normal jump, either way', () {
       for (final d in [-1, 1]) {
         final r = _flat(xs: [300, 1300]);
