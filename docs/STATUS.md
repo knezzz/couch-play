@@ -63,7 +63,7 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 | 56 | Tenkovi: everyone aims, all fire at once (person, 2026-11-27; same spec) | done (5e06278..ea70735, 0254ed4, 265574c; aim privacy proven by identical bytes/sounds/pixels; dot trails, no smoke) | lead |
 | 57 | Bodova do pobjede in Curve and Sumo (person, 2026-11-27) | done (c447661, 7bc4d98; review clean, QA pass) | lead |
 | 58 | Tenkovi weapons: 8 new projectiles, one random special per 50 damage (person, 2026-11-29) | core done (434a493, 2c1e9d4, e2e766b, reviewed clean); phone picker + TV fold into Task 60 (old boards superseded) | lead |
-| 60 | Tenkovi: 5 s move round (drive, jump, fall damage), 200 HP, random start kit 5–6 kinds x2–3, bigger arsenal (person, 2026-12-04) | todo, routed: core + boards first; new weapon list waits on the person | lead |
+| 60 | Tenkovi: 5 s move round (drive, jump, fall damage), 200 HP, random start kit 5–6 kinds x2–3, bigger arsenal (person, 2026-12-04) | in progress: core (move phase, 200 HP, start kit) with build-core, boards with build-app; new weapon list waits on the person | lead; core + app |
 | 59 | Curve gaps: square edges, same length at any speed/width, pass over trails while in a gap, more cheese holes (person, 2026-12-02) | done (048ed7a, 518744d, 72c0301, 1332f16, 78ca12a; core 571, TV 909 tests; review clean; QA macOS release pass); on the TV in e16e027 | lead; core + app |
 
 ## Open questions for the person
