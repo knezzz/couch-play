@@ -19,16 +19,27 @@ Future<void> _frame(WidgetTester t) async {
   await t.pump(const Duration(milliseconds: 16));
 }
 
-// Like main.dart: every session change rebuilds the view.
-TenkoviTvMatch _match(int n, {int rounds = 2}) => TenkoviTvMatch(
-      notify: () => _changes.value++,
-      clock: () => _at,
-      ids: [for (var i = 1; i <= n; i++) i],
-      settings: GameSettings(tenkoviRounds: rounds, tenkoviMap: TenkoviMapPick.mars),
-      send: (_, _) {},
-      random: Random(3),
-      breakTime: const Duration(seconds: 2),
-    )..start();
+// Like main.dart: every session change rebuilds the view. The first move phase
+// is run through (nobody drives), and every tank is offered Granata, Teška
+// bomba and Kasetna.
+TenkoviTvMatch _match(int n, {int rounds = 2}) {
+  final m = TenkoviTvMatch(
+    notify: () => _changes.value++,
+    clock: () => _at,
+    ids: [for (var i = 1; i <= n; i++) i],
+    settings: GameSettings(tenkoviRounds: rounds, tenkoviMap: TenkoviMapPick.mars),
+    send: (_, _) {},
+    random: Random(3),
+    breakTime: const Duration(seconds: 2),
+  )..start();
+  for (var i = 0; i < 20 * 60 && m.stage == TenkoviStageTv.move; i++) {
+    m.tick();
+  }
+  for (final t in m.round.living) {
+    t.offer = const [TenkoviShell.grenade, TenkoviShell.heavy, TenkoviShell.cluster];
+  }
+  return m;
+}
 
 List<PlayerInfo> _players(int n) => [
       for (var i = 1; i <= n; i++) PlayerInfo(i, 'Igrač $i', i - 1, true, 0, character: _chars[(i - 1) % 8]),

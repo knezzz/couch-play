@@ -107,11 +107,6 @@ class TenkoviTank {
   /// This turn's 3 weapons, dealt when the firing round starts; gone with the
   /// volley. Private: the TV sends it only to this tank's phone.
   List<TenkoviShell> offer = const [];
-
-  // shortcut: with no offer (a turn without a move phase, as the TV still runs
-  // it) any weapon fires; drop these with build-app's protocol change.
-  bool get heavyLeft => offer.isEmpty || offer.contains(TenkoviShell.heavy);
-  bool get clusterLeft => offer.isEmpty || offer.contains(TenkoviShell.cluster);
 }
 
 class TenkoviShot {
@@ -390,11 +385,15 @@ class TenkoviRound {
         ..y = ground[cx]
         ..facing = cx < Tenkovi.w / 2 ? 1 : -1);
     }
+    _offerRng = Random(rng.nextInt(1 << 30));
     newTurn();
   }
 
   final TenkoviMap map;
   final Random _rng;
+
+  /// The offers' own Random, so the wind does not shift with how many are dealt.
+  late final Random _offerRng;
 
   /// Ground height per column.
   final Float64List ground = Float64List(Tenkovi.w);
@@ -479,7 +478,7 @@ class TenkoviRound {
       return false;
     }
     if (!Tenkovi.offerable.contains(a.shell)) return false;
-    if (t.offer.isNotEmpty && !t.offer.contains(a.shell)) return false;
+    if (!t.offer.contains(a.shell)) return false; // no offer (outside the firing round): nothing fires
     aims[id] = a;
     return true;
   }
@@ -782,7 +781,7 @@ class TenkoviRound {
       if (!tanks.any((t) => t.airborne)) {
         _moving = false;
         for (final t in living) {
-          t.offer = Tenkovi.offer(_rng); // the firing round starts
+          t.offer = Tenkovi.offer(_offerRng); // the firing round starts
         }
         ev.add(TkMoveDone(over));
       }
@@ -793,9 +792,11 @@ class TenkoviRound {
   /// One tick of driving on the ground: up to [Tenkovi.maxClimb], down any
   /// gentle slope; off a steeper drop it is in the air.
   void _drive(TenkoviTank t) {
-    final d = t.drive;
-    final rise = ground[_col(t.fx + d * Tenkovi.climbLook)] - ground[t.x];
-    if (rise > Tenkovi.climbLook * Tenkovi.maxClimb) return; // too steep: stuck
+    final d = t.drive, here = ground[t.x];
+    // Every column ahead, so a thin wall is seen too.
+    for (var k = 1; k <= Tenkovi.climbLook; k++) {
+      if (ground[_col(t.fx + d * k)] - here > k * Tenkovi.maxClimb) return; // too steep: stuck
+    }
     t.fx = (t.fx + d * Tenkovi.driveSpeed / Tenkovi.tickHz).clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR);
     final g = ground[t.x];
     if (g >= t.y - 4) {
@@ -841,8 +842,13 @@ class TenkoviRound {
     const dt = 1 / Tenkovi.tickHz;
     t.vy -= map.gravity * dt;
     final nx = t.fx + t.vx * dt;
-    final edge = nx.clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR).toDouble();
-    if (edge == nx && ground[_col(nx)] <= t.y + Tenkovi.ledge) t.fx = nx;
+    final to = _col(nx), dir = to > t.x ? 1 : -1;
+    // Every column it crosses, so a thin wall is not jumped through.
+    var free = nx == nx.clamp(Tenkovi.tankR, Tenkovi.w - Tenkovi.tankR);
+    for (var c = t.x + dir; free && c != to + dir; c += dir) {
+      if (ground[c] > t.y + Tenkovi.ledge) free = false;
+    }
+    if (free) t.fx = nx;
     t.y = max(t.y + t.vy * dt, ground[t.x]); // a ledge lifts it on the way up
     t.airTop = max(t.airTop, t.y);
     if (t.vy <= 0 && t.y <= ground[t.x]) {

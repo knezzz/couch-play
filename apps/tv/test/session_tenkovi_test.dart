@@ -21,6 +21,18 @@ void main() {
 
   int idOf(FakePeer p) => p.sent.whereType<Welcome>().first.playerId;
 
+  /// Runs the move phase (nobody drives) to the firing round.
+  void toAim() {
+    final m = s.tenkovi!;
+    for (var i = 0; i < 20 * 60 && m.stage == TenkoviStageTv.move; i++) {
+      m.tick();
+    }
+  }
+
+  /// Pucaj with the first weapon this phone was offered.
+  TenkoviFire pick(FakePeer p, int angle, int power) =>
+      TenkoviFire(angle, power, p.last<TenkoviTurn>()!.offer.first.$1);
+
   test('2 to 8 humans, no bots, only the host', () {
     setUpSession(1);
     ps[0].say(const StartGame(GameKind.tenkovi, null));
@@ -51,7 +63,9 @@ void main() {
   test('PRIVACY through the wire: Pucaj from one phone reaches no other phone', () {
     setUpSession(3);
     ps[0].say(const StartGame(GameKind.tenkovi, null));
-    ps[0].say(const TenkoviFire(137, 83, TenkoviShell.cluster));
+    toAim();
+    final shot = pick(ps[0], 137, 83);
+    ps[0].say(shot);
     expect(s.tenkovi!.ready, {idOf(ps[0])});
     for (final p in [ps[1], ps[2]]) {
       for (final m in p.sent.whereType<TenkoviTurn>()) {
@@ -60,15 +74,16 @@ void main() {
       }
       expect(p.last<TenkoviTurn>()!.ready, 1);
     }
-    expect(ps[0].last<TenkoviTurn>()!.sent, [137, 83, TenkoviShell.cluster.index]);
+    expect(ps[0].last<TenkoviTurn>()!.sent, [137, 83, shot.shell.index]);
     s.dispose();
   });
 
   test('the volley fires when everyone has pressed Pucaj, and a reload gets the turn back', () {
     setUpSession(3);
     ps[0].say(const StartGame(GameKind.tenkovi, null));
+    toAim();
     for (final p in ps) {
-      p.say(const TenkoviFire(90, 5, TenkoviShell.grenade));
+      p.say(pick(p, 90, 5));
     }
     expect(s.tenkovi!.stage, TenkoviStageTv.fly);
     expect(ps[1].last<TenkoviTurn>()!.stage, 'fly');
@@ -81,8 +96,9 @@ void main() {
   test('a phone that leaves does not hold the volley up', () async {
     setUpSession(3);
     ps[0].say(const StartGame(GameKind.tenkovi, null));
-    ps[0].say(const TenkoviFire(90, 5, TenkoviShell.grenade));
-    ps[1].say(const TenkoviFire(90, 5, TenkoviShell.grenade));
+    toAim();
+    ps[0].say(pick(ps[0], 90, 5));
+    ps[1].say(pick(ps[1], 90, 5));
     await ps[2].drop();
     expect(s.tenkovi!.stage, TenkoviStageTv.fly);
     s.dispose();

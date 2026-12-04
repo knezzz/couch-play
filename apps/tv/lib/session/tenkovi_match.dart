@@ -5,15 +5,19 @@ import 'package:core/core.dart';
 
 import '../sound/sfx.dart';
 
-enum TenkoviStageTv { aim, fly, end, over }
+enum TenkoviStageTv { move, aim, fly, end, over }
 
 /// One match of Tenkovi on the TV: the rules live in core ([TenkoviRound]);
 /// this runs the stages, talks to the phones and pays out the points.
 ///
+/// A turn: 5 s of driving for everyone ([TenkoviStageTv.move]), then the
+/// firing round with each tank's 3-weapon offer ([TenkoviStageTv.aim]), then
+/// the volley ([TenkoviStageTv.fly]).
+///
 /// PRIVACY. An aim (angle, power, shell) goes from a phone to [onFire] and
 /// stays inside [round] until the volley fires. Nothing is sent about it to
-/// any phone (each phone only ever gets back its OWN aim in [TenkoviTurn]),
-/// and the TV reads only [ready] (a set of ids) before the volley.
+/// any phone (each phone only ever gets back its OWN aim and its OWN offer in
+/// [TenkoviTurn]), and the TV reads only [ready] (a set of ids) before the volley.
 class TenkoviTvMatch {
   TenkoviTvMatch({
     required this.ids,
@@ -43,7 +47,10 @@ class TenkoviTvMatch {
   final Duration Function() clock;
 
   late TenkoviMatch match;
-  TenkoviStageTv stage = TenkoviStageTv.aim;
+  TenkoviStageTv stage = TenkoviStageTv.move;
+
+  /// Whole seconds of driving left, as last told to the phones.
+  int _seconds = 0;
   final _away = <int>{};
   Timer? _timer;
 
@@ -104,8 +111,11 @@ class TenkoviTvMatch {
   /// player left): nothing advances and no Pucaj is taken.
   bool paused = false;
 
-  /// The volley flies here at 1/60 s steps from [clock], whether or not any
-  /// screen is drawing; a frame that comes late catches up (at most 6 steps).
+  bool get _running => stage == TenkoviStageTv.move || stage == TenkoviStageTv.fly;
+
+  /// The move phase and the volley run here at 1/60 s steps from [clock],
+  /// whether or not any screen is drawing; a frame that comes late catches up
+  /// (at most 6 steps).
   void _startLoop() {
     _loop?.cancel();
     _loopLast = clock();
@@ -114,19 +124,19 @@ class TenkoviTvMatch {
   }
 
   void _pump() {
-    if (paused || stage != TenkoviStageTv.fly) return;
+    if (paused || !_running) return;
     final now = clock();
     _acc += (now - _loopLast).inMicroseconds / 1e6;
     _loopLast = now;
     if (_acc > 0.1) _acc = 0.1;
     const step = 1 / Tenkovi.tickHz;
     var n = 0;
-    while (_acc >= step && n < 6 && stage == TenkoviStageTv.fly) {
+    while (_acc >= step && n < 6 && _running) {
       _acc -= step;
       n++;
       tick();
     }
-    if (stage != TenkoviStageTv.fly) _loop?.cancel();
+    if (!_running) _loop?.cancel();
   }
 
   /// Freezes the match: a volley in the air stops where it is and goes on from
@@ -147,7 +157,7 @@ class TenkoviTvMatch {
     if (!paused) return;
     paused = false;
     switch (stage) {
-      case TenkoviStageTv.fly:
+      case TenkoviStageTv.move || TenkoviStageTv.fly:
         _startLoop();
       case TenkoviStageTv.end:
         _startBreak();
@@ -161,8 +171,40 @@ class TenkoviTvMatch {
 
   void _newRound() {
     match.start();
+    _startTurn();
+  }
+
+  /// Every turn starts with the move phase.
+  void _startTurn() {
+    stage = TenkoviStageTv.move;
+    round.startMove();
+    _seconds = _secondsLeft;
+    _startLoop();
+    _tellAll();
+    notify?.call();
+  }
+
+  int get _secondsLeft => (round.moveLeft / Tenkovi.tickHz).ceil();
+
+  /// ◀ / let go / ▶ from a phone, held until the next one (move phase only).
+  void onDrive(int id, TenkoviDrive m) {
+    if (paused || stage != TenkoviStageTv.move || !connected.contains(id)) return;
+    round.drive(id, m.dir);
+  }
+
+  /// Jump from a phone (move phase only).
+  void onJump(int id) {
+    if (paused || stage != TenkoviStageTv.move || !connected.contains(id)) return;
+    round.jump(id);
+  }
+
+  /// The move phase is over: the firing round starts, with the offers dealt.
+  void _aim() {
+    _loop?.cancel();
     stage = TenkoviStageTv.aim;
     _tellAll();
+    _maybeFire(); // everyone left may be away
+    _checkStall();
     notify?.call();
   }
 
@@ -196,12 +238,16 @@ class TenkoviTvMatch {
     _tellAll();
   }
 
-  /// One 1/60 s step while the volley flies (the loop calls it; tests may too).
+  /// One 1/60 s step of the move phase or the volley (the loop calls it; tests
+  /// may too).
   void tick() {
-    if (paused || stage != TenkoviStageTv.fly) return;
-    final ev = round.tick();
+    if (paused || !_running) return;
+    final ev = round.tick(connected);
     for (final e in ev) {
       switch (e) {
+        case TkMoveDone(:final over):
+          events.addAll(ev);
+          return over ? _endRound() : _aim();
         case TkBlast(:final shell):
           sfx.play(shell == TenkoviShell.heavy ? Sound.bigBlast : Sound.blast);
         case TkKnockout():
@@ -213,17 +259,19 @@ class TenkoviTvMatch {
       }
     }
     events.addAll(ev);
+    if (stage == TenkoviStageTv.move) {
+      if (_secondsLeft != _seconds) {
+        _seconds = _secondsLeft;
+        _tellAll();
+      }
+      notify?.call(); // the tanks moved
+    }
   }
 
-  void _nextTurn() {
-    stage = TenkoviStageTv.aim;
-    _tellAll();
-    _maybeFire(); // everyone left may be away
-    _checkStall();
-    notify?.call();
-  }
+  void _nextTurn() => _startTurn();
 
   void _endRound() {
+    _loop?.cancel();
     _stallTimer?.cancel();
     _stallTimer = null;
     lastWinner = round.winner;
@@ -253,6 +301,7 @@ class TenkoviTvMatch {
   void setAway(int id, bool away) {
     if (!ids.contains(id) || stage == TenkoviStageTv.over) return;
     away ? _away.add(id) : _away.remove(id);
+    if (away && stage == TenkoviStageTv.move) round.drive(id, 0); // no held ▶ when it comes back
     _tellAll();
     _maybeFire();
     _checkStall();
@@ -305,19 +354,20 @@ class TenkoviTvMatch {
     final waiting = round.living.where((x) => connected.contains(x.id)).length;
     return TenkoviTurn(
       stage: switch (stage) {
+        TenkoviStageTv.move => 'move',
         TenkoviStageTv.aim => 'aim',
         TenkoviStageTv.fly => 'fly',
         _ => 'end',
       },
       round: roundNo.clamp(1, rounds),
-      turn: round.volleys + (stage == TenkoviStageTv.aim ? 1 : 0),
+      turn: round.volleys + (stage == TenkoviStageTv.aim || stage == TenkoviStageTv.move ? 1 : 0),
       rounds: rounds,
       map: round.map,
       wind: round.wind,
       alive: t.alive,
       hp: t.hp,
-      heavy: t.heavyLeft,
-      cluster: t.clusterLeft,
+      seconds: stage == TenkoviStageTv.move ? _seconds : 0,
+      offer: stage == TenkoviStageTv.aim ? [for (final s in t.offer) (s, Tenkovi.rarity(s))] : const [],
       ready: round.aims.keys.where(connected.contains).length,
       total: waiting,
       sent: a == null ? null : [a.angle, a.power, a.shell.index],

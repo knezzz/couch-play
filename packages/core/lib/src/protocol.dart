@@ -517,6 +517,8 @@ sealed class Message with _JsonEq {
             scores: [for (final e in m['scores'] as List) e as int]),
         'tkFire' => TenkoviFire(m['angle'] as int, m['power'] as int,
             TenkoviShell.values.byName(m['shell'] as String)),
+        'tkDrive' => TenkoviDrive.valid(m['dir'] as int),
+        'tkJump' => const TenkoviJump(),
         'tkTurn' => TenkoviTurn(
             stage: m['stage'] as String,
             round: m['round'] as int,
@@ -526,8 +528,12 @@ sealed class Message with _JsonEq {
             wind: m['wind'] as int,
             alive: m['alive'] as bool,
             hp: m['hp'] as int,
-            heavy: m['heavy'] as bool,
-            cluster: m['cluster'] as bool,
+            maxHp: (m['maxHp'] as int?) ?? Tenkovi.maxHp,
+            seconds: (m['seconds'] as int?) ?? 0,
+            offer: [
+              for (final c in (m['offer'] as List?) ?? const [])
+                (TenkoviShell.values.byName((c as List)[0] as String), TenkoviRarity.values.byName(c[1] as String)),
+            ],
             ready: m['ready'] as int,
             total: m['total'] as int,
             sent: m['sent'] == null ? null : [for (final e in m['sent'] as List) e as int],
@@ -1551,15 +1557,48 @@ class TenkoviFire extends Message {
   Map<String, Object?> get fields => {'angle': angle, 'power': power, 'shell': shell.name};
 }
 
+/// Phone -> TV, in the move phase: ◀ (-1), let go (0) or ▶ (1), held until the next one.
+class TenkoviDrive extends Message {
+  final int dir;
+  const TenkoviDrive(this.dir);
+
+  /// Null (the message is dropped) for anything but -1, 0 or 1.
+  static TenkoviDrive? valid(int dir) => dir.abs() <= 1 ? TenkoviDrive(dir) : null;
+  @override
+  String get type => 'tkDrive';
+  @override
+  Map<String, Object?> get fields => {'dir': dir};
+}
+
+/// Phone -> TV, in the move phase: jump.
+class TenkoviJump extends Message {
+  const TenkoviJump();
+  @override
+  String get type => 'tkJump';
+  @override
+  Map<String, Object?> get fields => const {};
+}
+
 /// TV -> each phone, the same shape for all of them. Nothing in it is another
-/// player's aim: [ready] is only a count, [sent] and [last] are this phone's
-/// own aim (null before Pucaj, or the first turn).
+/// player's aim or offer: [ready] is only a count, [sent], [last] and [offer]
+/// are this phone's own (null / empty before Pucaj, the first turn, or outside
+/// the firing round).
+/// The ground line for the phone's map strip (board question Q4) would be one
+/// more field here, the same for every phone; not sent yet.
 class TenkoviTurn extends Message {
-  /// 'aim' (set the shot), 'fly' (the volley is in the air), 'end' (the round is over).
+  /// 'move' (5 s of driving), 'aim' (set the shot), 'fly' (the volley is in the
+  /// air), 'end' (the round is over).
   final String stage;
-  final int round, rounds, turn, wind, hp, ready, total, points, score;
+  final int round, rounds, turn, wind, hp, maxHp, ready, total, points, score;
+
+  /// Whole seconds of driving left in the move phase (0 outside it).
+  final int seconds;
   final TenkoviMap map;
-  final bool alive, heavy, cluster;
+  final bool alive;
+
+  /// This phone's 3 weapons for the firing round, each with its tier (empty
+  /// outside the firing round, or once its tank is out).
+  final List<(TenkoviShell, TenkoviRarity)> offer;
 
   /// This phone's pressed aim [angle, power, shell index], and its last volley's [angle, power].
   final List<int>? sent, last;
@@ -1578,8 +1617,9 @@ class TenkoviTurn extends Message {
     required this.wind,
     required this.alive,
     required this.hp,
-    required this.heavy,
-    required this.cluster,
+    this.maxHp = Tenkovi.maxHp,
+    this.seconds = 0,
+    this.offer = const [],
     required this.ready,
     required this.total,
     this.sent,
@@ -1601,8 +1641,9 @@ class TenkoviTurn extends Message {
         'wind': wind,
         'alive': alive,
         'hp': hp,
-        'heavy': heavy,
-        'cluster': cluster,
+        'maxHp': maxHp,
+        'seconds': seconds,
+        'offer': [for (final (s, r) in offer) [s.name, r.name]],
         'ready': ready,
         'total': total,
         'sent': sent,

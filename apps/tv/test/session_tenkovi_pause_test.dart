@@ -14,13 +14,25 @@ void main() {
   late List<FakePeer> ps;
   var at = Duration.zero;
 
+  /// Runs the move phase (nobody drives) to the firing round.
+  void toAim() {
+    final m = s.tenkovi!;
+    for (var i = 0; i < 20 * 60 && m.stage == TenkoviStageTv.move; i++) {
+      m.tick();
+    }
+  }
+
   void setUpSession(int n, {int rounds = 3}) {
     at = Duration.zero;
     s = Session(random: Random(1), clock: () => at);
     ps = [for (var i = 0; i < n; i++) join(s, 'P$i', token: 't$i')];
     ps[0].say(SetSettings(GameSettings(tenkoviMap: TenkoviMapPick.earth, tenkoviRounds: rounds)));
     ps[0].say(const StartGame(GameKind.tenkovi, null));
+    toAim();
   }
+
+  /// Pucaj with the first weapon this phone was offered.
+  TenkoviFire pick(int i) => TenkoviFire(80, 60, ps[i].last<TenkoviTurn>()!.offer.first.$1);
 
   /// Time passes, in 16 ms frames, with nobody drawing anything.
   Future<void> advance(WidgetTester t, int ms) async {
@@ -32,7 +44,7 @@ void main() {
 
   void fireAll(int n) {
     for (var i = 0; i < n; i++) {
-      ps[i].say(const TenkoviFire(80, 60, TenkoviShell.grenade));
+      ps[i].say(pick(i));
     }
   }
 
@@ -72,7 +84,7 @@ void main() {
     expect(s.paused, isFalse);
     expect(s.tenkovi!.paused, isFalse);
     expect(ps[0].last<TenkoviTurn>()!.stage, 'aim');
-    ps[0].say(const TenkoviFire(80, 60, TenkoviShell.grenade));
+    ps[0].say(pick(0));
     expect(s.tenkovi!.ready, isNotEmpty);
     s.dispose();
   });
@@ -117,7 +129,7 @@ void main() {
 
   testWidgets('2 players drop to 1: waits for the one who left, by name, and carries on when they are back', (t) async {
     setUpSession(2);
-    ps[0].say(const TenkoviFire(80, 60, TenkoviShell.grenade));
+    ps[0].say(pick(0));
     ps[1].close();
     await t.pump();
     expect(s.paused, isTrue);
@@ -150,7 +162,7 @@ void main() {
     expect(s.tenkovi!.paused, isFalse);
     fireAll(2);
     expect(s.tenkovi!.stage, TenkoviStageTv.fly);
-    expect(s.tenkovi!.round.projectiles.length, 2 * Tenkovi.burstSpeed.length, reason: 'the dropped tank did not fire');
+    expect(s.tenkovi!.events.whereType<TkFired>().length, 2, reason: 'the dropped tank did not fire');
     await advance(t, 8000);
     await back(t, 2);
     expect(s.paused, isFalse);

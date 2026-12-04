@@ -20,8 +20,7 @@ void main() {
       wind: -7,
       alive: true,
       hp: 64,
-      heavy: true,
-      cluster: false,
+      offer: [(TenkoviShell.napalm, TenkoviRarity.epic), (TenkoviShell.grenade, TenkoviRarity.common), (TenkoviShell.nuke, TenkoviRarity.legendary)],
       ready: 2,
       total: 5,
       sent: [45, 70, 1],
@@ -37,8 +36,6 @@ void main() {
       wind: 0,
       alive: false,
       hp: 0,
-      heavy: true,
-      cluster: true,
       ready: 0,
       total: 4,
       points: 3,
@@ -51,12 +48,35 @@ void main() {
   test('the turn has the same keys for every phone: no other aim in it', () {
     const a = TenkoviTurn(
         stage: 'aim', round: 1, rounds: 3, map: TenkoviMap.earth, wind: 3, alive: true,
-        hp: 100, heavy: true, cluster: true, ready: 1, total: 3);
+        hp: 100, ready: 1, total: 3);
     const b = TenkoviTurn(
         stage: 'aim', round: 1, rounds: 3, map: TenkoviMap.earth, wind: 3, alive: true,
-        hp: 100, heavy: true, cluster: true, ready: 1, total: 3, sent: [10, 20, 0], last: [30, 40]);
+        hp: 100, ready: 1, total: 3, sent: [10, 20, 0], last: [30, 40],
+        offer: [(TenkoviShell.heavy, TenkoviRarity.rare), (TenkoviShell.dirt, TenkoviRarity.common), (TenkoviShell.roller, TenkoviRarity.rare)]);
     expect(a.toJson().keys.toSet(), b.toJson().keys.toSet());
     expect(a.toJson().keys, isNot(contains('aims')));
+  });
+
+  test('the move phase: drive and jump round-trip; a bad drive is dropped', () {
+    for (final d in [-1, 0, 1]) {
+      expect(round(TenkoviDrive(d)), TenkoviDrive(d));
+    }
+    expect(round(const TenkoviJump()), const TenkoviJump());
+    expect(Message.decode('{"type":"tkDrive","dir":5}'), isNull);
+    const move = TenkoviTurn(
+        stage: 'move', round: 1, rounds: 3, map: TenkoviMap.moon, wind: 0, alive: true,
+        hp: 180, ready: 0, total: 3, seconds: 4);
+    expect(round(move), move);
+    expect((round(move)! as TenkoviTurn).seconds, 4);
+    expect(move.maxHp, Tenkovi.maxHp);
+  });
+
+  test('an offer with an unknown weapon or tier drops the whole message', () {
+    const ok = TenkoviTurn(
+        stage: 'aim', round: 1, rounds: 3, map: TenkoviMap.earth, wind: 0, alive: true,
+        hp: 200, ready: 0, total: 2, offer: [(TenkoviShell.napalm, TenkoviRarity.epic)]);
+    final bad = ok.encode().replaceFirst('"epic"', '"mythic"');
+    expect(Message.decode(bad), isNull);
   });
 
   test('Tenkovi settings: defaults, round trip, clamp, old messages', () {

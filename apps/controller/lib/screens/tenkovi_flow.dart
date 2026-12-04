@@ -57,7 +57,8 @@ class TenkoviFlow extends StatelessWidget {
     final me = _player(myId);
     if (t.stage == 'end') return _RoundOver(t, myId);
     if (!t.alive) return _Quiet(t, text: TenkoviStrings.out);
-    final sent = t.sent != null || t.stage == 'fly';
+    // Until the new move screen lands, the move phase shows the waiting card.
+    final sent = t.sent != null || t.stage == 'fly' || t.stage == 'move';
     if (sent) {
       final TenkoviFire? p = t.sent != null
           ? TenkoviFire(t.sent![0], t.sent![1], TenkoviShell.values[t.sent![2]])
@@ -82,7 +83,7 @@ class TenkoviFlow extends StatelessWidget {
     }
     return TenkoviAimScreen(
       // A new turn starts from last turn's values.
-      key: ValueKey('aim-${t.round}-${t.turn}-${t.last}-${t.hp}-${t.heavy}-${t.cluster}'),
+      key: ValueKey('aim-${t.round}-${t.turn}-${t.last}-${t.hp}-${t.offer}'),
       turn: t,
       me: me,
       onFire: (angle, power, shell) {
@@ -278,14 +279,10 @@ class TenkoviAimScreen extends StatefulWidget {
 class _AimState extends State<TenkoviAimScreen> {
   late int _angle = widget.turn.last?[0] ?? 45;
   late int _power = widget.turn.last?[1] ?? 50;
-  TenkoviShell _shell = TenkoviShell.grenade;
+  late TenkoviShell _shell = widget.turn.offer.isEmpty ? TenkoviShell.grenade : widget.turn.offer.first.$1;
   bool _pressed = false;
 
-  bool _left(TenkoviShell s) => switch (s) {
-        TenkoviShell.heavy => widget.turn.heavy,
-        TenkoviShell.cluster => widget.turn.cluster,
-        _ => true,
-      };
+  bool _left(TenkoviShell s) => widget.turn.offer.any((c) => c.$1 == s);
 
   Widget _stepButton(Key key, String text, double size, VoidCallback? on) =>
       SizedBox(
@@ -387,11 +384,7 @@ class _AimState extends State<TenkoviAimScreen> {
   Widget _chip(TenkoviShell s, bool compact) {
     final left = _left(s);
     final on = _shell == s && left;
-    final sub = s == TenkoviShell.grenade
-        ? TenkoviStrings.unlimited
-        : left
-        ? TenkoviStrings.one
-        : TenkoviStrings.none;
+    final sub = left ? TenkoviStrings.one : TenkoviStrings.none;
     final fg = on ? ink : textColor;
     return Expanded(
       child: Padding(
@@ -528,9 +521,8 @@ class _AimState extends State<TenkoviAimScreen> {
                   SizedBox(height: compact ? 8 : 14),
                   Row(
                     children: [
-                      _chip(TenkoviShell.grenade, compact),
-                      _chip(TenkoviShell.heavy, compact),
-                      _chip(TenkoviShell.cluster, compact),
+                      // Until the new picker lands: this phone's 3 offered weapons.
+                      for (final (s, _) in widget.turn.offer) _chip(s, compact),
                     ],
                   ),
                   const Spacer(),
@@ -550,7 +542,7 @@ class _AimState extends State<TenkoviAimScreen> {
                           ? null
                           : () {
                               setState(() => _pressed = true);
-                              widget.onFire(_angle, _power, _left(_shell) ? _shell : TenkoviShell.grenade);
+                              widget.onFire(_angle, _power, _shell);
                             },
                       child: const Text(TenkoviStrings.fire),
                     ),

@@ -193,6 +193,21 @@ void main() {
       });
     }
 
+    for (final w in [1, 3, 5]) {
+      test('a thin wall ($w px wide, 150 high) stops driving and jumping too', () {
+        final r = _flat()..startMove();
+        r.ground.fillRange(500, 500 + w, 300 + 150);
+        r.drive(0, 1);
+        final t = r.tank(0);
+        for (var i = 0; i < 5 * 60; i++) {
+          if (i == 120 || i == 200) r.jump(0);
+          r.tick();
+          expect(t.fx, lessThan(500), reason: 'tick $i');
+          expect(t.y, lessThan(300 + 100), reason: 'no snap onto the wall, tick $i');
+        }
+      });
+    }
+
     test('a high wall stops a jump too', () {
       final r = _flat()..startMove();
       r.ground.fillRange(500, 540, 300 + 150);

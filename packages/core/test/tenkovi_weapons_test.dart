@@ -8,6 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 TenkoviRound _round({int n = 2, TenkoviMap map = TenkoviMap.earth, int seed = 1}) {
   final r = TenkoviRound([for (var i = 0; i < n; i++) i], map, Random(seed));
   r.wind = 0;
+  return _arm(r);
+}
+
+/// Every tank may fire anything this turn (as if every weapon had been offered).
+TenkoviRound _arm(TenkoviRound r) {
+  for (final t in r.tanks) {
+    t.offer = Tenkovi.offerable;
+  }
   return r;
 }
 
@@ -46,6 +54,7 @@ List<TenkoviEvent> _drop(
 }
 
 List<TenkoviEvent> _fireVolley(TenkoviRound r, Map<int, TenkoviAim> aims) {
+  _arm(r);
   for (final e in aims.entries) {
     expect(r.submit(e.key, e.value), isTrue);
   }

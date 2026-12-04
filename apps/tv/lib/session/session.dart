@@ -328,6 +328,12 @@ class Session {
       case TenkoviFire():
         final p = _playerOf(peer);
         if (p != null) _tenkovi?.onFire(p.id, m);
+      case TenkoviDrive():
+        final p = _playerOf(peer);
+        if (p != null) _tenkovi?.onDrive(p.id, m);
+      case TenkoviJump():
+        final p = _playerOf(peer);
+        if (p != null) _tenkovi?.onJump(p.id);
       case Guess():
         final p = _playerOf(peer);
         if (p != null) _uljez?.onGuess(p.id, m);

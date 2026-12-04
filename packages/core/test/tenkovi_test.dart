@@ -7,10 +7,19 @@ TenkoviRound _round({
   int n = 2,
   TenkoviMap map = TenkoviMap.earth,
   int seed = 1,
-}) => TenkoviRound([for (var i = 0; i < n; i++) i], map, Random(seed));
+}) => _arm(TenkoviRound([for (var i = 0; i < n; i++) i], map, Random(seed)));
+
+/// Every tank may fire anything this turn (as if every weapon had been offered).
+TenkoviRound _arm(TenkoviRound r) {
+  for (final t in r.tanks) {
+    t.offer = Tenkovi.offerable;
+  }
+  return r;
+}
 
 /// Fires and ticks until the volley is done (at most 20 s).
 List<TenkoviEvent> _volley(TenkoviRound r, Map<int, TenkoviAim> aims) {
+  _arm(r);
   for (final e in aims.entries) {
     expect(r.submit(e.key, e.value), isTrue);
   }

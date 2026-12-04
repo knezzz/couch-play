@@ -48,6 +48,44 @@ void main() {
       expect(r.tank(2).offer, isEmpty, reason: 'a tank that is out gets none');
     });
 
+    test('no offer, no Pucaj: after the volley and before the next move phase nothing fires', () {
+      final r = _flat();
+      expect(r.submit(0, const TenkoviAim(90, 0, TenkoviShell.nuke)), isFalse, reason: 'before any move phase');
+      _toFiring(r);
+      r.submit(0, TenkoviAim(90, 0, r.tank(0).offer.first));
+      r.fire({0, 1});
+      final ev = _run(r);
+      expect(ev.last, isA<TkVolleyDone>());
+      for (final s in Tenkovi.offerable) {
+        expect(r.submit(0, TenkoviAim(90, 0, s)), isFalse, reason: '$s');
+      }
+    });
+
+    test('the wind does not depend on the offers (they have their own Random)', () {
+      List<int> winds(bool twoOut) {
+        final r = TenkoviRound([0, 1, 2, 3], TenkoviMap.mars, Random(4));
+        if (twoOut) {
+          r.tank(2).hp = 0;
+          r.tank(3).hp = 0;
+        }
+        final w = <int>[r.wind];
+        for (var turn = 0; turn < 5; turn++) {
+          _toFiring(r);
+          r.fire({});
+          // A shell that leaves the board at once: the volley ends, nothing else changes.
+          r.projectiles.add(TenkoviShot(0, TenkoviShell.grenade, 2, 800, -900, 0));
+          _run(r);
+          w.add(r.wind);
+        }
+        return w;
+      }
+
+      // 4 living tanks deal 4 offers a turn, 2 deal 2: the winds stay the same.
+      final w = winds(false);
+      expect(w.toSet().length, greaterThan(1), reason: 'the wind does change: $w');
+      expect(winds(true), w);
+    });
+
     test('only an offered weapon can be fired', () {
       final r = _flat();
       _toFiring(r);

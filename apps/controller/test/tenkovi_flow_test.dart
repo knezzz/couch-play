@@ -24,8 +24,11 @@ TenkoviTurn _turn({
   int wind = 4,
   bool alive = true,
   int hp = 100,
-  bool heavy = true,
-  bool cluster = true,
+  List<(TenkoviShell, TenkoviRarity)> offer = const [
+    (TenkoviShell.grenade, TenkoviRarity.common),
+    (TenkoviShell.heavy, TenkoviRarity.rare),
+    (TenkoviShell.cluster, TenkoviRarity.rare),
+  ],
   int ready = 0,
   List<int>? sent,
   List<int>? last,
@@ -42,8 +45,7 @@ TenkoviTurn _turn({
   wind: wind,
   alive: alive,
   hp: hp,
-  heavy: heavy,
-  cluster: cluster,
+  offer: offer,
   ready: ready,
   total: 4,
   sent: sent,
@@ -172,15 +174,27 @@ void main() {
     expect(find.textContaining('137'), findsNothing);
   });
 
-  testWidgets('a used-up special shell cannot be picked and Pucaj falls back to the Granata', (t) async {
+  testWidgets('the picker shows only the 3 offered weapons; the first is picked', (t) async {
     final c = await _app(t);
-    await _send(t, c, _turn(heavy: false));
-    await t.tap(find.byKey(const ValueKey('shell-heavy')), warnIfMissed: false);
-    await t.pump();
+    await _send(t, c, _turn(offer: const [
+      (TenkoviShell.napalm, TenkoviRarity.epic),
+      (TenkoviShell.dirt, TenkoviRarity.common),
+      (TenkoviShell.roller, TenkoviRarity.rare),
+    ]));
+    expect(find.byKey(const ValueKey('shell-grenade')), findsNothing);
+    for (final s in [TenkoviShell.napalm, TenkoviShell.dirt, TenkoviShell.roller]) {
+      expect(find.byKey(ValueKey('shell-${s.name}')), findsOneWidget);
+    }
     await t.tap(find.byKey(const ValueKey('tenkovi-fire')));
     await t.pump();
-    expect(c.sent.whereType<TenkoviFire>().single.shell, TenkoviShell.grenade);
-    expect(t.widget<Text>(find.byKey(const ValueKey('ammo-heavy'))).data, '0');
+    expect(c.sent.whereType<TenkoviFire>().single.shell, TenkoviShell.napalm);
+  });
+
+  testWidgets('the move phase shows the waiting card, no Pucaj (until the move screen lands)', (t) async {
+    final c = await _app(t);
+    await _send(t, c, _turn(stage: 'move', offer: const []));
+    expect(find.byKey(const ValueKey('tenkovi-fire')), findsNothing);
+    expect(c.sent.whereType<TenkoviFire>(), isEmpty);
   });
 
   testWidgets('a tank that is out sees a quiet screen, no aim controls', (t) async {
