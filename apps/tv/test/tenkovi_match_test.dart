@@ -330,6 +330,37 @@ void main() {
     r.match.dispose();
   });
 
+  group('the ground line and your x, for the aim close-up (Q4)', () {
+    List<int> coarse(TenkoviTvMatch m) => [
+          for (var i = 0; i < TenkoviTurn.groundLength; i++) m.round.ground[i * TenkoviTurn.groundStep].round(),
+        ];
+
+    test('in the firing round: the same ground for every phone, each its own x; none while driving', () {
+      final r = Rig();
+      final g = r.last(1).ground;
+      expect(g, coarse(r.match));
+      for (final id in [1, 2, 3]) {
+        expect(r.last(id).ground, g);
+        expect(r.last(id).x, r.match.round.tank(id).x);
+      }
+      final move = r.sent[1]!.whereType<TenkoviTurn>().firstWhere((t) => t.stage == 'move');
+      expect(move.ground, isEmpty);
+      expect(move.x, isNull);
+    });
+
+    test('after a volley the next firing round sends the new ground', () {
+      final r = Rig();
+      final before = r.last(1).ground;
+      for (final id in [1, 2, 3]) {
+        r.match.onFire(id, const TenkoviFire(60, 55, TenkoviShell.heavy));
+      }
+      r.fly();
+      expect(r.match.stage, TenkoviStageTv.aim);
+      expect(r.last(1).ground, coarse(r.match));
+      expect(r.last(1).ground, isNot(before), reason: 'the Teške bombe made craters');
+    });
+  });
+
   group('the move phase', () {
     /// A match still in its first move phase.
     TenkoviTvMatch moving(Map<int, List<Message>> sent) => TenkoviTvMatch(

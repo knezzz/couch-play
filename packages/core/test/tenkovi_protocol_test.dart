@@ -79,6 +79,45 @@ void main() {
     expect(Message.decode(bad), isNull);
   });
 
+  group('the ground line and your tank\'s x (aim close-up, Q4)', () {
+    final line = [for (var i = 0; i < TenkoviTurn.groundLength; i++) 300 + i % 7];
+    TenkoviTurn aim({List<int>? ground, int? x = 1210}) => TenkoviTurn(
+        stage: 'aim', round: 1, rounds: 3, map: TenkoviMap.earth, wind: 0, alive: true,
+        hp: 200, ready: 0, total: 2, ground: ground ?? line, x: x);
+
+    test('one height per 10 px over the whole board, and your tank\'s x, round-trip', () {
+      expect(TenkoviTurn.groundLength, 160);
+      final m = aim();
+      expect(round(m), m);
+      expect((round(m)! as TenkoviTurn).x, 1210);
+      expect((round(m)! as TenkoviTurn).ground, line);
+      expect(m.encode().length, lessThan(1500), reason: 'kept small');
+    });
+
+    test('a wrong length, type or range drops the message', () {
+      final ok = aim().encode();
+      expect(Message.decode(ok), isNotNull);
+      expect(Message.decode(aim(ground: line.sublist(1)).encode()), isNull, reason: 'too short');
+      expect(Message.decode(aim(ground: [...line.sublist(1), 901]).encode()), isNull, reason: 'above the board');
+      expect(Message.decode(aim(ground: [...line.sublist(1), -1]).encode()), isNull, reason: 'below the board');
+      expect(Message.decode(ok.replaceFirst('"ground":[300', '"ground":["300"')), isNull, reason: 'not an int');
+      expect(Message.decode(aim(x: 1600).encode()), isNull, reason: 'off the board');
+      expect(Message.decode(aim(x: -1).encode()), isNull, reason: 'off the board');
+    });
+
+    test('outside the firing round: no ground, no x; old messages without them decode', () {
+      const bare = TenkoviTurn(
+          stage: 'move', round: 1, rounds: 3, map: TenkoviMap.earth, wind: 0, alive: true,
+          hp: 200, ready: 0, total: 2);
+      expect(bare.ground, isEmpty);
+      expect(bare.x, isNull);
+      expect(round(bare), bare);
+      final old = bare.encode().replaceFirst(',"ground":[]', '').replaceFirst(',"x":null', '');
+      expect(old, isNot(contains('ground')));
+      expect(Message.decode(old), bare);
+    });
+  });
+
   test('Tenkovi settings: defaults, round trip, clamp, old messages', () {
     expect(const GameSettings().tenkoviMap, TenkoviMapPick.random);
     expect(const GameSettings().tenkoviRounds, 3);

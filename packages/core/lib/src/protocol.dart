@@ -541,7 +541,9 @@ sealed class Message with _JsonEq {
             points: (m['points'] as int?) ?? 0,
             score: (m['score'] as int?) ?? 0,
             winner: m['winner'] as int?,
-            waiting: [for (final e in (m['waiting'] as List?) ?? const []) e as int]),
+            waiting: [for (final e in (m['waiting'] as List?) ?? const []) e as int],
+            ground: _tkGround(m['ground'] as List?),
+            x: _tkX(m['x'] as int?)),
         'pong' => Pong(m['t'] as int),
         'waiting' => Waiting(m['reason'] as String),
         'error' => ErrorMsg(m['message'] as String),
@@ -553,6 +555,17 @@ sealed class Message with _JsonEq {
     }
   }
 }
+
+/// Empty, or exactly [TenkoviTurn.groundLength] heights on the board; else throws.
+List<int> _tkGround(List? g) {
+  final l = [for (final e in g ?? const []) e as int];
+  if (l.isNotEmpty && (l.length != TenkoviTurn.groundLength || l.any((h) => h < 0 || h > Tenkovi.h))) {
+    throw const FormatException('tkTurn ground');
+  }
+  return l;
+}
+
+int? _tkX(int? x) => x == null || (x >= 0 && x < Tenkovi.w) ? x : throw const FormatException('tkTurn x');
 
 // Phone -> TV
 
@@ -1582,10 +1595,12 @@ class TenkoviJump extends Message {
 /// TV -> each phone, the same shape for all of them. Nothing in it is another
 /// player's aim or offer: [ready] is only a count, [sent], [last] and [offer]
 /// are this phone's own (null / empty before Pucaj, the first turn, or outside
-/// the firing round).
-/// The ground line for the phone's map strip (board question Q4) would be one
-/// more field here, the same for every phone; not sent yet.
+/// the firing round). [ground] is the same for every phone; [x] is public too
+/// (the TV shows every tank).
 class TenkoviTurn extends Message {
+  /// [ground] has one height per [groundStep] px of the board.
+  static const groundStep = 10, groundLength = Tenkovi.w ~/ groundStep;
+
   /// 'move' (5 s of driving), 'aim' (set the shot), 'fly' (the volley is in the
   /// air), 'end' (the round is over).
   final String stage;
@@ -1608,6 +1623,13 @@ class TenkoviTurn extends Message {
 
   /// Who has not pressed Pucaj yet (public: the TV shows who is ready).
   final List<int> waiting;
+
+  /// In 'aim': the ground height (px, y up) at x = 0, 10, … 1590, for the map
+  /// strip and the aim close-up; empty otherwise.
+  final List<int> ground;
+
+  /// In 'aim': this phone's tank x (0..1599); null otherwise or once it is out.
+  final int? x;
   const TenkoviTurn({
     required this.stage,
     required this.round,
@@ -1628,6 +1650,8 @@ class TenkoviTurn extends Message {
     this.score = 0,
     this.winner,
     this.waiting = const [],
+    this.ground = const [],
+    this.x,
   });
   @override
   String get type => 'tkTurn';
@@ -1652,5 +1676,7 @@ class TenkoviTurn extends Message {
         'score': score,
         'winner': winner,
         'waiting': waiting,
+        'ground': ground,
+        'x': x,
       };
 }

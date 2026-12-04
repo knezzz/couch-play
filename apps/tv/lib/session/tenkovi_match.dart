@@ -378,6 +378,13 @@ class TenkoviTvMatch {
       waiting: stage == TenkoviStageTv.aim
           ? [for (final t in round.living) if (connected.contains(t.id) && !round.aims.containsKey(t.id)) t.id]
           : const [],
+      ground: stage == TenkoviStageTv.aim
+          ? [
+              for (var i = 0; i < TenkoviTurn.groundLength; i++)
+                round.ground[i * TenkoviTurn.groundStep].round().clamp(0, Tenkovi.h),
+            ]
+          : const [],
+      x: stage == TenkoviStageTv.aim && t.alive ? t.x : null,
     );
   }
 }
