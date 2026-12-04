@@ -954,6 +954,7 @@ class _ScenePainter extends CustomPainter {
   static final _barrel = Paint()
     ..strokeWidth = 9
     ..strokeCap = StrokeCap.round;
+  static const _maxTilt = pi / 6;
   static final _barTick = Paint()
     ..strokeWidth = 2
     ..color = const Color(0xFF14141E);
@@ -1030,7 +1031,9 @@ class _ScenePainter extends CustomPainter {
       // The hull follows the slope under it; level while in the air.
       final l = r.ground[max(0, t.x - 24)],
           rt = r.ground[min(Tenkovi.w - 1, t.x + 24)];
-      final tilt = t.airborne ? 0.0 : -atan2(rt - l, 48);
+      // Capped at 30°: on Mars walls and drill spikes the slope can be near vertical, and a
+      // tank drawn on its side reads as broken (drawing only; physics unchanged).
+      final tilt = t.airborne ? 0.0 : (-atan2(rt - l, 48)).clamp(-_maxTilt, _maxTilt);
       final floor = fy(r.ground[t.x]);
       canvas.drawOval(
         Rect.fromCenter(center: Offset(tx, (t.airborne ? floor : gy) + 2), width: t.airborne ? 64 : 80, height: 13),
@@ -1081,8 +1084,10 @@ class _ScenePainter extends CustomPainter {
       // the round card).
       if (ending) continue;
       final f = t.hp / Tenkovi.maxHp;
+      // Kept inside the screen for a tank at a side wall.
+      final bx = (tx - 53).clamp(4.0, Tenkovi.w - 4 - 107.0);
       final bar = RRect.fromRectAndRadius(
-        Rect.fromLTWH(tx - 53, gy - 92, 107, 17),
+        Rect.fromLTWH(bx, gy - 92, 107, 17),
         const Radius.circular(8.5),
       );
       canvas.drawRRect(bar, _barBack);
@@ -1093,15 +1098,15 @@ class _ScenePainter extends CustomPainter {
           : f > 0.25
           ? const Color(0xFFFFB020)
           : const Color(0xFFFF4D6D);
-      canvas.drawRect(Rect.fromLTWH(tx - 53, gy - 92, 107 * f, 17), _paint);
-      canvas.drawLine(Offset(tx, gy - 92), Offset(tx, gy - 75), _barTick);
+      canvas.drawRect(Rect.fromLTWH(bx, gy - 92, 107 * f, 17), _paint);
+      canvas.drawLine(Offset(bx + 53.5, gy - 92), Offset(bx + 53.5, gy - 75), _barTick);
       canvas.restore();
       canvas.drawRRect(bar, _barLine);
       final np = s._names[t.id];
       if (np != null) np.paint(canvas, Offset((tx - np.width / 2).clamp(4.0, Tenkovi.w - 4 - np.width), gy - 138));
       if (aiming && ready.contains(t.id)) {
         canvas.save();
-        canvas.translate(tx + 62, gy - 58);
+        canvas.translate(tx + 82 > Tenkovi.w ? tx - 62 : tx + 62, gy - 58);
         canvas.drawCircle(Offset.zero, 20, _tickBg);
         canvas.drawCircle(Offset.zero, 20, _tickRing);
         canvas.drawPoints(ui.PointMode.polygon, _check, _tickMark);

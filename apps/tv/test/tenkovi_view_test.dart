@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
@@ -263,6 +264,66 @@ void main() {
     }
     expect(m.round.tank(1).fx, at, reason: 'the tank did not move');
     await t.pump(const Duration(seconds: 3));
+    m.dispose();
+  });
+
+  testWidgets('a tank on a steep wall is drawn tilted at most 30°', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon, drive: false);
+    final tank = m.round.tank(1)..fx = 800;
+    for (var x = 760; x <= 840; x++) {
+      m.round.ground[x] = 300 + (x - 760) * 6; // a 80° slope
+    }
+    tank.y = m.round.ground[800].toDouble();
+    await _show(t, m, 3);
+    await _frame(t);
+    final angles = <double>[];
+    expect(_scene(t), paints..everything((name, args) {
+      if (name == #rotate) angles.add(args[0] as double);
+      return true;
+    }));
+    expect(angles, isNotEmpty);
+    expect(angles.map((a) => a.abs()).reduce(max), closeTo(pi / 6, 1e-9), reason: 'capped, not the 80° slope');
+    m.dispose();
+  });
+
+  testWidgets('a tank at a side wall keeps its name, HP bar and ready tick on the screen', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon);
+    m.round.tank(1).fx = Tenkovi.tankR;
+    m.round.tank(2).fx = Tenkovi.w - Tenkovi.tankR;
+    for (final id in [1, 2]) {
+      final tk = m.round.tank(id);
+      tk.y = m.round.ground[tk.x].toDouble();
+      m.onFire(id, TenkoviFire(90, 5, tk.offer.first));
+    }
+    expect(m.stage, TenkoviStageTv.aim, reason: 'tank 3 still aims, so 1 and 2 show the ready tick');
+    await _show(t, m, 3);
+    await _frame(t);
+    var bars = 0, names = 0, ticks = 0;
+    var lastX = 0.0;
+    expect(_scene(t), paints..everything((name, args) {
+      if (name == #drawRRect && (args[0] as RRect).height == 17) {
+        bars++;
+        final r = args[0] as RRect;
+        expect(r.left, greaterThanOrEqualTo(0));
+        expect(r.right, lessThanOrEqualTo(Tenkovi.w));
+      }
+      if (name == #drawParagraph) {
+        names++;
+        final p = args[0] as ui.Paragraph, o = args[1] as Offset;
+        expect(o.dx, greaterThanOrEqualTo(0));
+        expect(o.dx + p.longestLine, lessThanOrEqualTo(Tenkovi.w));
+      }
+      if (name == #translate) lastX = args[0] as double;
+      if (name == #drawCircle && args[1] == 20) {
+        ticks++; // drawn at the origin after a translate to its place
+        expect(lastX - 20, greaterThanOrEqualTo(0));
+        expect(lastX + 20, lessThanOrEqualTo(Tenkovi.w));
+      }
+      return true;
+    }));
+    expect(bars, greaterThanOrEqualTo(6), reason: '3 bars, each drawn as back and outline');
+    expect(names, 3);
+    expect(ticks, greaterThanOrEqualTo(2));
     m.dispose();
   });
 

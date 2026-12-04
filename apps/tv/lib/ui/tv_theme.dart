@@ -60,7 +60,13 @@ class PlayerDot extends StatelessWidget {
 }
 
 /// Dark theme with couch-sized buttons whose focus ring is always visible.
-ThemeData tvTheme() {
+/// The one TV theme. Built once: its button style holds a resolveWith closure, so a fresh
+/// copy is never == the last, and main.dart's rebuild on every session change would restart
+/// AnimatedTheme (thousands of animation starts a minute in Tenkovi).
+ThemeData tvTheme() => _tvTheme;
+final ThemeData _tvTheme = _buildTvTheme();
+
+ThemeData _buildTvTheme() {
   final style = ButtonStyle(
     backgroundColor: const WidgetStatePropertyAll(tvRaised),
     foregroundColor: const WidgetStatePropertyAll(tvText),
