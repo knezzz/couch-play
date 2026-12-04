@@ -407,6 +407,10 @@ class TenkoviRound {
   final mines = <TenkoviShot>[];
   final stuck = <TenkoviShot>[];
 
+  /// Per mine, the tanks that were already in its reach when the move phase
+  /// started and have not left it since: they may drive away.
+  final _calm = <TenkoviShot, Set<int>>{};
+
   /// From [fire] until [TkVolleyDone], even when nothing flies (Štit, Popravak).
   bool _volley = false;
 
@@ -424,8 +428,10 @@ class TenkoviRound {
   /// Bumped for every crater: the TV redraws the ground only when this changes.
   int terrainVersion = 0;
 
-  /// True while shells (or tanks) are in the air.
-  bool get flying => projectiles.isNotEmpty || tanks.any((t) => t.airborne);
+  /// True from [fire] until [TkVolleyDone] (also when nothing flies: Štit,
+  /// Popravak), and while shells or tanks are in the air.
+  bool get flying => _volley || _inAir;
+  bool get _inAir => projectiles.isNotEmpty || tanks.any((t) => t.airborne);
 
   /// The move phase runs from [startMove] until [TkMoveDone]; [moveLeft] is
   /// the ticks of driving left (0: only landing is left).
@@ -444,6 +450,9 @@ class TenkoviRound {
     if (flying || _moving) return;
     _moving = true;
     moveLeft = Tenkovi.moveTicks;
+    _calm
+      ..clear()
+      ..addAll({for (final m in mines) m: {for (final t in living) if (_inReach(t, m)) t.id}});
     for (final t in tanks) {
       t
         ..drive = 0
@@ -543,7 +552,7 @@ class TenkoviRound {
   List<TenkoviEvent> tick([Set<int>? connected]) {
     if (_moving) return _moveTick(connected);
     final ev = <TenkoviEvent>[];
-    if (!flying && !_volley) return ev;
+    if (!flying) return ev;
     const dt = 1 / Tenkovi.tickHz;
     final g = map.gravity, ax = wind * Tenkovi.windAccel;
     final blasts = <(TenkoviShot, double, double)>[];
@@ -709,7 +718,7 @@ class TenkoviRound {
     }
     _hurt(falls, ev);
 
-    if (!flying) {
+    if (!_inAir) {
       // Ljepljive bombe from an earlier volley go off now; the volley ends
       // after them.
       final due = [for (final s in stuck) if (s.volley < volleys) s];
@@ -775,7 +784,7 @@ class TenkoviRound {
       if (t.airborne) _air(t, falls);
     }
     _hurt(falls, ev);
-    _mines(ev);
+    _mines(ev, lastTick: driving && moveLeft == 0);
     _bookOuts(ev);
     if (!driving || moveLeft == 0) {
       if (!tanks.any((t) => t.airborne)) {
@@ -933,13 +942,19 @@ class TenkoviRound {
     t.y = ground[t.x];
   }
 
-  /// Move phase: a mine goes off when a living tank comes near it.
-  void _mines(List<TenkoviEvent> ev) {
+  bool _inReach(TenkoviTank t, TenkoviShot m) =>
+      (t.fx - m.x).abs() <= Tenkovi.mineReach && (t.y - m.y).abs() <= Tenkovi.mineReach;
+
+  /// Move phase: a mine goes off when a living tank comes into its reach. A
+  /// tank that was in reach from the start may drive away; if it is still
+  /// there on the [lastTick] of driving, the mine goes off then.
+  void _mines(List<TenkoviEvent> ev, {bool lastTick = false}) {
     for (final m in mines) {
       m.y = min(m.y, ground[_col(m.x)]); // sinks with a crater under it
+      _calm[m]?.removeWhere((id) => !_inReach(tank(id), m));
     }
-    bool near(TenkoviShot m) => living.any(
-        (t) => (t.fx - m.x).abs() <= Tenkovi.mineReach && (t.y - m.y).abs() <= Tenkovi.mineReach);
+    bool near(TenkoviShot m) =>
+        living.any((t) => _inReach(t, m) && (lastTick || !(_calm[m]?.contains(t.id) ?? false)));
     final boom = mines.where(near).toList();
     if (boom.isEmpty) return;
     mines.removeWhere(boom.contains);

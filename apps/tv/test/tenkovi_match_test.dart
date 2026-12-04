@@ -387,6 +387,21 @@ void main() {
       r.match.dispose();
     });
 
+    testWidgets('a volley of only Štit (nothing flies) still ends, and the next turn starts', (t) async {
+      final r = Rig();
+      for (final id in [1, 2, 3]) {
+        r.match.round.tank(id).offer = const [TenkoviShell.shield];
+        r.match.onFire(id, const TenkoviFire(90, 0, TenkoviShell.shield));
+      }
+      expect(r.match.stage, TenkoviStageTv.fly);
+      for (var i = 0; i < 60 && r.match.stage == TenkoviStageTv.fly; i++) {
+        r.match.tick();
+      }
+      expect(r.match.stage, TenkoviStageTv.move);
+      expect(r.match.events.whereType<TkVolleyDone>(), hasLength(1));
+      r.match.dispose();
+    });
+
     testWidgets('after the volley the next turn starts with driving again', (t) async {
       final r = Rig();
       for (final id in [1, 2, 3]) {
