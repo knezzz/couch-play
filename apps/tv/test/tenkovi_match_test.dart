@@ -407,6 +407,25 @@ void main() {
       m.dispose();
     });
 
+    testWidgets('a drive held into a pause stops: the release sent during the pause is lost', (t) async {
+      final m = moving({});
+      final a = m.round.tank(1);
+      m.onDrive(1, TenkoviDrive(a.fx < 800 ? 1 : -1));
+      for (var i = 0; i < 10; i++) {
+        m.tick();
+      }
+      m.pause();
+      m.onDrive(1, const TenkoviDrive(0)); // dropped while paused
+      m.resume();
+      final x = a.fx;
+      for (var i = 0; i < 60; i++) {
+        m.tick();
+      }
+      expect(a.drive, 0);
+      expect(a.fx, x);
+      m.dispose();
+    });
+
     testWidgets('drive and jump are ignored outside the move phase', (t) async {
       final r = Rig();
       final a = r.match.round.tank(1), x = a.fx;

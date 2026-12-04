@@ -144,6 +144,10 @@ class TenkoviTvMatch {
   void pause() {
     if (paused) return;
     paused = true;
+    // A release sent while paused is dropped, so no held ▶ survives the pause.
+    for (final t in round.tanks) {
+      round.drive(t.id, 0);
+    }
     _loop?.cancel();
     _timer?.cancel();
     _stallTimer?.cancel();

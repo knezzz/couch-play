@@ -199,6 +199,13 @@ class TkMoveDone extends TenkoviEvent {
   final bool over;
 }
 
+/// A Teleport landed: tank [id] now stands at [x], [y].
+class TkTeleport extends TenkoviEvent {
+  TkTeleport(this.id, this.x, this.y);
+  final int id;
+  final double x, y;
+}
+
 class TkVolleyDone extends TenkoviEvent {
   TkVolleyDone(this.over);
 
@@ -669,7 +676,7 @@ class TenkoviRound {
               born.add(TenkoviShot(p.owner, TenkoviShell.airbomb, x, Tenkovi.h.toDouble(), 0, -200));
             }
           case TenkoviShell.teleport:
-            _teleport(p);
+            _teleport(p, ev);
           case TenkoviShell.sticky when !p.boom:
             p
               ..volley = volleys
@@ -931,7 +938,7 @@ class TenkoviRound {
   }
 
   /// Teleport: the shooter's tank is put down where the shot landed.
-  void _teleport(TenkoviShot p) {
+  void _teleport(TenkoviShot p, List<TenkoviEvent> ev) {
     final t = _find(p.owner);
     if (t == null || !t.alive) return;
     t
@@ -940,6 +947,7 @@ class TenkoviRound {
       ..vx = 0
       ..vy = 0;
     t.y = ground[t.x];
+    ev.add(TkTeleport(t.id, t.fx, t.y));
   }
 
   bool _inReach(TenkoviTank t, TenkoviShot m) =>

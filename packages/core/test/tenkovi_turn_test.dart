@@ -133,6 +133,45 @@ void main() {
     });
   });
 
+  group('Teleport tells where the tank went (TkTeleport, for the TV ring)', () {
+    test('the event has the tank and its new place', () {
+      final r = _flat();
+      final ev = _drop(r, TenkoviShell.teleport, 1000, 305);
+      final tp = ev.whereType<TkTeleport>().single;
+      expect(tp.id, 0);
+      expect(tp.x, r.tank(0).fx);
+      expect(tp.y, r.tank(0).y);
+      expect(tp.x, closeTo(1000, 1));
+    });
+
+    test('no event for a teleport shell that leaves the board', () {
+      final r = _flat();
+      r.fire({});
+      r.projectiles.add(TenkoviShot(0, TenkoviShell.teleport, 2, 800, -900, 0));
+      final ev = _run(r);
+      expect(ev.whereType<TkTeleport>(), isEmpty);
+      expect(r.tank(0).fx, 400);
+    });
+
+    test('no event when the tank is out', () {
+      final r = _flat();
+      r.tank(0).hp = 0;
+      expect(_drop(r, TenkoviShell.teleport, 1000, 305).whereType<TkTeleport>(), isEmpty);
+    });
+
+    test('the event comes when the teleport is the last shell to land, before TkVolleyDone', () {
+      final r = _flat();
+      r.fire({});
+      r.projectiles
+        ..add(TenkoviShot(1, TenkoviShell.grenade, 800, 305, 0, -900))
+        ..add(TenkoviShot(0, TenkoviShell.teleport, 1000, 700, 0, -100));
+      final ev = _run(r);
+      final i = ev.indexWhere((e) => e is TkTeleport);
+      expect(i, greaterThan(ev.indexWhere((e) => e is TkBlast)), reason: 'the grenade landed first');
+      expect(i, lessThan(ev.indexWhere((e) => e is TkVolleyDone)));
+    });
+  });
+
   test('a Ljepljiva bomba on a tank that is knocked out goes off at the wreck, and the volley ends', () {
     final r = _flat();
     final b = r.tank(1);
