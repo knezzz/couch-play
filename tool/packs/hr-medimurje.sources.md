@@ -96,7 +96,7 @@ Shorthand:
 
 Each photo keeps its own licence; changes: resized to 1280 px on the long side and saved as WebP.
 
-82. photos/foto-01.webp: Stari grad Zrinskih, Čakovec (ground level, after the 2021 renovation). Subject from the Commons file page. Photo: Silverije, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Stari_grad_Zrinskih,_%C4%8Cakovec_(2021).JPG (resized to 1280 px, WebP)
+82. Text question since 2026-12-07 (person chose it in the picture audit; the photo question was guessable without the photo in a Međimurje pack). "1791-1923.: obitelj Feštetić" (owners of the castle): https://hr.wikipedia.org/wiki/Stari_grad_%C4%8Cakovec . Was: "U kojem se gradu nalazi ovaj dvorac?" with photos/foto-01.webp (Silverije, CC BY-SA 4.0), photo removed.
 83. photos/foto-02.webp: Crkva sv. Jeronima, Štrigova. Subject from the Commons file page. Photo: Silverije, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Crkva_sv._Jeronima,_%C5%A0trigova_(Croatia)_-_sjeverozapad.jpg (resized to 1280 px, WebP)
 
 ## Dropped from the first version, and why
