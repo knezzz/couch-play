@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:ui' as ui;
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
@@ -307,11 +306,11 @@ void main() {
         expect(r.left, greaterThanOrEqualTo(0));
         expect(r.right, lessThanOrEqualTo(Tenkovi.w));
       }
-      if (name == #drawParagraph) {
-        names++;
-        final p = args[0] as ui.Paragraph, o = args[1] as Offset;
-        expect(o.dx, greaterThanOrEqualTo(0));
-        expect(o.dx + p.longestLine, lessThanOrEqualTo(Tenkovi.w));
+      if (name == #drawImageRect && (args[2] as Rect).width < Tenkovi.w) {
+        names++; // the picture has a margin for the shadow; the letters are inside it
+        final to = args[2] as Rect;
+        expect(to.left, greaterThanOrEqualTo(-16));
+        expect(to.right, lessThanOrEqualTo(Tenkovi.w + 17));
       }
       if (name == #translate) lastX = args[0] as double;
       if (name == #drawCircle && args[1] == 20) {
@@ -325,6 +324,41 @@ void main() {
     expect(names, 3);
     expect(ticks, greaterThanOrEqualTo(2));
     m.dispose();
+  });
+
+  // Task 63: with 16 tanks, blurred name shadows and the ground's paths made each frame too slow.
+  testWidgets('a frame stamps the ground, names and damage numbers: no text, layer or ground path redrawn', (t) async {
+    for (final dpr in [1.0, 2.0]) {
+      final m = _match(8, map: TenkoviMapPick.earth); // wind keeps frames coming, so the hit is picked up
+      expect(m.round.wind, isNot(0));
+      await _show(t, m, 8);
+      t.view
+        ..devicePixelRatio = dpr
+        ..physicalSize = Size(1920 * dpr, 1080 * dpr);
+      await t.pump();
+      m.events.add(TkHurt(1, 20, 2));
+      _changes.value++;
+      await _frame(t);
+      await _frame(t);
+      var paragraphs = 0, layers = 0, paths = 0, stamps = 0;
+      expect(_scene(t), paints..everything((name, args) {
+        if (name == #drawParagraph) paragraphs++;
+        if (name == #saveLayer) layers++;
+        if (name == #drawPath) paths++;
+        if (name == #drawImageRect) {
+          stamps++;
+          final from = args[1] as Rect, to = args[2] as Rect;
+          expect(from.width / to.width, closeTo(1.2 * dpr, 0.02), reason: 'one picture pixel per screen pixel (1600 units on 1920)');
+        }
+        return true;
+      }));
+      expect(paragraphs, 0);
+      expect(layers, 0);
+      expect(paths, 0);
+      expect(stamps, 1 + 8 + 1, reason: 'ground, a name each, the damage number');
+      m.dispose();
+      await t.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('8 tanks with long names draw without an exception', (t) async {

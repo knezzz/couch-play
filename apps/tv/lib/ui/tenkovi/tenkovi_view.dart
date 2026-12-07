@@ -22,11 +22,12 @@ import 'tenkovi_text.dart';
 /// ([TenkoviTvMatch.volleyAims] is empty until then), and shells appear only
 /// once fired.
 ///
-/// PERFORMANCE: the sky and the ground are one cached [ui.Picture], redrawn
-/// only when a crater changes [TenkoviRound.terrainVersion]; each frame draws
-/// 8 tanks, the shells and a few blasts, with no per-frame text layout (names
-/// are laid out once per round) and no per-frame Path building (trails grow
-/// one Path per shell).
+/// PERFORMANCE: what costs the GPU most is made into pixels once and stamped each
+/// frame ([_bake]): the sky and ground (again only when a crater changes
+/// [TenkoviRound.terrainVersion]), and the names and damage numbers, whose blurred
+/// shadows were a blur pass each, every frame. No per-frame text layout (names are
+/// laid out once per round) and no per-frame Path building (trails grow one Path
+/// per shell).
 class TenkoviView extends StatefulWidget {
   const TenkoviView({required this.match, required this.players, super.key});
   final TenkoviTvMatch match;
@@ -35,6 +36,27 @@ class TenkoviView extends StatefulWidget {
   @override
   State<TenkoviView> createState() => _TenkoviViewState();
 }
+
+/// [draw] kept as pixels, [scale] of them per scene unit: the screen's own resolution.
+ui.Image _bake(Size size, double scale, void Function(Canvas) draw) {
+  final rec = ui.PictureRecorder();
+  draw(Canvas(rec)..scale(scale));
+  final picture = rec.endRecording();
+  final image = picture.toImageSync((size.width * scale).ceil(), (size.height * scale).ceil());
+  picture.dispose();
+  return image;
+}
+
+void _stamp(Canvas canvas, ui.Image image, Offset at, double scale, Paint paint) {
+  final w = image.width.toDouble(), h = image.height.toDouble();
+  canvas.drawImageRect(image, Rect.fromLTWH(0, 0, w, h), Rect.fromLTWH(at.dx, at.dy, w / scale, h / scale), paint..filterQuality = FilterQuality.low);
+}
+
+/// Room round a text for its shadow (offset 2, blur 6).
+const _margin = 16.0;
+
+ui.Image _bakeText(TextPainter tp, double scale) =>
+    _bake(Size(tp.width + 2 * _margin, tp.height + 2 * _margin), scale, (c) => tp.paint(c, const Offset(_margin, _margin)));
 
 class _Blast {
   _Blast(this.x, this.y, this.r);
@@ -65,6 +87,7 @@ class _Pop {
       )..layout();
   final int id;
   final TextPainter tp;
+  ui.Image? image;
   double age = 0; // seconds
 }
 
@@ -309,6 +332,9 @@ class _TenkoviViewState extends State<TenkoviView>
   TenkoviRound? _round; // the round the cached pictures belong to
   int _terrainVersion = -1;
   ui.Picture? _ground;
+  ui.Image? _groundImage;
+  final _nameImages = <int, ui.Image>{};
+  double _scale = 0; // screen pixels per scene unit, of the images
   final _names = <int, TextPainter>{};
   final _bodies =
       <
@@ -346,6 +372,8 @@ class _TenkoviViewState extends State<TenkoviView>
     for (final f in [..._bodies.values, ..._wrecks.values]) {
       f.dispose();
     }
+    _clearImages();
+    _clearPops();
     _clearLabels();
     super.dispose();
   }
@@ -377,7 +405,11 @@ class _TenkoviViewState extends State<TenkoviView>
     for (final p in _pops) {
       p.age += dt;
     }
-    _pops.removeWhere((p) => p.age > 1.4);
+    _pops.removeWhere((p) {
+      if (p.age <= 1.4) return false;
+      p.image?.dispose();
+      return true;
+    });
     _repaint.value++;
     // Nothing moving, no wind, no blast left: stop asking for frames (the aim can last
     // minutes; on Mjesec, or with no wind, the TV is idle then).
@@ -441,6 +473,23 @@ class _TenkoviViewState extends State<TenkoviView>
     m.events.clear();
   }
 
+  /// The stamped pictures are made again when next painted.
+  void _clearImages() {
+    _groundImage?.dispose();
+    _groundImage = null;
+    for (final i in _nameImages.values) {
+      i.dispose();
+    }
+    _nameImages.clear();
+  }
+
+  void _clearPops() {
+    for (final p in _pops) {
+      p.image?.dispose();
+    }
+    _pops.clear();
+  }
+
   void _clearLabels() {
     for (final l in _labels.values) {
       l.dispose();
@@ -459,7 +508,8 @@ class _TenkoviViewState extends State<TenkoviView>
       _oldDots = const [];
       _blasts.clear();
       _rings.clear();
-      _pops.clear();
+      _clearPops();
+      _clearImages();
       _names.clear();
       _clearLabels();
       for (final f in [..._bodies.values, ..._wrecks.values]) {
@@ -499,6 +549,8 @@ class _TenkoviViewState extends State<TenkoviView>
       _terrainVersion = r.terrainVersion;
       _ground?.dispose();
       _ground = _paintGround(r);
+      _groundImage?.dispose();
+      _groundImage = null;
     }
   }
 
@@ -675,7 +727,7 @@ class _TenkoviViewState extends State<TenkoviView>
             children: [
               RepaintBoundary(
                 child: CustomPaint(
-                  painter: _ScenePainter(this, byId),
+                  painter: _ScenePainter(this, byId, MediaQuery.devicePixelRatioOf(context)),
                   size: Size.infinite,
                 ),
               ),
@@ -930,11 +982,14 @@ class _ArrowPainter extends CustomPainter {
 }
 
 class _ScenePainter extends CustomPainter {
-  _ScenePainter(this.s, this.byId) : super(repaint: s._repaint);
+  _ScenePainter(this.s, this.byId, this.dpr) : super(repaint: s._repaint);
   final _TenkoviViewState s;
+  final double dpr;
   final Map<int, PlayerInfo> byId;
 
   static final _paint = Paint();
+  static final _image = Paint();
+  static final _fade = Paint();
   static final _shadow = Paint()..color = const Color(0x47000000);
   static final _barBack = Paint()..color = const Color(0xFF14141E);
   static final _barLine = Paint()
@@ -1010,7 +1065,17 @@ class _ScenePainter extends CustomPainter {
     final g = s._ground;
     if (r == null || g == null) return;
     canvas.scale(size.width / Tenkovi.w, size.height / Tenkovi.h);
-    canvas.drawPicture(g);
+    final scale = size.width / Tenkovi.w * dpr;
+    if (scale != s._scale) {
+      s._scale = scale;
+      s._clearImages();
+      for (final p in s._pops) {
+        p.image?.dispose();
+        p.image = null;
+      }
+    }
+    const whole = Size(1600, 900);
+    _stamp(canvas, s._groundImage ??= _bake(whole, scale, (c) => c.drawPicture(g)), Offset.zero, scale, _image);
     double fy(double y) => Tenkovi.h - y;
     final m = s.widget.match;
 
@@ -1041,7 +1106,7 @@ class _ScenePainter extends CustomPainter {
       canvas.drawArc(Rect.fromCircle(center: c, radius: 12), pi, pi, true, _paint..color = s._colorOf(mine.owner));
       canvas.drawCircle(c + const Offset(0, -6), 3.5, _paint..color = const Color(0xFFFF4D4D));
     }
-    final named = <TextPainter>[], wanted = <Rect>[], bars = <Rect>[];
+    final named = <int>[], wanted = <Rect>[], bars = <Rect>[];
     for (final t in r.tanks) {
       final p = byId[t.id];
       final color = playerColors[(p?.colorIndex ?? 0) % playerColors.length];
@@ -1123,7 +1188,7 @@ class _ScenePainter extends CustomPainter {
       canvas.drawRRect(bar, _barLine);
       final np = s._names[t.id];
       if (np != null) {
-        named.add(np);
+        named.add(t.id);
         wanted.add(Offset((tx - np.width / 2).clamp(4.0, Tenkovi.w - 4 - np.width), gy - 138) & np.size);
       }
       bars.add(bar.outerRect);
@@ -1139,7 +1204,8 @@ class _ScenePainter extends CustomPainter {
 
     // Names last, each stepped up clear of the others and of every HP bar (16 tanks stand close).
     for (final (i, at) in tenkoviNameSpots(wanted, bars).indexed) {
-      named[i].paint(canvas, at.topLeft);
+      final id = named[i];
+      _stamp(canvas, s._nameImages[id] ??= _bakeText(s._names[id]!, scale), at.topLeft - const Offset(_margin, _margin), scale, _image);
     }
 
     // Ljepljive bombe: on a tank (they ride with it) or on the ground, till the next volley.
@@ -1183,15 +1249,13 @@ class _ScenePainter extends CustomPainter {
     for (final pop in s._pops) {
       final t = r.tank(pop.id);
       final k = (pop.age / 1.4).clamp(0.0, 1.0);
-      canvas.saveLayer(
-        null,
-        Paint()..color = Color.fromRGBO(255, 255, 255, 1 - k * k),
-      );
-      pop.tp.paint(
+      _stamp(
         canvas,
-        Offset(t.fx - pop.tp.width / 2, fy(t.y) - 195 - 50 * k),
+        pop.image ??= _bakeText(pop.tp, scale),
+        Offset(t.fx - pop.tp.width / 2 - _margin, fy(t.y) - 195 - 50 * k - _margin),
+        scale,
+        _fade..color = Color.fromRGBO(255, 255, 255, 1 - k * k),
       );
-      canvas.restore();
     }
     for (final b in s._blasts) {
       final k = (b.age / 0.6).clamp(0.0, 1.0);
