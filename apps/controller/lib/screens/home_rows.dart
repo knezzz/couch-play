@@ -73,6 +73,7 @@ List<PackInfo> packsOf(GameKind k, LobbyState l) => switch (k) {
   GameKind.koliko => l.kolikoPacks,
   GameKind.blef => l.blefPacks,
   GameKind.tkobi => l.tkobiPacks,
+  GameKind.ideja => l.idejaPacks,
   _ => const [],
 };
 
@@ -105,7 +106,9 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
       key: _offKey(k),
       label: k == GameKind.uljez || k == GameKind.objasni
           ? Strings.wordPacks
-          : Strings.quizPacks,
+          : k == GameKind.ideja
+              ? Strings.idejaPacksLabel
+              : Strings.quizPacks,
       raw: json[_offKey(k)],
       text: (r) {
         final off = {for (final id in (r as List? ?? const [])) '$id'};
@@ -304,6 +307,12 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
         const [1, 3, 5],
         (v) => copySettings(s, tenkoviRounds: v),
       ),
+    ],
+    GameKind.ideja => [
+      packs(),
+      number('idejaRounds', Strings.idejaRoundsLabel, const [1, 2], (v) => copySettings(s, idejaRounds: v)),
+      number('idejaThink', Strings.idejaThinkLabel, const [60, 90, 120], (v) => copySettings(s, idejaThink: v), fmt: Strings.seconds),
+      number('idejaPitch', Strings.idejaPitchLabel, const [30, 45, 60], (v) => copySettings(s, idejaPitch: v), fmt: Strings.seconds),
     ],
   };
 }

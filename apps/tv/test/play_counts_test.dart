@@ -103,7 +103,9 @@ void main() {
     String count(GameKind g) =>
         t.widgetList<Text>(find.descendant(of: find.byKey(ValueKey('count-${g.name}')), matching: find.byType(Text))).last.data!;
     expect([count(GameKind.blef), count(GameKind.sumo), count(GameKind.quiz)], ['7', '3', '0']);
-    expect(t.getRect(find.byKey(ValueKey('count-${order.last.name}'))).bottom, lessThanOrEqualTo(1080));
+    // The TV cuts about 54 px off each edge (overscan).
+    expect(t.getRect(find.text(Strings.playCountsTitle)).top, greaterThanOrEqualTo(54));
+    expect(t.getRect(find.byKey(ValueKey('count-${order.last.name}'))).bottom, lessThanOrEqualTo(1080 - 54));
 
     await key(LogicalKeyboardKey.arrowRight); // the list has the remote: the home stays put
     await key(LogicalKeyboardKey.select);

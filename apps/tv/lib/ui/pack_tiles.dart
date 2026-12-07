@@ -17,6 +17,10 @@ List<PackTile> packTiles(Session s, GameKind game) {
     GameKind.koliko => [for (final p in s.kolikoPacks) t(p.id, p.title, p.questions.length, p.questions.where((q) => q.image != null).length)],
     GameKind.blef => [for (final p in s.blefPacks) t(p.id, p.title, p.questions.length)],
     GameKind.tkobi => [for (final p in s.tkobiPacks) t(p.id, p.title, p.prompts.length)],
+    GameKind.ideja => [
+        for (final p in s.idejaProblemPacks) t(p.id, p.title, p.problems.length),
+        for (final p in s.idejaWordPacks) t(p.id, p.title, p.words.length),
+      ],
     _ => const [],
   };
 }

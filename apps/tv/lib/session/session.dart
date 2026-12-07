@@ -13,6 +13,7 @@ import '../sound/sfx.dart';
 import 'bots.dart';
 import 'game_ready.dart';
 import 'blef_match.dart';
+import 'ideja_match.dart';
 import 'koliko_match.dart';
 import 'tenkovi_match.dart';
 import 'tkobi_match.dart';
@@ -24,7 +25,7 @@ import 'wolf_match.dart';
 import 'wolf_text.dart';
 import '../strings.dart';
 
-enum Phase { lobby, quiz, curve, wolf, uljez, objasni, koliko, blef, tkobi, tenkovi, results }
+enum Phase { lobby, quiz, curve, wolf, uljez, objasni, koliko, blef, tkobi, tenkovi, ideja, results }
 
 const maxPlayers = 8;
 const _staleAfter = Duration(minutes: 10);
@@ -138,6 +139,7 @@ class Session {
     _objasni?.dispose();
     _koliko?.dispose();
     _blef?.dispose();
+    _ideja?.dispose();
     _tenkovi?.dispose();
     _tkobi?.dispose();
     _roundBreakTimer?.cancel();
@@ -164,6 +166,7 @@ class Session {
       Phase.objasni => _objasni?.ids,
       Phase.koliko => _koliko?.ids,
       Phase.blef => _blef?.ids,
+      Phase.ideja => _ideja?.ids,
       Phase.tkobi => _tkobi?.ids,
       Phase.tenkovi => _tenkovi?.ids,
       Phase.quiz => _quizIds,
@@ -348,6 +351,24 @@ class Session {
         if (p == null) break;
         _wolf?.onReady(p.id, m);
         _uljez?.onReady(p.id, m);
+      case IdejaSwap(:final index):
+        final p = _playerOf(peer);
+        if (p != null) _ideja?.onSwap(p.id, index);
+      case IdejaName(:final text):
+        final p = _playerOf(peer);
+        if (p != null) _ideja?.onName(p.id, text);
+      case IdejaDone():
+        final p = _playerOf(peer);
+        if (p != null) _ideja?.onDone(p.id);
+      case IdejaPlace(:final cheque, :final idea):
+        final p = _playerOf(peer);
+        if (p != null) _ideja?.onPlace(p.id, cheque, idea);
+      case IdejaConfirm():
+        final p = _playerOf(peer);
+        if (p != null) _ideja?.onConfirm(p.id);
+      case IdejaGo():
+        final p = _playerOf(peer);
+        if (p != null) _ideja?.onGo(p.id);
       case BlefFake():
         final p = _playerOf(peer);
         if (p != null) _blef?.onFake(p.id, m);
@@ -426,7 +447,7 @@ class Session {
     if (old != null && old != peer) old.close();
     peer.send(Welcome(p.id, p.colorIndex, p.token, character: p.character));
     // The (public) lobby too: a reloaded phone needs the names and colours.
-    if (_phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi) peer.send(_lobbyMsg());
+    if (_phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi || _phase == Phase.ideja) peer.send(_lobbyMsg());
     final host = hostId;
     if (_phase != Phase.lobby && host != null) peer.send(HostIs(host)); // after the lobby state
     final gp = _gamePlayers();
@@ -485,6 +506,13 @@ class Session {
         } else {
           peer.send(_waiting);
         }
+      case Phase.ideja:
+        if (_ideja?.ids.contains(p.id) == true) {
+          _ideja!.setAway(p.id, false);
+          _ideja!.rejoin(p.id);
+        } else {
+          peer.send(_waiting);
+        }
       case Phase.tkobi:
         if (_tkobi?.ids.contains(p.id) == true) {
           _tkobi!.setAway(p.id, false);
@@ -518,6 +546,7 @@ class Session {
     _objasni?.setAway(p.id, true);
     _koliko?.setAway(p.id, true);
     _blef?.setAway(p.id, true);
+    _ideja?.setAway(p.id, true);
     _tkobi?.setAway(p.id, true);
     _tenkovi?.setAway(p.id, true);
     _checkTenkoviPause(p);
@@ -553,6 +582,10 @@ class Session {
         objasniPacks: [for (final p in objasniPacks) PackInfo(p.id, p.title, p.words.length)],
         tkobiPacks: [for (final p in tkobiPacks) PackInfo(p.id, p.title, p.prompts.length)],
         blefPacks: [for (final p in blefPacks) PackInfo(p.id, p.title, p.questions.length)],
+        idejaPacks: [
+          for (final p in idejaProblemPacks) PackInfo(p.id, p.title, p.problems.length),
+          for (final p in idejaWordPacks) PackInfo(p.id, p.title, p.words.length),
+        ],
         kolikoPacks: [for (final p in kolikoPacks) PackInfo(p.id, p.title, p.questions.length, pictures: p.questions.any((q) => q.image != null))],
         settings: _settings);
   }
@@ -688,6 +721,14 @@ class Session {
         final parts = participants(GameKind.tenkovi);
         if (parts.length < 2 || parts.length > 8) return PartyText.tenkoviNeedPlayers;
         _startTenkovi(parts);
+      case GameKind.ideja:
+        if (_players.any((p) => p.bot)) return PartyText.noBots;
+        final parts = participants(GameKind.ideja);
+        if (parts.length < 3 || parts.length > 8) return PartyText.idejaNeedPlayers;
+        final problems = _union(GameKind.ideja, idejaProblemPacks, (p) => p.id, unionIdejaProblems);
+        final words = _union(GameKind.ideja, idejaWordPacks, (p) => p.id, unionIdejaWords);
+        if (problems == null || words == null) return Strings.packUnavailable;
+        _startIdeja(parts, problems, words);
     }
     _countPlay(game);
     onStart?.call(game, packId);
@@ -732,6 +773,7 @@ class Session {
     _objasni?.kicked(target.id);
     _koliko?.setAway(target.id, true);
     _blef?.setAway(target.id, true);
+    _ideja?.setAway(target.id, true, kicked: true);
     _tkobi?.setAway(target.id, true);
     _tenkovi?.setAway(target.id, true);
     _remove(target); // bots can be kicked too
@@ -921,6 +963,7 @@ class Session {
     GameKind.koliko,
     GameKind.blef,
     GameKind.tkobi,
+    GameKind.ideja,
   ];
 
   /// Every pack of [game] the TV has, in lobby order.
@@ -931,6 +974,7 @@ class Session {
         GameKind.koliko => [for (final p in kolikoPacks) p.id],
         GameKind.blef => [for (final p in blefPacks) p.id],
         GameKind.tkobi => [for (final p in tkobiPacks) p.id],
+        GameKind.ideja => [for (final p in idejaProblemPacks) p.id, for (final p in idejaWordPacks) p.id],
         _ => const [],
       };
 
@@ -954,12 +998,19 @@ class Session {
   void _normalizePacks([GameSettings? previous]) {
     final changes = <GameKind, Set<String>>{};
     for (final g in _packGames) {
-      final all = _packIds(g);
-      if (all.isEmpty) continue; // not loaded yet: decide later
-      final off = _settings.offPacks(g);
-      if (!all.every(off.contains)) continue;
-      final before = previous?.offPacks(g) ?? const <String>{};
-      changes[g] = all.every(before.contains) ? <String>{} : before;
+      // Ideja needs a problem pack AND a word pack ticked.
+      final groups = g == GameKind.ideja
+          ? [[for (final p in idejaProblemPacks) p.id], [for (final p in idejaWordPacks) p.id]]
+          : [_packIds(g)];
+      for (final all in groups) {
+        if (all.isEmpty) continue; // not loaded yet: decide later
+        final off = changes[g] ?? _settings.offPacks(g);
+        if (!all.every(off.contains)) continue;
+        final before = previous?.offPacks(g) ?? const <String>{};
+        final restored = all.every(before.contains) ? const <String>{} : before;
+        // With two groups, only this one goes back; the other's ticks stay as sent.
+        changes[g] = groups.length == 1 ? restored : {...off.where((id) => !all.contains(id)), ...restored.where(all.contains)};
+      }
     }
     if (changes.isNotEmpty) _settings = _settings.withOffPacks(changes);
   }
@@ -1174,6 +1225,32 @@ class Session {
       sfx: sfx,
       notify: _notify,
       onOver: (scores) => finishGame(scores, game: PartyText.tenkoviName),
+    )..start();
+    _notify();
+  }
+
+  // --- Ideja za milijun ---
+
+  List<IdejaProblemPack> idejaProblemPacks = [];
+  List<IdejaWordPack> idejaWordPacks = [];
+  IdejaMatch? _ideja;
+  IdejaMatch? get ideja => _ideja;
+
+  void _startIdeja(List<Player> parts, IdejaProblemPack problems, IdejaWordPack words) {
+    _ideja?.dispose();
+    _gameHost = hostId;
+    _closeHostView();
+    _phase = Phase.ideja;
+    _ideja = IdejaMatch(
+      ids: [for (final p in parts) p.id],
+      problems: problems,
+      words: words,
+      settings: _settings,
+      send: (id, m) => _byId(id)?.socket?.send(m),
+      random: _random,
+      sfx: sfx,
+      notify: _notify,
+      onOver: (scores) => finishGame(scores, game: PartyText.idejaName),
     )..start();
     _notify();
   }
@@ -2005,7 +2082,7 @@ class Session {
   /// The host's Back + Yes: abandons a running quiz or Curve match. No
   /// placement points, scores stay as they were; phones go back to the lobby.
   void endGame() {
-    if (_phase == Phase.quiz || _phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi) returnToLobby();
+    if (_phase == Phase.quiz || _phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi || _phase == Phase.ideja) returnToLobby();
   }
 
   /// Leaves the results phase. The TV calls it 8 s after [finishGame].
@@ -2027,6 +2104,8 @@ class Session {
     _koliko = null;
     _blef?.dispose();
     _blef = null;
+    _ideja?.dispose();
+    _ideja = null;
     _tkobi?.dispose();
     _tkobi = null;
     _tenkovi?.dispose();

@@ -13,4 +13,5 @@ const supportedGames = [
   GameKind.tkobi,
   GameKind.sumo,
   GameKind.tenkovi,
+  GameKind.ideja,
 ];

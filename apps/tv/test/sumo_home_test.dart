@@ -35,7 +35,7 @@ void main() {
   }
 
   test('Sumo is on the home, after the other games', () {
-    expect(homeGames[homeGames.length - 2], GameKind.sumo, reason: "Tenkovi follows it");
+    expect(homeGames.indexOf(GameKind.tenkovi), homeGames.indexOf(GameKind.sumo) + 1);
     expect(homeGames.toSet().length, homeGames.length);
   });
 

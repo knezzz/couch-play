@@ -14,10 +14,12 @@ class BlefField extends StatefulWidget {
     this.enabled = true,
     this.maxLength = 40,
     this.error,
+    this.hint = Strings.blefHint,
   });
   final void Function(String text) onSend;
   final bool enabled;
   final int maxLength;
+  final String hint;
 
   /// A line under the field, red (the TV's "To je točan odgovor!").
   final String? error;
@@ -56,7 +58,7 @@ class _BlefFieldState extends State<BlefField> {
         onSubmitted: (_) => _send(),
         style: const TextStyle(fontSize: 24),
         decoration: InputDecoration(
-          hintText: Strings.blefHint,
+          hintText: widget.hint,
           filled: true,
           fillColor: surface,
           counterStyle: const TextStyle(fontSize: 18, color: muted),

@@ -14,6 +14,7 @@ import 'screens/results_screen.dart';
 import 'screens/sumo_screen.dart';
 import 'screens/wait_screen.dart';
 import 'screens/blef_flow.dart';
+import 'screens/ideja_flow.dart';
 import 'screens/koliko_flow.dart';
 import 'screens/objasni_flow.dart';
 import 'screens/tenkovi_flow.dart';
@@ -36,6 +37,7 @@ enum _Screen {
   blef,
   tkobi,
   tenkovi,
+  ideja,
   kicked,
 }
 
@@ -88,6 +90,7 @@ class _AppState extends State<App> {
   final _objasni = ObjasniInbox();
   final _koliko = KolikoInbox();
   final _blef = BlefInbox();
+  IdejaState? _ideja;
   final _tkobi = TkobiInbox();
   final _tenkovi = TenkoviInbox();
   // Vukodlak and Uljez share VotePrompt; the game that started last owns it.
@@ -183,6 +186,14 @@ class _AppState extends State<App> {
         case Results():
           _placements = m.placements;
           _screen = _Screen.results;
+        case IdejaState():
+          // The 3 M€ is this phone's: confetti, once, as the TV shows it.
+          if (m.stage == IdejaStage.reveal && m.got == 3 && _ideja?.got != 3) {
+            final ctx = _nav.currentContext;
+            if (ctx != null) EffectLayer.play(ctx, EffectName.confetti, color: playerColors[_myColor % playerColors.length]);
+          }
+          _ideja = m;
+          _screen = _Screen.ideja;
         case TenkoviTurn():
           _tenkovi.on(m);
           _screen = _Screen.tenkovi;
@@ -319,6 +330,9 @@ class _AppState extends State<App> {
     _Screen.tenkovi => _lobby == null
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : TenkoviFlow(widget.conn, _lobby!, _myId, _tenkovi),
+    _Screen.ideja => _lobby == null
+          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+          : IdejaFlow(widget.conn, _lobby!, _myId, _ideja!),
     _Screen.blef => BlefFlow(
       widget.conn,
       _blef,

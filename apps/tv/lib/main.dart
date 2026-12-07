@@ -27,6 +27,7 @@ import 'ui/pause_card.dart';
 import 'ui/perf_log.dart';
 import 'ui/results_screen.dart';
 import 'ui/blef/blef_view.dart';
+import 'ui/ideja/ideja_view.dart';
 import 'ui/koliko/koliko_view.dart';
 import 'ui/tenkovi/tenkovi_view.dart';
 import 'ui/tkobi/tkobi_view.dart';
@@ -128,6 +129,8 @@ class _TvAppState extends State<TvApp> {
       _session.kolikoPacks = await loadKolikoPacks(rootBundle);
       _session.blefPacks = await loadBlefPacks(rootBundle);
       _session.tkobiPacks = await loadTkobiPacks(rootBundle);
+      _session.idejaProblemPacks = await loadIdejaProblemPacks(rootBundle);
+      _session.idejaWordPacks = await loadIdejaWordPacks(rootBundle);
       _session.loadSettings(File('${support.path}/settings.json'));
       _session.loadPlayCounts(File('${support.path}/play_counts.json'));
       final server = await GameServer.start(
@@ -329,7 +332,7 @@ class _TvAppState extends State<TvApp> {
       navigatorKey: _nav,
       builder: (_, child) => BackGuard(
         navigatorKey: _nav,
-        active: () => _session.phase == Phase.quiz || _session.phase == Phase.curve || _session.phase == Phase.wolf || _session.phase == Phase.uljez || _session.phase == Phase.objasni || _session.phase == Phase.koliko || _session.phase == Phase.blef || _session.phase == Phase.tkobi || _session.phase == Phase.tenkovi,
+        active: () => _session.phase == Phase.quiz || _session.phase == Phase.curve || _session.phase == Phase.wolf || _session.phase == Phase.uljez || _session.phase == Phase.objasni || _session.phase == Phase.koliko || _session.phase == Phase.blef || _session.phase == Phase.tkobi || _session.phase == Phase.tenkovi || _session.phase == Phase.ideja,
         changes: _session.changes,
         onEnd: _session.endGame,
         // Back also offers "Ukloni igrača" (the way out when a phone has left mid-game).
@@ -392,6 +395,8 @@ class _TvAppState extends State<TvApp> {
               ? KolikoView(match: _session.koliko!, players: _session.playerInfos)
               : _session.phase == Phase.blef && _session.blef != null
               ? BlefView(match: _session.blef!, players: _session.playerInfos)
+              : _session.phase == Phase.ideja && _session.ideja != null
+              ? IdejaView(match: _session.ideja!, players: _session.playerInfos)
               : _session.phase == Phase.tkobi && _session.tkobi != null
               ? TkobiView(match: _session.tkobi!, players: _session.playerInfos)
               : _session.phase == Phase.tenkovi && _session.tenkovi != null
@@ -417,7 +422,7 @@ class _TvAppState extends State<TvApp> {
                   onOpenSettings: _session.openSettingsFromTv,
                   onCloseSettings: _session.closeSettingsFromTv,
                   packs: {
-                    for (final k in const [GameKind.quiz, GameKind.uljez, GameKind.objasni, GameKind.koliko, GameKind.blef, GameKind.tkobi])
+                    for (final k in const [GameKind.quiz, GameKind.uljez, GameKind.objasni, GameKind.koliko, GameKind.blef, GameKind.tkobi, GameKind.ideja])
                       k: _session.packSelection(k),
                   },
                   quizPacks: _session.packStore?.infos.length ?? 0,

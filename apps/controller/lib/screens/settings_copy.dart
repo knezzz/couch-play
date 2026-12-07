@@ -25,6 +25,9 @@ GameSettings copySettings(
   int? sumoTarget,
   TenkoviMapPick? tenkoviMap,
   int? tenkoviRounds,
+  int? idejaRounds,
+  int? idejaThink,
+  int? idejaPitch,
   // Replace one game's switched-off packs. The old single pack ids are never
   // sent (null): the TV would turn one into 'only that pack'.
   GameKind? offFor,
@@ -56,4 +59,8 @@ GameSettings copySettings(
   kolikoOffPacks: offFor == GameKind.koliko ? off! : s.kolikoOffPacks,
   blefOffPacks: offFor == GameKind.blef ? off! : s.blefOffPacks,
   tkobiOffPacks: offFor == GameKind.tkobi ? off! : s.tkobiOffPacks,
+  idejaRounds: idejaRounds ?? s.idejaRounds,
+  idejaThink: idejaThink ?? s.idejaThink,
+  idejaPitch: idejaPitch ?? s.idejaPitch,
+  idejaOffPacks: offFor == GameKind.ideja ? off! : s.idejaOffPacks,
 );

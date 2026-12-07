@@ -1,10 +1,11 @@
 import 'dart:convert';
 
+import 'ideja.dart';
 import 'tenkovi.dart';
 import 'uljez.dart';
 import 'wolf.dart';
 
-enum GameKind { quiz, curve, vukodlak, uljez, objasni, koliko, blef, tkobi, sumo, tenkovi }
+enum GameKind { quiz, curve, vukodlak, uljez, objasni, koliko, blef, tkobi, sumo, tenkovi, ideja }
 
 /// Value equality from the JSON form, so every wire type compares by content.
 mixin _JsonEq {
@@ -107,12 +108,18 @@ class GameSettings with _JsonEq {
   final TenkoviMapPick tenkoviMap;
   final int tenkoviRounds;
 
+  /// Ideja za milijun: krugovi (1 / 2), seconds to think (60 / 90 / 120) and to pitch (30 / 45 / 60).
+  final int idejaRounds, idejaThink, idejaPitch;
+
   /// Packs are multi-select in every game: the ids of the packs that are
   /// switched OFF, per game. Empty (the default) = every pack is ticked, so a
   /// pack that appears later starts ticked. The session keeps at least one
   /// pack ticked. (The old single `<game>PackId` is gone; a message carrying
   /// one still decodes, the key is ignored and every pack stays ticked.)
   final Set<String> quizOffPacks, uljezOffPacks, objasniOffPacks, kolikoOffPacks, blefOffPacks, tkobiOffPacks;
+
+  /// Ideja's problem and word packs share one set (their ids differ).
+  final Set<String> idejaOffPacks;
 
   /// The off-set of [game] (empty for a game without packs).
   Set<String> offPacks(GameKind game) => switch (game) {
@@ -122,6 +129,7 @@ class GameSettings with _JsonEq {
         GameKind.koliko => kolikoOffPacks,
         GameKind.blef => blefOffPacks,
         GameKind.tkobi => tkobiOffPacks,
+        GameKind.ideja => idejaOffPacks,
         _ => const {},
       };
 
@@ -160,6 +168,10 @@ class GameSettings with _JsonEq {
     this.kolikoOffPacks = const {},
     this.blefOffPacks = const {},
     this.tkobiOffPacks = const {},
+    this.idejaRounds = 1,
+    this.idejaThink = 90,
+    this.idejaPitch = 45,
+    this.idejaOffPacks = const {},
   });
   factory GameSettings.fromJson(Map<String, dynamic> j) => GameSettings(
       quizSeconds: j['quizSeconds'] as int,
@@ -193,7 +205,11 @@ class GameSettings with _JsonEq {
       objasniOffPacks: _ids(j['objasniOffPacks']),
       kolikoOffPacks: _ids(j['kolikoOffPacks']),
       blefOffPacks: _ids(j['blefOffPacks']),
-      tkobiOffPacks: _ids(j['tkobiOffPacks']));
+      tkobiOffPacks: _ids(j['tkobiOffPacks']),
+      idejaRounds: (j['idejaRounds'] as int?) ?? 1,
+      idejaThink: (j['idejaThink'] as int?) ?? 90,
+      idejaPitch: (j['idejaPitch'] as int?) ?? 45,
+      idejaOffPacks: _ids(j['idejaOffPacks']));
 
   /// A win-points value from JSON or from a caller: one of the choices, else Automatski (0).
   static int _winPoints(Object? v) => v is int && winPointsChoices.contains(v) ? v : 0;
@@ -227,7 +243,11 @@ class GameSettings with _JsonEq {
       objasniOffPacks: off[GameKind.objasni] ?? objasniOffPacks,
       kolikoOffPacks: off[GameKind.koliko] ?? kolikoOffPacks,
       blefOffPacks: off[GameKind.blef] ?? blefOffPacks,
-      tkobiOffPacks: off[GameKind.tkobi] ?? tkobiOffPacks);
+      tkobiOffPacks: off[GameKind.tkobi] ?? tkobiOffPacks,
+      idejaRounds: idejaRounds,
+      idejaThink: idejaThink,
+      idejaPitch: idejaPitch,
+      idejaOffPacks: off[GameKind.ideja] ?? idejaOffPacks);
 
   /// The same values pulled into range and onto their steps.
   GameSettings clamped() {
@@ -263,6 +283,10 @@ class GameSettings with _JsonEq {
       kolikoOffPacks: kolikoOffPacks,
       blefOffPacks: blefOffPacks,
       tkobiOffPacks: tkobiOffPacks,
+      idejaRounds: idejaRounds.clamp(1, 2),
+      idejaThink: oneOf(idejaThink, const [60, 90, 120]),
+      idejaPitch: oneOf(idejaPitch, const [30, 45, 60]),
+      idejaOffPacks: idejaOffPacks,
     );
   }
 
@@ -294,6 +318,10 @@ class GameSettings with _JsonEq {
         'kolikoOffPacks': (kolikoOffPacks.toList()..sort()),
         'blefOffPacks': (blefOffPacks.toList()..sort()),
         'tkobiOffPacks': (tkobiOffPacks.toList()..sort()),
+        'idejaRounds': idejaRounds,
+        'idejaThink': idejaThink,
+        'idejaPitch': idejaPitch,
+        'idejaOffPacks': (idejaOffPacks.toList()..sort()),
       };
 }
 
@@ -375,6 +403,13 @@ sealed class Message with _JsonEq {
         'number' => NumberAnswer((m['value'] as num).toDouble()),
         'blefFake' => BlefFake(m['text'] as String),
         'blefPick' => BlefPick(m['index'] as int),
+        'idejaSwap' => IdejaSwap(m['index'] as int),
+        'idejaName' => IdejaName(m['text'] as String),
+        'idejaDone' => const IdejaDone(),
+        'idejaPlace' => IdejaPlace(m['cheque'] as int, m['idea'] as int),
+        'idejaConfirm' => const IdejaConfirm(),
+        'idejaGo' => const IdejaGo(),
+        'idejaState' => IdejaState._fromJson(m),
         'packScreen' => PackScreen(m['open'] as bool),
         'reshuffle' => const Reshuffle(),
         'go' => const Go(),
@@ -393,6 +428,7 @@ sealed class Message with _JsonEq {
             kolikoPacks: m['kolikoPacks'] == null ? const [] : list('kolikoPacks', PackInfo.fromJson),
             blefPacks: m['blefPacks'] == null ? const [] : list('blefPacks', PackInfo.fromJson),
             tkobiPacks: m['tkobiPacks'] == null ? const [] : list('tkobiPacks', PackInfo.fromJson),
+            idejaPacks: m['idejaPacks'] == null ? const [] : list('idejaPacks', PackInfo.fromJson),
             selected: m['selected'] == null
                 ? null
                 : GameKind.values.byName(m['selected'] as String),
@@ -792,6 +828,9 @@ class LobbyState extends Message {
   /// The packs of the party games (questionCount = words / questions / prompts).
   final List<PackInfo> objasniPacks, kolikoPacks, blefPacks, tkobiPacks;
 
+  /// Ideja's problem and word packs, in one list (questionCount = entries).
+  final List<PackInfo> idejaPacks;
+
   /// The game every screen shows (the host moves it with ‹ › or the remote's
   /// ◀ ▶). Set whenever the TV runs a lobby; null only from an older TV.
   final GameKind? selected;
@@ -817,6 +856,7 @@ class LobbyState extends Message {
       this.kolikoPacks = const [],
       this.blefPacks = const [],
       this.tkobiPacks = const [],
+      this.idejaPacks = const [],
       this.settings = const GameSettings()});
   @override
   String get type => 'lobby';
@@ -834,6 +874,7 @@ class LobbyState extends Message {
         'kolikoPacks': [for (final p in kolikoPacks) p.toJson()],
         'blefPacks': [for (final p in blefPacks) p.toJson()],
         'tkobiPacks': [for (final p in tkobiPacks) p.toJson()],
+        'idejaPacks': [for (final p in idejaPacks) p.toJson()],
         'settings': settings.toJson(),
       };
 }
@@ -1498,6 +1539,164 @@ class BlefResult extends Message {
   @override
   Map<String, Object?> get fields =>
       {'points': points, 'total': total, 'foundTruth': foundTruth, 'fooled': fooled};
+}
+
+// Ideja za milijun. A player's words and idea name go only to their own phone
+// until their pitch; the TV builds every phone its own [IdejaState].
+
+class IdejaSwap extends Message {
+  final int index;
+  const IdejaSwap(this.index);
+  @override
+  String get type => 'idejaSwap';
+  @override
+  Map<String, Object?> get fields => {'index': index};
+}
+
+/// Pošalji: the idea's name (at most 40 characters; the TV checks it).
+class IdejaName extends Message {
+  final String text;
+  const IdejaName(this.text);
+  @override
+  String get type => 'idejaName';
+  @override
+  Map<String, Object?> get fields => {'text': text};
+}
+
+/// Gotovo: the pitcher ends their pitch early.
+class IdejaDone extends Message {
+  const IdejaDone();
+  @override
+  String get type => 'idejaDone';
+  @override
+  Map<String, Object?> get fields => const {};
+}
+
+class IdejaPlace extends Message {
+  final int cheque, idea;
+  const IdejaPlace(this.cheque, this.idea);
+  @override
+  String get type => 'idejaPlace';
+  @override
+  Map<String, Object?> get fields => {'cheque': cheque, 'idea': idea};
+}
+
+/// Potvrdi: the investor is done.
+class IdejaConfirm extends Message {
+  const IdejaConfirm();
+  @override
+  String get type => 'idejaConfirm';
+  @override
+  Map<String, Object?> get fields => const {};
+}
+
+/// Kreni: the next investor starts the round.
+class IdejaGo extends Message {
+  const IdejaGo();
+  @override
+  String get type => 'idejaGo';
+  @override
+  Map<String, Object?> get fields => const {};
+}
+
+enum IdejaStage { order, think, next, pitch, invest, reveal, standings, end }
+
+/// TV -> one phone: everything that phone may know right now (also the restore
+/// after a reload).
+class IdejaState extends Message {
+  final IdejaStage stage;
+  final int number, total, seconds, investor;
+  final String problem;
+
+  /// This phone's own words and sent name.
+  final List<String> words;
+  final String? name;
+  final bool canSwap;
+
+  /// Who is pitching, or up next.
+  final int? who;
+
+  /// For the investor while investing: the ideas heard, the cheques and where they are.
+  final List<IdejaIdea> ideas;
+  final List<int> cheques;
+  final Map<int, int> placed;
+
+  /// This phone's money from this round (null until revealed) and in all.
+  final int? got;
+  final int money;
+  final int? nextInvestor;
+
+  /// The investor's phone is gone and the round waits for it.
+  final bool waiting, skipped;
+
+  const IdejaState({
+    required this.stage,
+    required this.number,
+    required this.total,
+    required this.investor,
+    this.seconds = 0,
+    this.problem = '',
+    this.words = const [],
+    this.name,
+    this.canSwap = false,
+    this.who,
+    this.ideas = const [],
+    this.cheques = const [],
+    this.placed = const {},
+    this.got,
+    this.money = 0,
+    this.nextInvestor,
+    this.waiting = false,
+    this.skipped = false,
+  });
+
+  factory IdejaState._fromJson(Map<String, dynamic> m) => IdejaState(
+        stage: IdejaStage.values.byName(m['stage'] as String),
+        number: m['number'] as int,
+        total: m['total'] as int,
+        investor: m['investor'] as int,
+        seconds: m['seconds'] as int,
+        problem: m['problem'] as String,
+        words: [for (final w in m['words'] as List) w as String],
+        name: m['name'] as String?,
+        canSwap: m['canSwap'] as bool,
+        who: m['who'] as int?,
+        ideas: [
+          for (final i in m['ideas'] as List)
+            IdejaIdea((i as Map)['id'] as int, i['name'] as String, [for (final w in i['words'] as List) w as String])
+        ],
+        cheques: [for (final c in m['cheques'] as List) c as int],
+        placed: {for (final e in (m['placed'] as Map).entries) int.parse(e.key as String): e.value as int},
+        got: m['got'] as int?,
+        money: m['money'] as int,
+        nextInvestor: m['nextInvestor'] as int?,
+        waiting: m['waiting'] as bool,
+        skipped: m['skipped'] as bool,
+      );
+
+  @override
+  String get type => 'idejaState';
+  @override
+  Map<String, Object?> get fields => {
+        'stage': stage.name,
+        'number': number,
+        'total': total,
+        'investor': investor,
+        'seconds': seconds,
+        'problem': problem,
+        'words': words,
+        'name': name,
+        'canSwap': canSwap,
+        'who': who,
+        'ideas': [for (final i in ideas) {'id': i.id, 'name': i.name, 'words': i.words}],
+        'cheques': cheques,
+        'placed': {for (final e in placed.entries) '${e.key}': e.value},
+        'got': got,
+        'money': money,
+        'nextInvestor': nextInvestor,
+        'waiting': waiting,
+        'skipped': skipped,
+      };
 }
 
 // Tko bi? (who in the room). The phone votes with the existing [Vote] (any

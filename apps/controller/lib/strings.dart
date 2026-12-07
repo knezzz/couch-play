@@ -152,6 +152,7 @@ abstract final class Strings {
     GameKind.tkobi => 'Tko bi?',
     GameKind.sumo => sumoName,
     GameKind.tenkovi => 'Tenkovi',
+    GameKind.ideja => idejaName,
   };
   static String gameBlurb(GameKind k) => switch (k) {
     GameKind.quiz => 'Pitanja s četiri odgovora. Odgovaraš na svom mobitelu.',
@@ -164,8 +165,51 @@ abstract final class Strings {
     GameKind.tkobi => 'Tko bi se najvjerojatnije...? Glasaj za nekoga u sobi.',
     GameKind.sumo => sumoBlurb,
     GameKind.tenkovi => 'Svi ciljaju, svi pucaju odjednom.',
+    GameKind.ideja => 'Riješi problem s dvije nasumične riječi i uvjeri investitora.',
   };
   static const hostTag = '★ DOMAĆIN';
+
+  // Ideja za milijun
+  static const idejaName = 'Ideja za milijun';
+  static const idejaPacksLabel = 'Paketi';
+  static const idejaRoundsLabel = 'Krugovi';
+  static const idejaThinkLabel = 'Smišljanje';
+  static const idejaPitchLabel = 'Pitch';
+  static const idejaOrder = 'Redoslijed investitora je na TV-u.';
+  static const idejaProblem = 'Problem';
+  static const idejaYourWords = 'Tvoje riječi';
+  static const idejaSwap = 'Zamijeni jednu riječ (1×)';
+  static const idejaSwapPick = 'Dodirni riječ koju mijenjaš';
+  static const idejaIdeaName = 'Ime ideje';
+  static const idejaIdeaHint = 'Kako se zove?';
+  static const idejaSent = 'Poslano!';
+  static const idejaYourIdea = 'TVOJA IDEJA';
+  static const idejaPrepare = 'Pripremi pitch. Obje riječi moraš spomenuti.';
+  static const idejaYouInvest = 'TI SI INVESTITOR';
+  static const idejaInvestorWait = 'Ostali smišljaju. Nakon pitcheva daješ čekove različitim idejama.';
+  static const idejaYourTurn = 'Tvoj red!';
+  // "Investitor: Ana", not "Uvjeri Anu": the app cannot decline names.
+  static String idejaConvince(String investor) => 'Investitor: $investor. Spomeni obje riječi.';
+  static const idejaDone = 'Gotovo';
+  static String idejaPitching(String name) => '$name predstavlja';
+  static String idejaNext(String name) => 'Sljedeći: $name';
+  static const idejaYouAreNext = 'Ti si sljedeći!';
+  static const idejaListen = 'Gledaj TV i slušaj.';
+  static const idejaYouInvestAfter = 'Ti ulažeš nakon zadnjeg pitcha.';
+  static const idejaWhere = 'Kamo ulažeš?';
+  static const idejaTapCheque = 'Dodirni ček, pa ideju.';
+  static const idejaConfirm = 'Potvrdi';
+  static String idejaInvesting(String name) => '$name ulaže…';
+  static const idejaLobby = 'Još se možeš ulagivati naglas.';
+  static const idejaWaiting = 'Čekamo investitora';
+  static String idejaGives(String name) => '$name ti daje';
+  static String idejaTotal(int money) => 'Ukupno: $money M€';
+  static const idejaSkipped = 'Runda je preskočena.';
+  static const idejaYouAreNextInvestor = 'Ti si sljedeći investitor.';
+  static String idejaNextInvestor(String name) => 'Sljedeći investitor: $name';
+  static const idejaGo = 'Kreni';
+  static const idejaEnd = 'Kraj igre';
+  static const watchTv = 'Gledaj TV';
 
   // Phone home, live with the TV (Task 48)
   static const quizPacks = 'Paketi pitanja';

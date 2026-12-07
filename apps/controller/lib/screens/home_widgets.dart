@@ -68,6 +68,12 @@ import 'home_rows.dart';
     t1: const Color(0xFF7FD8A8),
     t2: const Color(0xFFFFB020),
   ),
+  GameKind.ideja => (
+    a: const Color(0xFF3A2E10),
+    b: const Color(0xFF14141E),
+    t1: const Color(0xFFFFC94D),
+    t2: const Color(0xFF7CE38B),
+  ),
 };
 
 /// "2–8 igrača".

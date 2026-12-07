@@ -20,6 +20,7 @@ const homeGames = [
   GameKind.tkobi,
   GameKind.sumo,
   GameKind.tenkovi,
+  GameKind.ideja,
 ];
 
 /// The console home (docs/design/couchplay-screens/V2Home.dc.html), on a 1920x1080
@@ -236,7 +237,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       top: 360,
                       child: Column(
                         children: [
-                          Text(
+                          // Scales down for a name wider than the screen ("Ideja za milijun").
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 120),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
                             Strings.gameName(g),
                             key: ValueKey('title-${Strings.gameName(g)}'),
                             style: const TextStyle(
@@ -252,6 +258,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   color: Color(0x99000000),
                                 ),
                               ],
+                            ),
+                          ),
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -598,7 +606,8 @@ class _PlayCounts extends StatelessWidget {
         final by = (counts[b] ?? 0).compareTo(counts[a] ?? 0);
         return by != 0 ? by : games.indexOf(a).compareTo(games.indexOf(b));
       });
-    const style = TextStyle(fontSize: 40, color: tvText);
+    // A tight line height: eleven rows must clear the TV's overscan.
+    const style = TextStyle(fontSize: 40, color: tvText, height: 1.15);
     return ColoredBox(
       color: tvBg,
       child: Center(
@@ -805,6 +814,13 @@ class _SettingsPanel extends StatelessWidget {
             (Strings.settingRounds, '${settings.tenkoviRounds}', 'tenkoviRounds'),
           ],
         ],
+      GameKind.ideja => [
+          [
+            (Strings.settingIdejaRounds, '${settings.idejaRounds}', 'idejaRounds'),
+            (Strings.settingIdejaThink, '${settings.idejaThink} s', 'idejaThink'),
+          ],
+          [(Strings.settingIdejaPitch, '${settings.idejaPitch} s', 'idejaPitch')],
+        ],
       },
     ];
     Widget item((String, String, String) it) {
@@ -984,6 +1000,7 @@ class _Backdrop extends StatelessWidget {
           GameKind.tkobi => const [Color(0xFF2A1030), Color(0xFF3A1430)],
           GameKind.sumo => const [Color(0xFF2A1020), Color(0xFF15101E)],
           GameKind.tenkovi => const [Color(0xFF0E1A2E), Color(0xFF2A1A12)],
+          GameKind.ideja => const [Color(0xFF3A2E10), Color(0xFF14141E)],
         },
       ),
     ),
@@ -1136,6 +1153,20 @@ class _ArtPainter extends CustomPainter {
           final x = 300.0 + i * 630;
           canvas.drawCircle(Offset(x, hillY(x) - 22), 34, Paint()..color = playerColors[i * 3].withValues(alpha: 0.7));
         }
+      case GameKind.ideja:
+        // Cheques on the left, word cards on the right.
+        void card(double x, double y, double angle, double w, double h, Color c) {
+          canvas.save();
+          canvas.translate(x, y);
+          canvas.rotate(angle);
+          canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: w, height: h), const Radius.circular(28)), Paint()..color = c);
+          canvas.drawLine(Offset(-w / 3, 0), Offset(w / 4, 0), Paint()..color = const Color(0x66FFFFFF)..strokeWidth = 14..strokeCap = StrokeCap.round);
+          canvas.restore();
+        }
+        card(250, 520, -0.2, 380, 180, const Color(0x4DFFC94D));
+        card(300, 760, 0.12, 380, 180, const Color(0x33E0A070));
+        card(1650, 500, 0.18, 300, 200, const Color(0x477CE38B));
+        card(1600, 760, -0.1, 300, 200, const Color(0x40FFC94D));
     }
     canvas.restore();
   }

@@ -25,3 +25,8 @@ Future<List<KolikoPack>> loadKolikoPacks(AssetBundle bundle) => _load(bundle, 'k
 Future<List<BlefPack>> loadBlefPacks(AssetBundle bundle) => _load(bundle, 'blef', BlefPack.fromJson);
 
 Future<List<TkobiPack>> loadTkobiPacks(AssetBundle bundle) => _load(bundle, 'tkobi', TkobiPack.fromJson);
+
+// Both kinds share assets/ideja/: each parser skips the other's files.
+Future<List<IdejaProblemPack>> loadIdejaProblemPacks(AssetBundle bundle) => _load(bundle, 'ideja', IdejaProblemPack.fromJson);
+
+Future<List<IdejaWordPack>> loadIdejaWordPacks(AssetBundle bundle) => _load(bundle, 'ideja', IdejaWordPack.fromJson);
