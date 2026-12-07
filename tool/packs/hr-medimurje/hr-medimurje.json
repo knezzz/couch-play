@@ -84,7 +84,7 @@
     {"q": "Kako se Čakovec zove u mađarskim izvorima?", "choices": ["Csáktornya", "Lenti", "Muraszombat", "Letenye"], "answer": 0},
     {"q": "Koje se dvije stare znamenitosti nalaze na Muri kod Svetog Martina na Muri?", "choices": ["Brana i hidroelektrana", "Rimski most i carinarnica", "Utvrda i svjetionik", "Mlin vodenica i skela"], "answer": 3},
     {"q": "Koje je godine osnovan Muzej Međimurja u Čakovcu?", "choices": ["1954.", "1991.", "1924.", "1972."], "answer": 0},
-    {"q": "U kojem se gradu nalazi ovaj dvorac?", "image": "photos/foto-01.webp", "choices": ["U Varaždinu", "U Čakovcu", "U Ozlju", "U Krapini"], "answer": 1},
+    {"q": "Koja je plemićka obitelj od 1791. do 1923. bila vlasnik Starog grada u Čakovcu?", "choices": ["Drašković", "Feštetić", "Erdődy", "Keglević"], "answer": 1},
     {"q": "U kojem se međimurskom mjestu nalazi ova crkva?", "image": "photos/foto-02.webp", "choices": ["U Prelogu", "U Nedelišću", "U Štrigovi", "U Svetom Martinu na Muri"], "answer": 2}
   ]
 }
