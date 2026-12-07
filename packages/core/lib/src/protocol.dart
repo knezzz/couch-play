@@ -335,13 +335,16 @@ class PackInfo with _JsonEq {
   /// A pack added recently: the six packs of Task 28, or one the host
   /// uploaded since the TV app started (a tag on the pack grid).
   final bool isNew;
-  const PackInfo(this.id, this.title, this.questionCount, {this.pictures = false, this.isNew = false});
+
+  /// Ideja za milijun only: 'problems' or 'words', what [questionCount] counts.
+  final String? group;
+  const PackInfo(this.id, this.title, this.questionCount, {this.pictures = false, this.isNew = false, this.group});
   factory PackInfo.fromJson(Map<String, dynamic> j) => PackInfo(
       j['id'] as String, j['title'] as String, j['questionCount'] as int,
-      pictures: (j['pictures'] as bool?) ?? false, isNew: (j['isNew'] as bool?) ?? false);
+      pictures: (j['pictures'] as bool?) ?? false, isNew: (j['isNew'] as bool?) ?? false, group: j['group'] as String?);
   @override
   Map<String, Object?> toJson() =>
-      {'id': id, 'title': title, 'questionCount': questionCount, 'pictures': pictures, 'isNew': isNew};
+      {'id': id, 'title': title, 'questionCount': questionCount, 'pictures': pictures, 'isNew': isNew, if (group != null) 'group': group};
 }
 
 class Placement with _JsonEq {

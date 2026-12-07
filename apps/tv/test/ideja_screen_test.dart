@@ -100,4 +100,22 @@ void main() {
     expect(find.text(Strings.endGameTitle), findsOneWidget);
     s.dispose();
   });
+
+  testWidgets('the pack screen does not call problems and words questions', (t) async {
+    t.view
+      ..physicalSize = const Size(1920, 1080)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final s = Session(random: Random(1))
+      ..idejaProblemPacks = [IdejaProblemPack('p', 'P', [for (var i = 0; i < 60; i++) 'Problem $i.'])]
+      ..idejaWordPacks = [IdejaWordPack('w', 'W', [for (var i = 0; i < 150; i++) 'riječ$i'])];
+    await t.pumpWidget(TvApp(session: s, serve: false));
+    final host = join(s, 'Ana', token: 'ta');
+    host.say(const SelectGame(GameKind.ideja));
+    host.say(const PackScreen(true));
+    await t.pump();
+    expect(find.text('2 od 2 uključeno'), findsOneWidget);
+    expect([for (final p in host.last<LobbyState>()!.idejaPacks) p.group], ['problems', 'words']);
+    s.dispose();
+  });
 }

@@ -583,8 +583,8 @@ class Session {
         tkobiPacks: [for (final p in tkobiPacks) PackInfo(p.id, p.title, p.prompts.length)],
         blefPacks: [for (final p in blefPacks) PackInfo(p.id, p.title, p.questions.length)],
         idejaPacks: [
-          for (final p in idejaProblemPacks) PackInfo(p.id, p.title, p.problems.length),
-          for (final p in idejaWordPacks) PackInfo(p.id, p.title, p.words.length),
+          for (final p in idejaProblemPacks) PackInfo(p.id, p.title, p.problems.length, group: 'problems'),
+          for (final p in idejaWordPacks) PackInfo(p.id, p.title, p.words.length, group: 'words'),
         ],
         kolikoPacks: [for (final p in kolikoPacks) PackInfo(p.id, p.title, p.questions.length, pictures: p.questions.any((q) => q.image != null))],
         settings: _settings);

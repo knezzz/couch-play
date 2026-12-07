@@ -45,6 +45,24 @@ class _PackGridState extends State<PackGridScreen> {
     if (mounted) setState(() => _message = msg);
   }
 
+  /// The last ticked pack of its kind stays (the TV keeps one of each).
+  Widget _tile(PackInfo p) {
+    final last =
+        widget.ticked.contains(p.id) &&
+        widget.packs.where((o) => o.group == p.group && widget.ticked.contains(o.id)).length == 1;
+    return _PackTile(
+      p,
+      on: widget.ticked.contains(p.id),
+      last: last,
+      onTap: widget.onToggle == null
+          ? null
+          : () {
+              setState(() => _refused = last);
+              if (!last) widget.onToggle!(p.id);
+            },
+    );
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -94,31 +112,25 @@ class _PackGridState extends State<PackGridScreen> {
               child: SingleChildScrollView(
                 child: LayoutBuilder(
                   builder: (_, c) {
-                    final w = (c.maxWidth - 8) / 2;
+                    // Ideja's two kinds get a header each and the full width, so a long title is not cut mid-word.
+                    final groups = {for (final p in widget.packs) p.group};
+                    final w = groups.contains(null) ? (c.maxWidth - 8) / 2 : c.maxWidth;
                     return Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        for (final p in widget.packs)
-                          SizedBox(
-                            width: w,
-                            child: _PackTile(
-                              p,
-                              on: widget.ticked.contains(p.id),
-                              last:
-                                  widget.ticked.length == 1 &&
-                                  widget.ticked.contains(p.id),
-                              onTap: widget.onToggle == null
-                                  ? null
-                                  : () {
-                                      final last =
-                                          widget.ticked.length == 1 &&
-                                          widget.ticked.contains(p.id);
-                                      setState(() => _refused = last);
-                                      if (!last) widget.onToggle!(p.id);
-                                    },
+                        for (final g in groups) ...[
+                          if (g != null)
+                            SizedBox(
+                              width: c.maxWidth,
+                              child: Text(
+                                g == 'words' ? Strings.idejaWordsHeader : Strings.idejaProblemsHeader,
+                                style: const TextStyle(fontSize: 18, color: muted),
+                              ),
                             ),
-                          ),
+                          for (final p in widget.packs.where((p) => p.group == g))
+                            SizedBox(width: w, child: _tile(p)),
+                        ],
                       ],
                     );
                   },

@@ -1,6 +1,7 @@
 import 'package:controller/app.dart';
 import 'package:controller/screens/home_rows.dart';
 import 'package:controller/screens/settings_copy.dart';
+import 'package:controller/strings.dart';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -200,6 +201,56 @@ void main() {
     await t.tap(find.byKey(const ValueKey('blef-send')));
     expect((conn.sent.last as IdejaName).text, family * 5); // whole characters only
     await t.pumpWidget(const SizedBox());
+  });
+
+  for (final size in const [Size(360, 640), Size(390, 844)]) {
+    testWidgets('the packs screen at ${size.width.toInt()}: two named groups, each keeps one', (t) async {
+      t.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final conn = FakeConnection();
+      await t.pumpWidget(App(conn));
+      conn.inbox.add(const Welcome(0, 0, 'tok'));
+      conn.inbox.add(LobbyState(
+        hostId: 0,
+        packs: const [],
+        players: [PlayerInfo(0, 'Ana', 0, true, 0, character: characterIds[0])],
+        selected: GameKind.ideja,
+        settings: const GameSettings(idejaOffPacks: {'p2'}),
+        idejaPacks: const [
+          PackInfo('p1', 'Svakodnevica', 64, group: 'problems'),
+          PackInfo('p2', 'Svijet', 61, group: 'problems'),
+          PackInfo('w1', 'Kuća', 164, group: 'words'),
+          PackInfo('w2', 'Priroda i stvari', 178, group: 'words'),
+        ],
+      ));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('open-idejaOffPacks')));
+      await t.tap(find.byKey(const ValueKey('open-idejaOffPacks')));
+      await t.pumpAndSettle();
+      for (final text in ['Paketi', 'Problemi', 'Riječi', '61 problem', '164 riječi', '178 riječi']) {
+        expect(find.text(text), findsOneWidget, reason: text);
+      }
+      expect(find.textContaining('pitanj'), findsNothing);
+      expect(t.getSize(find.text('Svakodnevica')).height, lessThan(30), reason: 'one line, not broken mid-word');
+      expect(t.getTopLeft(find.text('Problemi')).dy, lessThan(t.getTopLeft(find.text('Svakodnevica')).dy));
+      expect(t.getTopLeft(find.text('Svijet')).dy, lessThan(t.getTopLeft(find.text('Riječi')).dy));
+
+      conn.sent.clear();
+      await t.tap(find.byKey(const ValueKey('pack-p1'))); // the last problem pack
+      await t.pump();
+      expect(find.byKey(const ValueKey('pack-refused')), findsOneWidget);
+      expect(conn.sent.whereType<SetSettings>(), isEmpty);
+      await t.tap(find.byKey(const ValueKey('pack-w1')));
+      expect(conn.sent.whereType<SetSettings>().single.settings.idejaOffPacks, {'p2', 'w1'});
+    });
+  }
+
+  test('problem and word counts agree with the number', () {
+    String meta(int n, String group) => Strings.packMeta(PackInfo('a', 'A', n, group: group));
+    expect([1, 2, 11, 21].map((n) => meta(n, 'problems')), ['1 problem', '2 problema', '11 problema', '21 problem']);
+    expect([1, 2, 5, 11, 22, 31].map((n) => meta(n, 'words')), ['1 riječ', '2 riječi', '5 riječi', '11 riječi', '22 riječi', '31 riječ']);
   });
 
   test('the host rows: both pack kinds in one, krugovi and the two times', () {

@@ -237,9 +237,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       top: 360,
                       child: Column(
                         children: [
-                          // Scales down for a name wider than the screen ("Ideja za milijun").
+                          // Scales a long name ("Ideja za milijun") to stay clear of the side cards.
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 120),
+                            padding: const EdgeInsets.symmetric(horizontal: 280),
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
@@ -663,7 +663,7 @@ class _PackGrid extends StatelessWidget {
         children: [
           Text(Strings.packGridTitle(kind), style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: tvText)),
           const SizedBox(height: 8),
-          Text(Strings.packGridSummary(on.length, tiles.length, questions, pictures), style: const TextStyle(fontSize: 40, color: Color(0xFFC9C9D8))),
+          Text(Strings.packGridSummary(on.length, tiles.length, kind == GameKind.ideja ? null : questions, pictures), style: const TextStyle(fontSize: 40, color: Color(0xFFC9C9D8))),
           const SizedBox(height: 28),
           Expanded(
             child: LayoutBuilder(

@@ -42,7 +42,11 @@ abstract final class Strings {
   static const quiz = 'Kviz';
   static const curve = 'Curve';
   static String packMeta(PackInfo p) => [
-    questions(p.questionCount),
+    switch (p.group) {
+      'problems' => '${p.questionCount} ${_one(p.questionCount) ? 'problem' : 'problema'}',
+      'words' => '${p.questionCount} ${_one(p.questionCount) ? 'riječ' : 'riječi'}',
+      _ => questions(p.questionCount),
+    },
     if (p.pictures) 'slike',
     if (p.isNew) 'novo',
   ].join(' · ');
@@ -121,9 +125,10 @@ abstract final class Strings {
       : '$on ${on % 10 == 1 && on % 100 != 11 ? 'paket' : 'paketa'}';
   static const addPack = 'Dodaj svoj paket…';
 
+  static bool _one(int n) => n % 10 == 1 && n % 100 != 11;
+
   /// 1 pitanje, 21 pitanje, 2 pitanja, 94 pitanja, 401 pitanje.
-  static String questions(int n) =>
-      '$n ${n % 10 == 1 && n % 100 != 11 ? 'pitanje' : 'pitanja'}';
+  static String questions(int n) => '$n ${_one(n) ? 'pitanje' : 'pitanja'}';
   static const bots = 'Roboti';
   static String others(int n) => 'Ostali · $n';
   static const away = ' (nije tu)';
@@ -172,6 +177,8 @@ abstract final class Strings {
   // Ideja za milijun
   static const idejaName = 'Ideja za milijun';
   static const idejaPacksLabel = 'Paketi';
+  static const idejaProblemsHeader = 'Problemi';
+  static const idejaWordsHeader = 'Riječi';
   static const idejaRoundsLabel = 'Krugovi';
   static const idejaThinkLabel = 'Smišljanje';
   static const idejaPitchLabel = 'Pitch';

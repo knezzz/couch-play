@@ -226,9 +226,11 @@ class _LobbyScreenState extends State<LobbyScreen> {
     ).then((_) => widget.conn.send(const PackScreen(false)));
   }
 
-  String _packsTitle(GameKind k) => k == GameKind.uljez || k == GameKind.objasni
-      ? Strings.wordPacks
-      : Strings.quizPacks;
+  String _packsTitle(GameKind k) => switch (k) {
+    GameKind.uljez || GameKind.objasni => Strings.wordPacks,
+    GameKind.ideja => Strings.idejaPacksLabel,
+    _ => Strings.quizPacks,
+  };
 
   GameKind _step(GameKind k, int by) =>
       supportedGames[(supportedGames.indexOf(k) + by + supportedGames.length) %
