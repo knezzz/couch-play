@@ -321,7 +321,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             changed: widget.changed?.game == g ? widget.changed?.key : null,
                             legend: _legend,
                             bots: widget.players.where((p) => p.bot).length,
-                            players: widget.players.length,
+                            // As the game counts them: a dropped phone does not play.
+                            players: widget.players.where((p) => p.connected && !p.bot).length,
                           ),
                         ),
                       )
@@ -632,14 +633,14 @@ class _PlayersState extends State<_Players> {
                   const Positioned(top: -18, child: CustomPaint(key: ValueKey('crown'), size: Size(36, 24), painter: _Crown())),
               ],
             ),
-            // Two words take two lines; a word too wide for the cell shrinks rather than being cut.
+            // The first space breaks the line; a line too wide for the cell shrinks rather than being cut.
             SizedBox(
               height: 60,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.topCenter,
                 child: Text(
-                  p.name.replaceAll(' ', '\n'),
+                  p.name.replaceFirst(' ', '\n'),
                   maxLines: 2,
                   textAlign: TextAlign.center,
                   style: TextStyle(

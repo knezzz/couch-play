@@ -85,6 +85,22 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('a name of three words keeps every word, so a doubled name stays told apart', (t) async {
+    await t.runAsync(_fonts);
+    const long = ['Ana Marija', 'Ana Marija 2', 'Mama i tata'];
+    await _pump(t, [for (var i = 0; i < 3; i++) PlayerInfo(i, long[i], i, true, 0, character: characterIds[i])]);
+    String shown(int id) {
+      final name = find.descendant(of: _cell(id), matching: find.byType(RichText)).last;
+      final p = t.renderObject<RenderParagraph>(name);
+      expect(p.didExceedMaxLines, isFalse, reason: long[id]);
+      return p.text.toPlainText().replaceAll('\n', ' ');
+    }
+
+    for (var i = 0; i < 3; i++) {
+      expect(shown(i), long[i]);
+    }
+  });
+
   testWidgets('the host has the crown and a dropped phone is faded', (t) async {
     await _pump(t, _players(3, away: 2), host: 1);
     expect(find.byKey(_crown), findsOneWidget);

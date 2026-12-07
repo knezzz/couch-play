@@ -30,6 +30,17 @@ void main() {
     expect(row(16, 3).raw, 3);
   });
 
+  test('a dropped phone does not count toward the impostors', () {
+    final l = LobbyState(
+      hostId: 0,
+      packs: const [],
+      settings: const GameSettings(),
+      players: [for (var i = 0; i < 11; i++) PlayerInfo(i, 'P$i', i, i != 5, 0)],
+    );
+    expect(_row(GameKind.uljez, 'uljezImpostors', l).values, [1, 2]);
+    expect(_row(GameKind.uljez, 'uljezImpostors', l).raw, 1);
+  });
+
   test('the role mix counts 3 werewolves from 11', () {
     expect(WolfRolesPickScreen.mix(10, {}).$1, 2);
     expect(WolfRolesPickScreen.mix(11, {}).$1, 3);

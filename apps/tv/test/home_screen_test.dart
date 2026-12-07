@@ -421,6 +421,15 @@ void main() {
     }
   });
 
+  testWidgets('a dropped phone does not count toward the impostors', (t) async {
+    await _pump(t, selected: GameKind.uljez, games: homeGames,
+        players: [for (var i = 0; i < 11; i++) PlayerInfo(i, 'P$i', i, i != 5, 0)]);
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await t.pump();
+    final card = find.byKey(const ValueKey('game-card'));
+    expect(find.descendant(of: card, matching: find.textContaining('${Strings.settingImpostors}: 1', findRichText: true)), findsOneWidget);
+  });
+
   group('pack line (Task 46)', () {
     testWidgets('all ticked reads Svi paketi, else the count; per game, in the settings panel', (t) async {
       const all = (ticked: 9, total: 9);

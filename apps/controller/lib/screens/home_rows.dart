@@ -102,7 +102,8 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
 
   // The choices that fit the group, and the one that will really play.
   HomeRow impostors() {
-    final n = l.players.length;
+    // As the game counts them: a dropped phone does not play.
+    final n = l.players.where((p) => p.connected && !p.bot).length;
     final fits = {for (final w in [1, 2, 3]) uljezImpostorCount(n, w)}.toList();
     return HomeRow(
       key: 'uljezImpostors',
