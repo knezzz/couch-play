@@ -251,6 +251,51 @@ void main() {
     s.dispose();
   });
 
+  testWidgets('an investor phone locked while thinking and back during the pitches skips nothing', (t) async {
+    await begin(t, 4);
+    final investor = match().investor;
+    final i = ps.indexWhere((p) => idOf(p) == investor);
+    peer(investor).close();
+    await t.pump();
+    await wait(t, IdejaMatch.investorGrace + const Duration(seconds: 5));
+    expect([match().stage, match().waiting, match().number], [IdejaStage.think, false, 1]);
+    await everyoneSends(t);
+    expect([match().stage, match().waiting], [IdejaStage.pitch, false]);
+    ps[i] = join(s, 'P$i', token: 't$i');
+    await t.pump();
+    await allPitch(t);
+    expect([match().skipped, match().waiting], [false, false]);
+    expect(state(investor).cheques, [3, 2, 1]);
+    s.dispose();
+  });
+
+  testWidgets('an investor still gone gets the 60 s from the start of investing', (t) async {
+    await begin(t, 4);
+    final investor = match().investor;
+    peer(investor).close();
+    await t.pump();
+    await wait(t, const Duration(seconds: 40));
+    for (final id in pitchers().where((id) => id != investor)) {
+      peer(id).say(IdejaName('ime $id'));
+    }
+    await t.pump();
+    for (var guard = 0; match().stage != IdejaStage.invest; guard++) {
+      expect(guard, lessThan(20), reason: 'stuck in ${match().stage}');
+      if (match().stage == IdejaStage.pitch) {
+        peer(match().pitcher!).say(const IdejaDone());
+        await t.pump();
+      } else {
+        await wait(t, IdejaMatch.nextTime);
+      }
+    }
+    expect(match().waiting, isTrue); // "Čekamo investitora"
+    await wait(t, IdejaMatch.investorGrace - const Duration(seconds: 1));
+    expect(match().stage, IdejaStage.invest);
+    await wait(t, const Duration(seconds: 1));
+    expect([match().stage, match().skipped], [IdejaStage.standings, true]);
+    s.dispose();
+  });
+
   testWidgets('the Kreni wait: a next investor gone since thinking gets 60 s, then it passes on', (t) async {
     await begin(t, 4);
     // The one who invests next, taken from the order screen.

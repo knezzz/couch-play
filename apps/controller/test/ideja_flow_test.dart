@@ -183,6 +183,25 @@ void main() {
     });
   }
 
+  testWidgets('the idea name is counted in code points, as the TV counts it', (t) async {
+    final conn = FakeConnection();
+    await t.pumpWidget(App(conn));
+    conn.inbox.add(const Welcome(1, 1, 'tok'));
+    conn.inbox.add(_lobby());
+    await t.pump();
+    conn.inbox.add(_state(IdejaStage.think, seconds: 90, words: _words));
+    await t.pump();
+    await t.pump();
+    const family = '👨‍👩‍👧‍👦'; // one character on screen, seven code points
+    await t.enterText(find.byType(TextField), family * 8);
+    await t.pump();
+    expect(find.text('35/40'), findsOneWidget);
+    await t.ensureVisible(find.byKey(const ValueKey('blef-send')));
+    await t.tap(find.byKey(const ValueKey('blef-send')));
+    expect((conn.sent.last as IdejaName).text, family * 5); // whole characters only
+    await t.pumpWidget(const SizedBox());
+  });
+
   test('the host rows: both pack kinds in one, krugovi and the two times', () {
     final lobby = LobbyState(
       hostId: 0,

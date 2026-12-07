@@ -37,6 +37,17 @@ class _BlefFieldState extends State<BlefField> {
     super.dispose();
   }
 
+  // The TV counts code points, not what looks like one character (emoji take several).
+  late final _limit = TextInputFormatter.withFunction((old, value) {
+    var t = value.text;
+    while (t.runes.length > widget.maxLength) {
+      t = t.characters.skipLast(1).toString();
+    }
+    return t == value.text
+        ? value
+        : TextEditingValue(text: t, selection: TextSelection.collapsed(offset: t.length));
+  });
+
   void _send() {
     final t = _text.text.trim();
     if (t.isEmpty || !widget.enabled) return;
@@ -52,7 +63,12 @@ class _BlefFieldState extends State<BlefField> {
         controller: _text,
         enabled: widget.enabled,
         maxLength: widget.maxLength,
-        maxLengthEnforcement: MaxLengthEnforcement.enforced,
+        maxLengthEnforcement: MaxLengthEnforcement.none, // _limit does it
+        inputFormatters: [_limit],
+        buildCounter: (_, {required currentLength, required isFocused, required maxLength}) => Text(
+          '${_text.text.runes.length}/$maxLength',
+          style: const TextStyle(fontSize: 18, color: muted),
+        ),
         textInputAction: TextInputAction.send,
         textCapitalization: TextCapitalization.sentences,
         onSubmitted: (_) => _send(),
@@ -61,7 +77,6 @@ class _BlefFieldState extends State<BlefField> {
           hintText: widget.hint,
           filled: true,
           fillColor: surface,
-          counterStyle: const TextStyle(fontSize: 18, color: muted),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
             vertical: 18,

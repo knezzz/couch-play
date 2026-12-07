@@ -128,7 +128,9 @@ void main() {
       final h = t.ensureSemantics(); // before the first frame, so it is built
       tall(t);
       await t.pumpWidget(
-        MaterialApp(home: JoinScreen(_Fake(), onJoined: () {})),
+        MaterialApp(
+          home: JoinScreen(_Fake(), onJoined: () {}, initialCharacter: 'owl'),
+        ),
       );
       await t.pumpAndSettle();
       expect(find.bySemanticsLabel('Lisica'), findsOneWidget);

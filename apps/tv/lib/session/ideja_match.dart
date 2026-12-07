@@ -41,7 +41,7 @@ class IdejaMatch {
   static const standingsTime = Duration(seconds: 6); // after the last round
   static const endTime = Duration(seconds: 8);
 
-  /// How long a round, or Kreni, waits for an investor whose phone dropped.
+  /// How long investing, or Kreni, waits for an investor whose phone dropped.
   static const investorGrace = Duration(seconds: 60);
 
   @visibleForTesting
@@ -227,6 +227,7 @@ class IdejaMatch {
 
   void _invest() {
     stage = IdejaStage.invest;
+    _watchInvestor();
     _tell();
   }
 
@@ -286,7 +287,9 @@ class IdejaMatch {
 
   void _watchInvestor() {
     final id = _awaited;
-    final want = id != null && _gone.contains(id) ? id : null;
+    // The wait runs only where the game stands still for them; a locked phone is normal while others think and pitch.
+    final blocked = stage == IdejaStage.invest || stage == IdejaStage.standings;
+    final want = blocked && id != null && _gone.contains(id) ? id : null;
     if (want == _graceFor) return;
     _grace?.cancel();
     _graceFor = want;
