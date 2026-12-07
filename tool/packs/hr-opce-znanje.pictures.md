@@ -1,5 +1,8 @@
 # hr-opce-znanje: picture sourcing
 
+**Superseded 2026-12-07 (picture audit, tool/packs/PICTURE-AUDIT.md):** 57 questions keep a picture; see
+tool/packs/hr-opce-znanje.picture-audit.md. The research below is history; don't re-add these pictures.
+
 Sourced 2026-11-20 for the content lead (queue task qitem-20261120143701-7140f031657b5db2, pack 1 of 12). Not a pack change: no pack file was touched.
 
 **Numbering:** keyed to the NEW numbers of hr-opce-znanje (397 questions, commit 08a5663), with the old number in brackets: `Q<novi> (stari <n>)`. The four dropped questions (old 64, 228, 295, 375) are skipped. Question text in each block is the OLD wording; old 23, 26, 164, 243, 271, 325 and 368 were reworded on 2026-11-20, so match them by number and answer, not by text.
