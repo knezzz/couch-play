@@ -142,7 +142,7 @@ Gaj's letters do not name Gaj (hr-povijest asks who wrote the 1830 orthography).
    Source 2: https://omniglot.com/writing/hebrew.htm "Number of letters: 22 consonants, plus final letters and diacritics" | "kaf, mem, nun, fe and tzadi) have a final form (sofit)"
 62. [C-15] Source 1: https://en.wikipedia.org/wiki/Japanese_writing_system "Modern ''kana'' consists of two sets of [[syllabary|syllabaries]]: ''[[hiragana]]''"; https://en.wikipedia.org/wiki/Japanese_writing_system "uses a combination of [[logogram|logographic]] ''[[kanji]]''"
    Source 2: https://www.enciklopedija.hr/clanak/hiragana "jedno od dvaju slogovnih pisama koja se upotrebljavaju u jap. pismenosti (drugo je katakana )"
-63. [C-19] Source 1: https://en.wikipedia.org/wiki/Morse_code "It is named after [[Samuel Morse]], one of several developers of the system."
+63. [C-19] Source 1: https://en.wikipedia.org/wiki/Morse_code "It is named after [[Samuel Morse]], one of several developers of the system." (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Kako se zove abeceda od točaka i crtica koja se tipka ovakvim ključem?")
    Source 2: https://www.enciklopedija.hr/clanak/morse-samuel-finley-breese "sastavio je 1839. poseban jednostavan kod (Morseova abeceda)"
 64. [C-24] Source 1: https://en.wikipedia.org/wiki/Rosetta_Stone "| discovered_date = 1799"
    Source 2: https://www.enciklopedija.hr/clanak/rosetta "pronađenome 1799. u utvrdi (XV. st.) nedaleko od grada"
@@ -191,27 +191,9 @@ Gaj's letters do not name Gaj (hr-povijest asks who wrote the 1830 orthography).
 86. [C-67] Source 1: https://hjp.znanje.hr/index.php?show=search_by_id&id=fF1vUBU%3D&keyword=eldorado "legendarna zemlja zlata koju su španjolski osvajači tražili u S dijelu J. Amerike"; https://hjp.znanje.hr/index.php?show=search_by_id&id=fF1vUBU%3D&keyword=eldorado "šp. el dorado: zlatan, pozlaćen"
    Source 2: https://www.enciklopedija.hr/clanak/el-dorado "dočarala pohlepa za zlatom španjolskih konkistadora" | "El Dorado su uzalud tražili mnogobrojni istraživači XVI–XVIII. st."
 
+## Picture audit 2026-12-07
+
+A picture stays only if the question can't be answered without it (tool/packs/PICTURE-AUDIT.md; table in tool/packs/hr-jezik.picture-audit.md). 0 of 86 questions keep one; 22 pictures and their credit lines were removed.
+
 ## Pictures
 
-4. photos/foto-004.webp: Fauteuil_Sarry_775.JPG. Garitan, {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Fauteuil_Sarry_775.JPG (WebP, 667x800 px; cropped top and bottom)
-8. photos/foto-008.webp: Cotton_plant,_Ware_County,_GA,_US.jpg. Bubba73 (Jud McCranie), {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Cotton_plant,_Ware_County,_GA,_US.jpg (WebP, 800x533 px)
-9. photos/foto-009.webp: Coffea_arabica_2.jpg. Kızıldeniz, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Coffea_arabica_2.jpg (WebP, 800x640 px; cropped to the clusters)
-10. photos/foto-010.webp: Roman_tegula_roof_tile_(FindID_637759).jpg. The Portable Antiquities Scheme / The Trustees of the British Museum, {{cc-by-sa-4.0|1=The Portable Antiquities Scheme/ The Trustees of the British Museum}}, https://commons.wikimedia.org/wiki/File:Roman_tegula_roof_tile_(FindID_637759).jpg (WebP, 656x800 px)
-12. photos/foto-012.webp: Solanum_lycopersicum_Old_German_(tomato)_(SaatPilot).jpg. Steffen Bauer (www.saatpilot.de), {{self|cc-by-4.0|attribution=Steffen Bauer (www.saatpilot.de)}}, https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_Old_German_(tomato)_(SaatPilot).jpg (WebP, 595x766 px; left panel of the collage)
-13. photos/foto-013.webp: Pekmez.jpg. Martin Henke, {{self|Cc-zero}}, https://commons.wikimedia.org/wiki/File:Pekmez.jpg (WebP, 800x600 px)
-16. photos/foto-016.webp: Bodleian_MS._Huntington_214_roll332_frame36.jpg. al-Khwarizmi (manuscript, Bodleian MS Huntington 214), {{PD-Art|PD-old-auto-expired|deathyear=846}}, https://commons.wikimedia.org/wiki/File:Bodleian_MS._Huntington_214_roll332_frame36.jpg (WebP, 800x578 px)
-18. photos/foto-018.webp: Allegory_of_Tulip_Mania_by_Jan_Brueghel_II.jpg. Jan Brueghel (II), {{PD-old-100-1923}}, https://commons.wikimedia.org/wiki/File:Allegory_of_Tulip_Mania_by_Jan_Brueghel_II.jpg (WebP, 800x552 px)
-20. photos/foto-020.webp: Oranges_-_whole-halved-segment.jpg. Ivar Leidus, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg (WebP, 800x533 px)
-21. photos/foto-021.webp: Golden_jackal_(Canis_aureus_indicus)_male.jpg. Charles J Sharp, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Golden_jackal_(Canis_aureus_indicus)_male.jpg (WebP, 800x533 px)
-23. photos/foto-023.webp: Grand_Bazaar,_Istanbul_6.jpg. Slyronit, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Grand_Bazaar,_Istanbul_6.jpg (WebP, 800x348 px; cropped below the shop signs)
-24. photos/foto-024.webp: Cocoa_pod.jpg. Pkraemer, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Cocoa_pod.jpg (WebP, 800x660 px; cropped to the pods)
-25. photos/foto-025.webp: Baghdad_Kiosk_at_the_Topkapı_Palace_in_Istanbul,_Turkey_001.JPG. Moonik, {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Baghdad_Kiosk_at_the_Topkapı_Palace_in_Istanbul,_Turkey_001.JPG (WebP, 800x553 px)
-26. photos/foto-026.webp: Persian_astrolabe_at_the_Saint_Louis_Art_Museum.jpg. Lewis Hulbert, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Persian_astrolabe_at_the_Saint_Louis_Art_Museum.jpg (WebP, 603x800 px)
-30. photos/foto-030.webp: Anopheles_stephensi.jpeg. Jim Gathany, {{PD-USGov-HHS-CDC}}, https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg (WebP, 800x530 px)
-46. photos/foto-046.webp: Glagolitic_Missal.jpg. Servus Tuus, {{self|cc-by-sa-3.0|GFDL}}, https://commons.wikimedia.org/wiki/File:Glagolitic_Missal.jpg (WebP, 671x800 px)
-60. photos/foto-060.webp: Manuscript_from_The_gospel_of_Lazarus_887,_Matenadaran,_Yerevan.jpg. Rita Willaert from 9890 Gavere, Belgium, {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Manuscript_from_The_gospel_of_Lazarus_887,_Matenadaran,_Yerevan.jpg (WebP, 800x533 px)
-61. photos/foto-061.webp: Hebrew_Sefer_Torah_Scroll.JPG. Bejinhan, {{self|cc-by-sa-3.0|GFDL}}, https://commons.wikimedia.org/wiki/File:Hebrew_Sefer_Torah_Scroll.JPG (WebP, 787x619 px; cropped off the camera date stamp)
-62. photos/foto-062.webp: Hakubyo_Genji_monogatari_emaki_-_scroll_1-5.jpg. unknown (Edo-period handscroll), {{PD-Japan}} + {{PD-Art|PD-old-100}}, https://commons.wikimedia.org/wiki/File:Hakubyo_Genji_monogatari_emaki_-_scroll_1-5.jpg (WebP, 800x324 px; a detail of the scroll (woman and text column))
-63. photos/foto-063.webp: Morse_key_n_jacobsen_mekaniske_verksted_1935_IMG_3774_telenor_bergen.jpg. Bjoertvedt, {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Morse_key_n_jacobsen_mekaniske_verksted_1935_IMG_3774_telenor_bergen.jpg (WebP, 800x713 px)
-64. photos/foto-064.webp: Rosetta_Stone,_British_Museum.jpg. APK, {{self|cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_British_Museum.jpg (WebP, 496x800 px; cropped to the stone, without the visitor and reflections)
-86. photos/foto-086.webp: Balsa_Muisca_BOG_03_2018_8506.jpg. Mariordo (Mario Roberto Durán Ortiz), {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Balsa_Muisca_BOG_03_2018_8506.jpg (WebP, 800x534 px)
