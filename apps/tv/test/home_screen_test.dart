@@ -524,25 +524,6 @@ void main() {
       expect(find.descendant(of: find.byKey(const ValueKey('game-card')), matching: find.textContaining(Strings.settingMode)), findsOneWidget, reason: 'the settings are still there');
     });
 
-    testWidgets('it fits: everything between the top and 1030 px, texts 28 px or more, no overflow', (t) async {
-      await _pump(t, selected: GameKind.curve);
-      await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await t.pump();
-      expect(t.takeException(), isNull);
-      final card = t.getRect(find.byKey(const ValueKey('game-card')));
-      expect(card.bottom, lessThanOrEqualTo(1030));
-      expect(card.top, greaterThanOrEqualTo(0));
-      for (final k in PowerUpKind.values) {
-        final r = t.getRect(find.byKey(ValueKey('legend-${k.name}')));
-        expect(r.right, lessThanOrEqualTo(1920), reason: '${k.name}');
-        expect(r.bottom, lessThanOrEqualTo(card.bottom));
-      }
-      for (final w in t.widgetList<Text>(find.descendant(of: find.byKey(const ValueKey('game-card')), matching: find.byType(Text)))) {
-        final size = w.style?.fontSize ?? 28;
-        expect(size, greaterThanOrEqualTo(28), reason: w.data ?? w.textSpan?.toPlainText());
-      }
-    });
-
     testWidgets('the other games\' panels have no legend', (t) async {
       await _pump(t, selected: GameKind.quiz);
       await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);

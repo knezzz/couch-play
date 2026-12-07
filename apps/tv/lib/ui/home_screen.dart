@@ -312,7 +312,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         left: 0,
                         right: 0,
                         // Curve's panel also holds the power-up legend, so it starts higher.
-                        top: g == GameKind.curve && _legend ? 272 : 716,
+                        top: g == GameKind.curve && _legend ? 278 : 716,
                         child: Center(
                           child: _SettingsPanel(
                             g,
@@ -1007,14 +1007,25 @@ class _SettingsPanel extends StatelessWidget {
           for (final row in rows)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                children: [
-                  for (var j = 0; j < row.length; j++) ...[
-                    if (j > 0) const SizedBox(width: 32),
-                    Expanded(child: item(row[j])),
-                  ],
-                ],
-              ),
+              // The wide card's four settings each take their own width: equal quarters cut the long ones.
+              child: wide && row.length > 2
+                  ? SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 24,
+                        children: [for (final it in row) item(it)],
+                      ),
+                    )
+                  : Row(
+                      children: [
+                        for (var j = 0; j < row.length; j++) ...[
+                          if (j > 0) const SizedBox(width: 32),
+                          Expanded(child: item(row[j])),
+                        ],
+                      ],
+                    ),
             ),
           if (wide) ...[
             const SizedBox(height: 10),
