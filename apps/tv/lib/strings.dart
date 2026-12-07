@@ -158,7 +158,7 @@ abstract final class Strings {
         GameKind.tkobi => '3–16 igrača · ${_pk(pack)}bez robota',
         GameKind.sumo => '2–16 igrača · ${sumoMapName(s.sumoMap)} · ${s.sumoPowerUps ? 'pojačanja' : 'bez pojačanja'}${winPointsTail(s.sumoTarget)}',
         GameKind.tenkovi => '2–16 igrača · ${tenkoviMapName(s.tenkoviMap)} · ${roundsWord(s.tenkoviRounds)}',
-        GameKind.ideja => '3–16 igrača · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',
+        GameKind.ideja => '3–8 igrača · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',
       };
 
   // --- Ideja za milijun ---

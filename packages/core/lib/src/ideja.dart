@@ -73,7 +73,7 @@ class IdejaGame {
       : ids = List.unmodifiable(ids),
         _words = words.words,
         _random = random ?? Random() {
-    if (ids.length < 3 || ids.length > 16) throw ArgumentError('Ideja za milijun is for 3 to 16 players');
+    if (ids.length < 3 || ids.length > 8) throw ArgumentError('Ideja za milijun is for 3 to 8 players');
     investorOrder = List.unmodifiable([...ids]..shuffle(_random));
     _rounds = [for (var k = 0; k < krugovi; k++) ...investorOrder];
     _problems = [...problems.problems]..shuffle(_random);

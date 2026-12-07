@@ -33,7 +33,8 @@ void main() {
     s.dispose();
   });
 
-  for (final kind in GameKind.values) {
+  // Ideja za milijun stays at 8 (person, 12-07); session_ideja_test holds its refusal.
+  for (final kind in GameKind.values.where((k) => k != GameKind.ideja)) {
     testWidgets('${kind.name} starts with 16', (t) async {
       final s = Session(random: Random(1));
       await t.runAsync(() async {

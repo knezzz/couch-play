@@ -1,4 +1,5 @@
 import 'package:controller/screens/home_rows.dart';
+import 'package:controller/screens/home_widgets.dart';
 import 'package:controller/screens/wolf_screens.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,11 @@ HomeRow _row(GameKind k, String key, LobbyState l) => homeRows(k, l).firstWhere(
 void main() {
   test('bots fill up to 16', () {
     expect(_row(GameKind.curve, 'bots', _lobby(2)).values, [for (var i = 0; i <= 14; i++) i]);
+  });
+
+  test('Ideja za milijun stays at 8, the rest go to 16', () {
+    expect(playersRange(GameKind.ideja), '3–8 igrača');
+    expect(playersRange(GameKind.blef), '3–16 igrača');
   });
 
   test('Uljez offers the impostor counts that fit the group', () {

@@ -725,6 +725,7 @@ class Session {
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.ideja);
         if (parts.length < 3) return PartyText.idejaNeedPlayers;
+        if (parts.length > 8) return PartyText.idejaTooMany;
         final problems = _union(GameKind.ideja, idejaProblemPacks, (p) => p.id, unionIdejaProblems);
         final words = _union(GameKind.ideja, idejaWordPacks, (p) => p.id, unionIdejaWords);
         if (problems == null || words == null) return Strings.packUnavailable;

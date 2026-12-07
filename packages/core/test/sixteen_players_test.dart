@@ -12,9 +12,8 @@ void main() {
   final blef = BlefPack('b', 'B', [for (var i = 0; i < 10; i++) BlefQuestion('q$i', 'a$i', 's')]);
   final tkobi = TkobiPack('t', 'T', [for (var i = 0; i < 30; i++) 'p$i']);
   final koliko = KolikoPack('k', 'K', [for (var i = 0; i < 15; i++) KolikoQuestion('q$i', i + 1.0, '', null, 's')]);
-  final problems = IdejaProblemPack('p', 'P', [for (var i = 0; i < 60; i++) 'p$i']);
-  final ideaWords = IdejaWordPack('w', 'W', [for (var i = 0; i < 150; i++) 'w$i']);
 
+  // Ideja za milijun stays at 8: ideja_test.
   test('every game takes 16 players and refuses 17', () {
     final games = <String, Object Function(int)>{
       'Objasni': (n) => ObjasniGame(ids(n), words),
@@ -22,7 +21,6 @@ void main() {
       'Blef': (n) => BlefGame(ids(n), blef),
       'Tko bi?': (n) => TkobiGame(ids(n), tkobi),
       'Koliko?': (n) => KolikoGame(ids(n), koliko),
-      'Ideja': (n) => IdejaGame(ids(n), problems, ideaWords),
     };
     games.forEach((name, make) {
       expect(() => make(16), returnsNormally, reason: name);

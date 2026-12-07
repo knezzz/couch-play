@@ -2,17 +2,13 @@
 // nothing overflows, no text is cut, off the screen or on top of other text.
 // SHOTS=1 with --update-goldens also writes the PNGs to .claude/t63/png.
 import 'dart:io';
-import 'dart:math';
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv/main.dart';
 import 'package:tv/session/blef_match.dart';
-import 'package:tv/session/ideja_match.dart';
-import 'package:tv/session/session.dart';
 import 'package:tv/session/objasni_match.dart';
 import 'package:tv/ui/blef/blef_screen.dart';
 import 'package:tv/ui/curve/curve_game.dart';
@@ -31,7 +27,6 @@ import 'package:tv/ui/wolf/end_screen.dart';
 import 'package:tv/ui/wolf/village_screen.dart';
 import 'package:tv/ui/wolf/vote_screen.dart';
 
-import 'session_test.dart' show FakePeer, join;
 
 const names = ['Ana', 'Marko', 'Iva', 'Luka', 'Petra', 'Josip', 'Magdalena', 'Maksimilijan', 'Aleksandra Marić', 'Krešimir', 'Dorotea', 'Zvonimir', 'Ante', 'Šime', 'Franjo Mlinarić', 'Nikolina'];
 final ps = [for (var i = 0; i < 16; i++) PlayerInfo(i, names[i], i, i != 13, 900 - i * 31, character: characterIds[i])];
@@ -111,63 +106,6 @@ void shot(String name, Widget w, {Duration settle = const Duration(milliseconds:
     });
 
 void main() {
-  testWidgets('ideja: every stage with 16', (t) async {
-    await t.runAsync(fonts);
-    CurveGame.fontFamily = 'Roboto';
-    t.view
-      ..physicalSize = const Size(1920, 1080)
-      ..devicePixelRatio = 1;
-    addTearDown(t.view.reset);
-    var at = Duration.zero;
-    final s = Session(random: Random(1), clock: () => at)
-      ..idejaProblemPacks = [IdejaProblemPack('p', 'P', [for (var i = 0; i < 60; i++) 'Susjedi kose travu baš kad se spava, $i.'])]
-      ..idejaWordPacks = [IdejaWordPack('w', 'W', [for (var i = 0; i < 150; i++) 'četkica$i'])];
-    await t.pumpWidget(TvApp(session: s, serve: false));
-    final peers = [for (var i = 0; i < 16; i++) join(s, names[i], token: 't$i')];
-    FakePeer peer(int id) => peers.firstWhere((p) => p.sent.whereType<Welcome>().first.playerId == id);
-    Future<void> wait(Duration d) async {
-      for (var left = d; left > Duration.zero; left -= const Duration(seconds: 1)) {
-        at += const Duration(seconds: 1);
-        await t.pump(const Duration(seconds: 1));
-      }
-    }
-
-    peers[0].say(const StartGame(GameKind.ideja, null));
-    await t.pump();
-    final m = s.ideja!;
-    await check(t, 'ideja-order');
-    await wait(IdejaMatch.orderTime);
-    peer(m.pitchers.first).say(const IdejaName('Samohodni usisavač za mrvice ispod kauča'));
-    await t.pump();
-    await check(t, 'ideja-think');
-    for (final id in m.pitchers.skip(1)) {
-      peer(id).say(const IdejaName('Samohodni usisavač za mrvice ispod kauča'));
-      await t.pump();
-    }
-    await check(t, 'ideja-pitch');
-    for (var guard = 0; m.stage != IdejaStage.invest && guard < 60; guard++) {
-      if (m.stage == IdejaStage.pitch) {
-        peer(m.pitcher!).say(const IdejaDone());
-        await t.pump();
-        if (m.stage == IdejaStage.next && m.ideas.length == 14) await check(t, 'ideja-next');
-      } else {
-        await wait(IdejaMatch.nextTime);
-        if (m.stage == IdejaStage.pitch && m.ideas.length == 15) await check(t, 'ideja-pitch-last');
-      }
-    }
-    await check(t, 'ideja-invest');
-    for (final (i, cheque) in const [3, 2, 1].indexed) {
-      peer(m.investor).say(IdejaPlace(cheque, m.ideas[i].id));
-    }
-    peer(m.investor).say(const IdejaConfirm());
-    await t.pump();
-    await wait(IdejaMatch.stepTime * 2);
-    await check(t, 'ideja-reveal');
-    await wait(IdejaMatch.stepTime);
-    await check(t, 'ideja-standings');
-    s.dispose();
-  });
-
   final seats = [for (final p in ps) VillagePlayer(id: p.id, name: p.name, colorIndex: p.colorIndex, character: p.character, out: p.id == 4, lit: p.id == 2)];
   shot('wolf-night', VillageScreen(players: seats, night: true, kicker: 'Noć 2', story: 'Selo spava. Vukodlaci biraju žrtvu.', clock: '0:30'));
   shot('wolf-day', VillageScreen(players: seats, night: false, kicker: 'Dan 2', story: 'Jutro je. Selo se budi i saznaje da je noćas netko stradao.', clock: '3:00'));

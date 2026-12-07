@@ -83,6 +83,7 @@ String playersRange(GameKind k) {
     GameKind.curve || GameKind.koliko || GameKind.sumo || GameKind.tenkovi => '2–16',
     GameKind.vukodlak => '5–16',
     GameKind.objasni => '4–16',
+    GameKind.ideja => '3–8',
     _ => '3–16',
   };
   return '$r igrača';

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/packs/party_packs.dart';
 import 'package:tv/session/ideja_match.dart';
+import 'package:tv/strings.dart';
 import 'package:tv/session/party_text.dart';
 import 'package:tv/session/session.dart';
 
@@ -89,6 +90,21 @@ void main() {
   testWidgets('the bundled packs load: both kinds from one folder', (t) async {
     expect(await loadIdejaProblemPacks(rootBundle), hasLength(2));
     expect(await loadIdejaWordPacks(rootBundle), hasLength(2));
+  });
+
+  test('the home card says 3 to 8', () {
+    expect(Strings.homeMeta(GameKind.ideja, const GameSettings(), null), startsWith('3–8 igrača · '));
+  });
+
+  test('eight players at most, and a dropped ninth does not count', () async {
+    room(9);
+    ps[0].say(const StartGame(GameKind.ideja, null));
+    expect(ps[0].last<ErrorMsg>()!.message, PartyText.idejaTooMany);
+    expect(s.phase, Phase.lobby);
+    await ps[8].drop();
+    ps[0].say(const StartGame(GameKind.ideja, null));
+    expect(s.phase, isNot(Phase.lobby));
+    s.dispose();
   });
 
   test('three players at least, no bots, a pack of each kind', () {

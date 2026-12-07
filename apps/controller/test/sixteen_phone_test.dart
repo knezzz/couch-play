@@ -98,8 +98,4 @@ void main() {
   phone('koliko-result', [lobby(), const KolikoResult(answer: 2864, value: 3099, rank: 14, points: 0, total: 1400, unit: 'm')]);
   phone('objasni-teams', [lobby(), const ObjasniTeams(team: 1, teams: [[0, 2, 4, 6, 8, 10, 12, 14], [1, 3, 5, 7, 9, 11, 13, 15]])]);
   phone('results', [lobby(), Results([for (final i in ids) Placement(i, i + 1, 1000 - i, 16 - i)])]);
-  phone('ideja-invest', [
-    lobby(),
-    IdejaState(stage: IdejaStage.invest, number: 1, total: 16, investor: 1, problem: 'Susjedi kose travu baš kad se spava.', cheques: const [3, 2, 1], ideas: [for (final i in others) IdejaIdea(i, 'Samohodni usisavač za mrvice ispod kauča', const ['četkica', 'kišobran'])]),
-  ]);
 }

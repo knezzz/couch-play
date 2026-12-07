@@ -13,6 +13,7 @@ class PartyText {
   static const tenkoviNeedPlayers = 'Tenkovi traži 2 do 16 igrača na mobitelima.';
   static const tenkoviName = 'Tenkovi';
   static const idejaNeedPlayers = 'Treba barem 3 igrača';
+  static const idejaTooMany = 'Najviše 8 igrača';
   static const idejaName = 'Ideja za milijun';
   static const objasniName = 'Objasni';
   static const kolikoName = 'Koliko?';
