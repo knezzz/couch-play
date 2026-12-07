@@ -40,9 +40,9 @@ void main() {
   });
 
   group('the draw', () {
-    test('3 to 8 players only', () {
+    test('3 to 16 players only', () {
       expect(() => game(2), throwsArgumentError);
-      expect(() => game(9), throwsArgumentError);
+      expect(() => game(17), throwsArgumentError);
       for (var n = 3; n <= 8; n++) {
         game(n);
       }

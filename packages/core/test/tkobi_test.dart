@@ -33,9 +33,9 @@ void main() {
   });
 
   group('the game', () {
-    test('3 to 8 players; prompts drawn without repeats; seeded', () {
+    test('3 to 16 players; prompts drawn without repeats; seeded', () {
       expect(() => game(2), throwsArgumentError);
-      expect(() => game(9), throwsArgumentError);
+      expect(() => game(17), throwsArgumentError);
       final g = game(3, prompts: 10);
       final seen = <String>{};
       while (!g.over) {

@@ -54,9 +54,9 @@ void main() {
   });
 
   group('the draw', () {
-    test('2 to 8 players, no question twice, seeded', () {
+    test('2 to 16 players, no question twice, seeded', () {
       expect(() => game(1), throwsArgumentError);
-      expect(() => game(9), throwsArgumentError);
+      expect(() => game(17), throwsArgumentError);
       final g = game(3, questions: 10);
       final seen = <String>{};
       while (!g.over) {

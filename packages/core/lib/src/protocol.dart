@@ -82,8 +82,8 @@ class GameSettings with _JsonEq {
   final Set<WolfRole> wolfRoles;
   final bool wolfHideRoles;
 
-  /// Uljez: the word pack (null = the TV's first pack) and 1 or 2 impostors (2
-  /// only counts with 7-8 players).
+  /// Uljez: the word pack (null = the TV's first pack) and the impostors the
+  /// host asks for, 1-3 (what plays: [uljezImpostorCount]).
   final int uljezImpostors;
 
   /// Objasni: seconds per turn (45 / 60 / 90), target score (20 / 30 / 50).
@@ -264,7 +264,7 @@ class GameSettings with _JsonEq {
       curveMode: curveMode,
       wolfRoles: {...wolfRoles, ...wolfAlwaysOn},
       wolfHideRoles: wolfHideRoles,
-      uljezImpostors: uljezImpostors.clamp(1, 2),
+      uljezImpostors: uljezImpostors.clamp(1, 3),
       objasniSeconds: oneOf(objasniSeconds, const [45, 60, 90]),
       objasniTarget: oneOf(objasniTarget, const [20, 30, 50]),
       kolikoSeconds: oneOf(kolikoSeconds, const [20, 30, 45]),
@@ -688,7 +688,7 @@ class Kick extends Message {
 }
 
 /// Host only: how many bots to have in the lobby. The TV clamps it so that
-/// players + bots never exceed 8.
+/// players + bots never exceed 16.
 class SetBots extends Message {
   final int count;
   const SetBots(this.count);

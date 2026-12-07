@@ -3,7 +3,7 @@ import 'dart:math';
 /// Blef: bluff trivia, pure Dart.
 ///
 /// Rule readings (simplest):
-///  * 3-8 players, N questions drawn without repeats.
+///  * 3-16 players, N questions drawn without repeats.
 ///  * A fake is trimmed, 1-40 characters, accepted ONCE (the first accepted
 ///    one stays). A fake equal to the true answer ignoring case, spaces, trailing
 ///    punctuation and Croatian diacritics is refused ([FakeResult.truth]) and must be replaced.
@@ -93,7 +93,7 @@ class BlefGame {
   BlefGame(List<int> ids, BlefPack pack, {int questions = 7, Random? random})
       : ids = List.unmodifiable(ids),
         _random = random ?? Random() {
-    if (ids.length < 3 || ids.length > 8) throw ArgumentError('Blef is for 3 to 8 players');
+    if (ids.length < 3 || ids.length > 16) throw ArgumentError('Blef is for 3 to 16 players');
     _drawn = ([...pack.questions]..shuffle(_random)).take(min(questions, pack.questions.length)).toList();
     for (final id in ids) {
       totals[id] = 0;

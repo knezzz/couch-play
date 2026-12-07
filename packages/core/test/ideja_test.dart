@@ -77,9 +77,9 @@ void main() {
   });
 
   group('investors', () {
-    test('3 to 8 players', () {
+    test('3 to 16 players', () {
       expect(() => game(2), throwsArgumentError);
-      expect(() => game(9), throwsArgumentError);
+      expect(() => game(17), throwsArgumentError);
     });
 
     test('everyone invests once per krug, in a seeded random order', () {

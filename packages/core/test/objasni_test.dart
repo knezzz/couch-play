@@ -63,7 +63,7 @@ void main() {
   group('teams', () {
     test('4-8 players only', () {
       expect(() => game(3), throwsArgumentError);
-      expect(() => game(9), throwsArgumentError);
+      expect(() => game(17), throwsArgumentError);
       for (var n = 4; n <= 8; n++) {
         game(n);
       }

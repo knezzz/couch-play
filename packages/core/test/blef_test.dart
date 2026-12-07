@@ -54,9 +54,9 @@ void main() {
   });
 
   group('writing', () {
-    test('3 to 8 players; no question twice; seeded', () {
+    test('3 to 16 players; no question twice; seeded', () {
       expect(() => game(2), throwsArgumentError);
-      expect(() => game(9), throwsArgumentError);
+      expect(() => game(17), throwsArgumentError);
       final g = game(3, questions: 10);
       final seen = <String>{};
       while (g.phase != BlefPhase.over) {

@@ -4,7 +4,7 @@ import 'dart:math';
 /// the impostor(s), who get the pair's other word and do not know it.
 ///
 /// Rule readings (simplest):
-///  * 3-8 players. 1 impostor for 3-6; at 7-8 the host may ask for 2.
+///  * 3-16 players; the number of impostors is [uljezImpostorCount].
 ///  * Two clue rounds in one fixed shuffled order (the session times each turn).
 ///  * One vote per impostor: with 1 impostor a single vote, with 2 the village
 ///    votes twice in a row (out players cannot vote or be voted for). Plurality;
@@ -63,6 +63,11 @@ class UljezVoteResult {
   final bool tie;
 }
 
+/// How many impostors really play when the host asks for [wanted]: 1 for 3-6
+/// players, 1 or 2 for 7-10, 2 or 3 for 11-16.
+int uljezImpostorCount(int players, int wanted) =>
+    players <= 6 ? 1 : (players <= 10 ? wanted.clamp(1, 2) : wanted.clamp(2, 3));
+
 class UljezGame {
   /// [avoid]: last game's impostors. They are picked only if too few others
   /// are left for [impostors] (then the pick is plain random).
@@ -70,8 +75,8 @@ class UljezGame {
       : ids = List.unmodifiable(ids),
         _pack = pack,
         _random = random ?? Random() {
-    if (ids.length < 3 || ids.length > 8) throw ArgumentError('Uljez is for 3 to 8 players');
-    impostorCount = ids.length >= 7 && impostors >= 2 ? 2 : 1;
+    if (ids.length < 3 || ids.length > 16) throw ArgumentError('Uljez is for 3 to 16 players');
+    impostorCount = uljezImpostorCount(ids.length, impostors);
     pairIndex = _random.nextInt(pack.pairs.length);
     pair = pack.pairs[pairIndex];
     final flip = _random.nextBool();

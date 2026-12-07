@@ -274,7 +274,7 @@ void main() {
       final old = Message.decode('{"type":"settings","quizSeconds":20,"quizQuestions":10,"revealSeconds":4,"curveCountdown":2}');
       expect((old as SetSettings).settings, const GameSettings());
       final c = const GameSettings(uljezImpostors: 5).clamped();
-      expect(c.uljezImpostors, 2);
+      expect(c.uljezImpostors, 3);
       expect(const GameSettings(uljezImpostors: 0).clamped().uljezImpostors, 1);
     });
 

@@ -3,7 +3,7 @@ import 'dart:math';
 /// Objasni: explain the word to your team, two teams, pure Dart.
 ///
 /// Rule readings (simplest):
-///  * 4-8 players, two random teams as near equal as possible; which team gets
+///  * 4-16 players, two random teams as near equal as possible; which team gets
 ///    the extra player is random. Team 0 always goes first.
 ///  * Turns alternate between the teams; inside a team the explainer rotates
 ///    through the members, skipping anyone who is away.
@@ -61,7 +61,7 @@ class ObjasniGame {
       : ids = List.unmodifiable(ids),
         _pack = pack,
         _random = random ?? Random() {
-    if (ids.length < 4 || ids.length > 8) throw ArgumentError('Objasni is for 4 to 8 players');
+    if (ids.length < 4 || ids.length > 16) throw ArgumentError('Objasni is for 4 to 16 players');
     reshuffle();
   }
 

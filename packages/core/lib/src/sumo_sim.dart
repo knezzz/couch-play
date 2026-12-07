@@ -264,12 +264,14 @@ class SumoSim implements RoundSim {
     };
     final order = [..._ws]..shuffle(_random);
     final rot = _random.nextDouble() * 2 * pi;
+    // Wider than usual only when that many would start touching (14 and up).
+    final at = max(config.arenaRadius * 0.55, (config.wrestlerRadius + 4) / sin(pi / max(order.length, 2)));
     for (var i = 0; i < order.length; i++) {
       final w = order[i];
       final a = rot + i * 2 * pi / order.length;
       w
-        ..x = cos(a) * config.arenaRadius * 0.55
-        ..y = sin(a) * config.arenaRadius * 0.55
+        ..x = cos(a) * at
+        ..y = sin(a) * at
         ..vx = 0
         ..vy = 0
         ..alive = !_gone.contains(w.id)

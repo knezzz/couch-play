@@ -3,7 +3,7 @@ import 'dart:math';
 /// Tko bi? (who in the room), pure Dart.
 ///
 /// Rule readings (simplest):
-///  * 3-8 players, N prompts drawn without repeats.
+///  * 3-16 players, N prompts drawn without repeats.
 ///  * One vote each, final, for anyone including yourself.
 ///  * The most voted is crowned; a tie crowns everyone tied; no votes crown nobody.
 ///  * You score 1 if your vote went to a crowned player; being crowned scores
@@ -49,7 +49,7 @@ class TkobiReveal {
 
 class TkobiGame {
   TkobiGame(List<int> ids, TkobiPack pack, {int prompts = 10, Random? random}) : ids = List.unmodifiable(ids) {
-    if (ids.length < 3 || ids.length > 8) throw ArgumentError('Tko bi? is for 3 to 8 players');
+    if (ids.length < 3 || ids.length > 16) throw ArgumentError('Tko bi? is for 3 to 16 players');
     final rnd = random ?? Random();
     _drawn = ([...pack.prompts]..shuffle(rnd)).take(min(prompts, pack.prompts.length)).toList();
     for (final id in ids) {

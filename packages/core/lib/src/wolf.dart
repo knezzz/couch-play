@@ -80,7 +80,7 @@ final wolfSpecials = [
     if (!r.isWolf && r != WolfRole.villager) r
 ];
 
-int wolfCount(int players) => players <= 6 ? 1 : 2;
+int wolfCount(int players) => players <= 6 ? 1 : (players <= 10 ? 2 : 3);
 
 /// The mix for [players] people from the roles switched [on]: Vukodlak and
 /// Seljanin are always on. Length is [players]; the result is shuffled.

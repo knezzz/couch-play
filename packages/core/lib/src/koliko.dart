@@ -3,7 +3,7 @@ import 'dart:math';
 /// Koliko?: guess the number, pure Dart.
 ///
 /// Rule readings (simplest):
-///  * 2-8 players. The first number a player sends counts; no changing it.
+///  * 2-16 players. The first number a player sends counts; no changing it.
 ///  * Numbers are finite and not negative. A question has an answer >= 0.
 ///  * Ranked by distance from the answer: closest 1000, then 750, 500, 250,
 ///    everyone else 0. Equal distances share the better rank and its points;
@@ -74,7 +74,7 @@ class KolikoReveal {
 class KolikoGame {
   KolikoGame(List<int> ids, KolikoPack pack, {int questions = 10, Random? random})
       : ids = List.unmodifiable(ids) {
-    if (ids.length < 2 || ids.length > 8) throw ArgumentError('Koliko? is for 2 to 8 players');
+    if (ids.length < 2 || ids.length > 16) throw ArgumentError('Koliko? is for 2 to 16 players');
     final rnd = random ?? Random();
     _drawn = ([...pack.questions]..shuffle(rnd)).take(min(questions, pack.questions.length)).toList();
     for (final id in ids) {

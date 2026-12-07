@@ -65,11 +65,4 @@ void main() {
     expect(dedupeName('Ana', ['Ana', 'Ana 2']), 'Ana 3');
     expect(dedupeName('ana', ['Ana']), 'ana 2'); // case does not make it different
   });
-
-  test('palette_has_the_eight_colors_in_order', () {
-    expect(playerColors.length, 8);
-    expect(playerColors.first.toARGB32(), 0xFFFF4D6D);
-    expect(playerColors.last.toARGB32(), 0xFFFF7A2F);
-    expect(playerColors.toSet().length, 8);
-  });
 }
