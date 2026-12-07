@@ -115,9 +115,9 @@ Answered:
 | qa | check-qa@couchplay | 2026-11-13 | starting seat |
 | review | check-review@couchplay | 2026-11-13 | starting seat |
 
-| builder-2 | running (added again 2026-12-07 by the lead) | 2026-12-07 | Task 62 Croatian packs (problems, words); remove when done |
+| builder-2 | (removed 2026-12-07) | 2026-12-07 | Task 62 packs (70f8e77, 3a9ca1e); removed when done |
 
-Added seats running: 1 of 3.
+Added seats running: 0 of 3.
 
 ## Changelog
 
@@ -425,3 +425,4 @@ Added seats running: 1 of 3.
 - 2026-12-07: content-lead (rig content-audit-questions), person's ask: Kviz pictures only where the question needs them, no quotas. First: 1dd4e6b hr-memeovi 100 → 5 pictures, on branch audit/questions (worktree), not in main; 19 packs in progress.
 - 2026-12-07: PM merged batch 1 of the picture audit into main (f389284): memeovi 100→5, povijest 49→11, opće znanje 161→57, znanost 64→14, umjetnost 59→49, kultura-sport 54→12 pictures; content-lead ran the full TV suite on the branch (933 pass). Pack zips about 20 MB smaller. Not on the TV.
 - 2026-12-07: Task 62 accepted. Review: no words or idea names leak before a player's pitch (7 sockets, swap, reload, late joiner); investor 60 s wait now starts only at investing/Kreni; name limit counted the same on phone and TV (Blef too). QA: 3 and 5 player games, 8-player round, swap, all drop-outs, emoji name, play-count list with 11 games. Differs from the boards: swap asks which word, names not declined, packs on one "Paketi" screen. PM: "pitch 45 s" stays (as on the approved board). Not checked: sounds, phone confetti, real phones/keyboards, real TV, Krugovi 2, full 8-player game.
+- 2026-12-07: Picture audit batch 2 merged by PM (8fb3fd6): film-glazba 50→9, ljudsko-tijelo 48→13, hrana-piće 49→13, životinje 51→32 (one question deleted); full TV suite on the branch 933 pass. builder-2 removed by the lead. Ready for the TV with the person's yes: Tasks 61 + 62 and audit batches 1-2.
