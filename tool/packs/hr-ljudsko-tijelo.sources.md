@@ -21,13 +21,13 @@ One source per question; the phrases in brackets are what the page states.
 17. https://en.wikipedia.org/wiki/Pulmonary_alveolus (states: gas exchange)
 18. https://en.wikipedia.org/wiki/Nephron (states: filter)
 19. https://en.wikipedia.org/wiki/Thoracic_diaphragm (states: respiration)
-20. https://en.wikipedia.org/wiki/Cerebellum (states: coordination)
+20. https://en.wikipedia.org/wiki/Cerebellum (states: coordination) (Reworded 2026-12-07 picture audit; was: "Koji dio mozga, ovdje označen crvenom bojom, ponajviše usklađuje pokrete i ravnotežu?")
 21. https://en.wikipedia.org/wiki/Hippocampus (states: seahorse, memory)
 22. https://en.wikipedia.org/wiki/Cranial_nerves (states: twelve pairs)
 23. https://en.wikipedia.org/wiki/Spinal_nerve (states: 31 pairs)
 24. https://en.wikipedia.org/wiki/Cervical_vertebrae (states: seven)
 25. https://en.wikipedia.org/wiki/Rib_cage (states: 12 pairs)
-26. https://en.wikipedia.org/wiki/Patella (states: knee)
+26. https://en.wikipedia.org/wiki/Patella (states: knee) (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Kako se zove ova kost s prednje strane koljena?")
 27. https://en.wikipedia.org/wiki/Gluteus_maximus (states: largest)
 28. https://en.wikipedia.org/wiki/Achilles_tendon (states: thickest in the human body)
 29. https://en.wikipedia.org/wiki/Cortisol (states: stress)
@@ -60,7 +60,7 @@ One source per question; the phrases in brackets are what the page states.
 56. https://en.wikipedia.org/wiki/Keratin (states: hair, nails)
 57. https://en.wikipedia.org/wiki/Collagen (states: main structural protein in the extracellular matrix of the connective tissues)
 58. https://en.wikipedia.org/wiki/Karyotype (states: 46)
-59. https://en.wikipedia.org/wiki/Egg_cell (states: visible to the naked eye)
+59. https://en.wikipedia.org/wiki/Egg_cell (states: visible to the naked eye) (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Koja je ovo stanica, jedna od najvećih u ljudskom tijelu, vidljiva i golim okom?")
 60. https://en.wikipedia.org/wiki/Stapedius_muscle (states: smallest skeletal muscle)
 61. https://en.wikipedia.org/wiki/Vestibular_system (states: inner ear)
 62. https://en.wikipedia.org/wiki/Mitral_valve (states: left atrium, left ventricle)
@@ -72,16 +72,16 @@ One source per question; the phrases in brackets are what the page states.
 68. https://en.wikipedia.org/wiki/Adam%27s_apple (states: thyroid cartilage, larynx)
 69. https://en.wikipedia.org/wiki/Vocal_cords (states: larynx)
 70. https://en.wikipedia.org/wiki/Epiglottis (states: swallowing)
-71. https://en.wikipedia.org/wiki/Mandible (states: movable)
+71. https://en.wikipedia.org/wiki/Mandible (states: movable) (Reworded 2026-12-07 picture audit; was: "Koja je kost, ovdje označena crvenom bojom, jedina pokretna kost lubanje?") (2026-12-07: "crvenom" removed, the jaw is shaded orange)
 72. https://en.wikipedia.org/wiki/Hyoid_bone (states: only bone in the human body that is not connected to any other bones)
 73. https://en.wikipedia.org/wiki/Hand (states: 27 bones)
-74. https://en.wikipedia.org/wiki/Knee (states: largest joint)
+74. https://en.wikipedia.org/wiki/Knee (states: largest joint) (Reworded 2026-12-07 picture audit; was: "Koji je ovo zglob, najveći u ljudskom tijelu?")
 75. https://en.wikipedia.org/wiki/Shoulder_joint (states: ball and socket)
 76. https://en.wikipedia.org/wiki/Smooth_muscle (states: involuntary)
 77. https://en.wikipedia.org/wiki/Axon (states: away from the nerve cell body)
 78. https://en.wikipedia.org/wiki/Synapse (states: signal)
 79. https://en.wikipedia.org/wiki/Human_brain (states: consumes up to 20% of the energy)
-80. https://en.wikipedia.org/wiki/Broca%27s_area (states: speech production)
+80. https://en.wikipedia.org/wiki/Broca%27s_area (states: speech production) (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Za što je ponajprije zaduženo Brocino područje mozga, nazvano po ovom liječniku?")
 81. https://en.wikipedia.org/wiki/Occipital_lobe (states: visual)
 82. https://en.wikipedia.org/wiki/Lung (states: three lobes)
 83. https://en.wikipedia.org/wiki/Bilirubin (states: jaundice)
@@ -101,8 +101,8 @@ One source per question; the phrases in brackets are what the page states.
 97. https://en.wikipedia.org/wiki/Iris_(anatomy) (states: controlling the diameter and size of the pupil)
 98. https://en.wikipedia.org/wiki/Cornea (states: transparent, iris, pupil)
 99. https://en.wikipedia.org/wiki/Myopia (states: myopia, also known as nearsightedness or short-sightedness)
-100. https://en.wikipedia.org/wiki/Color_blindness (states: john dalton)
-101. https://en.wikipedia.org/wiki/Erythropoietin (states: kidney)
+100. https://en.wikipedia.org/wiki/John_Dalton (states: "In 1794 ... his first paper on 'Extraordinary facts relating to the vision of colours'") (Reworded 2026-12-07 after fact-check, "daltonizam" gave the answer; was: "Po kojem je znanstveniku, ovome na slici, nazvan daltonizam, sljepoća za boje?")
+101. https://en.wikipedia.org/wiki/Erythropoietin (states: kidney) (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Koji organ, ovdje prikazan modelom, luči hormon eritropoetin, koji potiče stvaranje crvenih krvnih stanica?")
 102. https://en.wikipedia.org/wiki/Neutrophil (states: 40% to 70% of all white blood cells)
 103. https://en.wikipedia.org/wiki/Glucagon (states: raise)
 104. https://en.wikipedia.org/wiki/Adrenaline (states: fight-or-flight)
@@ -136,48 +136,17 @@ Each image keeps its own licence (author, licence and file page below; "Public d
 - Q on the egg cell: en.wikipedia says "one of the largest cells"; the question says "jedna od najvećih", not "najveća".
 - The thyroid render was too faint to use; dropped.
 
+## Picture audit 2026-12-07
+
+A picture stays only if the question can't be answered without it (tool/packs/PICTURE-AUDIT.md; table in tool/packs/hr-ljudsko-tijelo.picture-audit.md). 13 of 106 questions keep one; 35 pictures and their credit lines were removed.
+
 ## Pictures added 2026-11-20
 
 Resized to 800 px wide, WebP. Template = licence template on the Commons file page.
 
-14. photos/slika-014.webp: capillary with a red blood cell (TEM). Louisa Howard, Public domain, {{PD-author|Louisa Howard}}, https://commons.wikimedia.org/wiki/File:A_red_blood_cell_in_a_capillary%2C_pancreatic_tissue_-_TEM.jpg (bottom scale bar cropped)
-17. photos/slika-017.webp: lung alveoli (micrograph). Yale Rosen from USA, CC BY-SA 2.0, {{cc-by-sa-2.0}}, https://commons.wikimedia.org/wiki/File:Normal_lung_Alveoli_%283678762542%29.jpg
 20. photos/slika-020.webp: cerebellum shown in red (3D render). RAZVAN V. MARINESCU, CC BY 4.0, {{self|cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:Cerebellum_-_DK_ATLAS.png
-26. photos/slika-026.webp: three patellae and a coin. MAKY.OREL, CC0, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Patella_-_facies_anterior_patellae.jpg
-30. photos/slika-030.webp: alarm clock. Santeri Viinamäki, CC BY-SA 4.0, {{cc-by-sa-4.0|Santeri Viinamäki}}, https://commons.wikimedia.org/wiki/File:Classic_alarm_clock_20180513.jpg (maker's name on the dial blurred)
-31. photos/slika-031.webp: thyroid gland (micrograph). Bhavya akula, CC BY-SA 4.0, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Histology_of_Thyroid_gland.jpg
-37. photos/slika-037.webp: haemoglobin structure (render). PDB 2DN1 render (uploader's own work), CC0, {{cc-zero}}, https://commons.wikimedia.org/wiki/File:Human_Oxy-Hemoglobin_Protein.jpg
-39. photos/slika-039.webp: blood cells (SEM). Bruce Wetzel, Harry Schaefer (NCI), Public domain, {{PD-USGov}}, https://commons.wikimedia.org/wiki/File:SEM_blood_cells.jpg
-42. photos/slika-042.webp: retina (fundus photo). Ktkvtsh, CC BY-SA 4.0, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Fundus_photo_Retina_OD.jpg
-49. photos/slika-049.webp: intestinal villi (engraving). Wellcome Collection, CC BY 4.0, {{cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:The_villi_of_various_parts_of_the_small_intestine._Wellcome_L0001374.jpg ("Fig. 64." cropped)
-50. photos/slika-050.webp: plastic model of the caecum and appendix. John Campbell, CC0, {{cc-zero}}, https://commons.wikimedia.org/wiki/File:Caecum_and_appendix_%2827370207556%29.jpg
-53. photos/slika-053.webp: plasma B cell (illustration). Courtesy of NIAID Ryan Kissinger, Public domain, {{PD-USGov-NIH-NIAID}}, https://commons.wikimedia.org/wiki/File:Plasma_B_Cell_%28NIH_BioArt_640981%29.png
-55. photos/slika-055.webp: skin section (micrograph). Kilbad, Public domain, {{PD-self}}, https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG
-56. photos/slika-056.webp: fingernails. Kommissar, Public domain, {{PD-self}}, https://commons.wikimedia.org/wiki/File:Fingernails2.jpg
-57. photos/slika-057.webp: dense regular connective tissue, tendon (micrograph). Echinaceapallida, CC BY-SA 4.0, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Dense_regular1.jpg
-59. photos/slika-059.webp: egg cell (illustration). Courtesy of NIAID Ryan Kissinger, Public domain, {{PD-USGov-NIH-NIAID}}, https://commons.wikimedia.org/wiki/File:Human_Egg_%28NIH_BioArt_213_-_630752%29.png
-64. photos/slika-064.webp: taking a pulse at the wrist. U.S. Air Force Staff Sgt. Jeanette Copeland, Public domain, {{PD-USGov-Military-Air Force}}, https://commons.wikimedia.org/wiki/File:Radial_pulse.jpg (monitor with digits cropped away)
-65. photos/slika-065.webp: 12-lead ECG trace. Glenlarson, Public domain, {{PD-self}}, https://commons.wikimedia.org/wiki/File:12_lead_generated_sinus_rhythm.JPG (header (patient fields, HR) and footer (maker's name) cropped)
-66. photos/slika-066.webp: sphygmomanometer. ML5 at English Wikipedia, Public domain, {{PD-user-en|ML5}}, https://commons.wikimedia.org/wiki/File:Sphygmomanometer%26Cuff.JPG (maker's name on the dial blurred, cuff label cropped)
 71. photos/slika-071.webp: skull with the mandible in red. Anatomist90, CC BY-SA 3.0, {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Mandible.jpg ("MANDIBLE" label painted over, logo cropped)
-73. photos/slika-073.webp: hand X-ray. Mikael Häggström, CC0, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:X-ray_of_normal_hand_by_dorsoplantar_projection.jpg (side marker painted over)
 74. photos/slika-074.webp: knee X-ray. Mikael Häggström, CC0, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg
-76. photos/slika-076.webp: smooth muscle (micrograph). Berkshire Community College Bioscience Image Library, CC0, {{cc-zero}}, https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Smooth_%2840087099220%29.jpg
-79. photos/slika-079.webp: brain, side view (illustration). Courtesy of NIAID Ryan Kissinger, Public domain, {{PD-USGov-NIH-NIAID}}, https://commons.wikimedia.org/wiki/File:Brain_Lateral_%28NIH_BioArt_60%29.png
-80. photos/slika-080.webp: portrait of Paul Broca. Pierre Petit, Public domain, {{PD-old}}, https://commons.wikimedia.org/wiki/File:Paul_Broca.jpg
-82. photos/slika-082.webp: lungs (illustration). Courtesy of NIAID Ryan Kissinger, Public domain, {{PD-USGov-NIH-NIAID}}, https://commons.wikimedia.org/wiki/File:Human_Lungs_%28NIH_BioArt_231_-_630887%29.png
-87. photos/slika-087.webp: spirometer. Joe Mabel, CC BY-SA 3.0, {{self|GFDL|cc-by-sa-3.0|author=[[User:Jmabel|Joe Mabel]]|migration=redundant}}, https://commons.wikimedia.org/wiki/File:Device_for_Spirometry_or_Body_Plethysmography_02.jpg (maker's logo and tissue-box text covered)
-89. photos/slika-089.webp: islet of Langerhans (micrograph). Berkshire Community College Bioscience Image Library, CC0, {{cc-zero}}, https://commons.wikimedia.org/wiki/File:Islet_of_Langerhans_in_Human_Pancreas_by_Phase_Contrast_%2847674614782%29.jpg
-90. photos/slika-090.webp: pepsin (3D model). uploader's own work, Public domain, {{PD-self}}, https://commons.wikimedia.org/wiki/File:Pepsin%2BPepstatin_1PSO.png
-91. photos/slika-091.webp: potato starch grains (micrograph). Makergreen, CC BY 4.0, {{self|cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:Potato_starch_microscope-20240525.jpg
-97. photos/slika-097.webp: human eye, iris. Petr Novák, Wikipedia, CC BY-SA 2.5, {{cc-by-sa-2.5|Petr Novák, Wikipedia}}, https://commons.wikimedia.org/wiki/File:Eye_iris.jpg
-99. photos/slika-099.webp: blurred view, myopia simulation. National Eye Institute, National Institutes of Health, Public domain, {{PD-USGov-HHS-NIH}}, https://commons.wikimedia.org/wiki/File:Eye_disease_simulation%2C_myopia.jpg
-100. photos/slika-100.webp: portrait of John Dalton. Charles Turner / After James Lonsdale, Public domain, {{PD-art|PD-old-100-1923}}, https://commons.wikimedia.org/wiki/File:John_Dalton_by_Charles_Turner.jpg
-101. photos/slika-101.webp: kidney and nephron models. Rayhana Alhour, CC0, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg (maker's logo painted over)
-102. photos/slika-102.webp: neutrophil (SEM). National Institutes of Health (NIH), Public domain, {{PD-USGov}}, https://commons.wikimedia.org/wiki/File:Human_neutrophil_ingesting_MRSA.jpg
-103. photos/slika-103.webp: sugar cubes. CostaPPPR, CC BY-SA 4.0, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:AcucarCubosDSC6111.jpg
-104. photos/slika-104.webp: roller coaster loop. Jiaqian AirplaneFan, CC BY 3.0, {{cc-by-3.0|Jiaqian AirplaneFan}}, https://commons.wikimedia.org/wiki/File:Roller_coaster_loop_-_panoramio.jpg (right ~16% cropped off to remove the plush toys)
-106. photos/slika-106.webp: spleen (micrograph). Bhavya akula, CC BY-SA 4.0, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Histology_of_Spleen.jpg
 
 ### Rewordings (8)
 
