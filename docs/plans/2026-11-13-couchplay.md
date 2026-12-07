@@ -1092,7 +1092,7 @@ Spec: `2026-11-27-action-games-design.md`, Tenkovi, "Moving, more HP, bigger ars
 ### Task 61: Play counts on the TV (added 2026-12-07, person request)
 
 Spec: `2026-11-13-couchplay-design.md`, "Play counts".
-- [ ] Tests first: each Igraj counts once for that game; counts survive a restart; nothing leaves the TV. A TV screen reachable with the remote lists every game with its count, most played first. Review; QA one start of two games and the list after a restart.
+- [x] Tests first: each Igraj counts once for that game; counts survive a restart; nothing leaves the TV. A TV screen reachable with the remote lists every game with its count, most played first. Review; QA one start of two games and the list after a restart.
 
 ### Task 62: Ideja za milijun, pitch game (added 2026-12-07, person approved)
 
