@@ -16,6 +16,16 @@ const tvInk = Color(0xFF14141E);
 const tvAccent = Color(0xFF4DD9FF);
 
 /// 12345 -> "12 345" (no-break space): score numbers in the mockups.
+/// A long list (over 8, Task 63) in two columns, read down the left one, then the right.
+Widget twoColumns(List<Widget> rows, {double gap = 48}) {
+  Widget column(List<Widget> part) => Expanded(child: Column(mainAxisSize: MainAxisSize.min, children: part));
+  final half = (rows.length + 1) ~/ 2;
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [column(rows.sublist(0, half)), SizedBox(width: gap), column(rows.sublist(half))],
+  );
+}
+
 String grouped(int n) {
   final digits = n.abs().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => '\u00A0');
   return n < 0 ? '-$digits' : digits;

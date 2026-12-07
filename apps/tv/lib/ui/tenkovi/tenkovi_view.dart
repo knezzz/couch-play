@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../session/tenkovi_match.dart';
+import '../curve/curve_game.dart';
 import '../curve/name_strip.dart';
 import '../curve/winner_banner.dart';
 import '../tv_theme.dart';
@@ -93,6 +94,22 @@ class _Label {
 
 /// One tank as the board draws it: a hull with tracks and a turret in the
 /// player's colour, 80 wide (96 px at 1080p), its base at the origin.
+/// Where the tank names go: each where it is [wanted], moved straight up while it covers a name
+/// placed before it or one of the [bars].
+List<Rect> tenkoviNameSpots(List<Rect> wanted, List<Rect> bars) {
+  final taken = [...bars];
+  return [
+    for (var r in wanted)
+      () {
+        for (var hit = taken.where(r.overlaps).firstOrNull; hit != null; hit = taken.where(r.overlaps).firstOrNull) {
+          r = r.shift(Offset(0, hit.top - r.bottom));
+        }
+        taken.add(r);
+        return r;
+      }(),
+  ];
+}
+
 ui.Picture _recordTank(Color color) {
   final rec = ui.PictureRecorder();
   final c = Canvas(rec);
@@ -459,6 +476,7 @@ class _TenkoviViewState extends State<TenkoviView>
           text: TextSpan(
             text: p?.name ?? '',
             style: TextStyle(
+              fontFamily: CurveGame.fontFamily,
               fontSize: 33,
               fontWeight: FontWeight.w700,
               color: playerColors[(p?.colorIndex ?? 0) % playerColors.length],
@@ -474,7 +492,7 @@ class _TenkoviViewState extends State<TenkoviView>
           textDirection: TextDirection.ltr,
           maxLines: 1,
           ellipsis: '…',
-        )..layout(maxWidth: 220);
+        )..layout(maxWidth: 340); // the longest name (16 letters) whole
       }
     }
     if (_terrainVersion != r.terrainVersion) {
@@ -1023,6 +1041,7 @@ class _ScenePainter extends CustomPainter {
       canvas.drawArc(Rect.fromCircle(center: c, radius: 12), pi, pi, true, _paint..color = s._colorOf(mine.owner));
       canvas.drawCircle(c + const Offset(0, -6), 3.5, _paint..color = const Color(0xFFFF4D4D));
     }
+    final named = <TextPainter>[], wanted = <Rect>[], bars = <Rect>[];
     for (final t in r.tanks) {
       final p = byId[t.id];
       final color = playerColors[(p?.colorIndex ?? 0) % playerColors.length];
@@ -1103,7 +1122,11 @@ class _ScenePainter extends CustomPainter {
       canvas.restore();
       canvas.drawRRect(bar, _barLine);
       final np = s._names[t.id];
-      if (np != null) np.paint(canvas, Offset((tx - np.width / 2).clamp(4.0, Tenkovi.w - 4 - np.width), gy - 138));
+      if (np != null) {
+        named.add(np);
+        wanted.add(Offset((tx - np.width / 2).clamp(4.0, Tenkovi.w - 4 - np.width), gy - 138) & np.size);
+      }
+      bars.add(bar.outerRect);
       if (aiming && ready.contains(t.id)) {
         canvas.save();
         canvas.translate(tx + 82 > Tenkovi.w ? tx - 62 : tx + 62, gy - 58);
@@ -1112,6 +1135,11 @@ class _ScenePainter extends CustomPainter {
         canvas.drawPoints(ui.PointMode.polygon, _check, _tickMark);
         canvas.restore();
       }
+    }
+
+    // Names last, each stepped up clear of the others and of every HP bar (16 tanks stand close).
+    for (final (i, at) in tenkoviNameSpots(wanted, bars).indexed) {
+      named[i].paint(canvas, at.topLeft);
     }
 
     // Ljepljive bombe: on a tank (they ride with it) or on the ground, till the next volley.

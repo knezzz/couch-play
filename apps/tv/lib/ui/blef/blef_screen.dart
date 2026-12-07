@@ -1,7 +1,10 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
-import '../../session/blef_match.dart' show BlefStageTv;
+import '../../session/blef_match.dart' show BlefMatch, BlefStageTv;
 import '../../strings.dart';
 import '../koliko/koliko_screen.dart' show kolikoNum;
 import '../tv_theme.dart';
@@ -63,7 +66,7 @@ class BlefScreen extends StatelessWidget {
           color: tvBg,
           child: Stack(children: [
             if (_timed) _ticker(),
-            Padding(padding: const EdgeInsets.fromLTRB(100, 50, 100, 70), child: _body()),
+            Padding(padding: EdgeInsets.fromLTRB(100, 50, 100, b.list.length > 9 ? 24 : 70), child: _body()),
           ]),
         ),
       );
@@ -101,19 +104,20 @@ class BlefScreen extends StatelessWidget {
         if (_timed) Text('${b.secondsLeft}', key: const ValueKey('seconds'), style: TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: _urgent ? _red : tvText)),
       ]);
 
-  Widget _who(Set<int> lit, String label, {bool names = true}) => Column(mainAxisSize: MainAxisSize.min, children: [
-        Wrap(alignment: WrapAlignment.center, spacing: 30, runSpacing: 12, children: [
+  /// [beside]: the count sits next to the faces, not under them (17 answers need the height).
+  Widget _who(Set<int> lit, String label, {bool names = true, bool beside = false}) => Flex(direction: beside ? Axis.horizontal : Axis.vertical, mainAxisSize: MainAxisSize.min, children: [
+        Wrap(alignment: WrapAlignment.center, spacing: beside ? 20 : 30, runSpacing: 12, children: [
           for (final p in b.players)
             Opacity(
               key: ValueKey('who-${p.id}-${lit.contains(p.id) ? 'yes' : 'no'}'),
               opacity: lit.contains(p.id) ? 1 : 0.3,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                _face(p, names ? 80 : 64),
+                _face(p, names ? 80 : beside ? 44 : 64),
                 if (names) Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 40, color: tvText)),
               ]),
             ),
         ]),
-        const SizedBox(height: 10),
+        SizedBox.square(dimension: beside ? 32 : 10),
         Text(label, key: const ValueKey('count'), style: const TextStyle(fontSize: 40, color: tvMuted)),
       ]);
 
@@ -141,29 +145,98 @@ class BlefScreen extends StatelessWidget {
             _header(),
             Text(b.question, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 46, color: tvMuted)),
             const SizedBox(height: 14),
-            // Every answer (up to eight fakes and the truth), two to a row, never smaller than 40 px.
+            // Every answer (up to 16 fakes and the truth), two or three to a row, never smaller than 40 px.
             Expanded(
               child: Center(
-                child: Wrap(alignment: WrapAlignment.center, spacing: 24, runSpacing: 12, children: [
+                child: Wrap(alignment: WrapAlignment.center, spacing: 24, runSpacing: b.list.length > 9 ? 8 : 12, children: [
                   for (var i = 0; i < b.list.length; i++)
                     Container(
                       key: ValueKey('option-$i'),
-                      width: 840,
-                      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+                      width: b.list.length > 9 ? 550 : 840,
+                      padding: EdgeInsets.symmetric(horizontal: b.list.length > 9 ? 20 : 28, vertical: b.list.length > 9 ? 4 : 12),
                       decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(24)),
                       child: Text(b.list[i], maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
                     ),
                 ]),
               ),
             ),
-            _who(b.picked, Strings.blefPicked(b.picked.length, b.players.length), names: false),
+            _who(b.picked, Strings.blefPicked(b.picked.length, b.players.length), names: false, beside: b.list.length > 9),
           ]),
         BlefStageTv.reveal || BlefStageTv.over => _reveal(),
       };
 
   Widget _names(List<PlayerInfo> ps) => Text(ps.isEmpty ? Strings.blefNobody : ps.map((p) => p.name).join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvMuted));
 
+  /// Over 8 players (Task 63): two columns of two-line cards, 9 to a column; the points take their
+  /// place halfway through the final hold.
+  Widget _manyReveal() {
+    final last = b.shown.length - 1;
+    final cards = [for (var i = 0; i < b.shown.length; i++) _card(i, b.shown[i], i == last)];
+    Widget column(Iterable<Widget> part) => Expanded(child: Column(children: part.toList()));
+    final answers = Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      column(cards.take(9)),
+      const SizedBox(width: 24),
+      column(cards.skip(9)),
+    ]);
+    return Column(children: [
+      _header(),
+      Text(b.question, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 42, color: tvMuted)),
+      const SizedBox(height: 6),
+      Expanded(child: b.points == null ? answers : _Later(first: answers, then: Center(child: _pointsBoard()))),
+    ]);
+  }
+
+  Widget _pointsBoard() {
+    final won = [for (final p in b.players) if ((b.points![p.id] ?? 0) > 0) p]..sort((x, y) => b.points![y.id]!.compareTo(b.points![x.id]!));
+    return SizedBox(
+      width: 1400,
+      child: twoColumns([
+        for (final p in won)
+          SizedBox(
+            height: 72,
+            child: Row(children: [
+              _face(p, 56),
+              const SizedBox(width: 18),
+              Expanded(child: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvText))),
+              Text('+${kolikoNum(b.points![p.id]!.toDouble())}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, color: _green)),
+            ]),
+          ),
+      ], gap: 80),
+    );
+  }
+
+  Widget _card(int i, BlefCard c, bool newest) {
+    final color = c.isTruth ? _green : _red;
+    // Faces side by side while they fit, overlapped past that.
+    final step = c.pickers.length > 1 ? min(44.0, (330 - 40) / (c.pickers.length - 1)) : 44.0;
+    return Container(
+      key: ValueKey('card-$i-${c.isTruth ? 'truth' : 'fake'}'),
+      height: 86,
+      margin: const EdgeInsets.only(bottom: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: newest ? 0.3 : 0.14),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: color, width: newest ? 3 : 2),
+      ),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(c.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, height: 1, fontWeight: FontWeight.w800, color: tvText)),
+        SizedBox(
+          height: 40,
+          child: Row(children: [
+            Expanded(child: Text(c.isTruth ? Strings.blefTruth : Strings.blefAuthor(c.writers.map((p) => p.name).join(', ')), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 40, height: 1, fontWeight: FontWeight.w700, color: color))),
+            SizedBox(
+              width: c.pickers.isEmpty ? 0 : 40 + step * (c.pickers.length - 1),
+              child: Stack(children: [for (var k = 0; k < c.pickers.length; k++) Positioned(left: k * step, child: _face(c.pickers[k], 40))]),
+            ),
+          ]),
+        ),
+      ]),
+    );
+  }
+
   Widget _reveal() {
+    if (b.players.length > 8) return _manyReveal();
     final last = b.shown.length - 1;
     return Column(children: [
       _header(),
@@ -213,4 +286,33 @@ class BlefScreen extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// [first], then [then] halfway through the final hold.
+class _Later extends StatefulWidget {
+  const _Later({required this.first, required this.then});
+  final Widget first, then;
+
+  @override
+  State<_Later> createState() => _LaterState();
+}
+
+class _LaterState extends State<_Later> {
+  late final Timer _timer = Timer(BlefMatch.finalHold ~/ 2, () => setState(() => _done = true));
+  var _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer; // starts it
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _done ? widget.then : widget.first;
 }

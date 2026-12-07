@@ -268,8 +268,12 @@ class _KolikoLineState extends State<KolikoLine> with SingleTickerProviderStateM
   Widget _face(PlayerInfo p, double size) => PlayerDot(playerColors[p.colorIndex % playerColors.length], size: size, character: p.character);
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        height: 300,
+  Widget build(BuildContext context) {
+    // Over 10 guesses the names would be cut: faces only (the list below names everyone), a lower line.
+    final names = widget.entries.length <= 10;
+    final lineY = names ? 150.0 : 90.0;
+    return SizedBox(
+        height: names ? 300 : 180,
         child: AnimatedBuilder(
           animation: _c,
           builder: (context, _) {
@@ -277,14 +281,14 @@ class _KolikoLineState extends State<KolikoLine> with SingleTickerProviderStateM
             final es = widget.entries;
             final spots = kolikoMarkerSpots([for (final e in es) _x(e.value!)], left: widget.left + 20, right: widget.left + widget.width - 20);
             final children = <Widget>[
-              Positioned(left: widget.left, top: 150, width: widget.width, height: 8, child: const DecoratedBox(decoration: BoxDecoration(color: Color(0x55FFFFFF), borderRadius: BorderRadius.all(Radius.circular(4))))),
+              Positioned(left: widget.left, top: lineY, width: widget.width, height: 8, child: const DecoratedBox(decoration: BoxDecoration(color: Color(0x55FFFFFF), borderRadius: BorderRadius.all(Radius.circular(4))))),
               // Each guess's true place on the line, joined to its face when the face had to move over.
-              Positioned.fill(child: CustomPaint(painter: _LeadPainter([for (var i = 0; i < es.length; i++) (from: _x(es[i].value!), to: spots[i].x, row: spots[i].row)], t))),
+              Positioned.fill(child: CustomPaint(painter: _LeadPainter(lineY: lineY, names: names, [for (var i = 0; i < es.length; i++) (from: _x(es[i].value!), to: spots[i].x, row: spots[i].row)], t))),
               // The true answer drops in from above between 55 % and 75 % of the time.
               Positioned(
                 key: const ValueKey('marker-answer'),
                 left: _x(widget.answer) - 3,
-                top: -260 + 360 * Curves.easeIn.transform(((t - 0.55) / 0.2).clamp(0.0, 1.0)),
+                top: -260 + (210 + lineY) * Curves.easeIn.transform(((t - 0.55) / 0.2).clamp(0.0, 1.0)),
                 width: 6,
                 height: 100,
                 child: const DecoratedBox(decoration: BoxDecoration(color: _green)),
@@ -308,10 +312,10 @@ class _KolikoLineState extends State<KolikoLine> with SingleTickerProviderStateM
                 key: ValueKey('marker-${e.player.id}'),
                 left: x - 73,
                 width: 146,
-                top: below ? 172 : 0,
+                top: below ? lineY + 22 : 0,
                 child: Opacity(
                   opacity: local.clamp(0.0, 1.0),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: below ? [face, name] : [name, face]),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: !names ? [face] : below ? [face, name] : [name, face]),
                 ),
               ));
             }
@@ -319,11 +323,14 @@ class _KolikoLineState extends State<KolikoLine> with SingleTickerProviderStateM
           },
         ),
       );
+  }
 }
 
 /// Thin lines from each face to its number on the line (only drawn when the face sits somewhere else).
 class _LeadPainter extends CustomPainter {
-  const _LeadPainter(this.leads, this.t);
+  const _LeadPainter(this.leads, this.t, {required this.lineY, required this.names});
+  final double lineY;
+  final bool names;
   final List<({double from, double to, int row})> leads;
   final double t;
 
@@ -333,8 +340,8 @@ class _LeadPainter extends CustomPainter {
       ..color = const Color(0x66FFFFFF)
       ..strokeWidth = 2;
     for (final l in leads) {
-      final fy = l.row == 1 ? 172.0 : 100.0; // the face edge nearest the line
-      canvas.drawLine(Offset(l.from, 154), Offset(l.from + (l.to - l.from) * t, fy), p);
+      final fy = l.row == 1 ? lineY + 22 : lineY - (names ? 50 : 24); // the face edge nearest the line
+      canvas.drawLine(Offset(l.from, lineY + 4), Offset(l.from + (l.to - l.from) * t, fy), p);
     }
   }
 

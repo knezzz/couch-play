@@ -1207,27 +1207,36 @@ class _Tonight extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sorted = [...players]..sort((a, b) => b.sessionScore.compareTo(a.sessionScore)); // stable: ties keep join order
+    // Over 8, two lines rather than names too small to read.
+    final half = sorted.length > 8 ? (sorted.length + 1) ~/ 2 : sorted.length;
+    Widget line(List<PlayerInfo> part, {bool label = false}) => FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (label) const Text(Strings.tonight, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: tvMuted)),
+              for (final p in part) ...[
+                const SizedBox(width: 36),
+                PlayerDot(playerColors[p.colorIndex % playerColors.length], size: 40, character: p.character),
+                const SizedBox(width: 10),
+                Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 30, color: tvText)),
+                const SizedBox(width: 10),
+                Text('${p.sessionScore}', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: tvText)),
+              ],
+            ],
+          ),
+        );
     return Container(
       key: const ValueKey('tonight'),
       constraints: const BoxConstraints(maxWidth: 1800),
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
-      decoration: BoxDecoration(color: const Color(0x80000000), borderRadius: BorderRadius.circular(999)),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(Strings.tonight, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: tvMuted)),
-            for (final p in sorted) ...[
-              const SizedBox(width: 36),
-              PlayerDot(playerColors[p.colorIndex % playerColors.length], size: 40, character: p.character),
-              const SizedBox(width: 10),
-              Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 30, color: tvText)),
-              const SizedBox(width: 10),
-              Text('${p.sessionScore}', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: tvText)),
-            ],
-          ],
-        ),
+      decoration: BoxDecoration(color: const Color(0x80000000), borderRadius: BorderRadius.circular(sorted.length > 8 ? 40 : 999)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          line(sorted.sublist(0, half), label: true),
+          if (half < sorted.length) line(sorted.sublist(half)),
+        ],
       ),
     );
   }

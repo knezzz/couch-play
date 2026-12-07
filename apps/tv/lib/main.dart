@@ -222,13 +222,13 @@ class _TvAppState extends State<TvApp> {
               characters: characters,
               onBeforeTick: _session.beforeGameTick,
               onEvents: _onCurveEvents,
-              bottomBand: CurveGame.bandFraction,
+              bottomBand: CurveGame.bandFor(sim.heads.length),
               holdWhen: hold)
           : CurveGame(sim as CurveSim, playerColors,
               characters: characters,
               onBeforeTick: _session.beforeGameTick,
               onEvents: _onCurveEvents,
-              bottomBand: CurveGame.bandFraction,
+              bottomBand: CurveGame.bandFor(sim.heads.length),
               holdWhen: hold);
     });
   }
@@ -255,7 +255,7 @@ class _TvAppState extends State<TvApp> {
       left: 0,
       right: 0,
       bottom: 0,
-      height: MediaQuery.sizeOf(context).height * CurveGame.bandFraction,
+      height: MediaQuery.sizeOf(context).height * CurveGame.bandFor(sim.heads.length),
       child: NameStrip(names: _stripNames(sim, sim.heads.map((h) => h.id))),
     );
   }

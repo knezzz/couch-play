@@ -29,28 +29,36 @@ class NameStrip extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32),
         child: Center(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final (i, n) in names.indexed) ...[
-                if (i > 0) const SizedBox(width: 28),
-                Opacity(
-                  key: ValueKey('strip-${n.colorIndex}'),
-                  opacity: n.alive ? 1 : 0.35,
-                  child: Text(
-                    n.alive ? n.name : '× ${n.name}',
-                    maxLines: 1,
-                    style: TextStyle(fontSize: 44, fontWeight: FontWeight.w700, color: playerColors[n.colorIndex % playerColors.length]),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
+        // Over 8, two lines (the band under the field holds both) rather than half-size names.
+        child: names.length > 8
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [_line(0, (names.length + 1) ~/ 2), _line((names.length + 1) ~/ 2, names.length)],
+              )
+            : _line(0, names.length),
         ),
       ),
     );
   }
+
+  Widget _line(int from, int to) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = from; i < to; i++) ...[
+              if (i > from) const SizedBox(width: 28),
+              Opacity(
+                key: ValueKey('strip-${names[i].colorIndex}'),
+                opacity: names[i].alive ? 1 : 0.35,
+                child: Text(
+                  names[i].alive ? names[i].name : '× ${names[i].name}',
+                  maxLines: 1,
+                  style: TextStyle(fontSize: 44, height: 1.15, fontWeight: FontWeight.w700, color: playerColors[names[i].colorIndex % playerColors.length]),
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
 }

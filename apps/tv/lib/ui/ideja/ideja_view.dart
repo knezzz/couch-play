@@ -94,21 +94,38 @@ class IdejaView extends StatelessWidget {
         child: Text(text, style: _big(size, tvBg)),
       );
 
-  Widget _order() => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Text(Strings.idejaOrderTitle, style: _muted),
-        const SizedBox(height: 28),
-        for (final (i, id) in match.investorOrder.indexed)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              _face(id, 70),
-              const SizedBox(width: 20),
-              Text('${i + 1}. ${_name(id)}', style: _big(48)),
-            ]),
-          ),
-        const SizedBox(height: 28),
-        Text(Strings.idejaOrderHint(match.settings.idejaRounds), style: _muted),
-      ]);
+  /// Over 8 players (Task 63) the lists go in two columns and the rows of faces wrap.
+  bool get _many => players.length > 8;
+
+  Widget _order() {
+    final rows = [
+      for (final (i, id) in match.investorOrder.indexed)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(mainAxisSize: _many ? MainAxisSize.max : MainAxisSize.min, children: [
+            _face(id, 70),
+            const SizedBox(width: 20),
+            Text('${i + 1}. ${_name(id)}', style: _big(48)),
+          ]),
+        ),
+    ];
+    return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      const Text(Strings.idejaOrderTitle, style: _muted),
+      const SizedBox(height: 28),
+      if (_many) SizedBox(width: 1300, child: twoColumns(rows, gap: 100)) else ...rows,
+      const SizedBox(height: 28),
+      Text(Strings.idejaOrderHint(match.settings.idejaRounds), style: _muted),
+    ]);
+  }
+
+  /// A name in a face's slot. Over 8 the slots are narrow: two words take two lines, one long word
+  /// shrinks a little rather than break.
+  Widget _slotName(String name) {
+    const style = TextStyle(fontSize: 40, height: 1.1, color: tvText);
+    if (!_many) return _line(name, style);
+    if (name.contains(' ')) return _line(name, style, lines: 2);
+    return FittedBox(fit: BoxFit.scaleDown, child: Text(name, maxLines: 1, style: style));
+  }
 
   Widget _think() => Column(children: [
         _top(Strings.idejaRound(match.number, match.total)),
@@ -119,7 +136,7 @@ class IdejaView extends StatelessWidget {
           angle: -0.018,
           child: Container(
             constraints: const BoxConstraints(maxWidth: 1600),
-            padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 56),
+            padding: EdgeInsets.symmetric(horizontal: 80, vertical: _many ? 28 : 56),
             decoration: BoxDecoration(color: tvText, borderRadius: BorderRadius.circular(40)),
             child: _line(match.problem, _big(84, tvBg), lines: 3),
           ),
@@ -127,18 +144,18 @@ class IdejaView extends StatelessWidget {
         const SizedBox(height: 34),
         const Text(Strings.idejaThinkHint, style: _muted),
         const Spacer(),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Wrap(alignment: WrapAlignment.center, children: [
           for (final id in match.pitchers)
             SizedBox(
               key: ValueKey('sent-$id-${match.sent.contains(id) ? 'yes' : 'no'}'),
-              width: 240,
+              width: _many ? 216 : 240,
               child: Opacity(
                 opacity: match.sent.contains(id) ? 1 : 0.35,
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  _face(id, 96),
+                  _face(id, _many ? 64 : 96),
                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                     if (match.sent.contains(id)) const Icon(Icons.check, size: 40, color: tvText),
-                    Flexible(child: _line(_name(id), const TextStyle(fontSize: 40, color: tvText))),
+                    Flexible(child: _slotName(_name(id))),
                   ]),
                 ]),
               ),
@@ -170,7 +187,11 @@ class IdejaView extends StatelessWidget {
       const Spacer(),
       FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text.rich(
+        child: ConstrainedBox(
+          // Over 8 the order wraps onto more lines instead of shrinking.
+          constraints: BoxConstraints(maxWidth: _many ? 1760 : double.infinity),
+          child: Text.rich(
+          textAlign: TextAlign.center,
           TextSpan(children: [
             for (final (i, p) in order.indexed) ...[
               if (i > 0) const TextSpan(text: ' · '),
@@ -180,6 +201,7 @@ class IdejaView extends StatelessWidget {
             ],
           ]),
           style: _muted,
+        ),
         ),
       ),
     ]);
@@ -195,7 +217,7 @@ class IdejaView extends StatelessWidget {
 
   Widget _idea(IdejaIdea i) => Container(
         width: 860,
-        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 18),
+        padding: EdgeInsets.symmetric(horizontal: 30, vertical: _many ? 3 : 18),
         decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(28)),
         child: Row(children: [
           _face(i.id, 72),
@@ -211,8 +233,17 @@ class IdejaView extends StatelessWidget {
       );
 
   Widget _invest() => Column(children: [
-        _face(match.investor, 120),
-        _line(Strings.idejaInvesting(_name(match.investor)), _big(68)),
+        // Up to 15 ideas need the height: the investor's face moves beside the line.
+        if (_many)
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            _face(match.investor, 72),
+            const SizedBox(width: 24),
+            _line(Strings.idejaInvesting(_name(match.investor)), _big(68)),
+          ])
+        else ...[
+          _face(match.investor, 120),
+          _line(Strings.idejaInvesting(_name(match.investor)), _big(68)),
+        ],
         _line(match.problem, _muted),
         if (match.waiting) _line(Strings.idejaWaiting, _big(40, _gold)),
         Expanded(
@@ -221,7 +252,7 @@ class IdejaView extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: SizedBox(
                 width: 1760,
-                child: Wrap(alignment: WrapAlignment.center, spacing: 28, runSpacing: 22, children: [
+                child: Wrap(alignment: WrapAlignment.center, spacing: 28, runSpacing: _many ? 8 : 22, children: [
                   for (final i in match.ideas) _idea(i),
                 ]),
               ),
@@ -259,16 +290,16 @@ class IdejaView extends StatelessWidget {
   Widget _bars() {
     final totals = match.totals;
     final top = totals.values.fold(1, (a, b) => a > b ? a : b);
-    return Column(mainAxisSize: MainAxisSize.min, children: [
+    final rows = [
       for (final id in _ranked)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(children: [
             _face(id, 60),
             const SizedBox(width: 20),
-            SizedBox(width: 420, child: Text(_name(id), maxLines: 1, overflow: TextOverflow.ellipsis, style: _big(44))),
+            SizedBox(width: _many ? 370 : 420, child: Text(_name(id), maxLines: 1, overflow: TextOverflow.ellipsis, style: _big(44))),
             Container(
-              width: 900 * totals[id]! / top,
+              width: (_many ? 230 : 900) * totals[id]! / top,
               height: 44,
               decoration: BoxDecoration(color: _color(id), borderRadius: BorderRadius.circular(10)),
             ),
@@ -276,7 +307,8 @@ class IdejaView extends StatelessWidget {
             Text('${totals[id]} M€', style: _big(44)),
           ]),
         ),
-    ]);
+    ];
+    return _many ? twoColumns(rows, gap: 40) : Column(mainAxisSize: MainAxisSize.min, children: rows);
   }
 
   Widget _standings() => Column(mainAxisAlignment: MainAxisAlignment.center, children: [

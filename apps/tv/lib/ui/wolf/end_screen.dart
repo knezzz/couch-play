@@ -27,6 +27,8 @@ class WolfEndScreen extends StatelessWidget {
     final n = players.length;
     final cols = n <= 4 ? n : 4;
     final face = n <= 4 ? 140.0 : 100.0;
+    // Over 8: three to a row, the face beside the name and role.
+    final wide = n > 8;
     return Scaffold(
       backgroundColor: const Color(0xFF14141E),
       body: FittedBox(
@@ -45,12 +47,12 @@ class WolfEndScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: 4, color: Color(0xFFE7B36A))),
               const SizedBox(height: 8),
               Text(headline, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: tvText)),
-              const SizedBox(height: 48),
+              SizedBox(height: wide ? 24 : 48),
               Wrap(
                 spacing: 28,
-                runSpacing: 28,
+                runSpacing: wide ? 10 : 28,
                 children: [
-                  for (final p in players) _card(p, face, (1728 - 28 * (cols - 1)) / cols),
+                  for (final p in players) wide ? _card(p, 72, (1728 - 28 * 2) / 3, wide: true) : _card(p, face, (1728 - 28 * (cols - 1)) / cols),
                 ],
               ),
             ],
@@ -60,18 +62,20 @@ class WolfEndScreen extends StatelessWidget {
     );
   }
 
-  Widget _card(VillagePlayer p, double face, double width) {
+  Widget _card(VillagePlayer p, double face, double width, {bool wide = false}) {
     final role = roles[p.id];
     return Container(
       key: ValueKey('end-card-${p.id}'),
       width: width,
-      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: wide ? 5 : 24, horizontal: wide ? 20 : 16),
       decoration: BoxDecoration(color: const Color(0x0DFFFFFF), borderRadius: BorderRadius.circular(32)),
-      child: Column(
+      child: Flex(
+        direction: wide ? Axis.horizontal : Axis.vertical,
         mainAxisSize: MainAxisSize.min,
         children: [
           PlayerDot(playerColors[p.colorIndex % playerColors.length], size: face, character: p.character),
-          const SizedBox(height: 12),
+          const SizedBox.square(dimension: 12),
+          Flexible(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.center, children: [
           Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: tvText)),
           if (role != null)
             Text(WolfText.roleNames[role]!,
@@ -79,6 +83,7 @@ class WolfEndScreen extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: teamColor(role))),
+          ])),
         ],
       ),
     );

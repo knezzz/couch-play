@@ -112,12 +112,8 @@ class TkobiScreen extends StatelessWidget {
     final rows = b.rows!;
     final most = rows.fold<int>(1, (m, r) => r.votes > m ? r.votes : m);
     final h = rows.length > 6 ? 76.0 : 94.0;
-    return Column(children: [
-      _header(),
-      Text(b.prompt, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 46, color: tvMuted)),
-      const SizedBox(height: 16),
-      Expanded(
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+    final two = rows.length > 8;
+    final lines = [
           for (final r in rows)
             SizedBox(
               key: ValueKey('row-${r.player.id}${r.crowned ? '-crowned' : ''}'),
@@ -125,7 +121,7 @@ class TkobiScreen extends StatelessWidget {
               child: Row(children: [
                 _face(r.player, h - 14),
                 const SizedBox(width: 18),
-                SizedBox(width: 280, child: Text(r.player.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 40, fontWeight: r.crowned ? FontWeight.w900 : FontWeight.w500, color: r.crowned ? _gold : tvText))),
+                SizedBox(width: two ? 350 : 280, child: Text(r.player.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 40, fontWeight: r.crowned ? FontWeight.w900 : FontWeight.w500, color: r.crowned ? _gold : tvText))),
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,
@@ -143,7 +139,13 @@ class TkobiScreen extends StatelessWidget {
                 SizedBox(width: 70, child: Text('${r.votes}', textAlign: TextAlign.right, style: TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: r.crowned ? _gold : tvText))),
               ]),
             ),
-        ]),
+    ];
+    return Column(children: [
+      _header(),
+      Text(b.prompt, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 46, color: tvMuted)),
+      const SizedBox(height: 16),
+      Expanded(
+        child: two ? Center(child: twoColumns(lines, gap: 60)) : Column(mainAxisAlignment: MainAxisAlignment.center, children: lines),
       ),
     ]);
   }

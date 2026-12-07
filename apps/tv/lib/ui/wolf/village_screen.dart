@@ -32,7 +32,7 @@ class VillagePlayer {
 List<Offset> villageSpots(int n) => [
       for (var i = 0; i < n; i++)
         Offset(
-          (960 + 560 * cos(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
+          (960 + (n > 8 ? 760 : 560) * cos(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
           (590 + 330 * sin(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
         ),
     ];
@@ -197,9 +197,10 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
     if (p.out) row = Opacity(opacity: 0.55, child: row);
     return Positioned(
       key: ValueKey('house-${p.id}'),
-      left: spot.dx - 130,
+      // Over 8 the houses stand wider apart and a long name gets more room.
+      left: spot.dx - (widget.players.length > 8 ? 165 : 130),
       top: below ? spot.dy + 92 : spot.dy - 156,
-      width: 260,
+      width: widget.players.length > 8 ? 330 : 260,
       child: row,
     );
   }

@@ -53,7 +53,10 @@ class WinnerBanner extends StatelessWidget {
                     ],
                   ),
                   if (others.isNotEmpty) const SizedBox(height: 20),
-                  for (final p in others) _row(p),
+                  if (others.length > 8)
+                    SizedBox(width: 1600, child: twoColumns([for (final p in others) _row(p)], gap: 80))
+                  else
+                    for (final p in others) _row(p),
                 ],
               ),
             ),

@@ -384,6 +384,9 @@ class QuizScreen extends StatelessWidget {
     ],
   );
 
+  /// Over 8 (Task 63) the scores need two columns, so the answers get narrower.
+  bool get _many => totals.length > 8;
+
   Widget _reveal() {
     final right = correctIndex!;
     return Row(
@@ -428,8 +431,8 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 64),
-        SizedBox(width: 520, child: _scores()),
+        SizedBox(width: _many ? 40 : 64),
+        SizedBox(width: _many ? 888 : 520, child: _scores()),
       ],
     );
   }
@@ -460,22 +463,40 @@ class QuizScreen extends StatelessWidget {
             ),
           ),
         ),
-        _dots(right, 48),
-        const SizedBox(width: 32),
+        if (_many)
+          _Voters(
+            [for (final p in _voters(right)) _color(p)],
+            [for (final p in _voters(right)) p.character],
+          )
+        else
+          _dots(right, 48),
+        SizedBox(width: _many ? 20 : 32),
         const Icon(Icons.check, size: 56, color: tvInk),
       ],
     ),
   );
 
-  Widget _wrongRow(int right, double height) => Row(
-    children: [
-      for (var i = 0; i < 4; i++)
-        if (i != right) ...[
-          if (i != (right == 0 ? 1 : 0)) const SizedBox(width: 20),
+  Widget _wrongRow(int right, double height) {
+    final wrong = [for (var i = 0; i < 4; i++) if (i != right) i];
+    if (_many) {
+      return Column(
+        children: [
+          for (final i in wrong) ...[
+            if (i != wrong.first) const SizedBox(height: 12),
+            _wrongTile(i, 88),
+          ],
+        ],
+      );
+    }
+    return Row(
+      children: [
+        for (final i in wrong) ...[
+          if (i != wrong.first) const SizedBox(width: 20),
           Expanded(child: _wrongTile(i, height)),
         ],
-    ],
-  );
+      ],
+    );
+  }
 
   Widget _revealPicture(VoidCallback onBroken) {
     final right = correctIndex!;
@@ -514,8 +535,8 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 48),
-        SizedBox(width: 520, child: _scores()),
+        SizedBox(width: _many ? 40 : 48),
+        SizedBox(width: _many ? 888 : 520, child: _scores()),
       ],
     );
   }
@@ -577,6 +598,33 @@ class QuizScreen extends StatelessWidget {
     );
   }
 
+  /// A name on its own line, so 16 long names still read in full.
+  Widget _tallScore(PlayerInfo p) => Padding(
+    padding: const EdgeInsets.only(bottom: 4),
+    child: Row(
+      children: [
+        PlayerDot(_color(p), character: p.character),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, height: 1.1, color: tvText)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  _points(p),
+                  const SizedBox(width: 16),
+                  Text(grouped(totals[p.id] ?? 0), style: const TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w700, color: tvText)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+
   Text _points(PlayerInfo p) {
     final won = (points[p.id] ?? 0) > 0;
     return Text(
@@ -596,7 +644,7 @@ class QuizScreen extends StatelessWidget {
     ]..sort((a, b) => (totals[b.id] ?? 0).compareTo(totals[a.id] ?? 0));
     final gap = byTotal.length > 5 ? 12.0 : 24.0;
     return Container(
-      padding: const EdgeInsets.all(40),
+      padding: _many ? const EdgeInsets.symmetric(horizontal: 28, vertical: 24) : const EdgeInsets.all(40),
       decoration: BoxDecoration(
         color: tvSurface,
         borderRadius: BorderRadius.circular(32),
@@ -613,6 +661,9 @@ class QuizScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: gap),
+          if (_many)
+            twoColumns([for (final p in byTotal) _tallScore(p)], gap: 32)
+          else
           for (final p in byTotal) ...[
             Row(
               children: [
@@ -724,10 +775,13 @@ class _Voters extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: tvRaised,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 5),
+                    border: Border.all(color: Colors.white, width: 2),
                   ),
                   child: Text(
                     '+${colors.length - shown}',
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.visible,
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,

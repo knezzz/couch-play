@@ -87,14 +87,15 @@ class WolfVoteScreen extends StatelessWidget {
               Positioned(
                 left: 96,
                 right: 96,
-                top: big ? 300 : 260,
+                top: big ? 300 : players.length > 8 ? 244 : 260,
                 child: Wrap(
                   alignment: WrapAlignment.center,
                   spacing: 28,
-                  runSpacing: 28,
+                  runSpacing: players.length > 8 ? 12 : 28,
                   children: [
                     for (final p in players)
-                      _card(p, face, (1728 - 28 * (cols - 1)) / cols),
+                      // Over 8: three to a row, the face beside the name.
+                      players.length > 8 ? _card(p, 68, (1728 - 28 * 2) / 3, wide: true) : _card(p, face, (1728 - 28 * (cols - 1)) / cols),
                   ],
                 ),
               ),
@@ -188,7 +189,7 @@ class WolfVoteScreen extends StatelessWidget {
     );
   }
 
-  Widget _card(VillagePlayer p, double face, double width) {
+  Widget _card(VillagePlayer p, double face, double width, {bool wide = false}) {
     final isOut = p.id == outId;
     final gone = p.out;
     final color = gone
@@ -199,7 +200,7 @@ class WolfVoteScreen extends StatelessWidget {
       width: width,
       child: Container(
         key: isOut ? const ValueKey('out-card') : null,
-        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 12),
+        padding: EdgeInsets.symmetric(vertical: wide ? 11 : 24, horizontal: wide ? 20 : 12),
         decoration: BoxDecoration(
           color: isOut ? const Color(0x1FFF4D6D) : const Color(0x0DFFFFFF),
           borderRadius: BorderRadius.circular(32),
@@ -209,12 +210,13 @@ class WolfVoteScreen extends StatelessWidget {
         ),
         child: Opacity(
           opacity: gone && !isOut ? 0.45 : 1,
-          child: Column(
+          child: Flex(
+            direction: wide ? Axis.horizontal : Axis.vertical,
             mainAxisSize: MainAxisSize.min,
             children: [
               PlayerDot(color, size: face, character: p.character),
-              const SizedBox(height: 12),
-              Text(
+              const SizedBox.square(dimension: 12),
+              Flexible(child: Text(
                 p.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -224,7 +226,7 @@ class WolfVoteScreen extends StatelessWidget {
                   color: tvText,
                   decoration: gone ? TextDecoration.lineThrough : null,
                 ),
-              ),
+              )),
             ],
           ),
         ),

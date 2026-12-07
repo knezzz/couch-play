@@ -36,13 +36,22 @@ class UljezSeat {
 }
 
 /// Where each seat stands: round the table, the first at the top, then clockwise.
-List<Offset> uljezSpots(int n) => [
+/// Over 8 the table is long: a row above it (left to right), a row below (right to left).
+List<Offset> uljezSpots(int n) => n > 8 ? _longTable(n) : [
       for (var i = 0; i < n; i++)
         Offset(
           (960 + 560 * cos(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
           (565 + 270 * sin(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
         ),
     ];
+
+List<Offset> _longTable(int n) {
+  final top = (n + 1) ~/ 2, step = 1840 / top;
+  return [
+    for (var i = 0; i < top; i++) Offset((40 + step * (i + 0.5)).roundToDouble(), 310),
+    for (var i = 0; i < n - top; i++) Offset((1880 - step * (i + 0.5)).roundToDouble(), 790),
+  ];
+}
 
 /// Uljez on the TV (docs/design/couchplay-screens/UljezTv.dc.html), console look,
 /// on a 1920x1080 canvas scaled to fit: the players round a table, whose turn
@@ -157,7 +166,7 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
                     ],
                   ),
                 ),
-              const Positioned.fill(child: CustomPaint(painter: _TablePainter())),
+              Positioned.fill(child: CustomPaint(painter: _TablePainter(long: widget.seats.length > 8))),
               for (var i = 0; i < widget.seats.length; i++) _seat(widget.seats[i], spots[i]),
               Positioned(
                 left: 610,
@@ -205,19 +214,20 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
     final color = s.out ? const Color(0xFF6E6E7A) : playerColors[s.colorIndex % playerColors.length];
     // From four players up, the votes under a seat need the room (and TVs crop the edges): smaller rings.
     final big = widget.seats.length <= 3;
+    final many = widget.seats.length > 8; // 8 to a row: narrower seats, a long name on two lines
     final ringColor = s.impostor ? const Color(0xFFFF4D6D) : (s.turn ? const Color(0xFFFFE27A) : Colors.transparent);
     Widget ring = Container(
       key: s.impostor ? const ValueKey('impostor-ring') : (s.turn ? const ValueKey('turn-ring') : null),
-      width: big ? 152 : 128,
-      height: big ? 152 : 128,
+      width: big ? 152 : many ? 108 : 128,
+      height: big ? 152 : many ? 108 : 128,
       alignment: Alignment.center,
       decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: ringColor, width: 6)),
       child: Container(
-        width: big ? 140 : 116,
-        height: big ? 140 : 116,
+        width: big ? 140 : many ? 96 : 116,
+        height: big ? 140 : many ? 96 : 116,
         alignment: Alignment.center,
         decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF1E1830)),
-        child: PlayerDot(color, size: big ? 110 : 92, character: s.character),
+        child: PlayerDot(color, size: big ? 110 : many ? 76 : 92, character: s.character),
       ),
     );
     if (s.turn) ring = ScaleTransition(scale: Tween(begin: 1.0, end: 1.06).animate(_pulse), child: ring);
@@ -242,7 +252,8 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
         ring,
         const SizedBox(height: 6),
         Text(s.name,
-            maxLines: 1,
+            maxLines: many ? 2 : 1,
+            textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 34, fontWeight: FontWeight.w700, color: tvText, decoration: s.out ? TextDecoration.lineThrough : TextDecoration.none)),
         if (note != null)
@@ -271,9 +282,9 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
     if (s.out && !s.impostor) col = Opacity(opacity: 0.55, child: col);
     return Positioned(
       key: ValueKey('seat-${s.id}'),
-      left: at.dx - 120,
+      left: at.dx - (many ? 114 : 120),
       top: at.dy - 100,
-      width: 240,
+      width: many ? 228 : 240,
       child: col,
     );
   }
@@ -286,14 +297,16 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
 }
 
 class _TablePainter extends CustomPainter {
-  const _TablePainter();
+  const _TablePainter({this.long = false});
+  final bool long;
+
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 1920, size.height / 1080);
     final p = Paint()..color = const Color(0xFF3A2A55);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(960, 585), width: 840, height: 440), p);
-    canvas.drawOval(Rect.fromCenter(center: const Offset(960, 575), width: 800, height: 410), p..color = const Color(0xFF4A3670));
+    canvas.drawOval(Rect.fromCenter(center: const Offset(960, 585), width: long ? 1500 : 840, height: long ? 240 : 440), p);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(960, 575), width: long ? 1460 : 800, height: long ? 215 : 410), p..color = const Color(0xFF4A3670));
     canvas.restore();
   }
 

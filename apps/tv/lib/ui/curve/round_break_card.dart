@@ -54,6 +54,7 @@ class _RoundBreakCardState extends State<RoundBreakCard> {
     final sorted = [...widget.players]..sort((a, b) => b.score.compareTo(a.score)); // stable: ties keep join order
     final seconds = (widget.remaining().inMilliseconds / 1000).ceil().clamp(0, 99);
     final many = sorted.length > 5;
+    final wide = sorted.length > 8;
     final rowH = many ? 72.0 : 96.0;
     // Material so the text never falls back to the yellow-underlined default (no Scaffold above in tests).
     return Material(
@@ -68,7 +69,7 @@ class _RoundBreakCardState extends State<RoundBreakCard> {
           child: Center(
             child: Container(
               key: const ValueKey('round-break'),
-              width: 1400,
+              width: wide ? 1800 : 1400,
               padding: const EdgeInsets.fromLTRB(64, 48, 64, 48),
               decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(40)),
               child: Column(
@@ -88,7 +89,10 @@ class _RoundBreakCardState extends State<RoundBreakCard> {
                   if (widget.tiedAtTop)
                     const Text(Strings.curveTopTie, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
                   SizedBox(height: many ? 20 : 32),
-                  for (final p in sorted) _row(p, rowH),
+                  if (wide)
+                    twoColumns([for (final p in sorted) _row(p, rowH)])
+                  else
+                    for (final p in sorted) _row(p, rowH),
                   SizedBox(height: many ? 16 : 28),
                   Text(Strings.curveBreakNext(seconds), style: const TextStyle(fontSize: 40, color: tvMuted)),
                 ],

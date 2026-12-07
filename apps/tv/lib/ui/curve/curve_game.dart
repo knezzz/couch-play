@@ -18,6 +18,9 @@ class CurveGame extends FlameGame {
   /// The share of the screen height kept free under the arena for the names strip (Task 52).
   /// 63 px of 1080: the arena scale goes from x1.2 to x1.13; the simulation is untouched.
   static const bandFraction = 0.058;
+
+  /// The band under the field for [players] names: two lines over 8.
+  static double bandFor(int players) => players > 8 ? bandFraction * 2 : bandFraction;
   final double bottomBand;
 
   /// Heads to ring while the winner moment holds the field (set by the TV; empty otherwise).
@@ -40,6 +43,7 @@ class CurveGame extends FlameGame {
   final _ends = <int, Offset>{}; // where each key's last segment ended
   final _lastEnd = <int, Offset>{}; // where each player's last segment ended, any width
   final _names = <int, TextPainter>{}; // laid out once per player
+  final _pills = <int, Rect>{}; // where each name sits: heads stand still while counting down
   final _icon = Paint();
   final _trail = Paint()
     ..style = PaintingStyle.stroke
@@ -142,6 +146,7 @@ class CurveGame extends FlameGame {
       _drawPowerUp(canvas, u.x, u.y, u.kind, sim.config.powerUpRadius);
     }
     final counting = sim.countingDown;
+    if (!counting) _pills.clear();
     if (counting) _drawCountdownNumber(canvas, w, h);
     for (final hd in sim.heads) {
       if (ring.contains(hd.id)) {
@@ -213,7 +218,7 @@ class CurveGame extends FlameGame {
   /// Where a name pill goes at the countdown: the first of above / below / right / left of the dot (the
   /// arrow's side first excluded) that stays inside the arena (above the hint band) and covers neither the
   /// dot nor the start arrow. [base] is the line width: the dot is 1.6 base, the arrow 8 base long.
-  static Rect nameRect(double x, double y, double heading, double base, double chipW, double chipH, double arenaW, double arenaH) {
+  static Rect nameRect(double x, double y, double heading, double base, double chipW, double chipH, double arenaW, double arenaH, {List<Rect> taken = const []}) {
     final dotR = base * 1.6, gap = dotR + 14; // clear of the dot and the arrow shaft with air
     final maxTop = max(0.0, arenaH - hintBand - chipH), maxLeft = max(0.0, arenaW - chipW);
     Rect at(double l, double t) => Rect.fromLTWH(l.clamp(0.0, maxLeft).toDouble(), t.clamp(0.0, maxTop).toDouble(), chipW, chipH);
@@ -225,15 +230,17 @@ class CurveGame extends FlameGame {
       at(x + dotR + gap, y - chipH / 2),
       at(x - dotR - gap - chipW, y - chipH / 2),
     ];
+    // Clear of the own head and of [taken] (the other heads and the pills already placed).
+    bool free(Rect r) => !nameCoversStart(r, x, y, heading, base) && !taken.any(r.overlaps);
     for (final r in candidates) {
-      if (!nameCoversStart(r, x, y, heading, base)) return r;
+      if (free(r)) return r;
     }
     // Crowded (a corner, or the hint band in the way): look around the head, nearest first, for any clear place.
     for (var d = dotR + gap; d <= 700; d += 16) {
       for (var a = 0; a < 24; a++) {
         final th = a * pi / 12;
         final r = at(x + cos(th) * d - chipW / 2, y + sin(th) * d - chipH / 2);
-        if (!nameCoversStart(r, x, y, heading, base)) return r;
+        if (free(r)) return r;
       }
     }
     return candidates.first;
@@ -305,7 +312,12 @@ class CurveGame extends FlameGame {
     final lead = face.isEmpty ? 0.0 : faceSize + between;
     final chipW = pad + lead + tp.width + tail;
     // Never over the dot or the arrow (that is what the countdown is for), never into the hint band.
-    final rect = nameRect(x, y, heading, sim.config.lineWidth, chipW, chipH, arenaW, arenaH);
+    final base = sim.config.lineWidth;
+    final rect = _pills[id] ??= nameRect(x, y, heading, base, chipW, chipH, arenaW, arenaH, taken: [
+      for (final other in sim.heads)
+        if (other.id != id) Rect.fromCircle(center: Offset(other.x, other.y), radius: base * 3),
+      ..._pills.values,
+    ]);
     final left = rect.left, top = rect.top;
     canvas.drawRRect(RRect.fromLTRBR(left, top, left + chipW, top + chipH, Radius.circular(chipH / 2)),
         _icon..style = PaintingStyle.fill..color = const Color(0xFF1F1F2C));
