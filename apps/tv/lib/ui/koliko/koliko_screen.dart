@@ -61,6 +61,9 @@ class KolikoScreen extends StatelessWidget {
   bool get _reveal => b.answer != null;
   bool get _urgent => b.secondsLeft <= 5;
 
+  /// Over 10 players the rows close up, or a two-line question pushes the last ones off the screen.
+  bool get _tight => b.rows.length > 10;
+
   Widget _face(PlayerInfo p, double size) => PlayerDot(playerColors[p.colorIndex % playerColors.length], size: size, character: p.character);
 
   @override
@@ -179,7 +182,7 @@ class KolikoScreen extends StatelessWidget {
       Expanded(
         child: Wrap(
           spacing: 40,
-          runSpacing: 6,
+          runSpacing: _tight ? 4 : 6,
           children: [for (final r in b.rows) _row(r)],
         ),
       ),
@@ -189,14 +192,21 @@ class KolikoScreen extends StatelessWidget {
   Widget _row(KolikoRow r) => SizedBox(
         key: ValueKey('row-${r.player.id}'),
         width: 840,
-        height: 66,
+        height: _tight ? 58 : 66,
         child: Row(children: [
           SizedBox(width: 50, child: Text(r.rank == null ? '' : '${r.rank}.', style: const TextStyle(fontSize: 34, color: tvMuted))),
           _face(r.player, 52),
           const SizedBox(width: 14),
-          Expanded(child: Text(r.player.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 34, color: tvText))),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(r.player.name, maxLines: 1, style: const TextStyle(fontSize: 34, color: tvText)),
+            ),
+          ),
           Text(r.value == null ? Strings.kolikoNoAnswer : kolikoNum(r.value!), style: TextStyle(fontSize: 34, color: r.value == null ? tvMuted : tvText, fontWeight: FontWeight.w700)),
-          SizedBox(width: 130, child: Text(r.points > 0 ? '+${kolikoNum(r.points.toDouble())}' : '', textAlign: TextAlign.right, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: _green))),
+          // No answer, no points: the name takes that room.
+          if (r.value != null) SizedBox(width: 130, child: Text(r.points > 0 ? '+${kolikoNum(r.points.toDouble())}' : '', textAlign: TextAlign.right, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: _green))),
           SizedBox(width: 120, child: Text(kolikoNum(r.total.toDouble()), textAlign: TextAlign.right, style: const TextStyle(fontSize: 30, color: tvMuted))),
         ]),
       );

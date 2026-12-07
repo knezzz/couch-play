@@ -121,7 +121,15 @@ class TkobiScreen extends StatelessWidget {
               child: Row(children: [
                 _face(r.player, h - 14),
                 const SizedBox(width: 18),
-                SizedBox(width: two ? 350 : 280, child: Text(r.player.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 40, fontWeight: r.crowned ? FontWeight.w900 : FontWeight.w500, color: r.crowned ? _gold : tvText))),
+                // A name too wide even so shrinks to fit rather than being cut.
+                SizedBox(
+                  width: two ? 420 : 280,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(r.player.name, maxLines: 1, style: TextStyle(fontSize: 40, fontWeight: r.crowned ? FontWeight.w900 : FontWeight.w500, color: r.crowned ? _gold : tvText)),
+                  ),
+                ),
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,
