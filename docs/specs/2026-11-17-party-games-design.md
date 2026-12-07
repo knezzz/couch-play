@@ -210,7 +210,9 @@ https://claude.ai/artifact/Nprw77678qrj2JCMAEMCEJ (overview + 5 phase boards, TV
 - **End:** after every player has been investor (per krug): ranking by total money, ties share a place; money
   becomes session placement points as in the other games; back to the home.
 - **Dropping out:** a pitcher who is gone skips their pitch and gets nothing that round. If the investor drops out,
-  the round is skipped and the next investor goes. Late joiners wait for the next game.
+  the round waits for them up to 60 s ("Čekamo investitora"; a phone that locked while thinking comes back with
+  its cheques as they were), then is skipped and the next investor goes (PM, 2026-12-07). A pitch under way
+  continues if the pitcher's phone drops. Late joiners wait for the next game.
 - **Content:** two kinds of packs, both multi-select and all on by default (Task 46): problems
   `{"id","title","problems":[...]}` (everyday and world problems, funny, kind; ≥ 60 per pack) and words
   `{"id","title","words":[...]}` (concrete nouns, easy to picture; ≥ 150 per pack). Croatian, checked against HJP. A
