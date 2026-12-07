@@ -38,25 +38,30 @@ class TenkoviView extends StatefulWidget {
 }
 
 /// [draw] kept as pixels, [scale] of them per scene unit: the screen's own resolution.
-ui.Image _bake(Size size, double scale, void Function(Canvas) draw) {
+@visibleForTesting
+ui.Image tenkoviBake(Size size, double scale, void Function(Canvas) draw) {
   final rec = ui.PictureRecorder();
   draw(Canvas(rec)..scale(scale));
   final picture = rec.endRecording();
-  final image = picture.toImageSync((size.width * scale).ceil(), (size.height * scale).ceil());
+  // round, not ceil: a float hair over a whole size would add a pixel and resample the lot.
+  final image = picture.toImageSync((size.width * scale).round(), (size.height * scale).round());
   picture.dispose();
   return image;
 }
 
-void _stamp(Canvas canvas, ui.Image image, Offset at, double scale, Paint paint) {
+@visibleForTesting
+void tenkoviStamp(Canvas canvas, ui.Image image, Offset at, double scale, Paint paint) {
   final w = image.width.toDouble(), h = image.height.toDouble();
-  canvas.drawImageRect(image, Rect.fromLTWH(0, 0, w, h), Rect.fromLTWH(at.dx, at.dy, w / scale, h / scale), paint..filterQuality = FilterQuality.low);
+  // On a whole screen pixel, or the letters are spread over two and go soft.
+  final x = (at.dx * scale).roundToDouble() / scale, y = (at.dy * scale).roundToDouble() / scale;
+  canvas.drawImageRect(image, Rect.fromLTWH(0, 0, w, h), Rect.fromLTWH(x, y, w / scale, h / scale), paint..filterQuality = FilterQuality.low);
 }
 
 /// Room round a text for its shadow (offset 2, blur 6).
 const _margin = 16.0;
 
 ui.Image _bakeText(TextPainter tp, double scale) =>
-    _bake(Size(tp.width + 2 * _margin, tp.height + 2 * _margin), scale, (c) => tp.paint(c, const Offset(_margin, _margin)));
+    tenkoviBake(Size(tp.width + 2 * _margin, tp.height + 2 * _margin), scale, (c) => tp.paint(c, const Offset(_margin, _margin)));
 
 class _Blast {
   _Blast(this.x, this.y, this.r);
@@ -545,13 +550,17 @@ class _TenkoviViewState extends State<TenkoviView>
         )..layout(maxWidth: 340); // the longest name (16 letters) whole
       }
     }
-    if (_terrainVersion != r.terrainVersion) {
-      _terrainVersion = r.terrainVersion;
-      _ground?.dispose();
-      _ground = _paintGround(r);
-      _groundImage?.dispose();
-      _groundImage = null;
-    }
+    _ensureGround(r);
+  }
+
+  /// Also called from paint: a crater mid-volley comes with no rebuild.
+  void _ensureGround(TenkoviRound r) {
+    if (_terrainVersion == r.terrainVersion) return;
+    _terrainVersion = r.terrainVersion;
+    _ground?.dispose();
+    _ground = _paintGround(r);
+    _groundImage?.dispose();
+    _groundImage = null;
   }
 
   ui.Picture _paintGround(TenkoviRound r) {
@@ -1062,8 +1071,10 @@ class _ScenePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = s._round;
+    if (r == null) return;
+    s._ensureGround(r);
     final g = s._ground;
-    if (r == null || g == null) return;
+    if (g == null) return;
     canvas.scale(size.width / Tenkovi.w, size.height / Tenkovi.h);
     final scale = size.width / Tenkovi.w * dpr;
     if (scale != s._scale) {
@@ -1075,7 +1086,7 @@ class _ScenePainter extends CustomPainter {
       }
     }
     const whole = Size(1600, 900);
-    _stamp(canvas, s._groundImage ??= _bake(whole, scale, (c) => c.drawPicture(g)), Offset.zero, scale, _image);
+    tenkoviStamp(canvas, s._groundImage ??= tenkoviBake(whole, scale, (c) => c.drawPicture(g)), Offset.zero, scale, _image);
     double fy(double y) => Tenkovi.h - y;
     final m = s.widget.match;
 
@@ -1205,7 +1216,7 @@ class _ScenePainter extends CustomPainter {
     // Names last, each stepped up clear of the others and of every HP bar (16 tanks stand close).
     for (final (i, at) in tenkoviNameSpots(wanted, bars).indexed) {
       final id = named[i];
-      _stamp(canvas, s._nameImages[id] ??= _bakeText(s._names[id]!, scale), at.topLeft - const Offset(_margin, _margin), scale, _image);
+      tenkoviStamp(canvas, s._nameImages[id] ??= _bakeText(s._names[id]!, scale), at.topLeft - const Offset(_margin, _margin), scale, _image);
     }
 
     // Ljepljive bombe: on a tank (they ride with it) or on the ground, till the next volley.
@@ -1249,7 +1260,7 @@ class _ScenePainter extends CustomPainter {
     for (final pop in s._pops) {
       final t = r.tank(pop.id);
       final k = (pop.age / 1.4).clamp(0.0, 1.0);
-      _stamp(
+      tenkoviStamp(
         canvas,
         pop.image ??= _bakeText(pop.tp, scale),
         Offset(t.fx - pop.tp.width / 2 - _margin, fy(t.y) - 195 - 50 * k - _margin),

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
@@ -340,6 +341,9 @@ void main() {
       _changes.value++;
       await _frame(t);
       await _frame(t);
+      final first = _stamps(t);
+      await _frame(t);
+      expect(_stamps(t), first, reason: 'nothing is made anew on the next frame');
       var paragraphs = 0, layers = 0, paths = 0, stamps = 0;
       expect(_scene(t), paints..everything((name, args) {
         if (name == #drawParagraph) paragraphs++;
@@ -359,6 +363,60 @@ void main() {
       m.dispose();
       await t.pumpWidget(const SizedBox());
     }
+  });
+
+  // Review of fdc27fc: a stamp between pixels is resampled and the letters go soft.
+  testWidgets('a stamp lands on whole screen pixels: it looks like text painted there directly', (t) async {
+    final tp = TextPainter(
+      text: const TextSpan(text: 'Maksimilijan −53', style: TextStyle(fontSize: 33, color: Color(0xFFFFB020), shadows: [Shadow(offset: Offset(0, 2), blurRadius: 6)])),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    const size = Size(500, 120);
+    await t.runAsync(() async {
+      for (final scale in [1.2, 1.5, 2.4]) {
+        const at = Offset(20.5, 10.5);
+        const margin = Offset(16, 16); // room for the shadow, as the view leaves
+        final snapped = Offset((at.dx * scale).roundToDouble() / scale, (at.dy * scale).roundToDouble() / scale);
+        final baked = tenkoviBake(Size(tp.width + 32, tp.height + 32), scale, (c) => tp.paint(c, margin));
+        Future<List<int>> pixels(void Function(Canvas) draw) async =>
+            (await tenkoviBake(size, scale, draw).toByteData())!.buffer.asUint8List();
+        final stamped = await pixels((c) => tenkoviStamp(c, baked, at, scale, Paint()));
+        final direct = await pixels((c) => tp.paint(c, snapped + margin));
+        var worst = 0;
+        for (var i = 0; i < direct.length; i++) {
+          worst = max(worst, (direct[i] - stamped[i]).abs());
+        }
+        expect(worst, lessThanOrEqualTo(4), reason: 'scale $scale');
+      }
+    });
+  });
+
+  test('a float hair over a whole size does not add a row and a column of pixels', () {
+    final ground = tenkoviBake(const Size(1600, 900), 1.2000000000000002, (_) {});
+    expect((ground.width, ground.height), (1920, 1080));
+  });
+
+  testWidgets('a crater mid-volley is on the drawn ground on the next frame, made once', (t) async {
+    final m = _match(3, map: TenkoviMapPick.moon);
+    await _show(t, m, 3);
+    await t.pump();
+    final before = _stamps(t).first;
+    m.onFire(1, const TenkoviFire(85, 20, TenkoviShell.heavy)); // down again at once
+    m.onFire(2, const TenkoviFire(80, 80, TenkoviShell.heavy)); // still in the air then
+    m.onFire(3, const TenkoviFire(80, 80, TenkoviShell.heavy));
+    await t.pump();
+    final version = m.round.terrainVersion;
+    for (var i = 0; i < 600 && m.round.terrainVersion == version; i++) {
+      await _frame(t);
+    }
+    expect(m.stage, TenkoviStageTv.fly, reason: 'a crater while shells still fly');
+    expect(m.round.terrainVersion, isNot(version));
+    await _frame(t);
+    final after = _stamps(t).first;
+    expect(after, isNot(same(before)));
+    final now = m.round.terrainVersion;
+    expect(_stamps(t).first, same(after), reason: 'not again until the next crater (version $now)');
+    m.dispose();
   });
 
   testWidgets('8 tanks with long names draw without an exception', (t) async {
@@ -386,6 +444,16 @@ int _paragraphs(WidgetTester t) {
     return true;
   }));
   return n;
+}
+
+/// The pictures a frame stamps, the ground first.
+List<ui.Image> _stamps(WidgetTester t) {
+  final images = <ui.Image>[];
+  expect(_scene(t), paints..everything((name, args) {
+    if (name == #drawImageRect) images.add(args[0] as ui.Image);
+    return true;
+  }));
+  return images;
 }
 
 PaintPattern _oval(Rect r) => paints..something((name, args) => name == #drawOval && args[0] == r);
