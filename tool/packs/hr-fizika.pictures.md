@@ -1,5 +1,8 @@
 # hr-fizika: picture sourcing
 
+**Superseded 2026-12-07 (picture audit, tool/packs/PICTURE-AUDIT.md):** 7 questions keep a picture; see
+tool/packs/hr-fizika.picture-audit.md. The research below is history; don't re-add these pictures.
+
 Sourced 2026-11-20 for the content lead (queue task qitem-20261120143701-7140f031657b5db2, pack 7 of 12). No pack file was touched.
 
 **Numbering:** question numbers are the position in `tool/packs/hr-fizika/hr-fizika.json` (1 to 107) as of 2026-11-20.
