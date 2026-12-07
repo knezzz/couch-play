@@ -31,6 +31,14 @@ void main() {
 
   Finder title(String name) => find.byKey(ValueKey('title-$name'));
 
+  testWidgets('the crown is on the session\'s host', (t) async {
+    await start(t);
+    final ana = find.byKey(ValueKey('player-${s.hostId}'));
+    expect(find.descendant(of: ana, matching: find.text('Ana')), findsOneWidget);
+    expect(find.descendant(of: ana, matching: find.byKey(const ValueKey('crown'))), findsOneWidget);
+    await t.pump(const Duration(seconds: 3)); // the join glow ends
+  });
+
   testWidgets('every game is on the home', (t) async {
     await start(t);
     expect(homeGames.toSet(), _games.toSet());

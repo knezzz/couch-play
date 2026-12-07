@@ -416,6 +416,7 @@ class _TvAppState extends State<TvApp> {
                   players: _session.playerInfos,
                   settings: _session.settings,
                   selected: _session.homeGame,
+                  hostId: _session.hostId,
                   hostView: _session.hostView,
                   changed: _session.changed,
                   packGrid: _session.hostView == HostView.packs ? packTiles(_session, _session.homeGame) : null,

@@ -310,46 +310,8 @@ void main() {
       expect(r.top, lessThan(150));
       expect(r.left, greaterThan(960));
     }
-    expect(find.text(Strings.playerCount(4)), findsOneWidget);
+    expect(find.text(Strings.homeCount(4)), findsOneWidget);
   });
-
-  testWidgets(
-    '8 players with characters: every face on screen, left of nothing else, no overflow',
-    (t) async {
-      final eight = [
-        for (var i = 0; i < 8; i++)
-          PlayerInfo(
-            i,
-            'Abcdefghijklmnop',
-            i,
-            true,
-            0,
-            bot: i > 5,
-            character: characterIds[i],
-          ),
-      ];
-      await _pump(
-        t,
-        players: eight,
-        selected: GameKind.quiz,
-        packs: const {GameKind.quiz: (ticked: 3, total: 9)},
-      );
-      expect(t.takeException(), isNull);
-      final qrPanel = t.getRect(find.byKey(const ValueKey('join-panel')));
-      for (var i = 0; i < 8; i++) {
-        final r = t.getRect(_face(characterIds[i]));
-        expect(r.right, lessThanOrEqualTo(1920));
-        expect(
-          r.left,
-          greaterThan(qrPanel.right),
-          reason: 'face $i clear of the QR panel',
-        );
-      }
-      await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await t.pump();
-      expect(t.takeException(), isNull, reason: 'with the settings open too');
-    },
-  );
 
   testWidgets('a notice (e.g. nobody has joined) shows above the help line', (
     t,

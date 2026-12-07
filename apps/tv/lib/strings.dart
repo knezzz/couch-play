@@ -130,7 +130,9 @@ abstract final class Strings {
   static const legendTitle = 'Pojačanja';
   static const homeJoin = 'Skeniraj i pridruži se';
   static const homeJoinOr = 'ili otvori u pregledniku:';
-  static String playerCount(int n) => n == 1 ? '1 igrač' : '$n igrača';
+  static String homeCount(int n) => '$n / 16';
+  // No verb that takes the player's gender.
+  static String homeJoined(String name) => ' · $name je tu!';
   static const homeNoPlayers = 'Čekamo igrače';
   static const homeNeedPlayers = 'Prvo se netko mora pridružiti mobitelom.';
   static const homeKeyOk = 'OK';

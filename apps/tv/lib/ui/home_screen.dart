@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:core/core.dart';
@@ -40,6 +41,7 @@ class HomeScreen extends StatefulWidget {
     required this.onSelect,
     required this.onPlay,
     this.selected,
+    this.hostId,
     this.packs = const {},
     this.hostView = HostView.home,
     this.changed,
@@ -59,6 +61,9 @@ class HomeScreen extends StatefulWidget {
   final List<PlayerInfo> players;
   final GameSettings settings;
   final GameKind? selected;
+
+  /// Whose face wears the crown.
+  final int? hostId;
 
   /// Per game with packs: how many are ticked of how many there are (Task 46).
   final Map<GameKind, PackCount> packs;
@@ -355,7 +360,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     if (widget.hostView == HostView.packs && widget.packGrid != null)
                       Positioned.fill(child: _PackGrid(g, widget.packGrid!)),
-                    const Positioned(
+                    // The players panel takes its place once somebody is here.
+                    if (widget.players.isEmpty) const Positioned(
                       left: 0,
                       right: 0,
                       top: 52,
@@ -370,10 +376,18 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
+                    // Keyed, so the join glow survives the pack screen and the counts opening.
                     Positioned(
-                      right: 72,
-                      top: 48,
-                      child: _Players(widget.players),
+                      key: const ValueKey('players-panel'),
+                      right: 48,
+                      top: 24,
+                      child: _Players(
+                        widget.players,
+                        widget.hostId,
+                        // The pack screen and Curve's legend need the room under the top edge.
+                        countOnly: (widget.hostView == HostView.packs && widget.packGrid != null) ||
+                            (_settingsOpen && _legend && g == GameKind.curve),
+                      ),
                     ),
                     Positioned(
                       left: 0,
@@ -506,35 +520,158 @@ class _JoinPanel extends StatelessWidget {
   );
 }
 
-/// The players' characters, top right.
-class _Players extends StatelessWidget {
-  const _Players(this.players);
+/// Who has joined, top right: character and name, two rows of up to eight (board "CouchPlay – 16
+/// igrača"). The host has a crown, a dropped phone is faded, and a new face pops in and glows.
+class _Players extends StatefulWidget {
+  const _Players(this.players, this.hostId, {required this.countOnly});
   final List<PlayerInfo> players;
+  final int? hostId;
+  final bool countOnly;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      for (final p in players)
-        Padding(
-          padding: const EdgeInsets.only(right: 14),
-          child: Opacity(
-            opacity: p.connected ? 1 : 0.5,
-            child: PlayerDot(
-              playerColors[p.colorIndex % playerColors.length],
-              size: 52,
-              character: p.character,
-            ),
+  State<_Players> createState() => _PlayersState();
+}
+
+class _PlayersState extends State<_Players> {
+  static const _cell = 140.0, _gap = 8.0;
+
+  /// The people who joined in the last 2 s, newest last.
+  final _new = <int, Timer>{};
+
+  @override
+  void didUpdateWidget(_Players old) {
+    super.didUpdateWidget(old);
+    final had = {for (final p in old.players) p.id};
+    for (final p in widget.players) {
+      if (p.bot || had.contains(p.id)) continue;
+      _new.remove(p.id)?.cancel();
+      _new[p.id] = Timer(const Duration(seconds: 2), () => setState(() => _new.remove(p.id)));
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final t in _new.values) {
+      t.cancel();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final players = widget.players;
+    const line = TextStyle(fontSize: 30, color: Color(0xFFC9C9D8));
+    if (players.isEmpty) return const Text(Strings.homeNoPlayers, style: line);
+    final count = Text(Strings.homeCount(players.length), style: line.copyWith(fontWeight: FontWeight.w900, color: tvText));
+    if (widget.countOnly) return count;
+    final columns = min(players.length, 8);
+    final joined = players.where((p) => _new.containsKey(p.id)).lastOrNull;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        SizedBox(
+          width: columns * _cell + (columns - 1) * _gap,
+          child: Wrap(
+            spacing: _gap,
+            runSpacing: 4,
+            children: [for (final p in players) _face(p)],
           ),
         ),
-      Text(
-        players.isEmpty
-            ? Strings.homeNoPlayers
-            : Strings.playerCount(players.length),
-        style: const TextStyle(fontSize: 30, color: Color(0xFFC9C9D8)),
+        const SizedBox(height: 4),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            count,
+            if (joined != null) Text(Strings.homeJoined(joined.name), style: line),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _face(PlayerInfo p) {
+    final glowing = _new.containsKey(p.id);
+    Widget face = Container(
+      key: glowing ? ValueKey('glow-${p.id}') : null,
+      width: 80,
+      height: 80,
+      decoration: !glowing
+          ? null
+          : const BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(color: _joinColor, spreadRadius: 6),
+                BoxShadow(color: Color(0xB34DD9FF), spreadRadius: 8, blurRadius: 36),
+              ],
+            ),
+      child: PlayerDot(playerColors[p.colorIndex % playerColors.length], size: 80, character: p.character),
+    );
+    if (glowing && !MediaQuery.disableAnimationsOf(context)) {
+      face = TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.4, end: 1),
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutBack,
+        builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
+        child: face,
+      );
+    }
+    return SizedBox(
+      key: ValueKey('player-${p.id}'),
+      width: _cell,
+      child: Opacity(
+        opacity: p.connected ? 1 : 0.4,
+        child: Column(
+          children: [
+            const SizedBox(height: 16), // the crown's room, on every face so the row stays level
+            Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.topCenter,
+              children: [
+                face,
+                if (p.id == widget.hostId)
+                  const Positioned(top: -18, child: CustomPaint(key: ValueKey('crown'), size: Size(36, 24), painter: _Crown())),
+              ],
+            ),
+            // Two words take two lines; a word too wide for the cell shrinks rather than being cut.
+            SizedBox(
+              height: 60,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.topCenter,
+                child: Text(
+                  p.name.replaceAll(' ', '\n'),
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 28,
+                    height: 1.05,
+                    fontWeight: FontWeight.w700,
+                    color: glowing ? _joinColor : tvText,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ],
-  );
+    );
+  }
+}
+
+const _joinColor = Color(0xFF4DD9FF);
+
+class _Crown extends CustomPainter {
+  const _Crown();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()..addPolygon(const [Offset(2, 22), Offset(4, 6), Offset(12, 14), Offset(18, 2), Offset(24, 14), Offset(32, 6), Offset(34, 22)], true);
+    canvas.drawPath(path, Paint()..color = const Color(0xFFFFC94D));
+    canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = const Color(0xFF14141E));
+  }
+
+  @override
+  bool shouldRepaint(_Crown old) => false;
 }
 
 class _Help extends StatelessWidget {
