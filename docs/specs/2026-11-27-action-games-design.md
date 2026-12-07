@@ -9,7 +9,7 @@ settings on the phone home (Task 48), sounds from the existing set plus a few ne
 and "clear round winner" screens, and the session board. Choices marked *(person)* are the person's answers of
 2026-11-27; the rest are PM calls the person can change.
 
-## Sumo (2–8 players)
+## Sumo (2–16 players; 16 since 2026-12-07)
 
 - **Board:** a round ring seen from above, on the console look. Each player is a round wrestler in their color with
   their character's face; names stay along the bottom edge as in Curve.
@@ -33,7 +33,7 @@ and "clear round winner" screens, and the session board. Choices marked *(person
 - **Drop-outs:** a player who disconnects is out for that round and comes back from the next one (Curve's rules).
 - Left out for now: bots.
 
-## Tenkovi (2–8 players)
+## Tenkovi (2–16 players; 16 since 2026-12-07)
 
 - **Board:** a side view of hilly ground across the full TV width; tanks in player colors with the character's face
   and name, spread evenly in a random order each round. Craters stay where shots land; a tank whose ground is blown

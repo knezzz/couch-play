@@ -1101,3 +1101,11 @@ Spec: `2026-11-17-party-games-design.md` §6; screens: the artifact https://clau
 - [x] Protocol + session, TV screens (5 phases), phone screens (pitcher, investor, others), host settings, home card, sounds. Privacy: a player's words and idea name never reach the TV or other phones before that player's pitch (review checks the messages).
 - [x] Packs: problems (≥ 2 packs, ≥ 60 each) and words (≥ 2 packs, ≥ 150 each), Croatian, kind, HJP-checked; PM reads the wording before acceptance.
 - [x] Review; QA on macOS release with 3, 5 and 8 phones at 360×640 and 390×844, a full game, a swap, a drop-out of a pitcher and of the investor.
+
+### Task 63: 16 players, and a clearer players panel on the TV home (added 2026-12-07, person request)
+
+Spec: `2026-11-13-couchplay-design.md` "16 players" (+ the per-game lines it names). Board: the canvas "CouchPlay – 16 igrača", https://claude.ai/artifact/P4zMtXxwJBFRg6y7toKpp7 (player panel and the 16 colours).
+- [ ] Limit 16 in the session (bots count) and every game's min/max; 8 more player colours; Vukodlak werewolf counts and Uljez impostor choices for big groups. Tests first.
+- [ ] TV home players panel to the board: bigger characters with names, two rows of up to 8, host crown, faded when disconnected, pop + name glow on join, "N / 16".
+- [ ] Every game's TV and phone screens fit 16 (house circle, scoreboards, results, Blef answer list, Curve countdown dots, Tenkovi spacing…): no overlap, no cut names. Fix what doesn't; report what can't fit before shrinking type.
+- [ ] Review; QA on macOS release with 16 clients (bots or WebSocket test clients) in every game at 360×640 and 390×844; real-TV 60 Hz check of Curve, Sumo, Tenkovi with 16 (needs the person's yes for adb).

@@ -32,7 +32,7 @@ are our own.
 
 A team word game. One player explains a word without saying it, their team shouts guesses, and the clock runs.
 
-- **Players:** 4–8, split into two teams.
+- **Players:** 4–16, split into two teams (16 since 2026-12-07).
 - **Teams (Claude's call):** the game splits the players into two random teams of as near equal size as possible.
   On the start screen the host can tap "Promiješaj" to draw again, then starts the game. Each team has a colour
   (the TV draws the two halves in those colours) and a name, "Tim 1" and "Tim 2".
@@ -78,7 +78,7 @@ A team word game. One player explains a word without saying it, their team shout
 The TV asks a strange question. Everyone writes a believable fake answer, then everyone tries to find the true
 answer among the fakes.
 
-- **Players:** 3–8.
+- **Players:** 3–16 (16 since 2026-12-07).
 - **A question:**
   1. **Writing (60 s):**
      - The TV shows the question, for example "Koliko dugo je trajao najkraći rat u povijesti?".
@@ -110,7 +110,7 @@ answer among the fakes.
 
 A warm-up voting game about the people in the room. There are no right answers, only laughs.
 
-- **Players:** 3–8.
+- **Players:** 3–16 (16 since 2026-12-07).
 - **A prompt:**
   - The TV shows a prompt, for example "Tko bi najvjerojatnije zaspao na vlastitom rođendanu?".
   - Each phone shows every player's character and name, the player's own included. The player taps one: 15 s, one
@@ -133,7 +133,7 @@ A warm-up voting game about the people in the room. There are no right answers, 
 
 Questions whose answer is a number. The closest guess wins. Like the number round of a pub quiz.
 
-- **Players:** 2–8.
+- **Players:** 2–16 (16 since 2026-12-07).
 - **A question:**
   - The TV shows the question, with its unit, and an optional picture as in Quiz. For example "Koliko je visok
     Eiffelov toranj? (m)".
@@ -162,7 +162,7 @@ history (git keeps the code).
 Everyone answers the same open question; the goal is to give the SAME answer as most of the room. Our own name and
 questions (no cow, no names or tokens from any existing game).
 
-- **Players:** 3–8, no bots.
+- **Players:** 3–16, no bots (16 since 2026-12-07).
 - **A question:** the TV shows an open question ("Navedi voće.", "Najbolji film svih vremena?", "Koliko jaja u
   omletu?"). Each phone has the Blef text field (≤ 30 characters) and **Pošalji**, 30 s. The TV shows who has
   answered, never the answers.
@@ -187,7 +187,9 @@ look; nothing copied from it. "Ideja za milijun" is a working name the person ac
 https://claude.ai/artifact/Nprw77678qrj2JCMAEMCEJ (overview + 5 phase boards, TV and phones); the person said it
 "looks good", so the builder follows it.
 
-- **Players:** 3–8. Fewer than 3: Igraj says "Treba barem 3 igrača".
+- **Players:** 3–16 (16 since 2026-12-07). Fewer than 3: Igraj says "Treba barem 3 igrača".
+  Open with the person (2026-12-07): with 16, one krug is 16 rounds of 15 pitches, about 3 hours. Until they
+  decide, the rules stay as written.
 - **Investors:** a random order, shown on the TV for ~5 s at the start. Each player is the investor once per krug
   (host setting Krugovi 1 / 2, default 1). The investor doesn't pitch that round.
 - **A round:**

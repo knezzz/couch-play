@@ -32,7 +32,28 @@ A party-games console for the living room. An Android TV shows the game; everyon
 - Phones: current iOS Safari and Android Chrome, plain HTTP on the LAN.
 - Same Wi-Fi network for TV and phones.
 - Flutter is not installed on the dev Mac yet; setup is part of the plan.
-- Up to 8 players.
+- Up to 16 players (person, 2026-12-07; was 8). See "16 players" below.
+
+### 16 players (person, 2026-12-07)
+
+The person: "increase the player count … more players where possible, up to 16, some games will be chaotic but that
+is the game." PM calls within that:
+
+- **The session takes 16** (bots count toward it). Every game goes up to 16; no game keeps the old cap of 8. Busy
+  screens are accepted: each game's TV and phone layouts must still fit 16 without overlap or cut names, at the
+  same type sizes where possible.
+- **Per game:** Kviz 1–16; Curve, Sumo, Tenkovi 2–16; Koliko? 2–16; Blef, Tko bi?, Kao svi, Ideja za milijun 3–16;
+  Objasni 4–16 (two teams of up to 8); Uljez 3–16; Vukodlak 5–16. Role and impostor counts for big groups are in
+  those games' sections.
+- **16 colours:** the 8 colours stay as players 1–8; 8 more for players 9–16 (in the board, below). The 16
+  characters are already one per player.
+- **Who has joined, on the TV home:** the top-right faces become a players panel: each player's character (bigger)
+  with their name under it, two rows of up to 8; the host marked with a crown; a disconnected player faded. A player
+  who joins pops in and their name glows for 2 s, so the room sees it worked. The count reads "7 / 16". Board:
+  the canvas "CouchPlay – 16 igrača", https://claude.ai/artifact/P4zMtXxwJBFRg6y7toKpp7.
+- **Performance:** Curve, Sumo and Tenkovi with 16 at 60 Hz must be checked on the real TV (bots or test clients for
+  the extra players), as Curve's 8-trail gate was. If the TV can't keep up, say so before cutting a game's cap.
+- Left out: a waiting list past 16, spectators, a host setting for the cap.
 
 ## Approaches considered
 
@@ -143,7 +164,7 @@ Home (one game full screen, QR, players, the "Večeras" strip) → host picks a 
   (User request, 2026-11-14.) A short arrow from each dot shows the direction that line will start in.
   (User request, 2026-11-14.)
 - **Bots (user request, 2026-11-14):** the phone host can add and remove bots in the lobby, so a small group gets a
-  fuller board. Bots play Curve only, count toward the 8-player limit, get the next free color and a name like
+  fuller board. Bots play Curve only, count toward the 16-player limit (8 until 2026-12-07), get the next free color and a name like
   "Robot 1", and score like players: they take part in placement points and appear on the session scoreboard. Bot
   skill: look ahead and steer away from trails and walls, and sometimes go for a nearby power-up. They must stay
   cheap enough to run 7 of them at 60 Hz on the TV.
@@ -205,7 +226,7 @@ Reference: the design canvas, page "Konzola i Vukodlak" (copy in `docs/design/co
 
 ### Vukodlak (user request, 2026-11-17)
 
-A werewolf-style social deduction game for 5–8 people (no bots). The TV tells the story; roles and actions are on
+A werewolf-style social deduction game for 5–16 people (no bots). The TV tells the story; roles and actions are on
 the phones. Folk-game roles in our own words; no names or roles from Town of Salem or other products.
 
 - **TV:** the village: each player's house in a circle around the square, with their character and name; the story
@@ -232,7 +253,7 @@ the phones. Folk-game roles in our own words; no names or roles from Town of Sal
 - **Roles (14):** Vukodlak, Vođa čopora, Vuk samotnjak; Seljanin, Vidovnjakinja, Ljekarnik, Tjelohranitelj, Travarica,
   Lovac, Starješina, Načelnik, Provodadžija, Seoska budala; Lutalica (descriptions in `WolfRoles.dc.html`).
 - **Host settings:** switch on the possible roles (Vukodlak and Seljanin always on); the game draws the mix each game:
-  1 werewolf for 5–6 players, 2 for 7–8; up to (players − werewolves − 2) special roles at random from those switched
+  1 werewolf for 5–6 players, 2 for 7–10, 3 for 11–16 (PM, 2026-12-07); up to (players − werewolves − 2) special roles at random from those switched
   on; the rest Seljani; Vođa čopora / Vuk samotnjak may replace an ordinary werewolf. "Skrivene uloge" (on by default):
   a player who is out is not revealed; all roles are shown at the end.
 - **No fixed timers (user request, 2026-11-18):** the day discussion has no clock: every living player's phone has an
@@ -252,8 +273,9 @@ the phones. Folk-game roles in our own words; no names or roles from Town of Sal
 A hidden-word party game in the "odd one out" genre, our own name and words. Reference: canvas page "Uljez"
 (`UljezTv.dc.html`, `UljezPhone.dc.html`).
 
-- 3–8 people, no bots. Everyone gets the same word (e.g. "Spužva Bob"); the impostor gets a similar word ("Pikachu")
-  and does not know they are the impostor. 1 impostor for 3–6 players; for 7–8 the host picks 1 or 2. The impostor
+- 3–16 people, no bots. Everyone gets the same word (e.g. "Spužva Bob"); the impostor gets a similar word ("Pikachu")
+  and does not know they are the impostor. 1 impostor for 3–6 players; for 7–10 the host picks 1 or 2; for 11–16
+  the host picks 2 or 3 (PM, 2026-12-07). The impostor
   is never the same person as in the last Uljez game of the evening (person, 2026-11-21), otherwise random.
 - The word shows on the phone only while a finger is on the screen (as in Vukodlak).
 - Clues: in turn, each player says one clue out loud; the TV shows whose turn it is (players around a table). **No
@@ -292,7 +314,7 @@ or made for the project, small, and mixed so they don't drown out talking.
 
 ### Visual style
 
-Simple, bold vector look: flat colors, 8 high-contrast player colors, rounded shapes, big type readable from the couch.
+Simple, bold vector look: flat colors, 16 player colors (8 until 2026-12-07), rounded shapes, big type readable from the couch.
 
 **Reference screens (user request, 2026-11-14):** the TV and phone screens are drawn in the design canvas "CouchPlay
 screens" (https://claude.ai/artifact/SX8ertCTfhPyLpSpti4PKe), with a copy of its files in `docs/design/couchplay-screens/`.
