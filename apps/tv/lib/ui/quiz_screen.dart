@@ -19,6 +19,28 @@ const _green = Color(0xFF2ECC71);
 const _amber = Color(0xFFFFB020);
 const _red = Color(0xFFFF4D6D);
 
+/// The reveal's answers: the right one in its big tile, the others in the small ones.
+const quizRightStyle = TextStyle(fontSize: 56, fontWeight: FontWeight.w900, height: 1.1, color: tvInk);
+const quizWrongStyle = TextStyle(fontSize: 40, fontWeight: FontWeight.w500, height: 1.1, color: tvText);
+
+/// Whether [text] reads whole in [lines] lines of [width], with no word broken.
+bool quizTextFits(String text, TextStyle style, double width, int lines, [TextScaler scaler = TextScaler.noScaling]) {
+  final painter = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: lines)
+    ..layout(maxWidth: width);
+  final fits = !painter.didExceedMaxLines && painter.minIntrinsicWidth <= width;
+  painter.dispose();
+  return fits;
+}
+
+/// The right answer's size: 56 px, smaller only if three lines can't hold it, never under 44.
+double quizRightSize(String text, double width, TextStyle style, [TextScaler scaler = TextScaler.noScaling]) {
+  var size = 56.0;
+  while (size > 44 && !quizTextFits(text, style.copyWith(fontSize: size), width, 3, scaler)) {
+    size -= 2;
+  }
+  return size;
+}
+
 /// One quiz question (TvQuiz) or its reveal (TvReveal) on a 1920x1080 canvas,
 /// scaled to fit. Pure: [Session] rebuilds it on each tick. [correctIndex] is
 /// null while asking.
@@ -463,17 +485,12 @@ class QuizScreen extends StatelessWidget {
         ShapeMark(right, 48, tvInk),
         const SizedBox(width: 32),
         Expanded(
-          child: Text(
-            choices[right],
-            // Three lines hold every bundled answer; the cut is only for absurdly long custom text.
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 56,
-              fontWeight: FontWeight.w900,
-              height: 1.1,
-              color: tvInk,
-            ),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final size = quizRightSize(choices[right], box.maxWidth, DefaultTextStyle.of(context).style.merge(quizRightStyle), MediaQuery.textScalerOf(context));
+              // A fourth line (a wider font at 44 px is no taller than three at 56); the cut is only for custom text.
+              return Text(choices[right], maxLines: 4, overflow: TextOverflow.ellipsis, style: quizRightStyle.copyWith(fontSize: size));
+            },
           ),
         ),
         if (_many)
@@ -518,18 +535,9 @@ class QuizScreen extends StatelessWidget {
   }
 
   bool _fitsTile(BuildContext context, int i, double tile) {
-    final painter = TextPainter(
-      text: TextSpan(text: choices[i], style: DefaultTextStyle.of(context).style.merge(_wrongStyle)),
-      textDirection: TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
-      maxLines: 2,
-    );
     // Padding, the shape and its gap, then the faces of those who picked it.
     final width = tile - 40 - 30 - 16 - _Voters.width(_voters(i).length);
-    painter.layout(maxWidth: width);
-    final fits = !painter.didExceedMaxLines && painter.minIntrinsicWidth <= width;
-    painter.dispose();
-    return fits;
+    return quizTextFits(choices[i], DefaultTextStyle.of(context).style.merge(quizWrongStyle), width, 2, MediaQuery.textScalerOf(context));
   }
 
   Widget _revealPicture(VoidCallback onBroken) {
@@ -609,16 +617,9 @@ class QuizScreen extends StatelessWidget {
     ),
   );
 
-  static const _wrongStyle = TextStyle(
-    fontSize: 40,
-    fontWeight: FontWeight.w500,
-    height: 1.1,
-    color: tvText,
-  );
-
   /// A one-word answer shrinks before it would break mid-word beside the voters.
   Widget _wrongAnswer(String text) {
-    const style = _wrongStyle;
+    const style = quizWrongStyle;
     if (text.contains(' ')) {
       return Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: style);
     }

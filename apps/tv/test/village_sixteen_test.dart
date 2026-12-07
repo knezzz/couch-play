@@ -176,6 +176,40 @@ void main() {
     await _shot('quiz-short-answers-8');
   });
 
+  // QA on d367442: this one was cut. Its words wrap badly, though longer answers fit.
+  testWidgets('Kviz picture reveal, 16 players: the raft question keeps its right answer whole', (t) async {
+    const choices = ['Vikinški pohod na Englesku', 'Brodolomce s nasukane francuske fregate', 'Potop iz Biblije', 'Bitku kod Trafalgara'];
+    final ps = [for (var i = 0; i < 16; i++) PlayerInfo(i, _names[i], i, true, 0, character: characterIds[i])];
+    final svg = Uint8List.fromList('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3"/></svg>'.codeUnits);
+    await _pump(t, Scaffold(body: QuizScreen(question: 'Što prikazuje ova slika?', choices: choices, number: 4, total: 5, remaining: 0, answered: 16, expected: 16, players: ps, correctIndex: 1, picture: svg, pictureName: 'a.svg', picks: {for (var i = 0; i < 16; i++) i: i < 5 ? 1 : 0}, totals: {for (var i = 0; i < 16; i++) i: 900})));
+    expect(t.takeException(), isNull);
+    final p = t.renderObject<RenderParagraph>(find.descendant(of: find.text(choices[1]), matching: find.byType(RichText)));
+    expect(p.didExceedMaxLines, isFalse);
+    expect(p.text.style!.fontSize, greaterThanOrEqualTo(44));
+    expect(t.getRect(find.byKey(const ValueKey('tile-1'))).bottom, lessThanOrEqualTo(1080));
+    await _shot('quiz-raft-16');
+  });
+
+  // Every bundled answer in the narrowest reveal tiles (16 players, three faces on the tile).
+  testWidgets('Kviz reveal: every bundled answer fits its tile whole', (t) async {
+    await t.runAsync(_fonts);
+    final answers = {
+      for (final f in Directory('assets/packs').listSync().whereType<File>())
+        for (final q in (parsePack(f.readAsBytesSync()) as PackOk).pack.questions) ...q.choices,
+    };
+    expect(answers.length, greaterThan(1000));
+    const roboto = TextStyle(fontFamily: 'Roboto');
+    var smaller = 0;
+    for (final a in answers) {
+      final style = roboto.merge(quizRightStyle), size = quizRightSize(a, 448, style);
+      expect(quizTextFits(a, style.copyWith(fontSize: size), 448, 3), isTrue, reason: 'right: $a');
+      expect(quizTextFits(a, roboto.merge(quizWrongStyle), 610, 2), isTrue, reason: 'wrong: $a');
+      if (size < 56) smaller++;
+    }
+    printOnFailure('$smaller of ${answers.length} set smaller');
+    if (Platform.environment['SHOTS'] != null) debugPrint('$smaller of ${answers.length} set smaller');
+  });
+
   testWidgets('the vote card of the one thrown out keeps the whole name', (t) async {
     for (final name in ['Aleksandra Marić', 'Wwwwwwwwwwwwwwww']) {
       final seven = [for (var i = 0; i < 7; i++) VillagePlayer(id: i, name: i == 0 ? name : _names[i], colorIndex: i, character: characterIds[i])];
