@@ -187,9 +187,8 @@ look; nothing copied from it. "Ideja za milijun" is a working name the person ac
 https://claude.ai/artifact/Nprw77678qrj2JCMAEMCEJ (overview + 5 phase boards, TV and phones); the person said it
 "looks good", so the builder follows it.
 
-- **Players:** 3–16 (16 since 2026-12-07). Fewer than 3: Igraj says "Treba barem 3 igrača".
-  Open with the person (2026-12-07): with 16, one krug is 16 rounds of 15 pitches, about 3 hours. Until they
-  decide, the rules stay as written.
+- **Players:** 3–8. Fewer than 3: Igraj says "Treba barem 3 igrača". Stays at 8 when the rest went to 16
+  (person, 2026-12-07): with 16 a krug would be about 3 hours.
 - **Investors:** a random order, shown on the TV for ~5 s at the start. Each player is the investor once per krug
   (host setting Krugovi 1 / 2, default 1). The investor doesn't pitch that round.
 - **A round:**

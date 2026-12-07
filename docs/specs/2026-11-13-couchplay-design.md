@@ -39,10 +39,11 @@ A party-games console for the living room. An Android TV shows the game; everyon
 The person: "increase the player count … more players where possible, up to 16, some games will be chaotic but that
 is the game." PM calls within that:
 
-- **The session takes 16** (bots count toward it). Every game goes up to 16; no game keeps the old cap of 8. Busy
+- **The session takes 16** (bots count toward it). Every game goes up to 16 except Ideja za milijun, which stays at 8
+  (person, 2026-12-07). Busy
   screens are accepted: each game's TV and phone layouts must still fit 16 without overlap or cut names, at the
   same type sizes where possible.
-- **Per game:** Kviz 1–16; Curve, Sumo, Tenkovi 2–16; Koliko? 2–16; Blef, Tko bi?, Kao svi, Ideja za milijun 3–16;
+- **Per game:** Kviz 1–16; Curve, Sumo, Tenkovi 2–16; Koliko? 2–16; Blef, Tko bi?, Kao svi 3–16; Ideja za milijun 3–8;
   Objasni 4–16 (two teams of up to 8); Uljez 3–16; Vukodlak 5–16. Role and impostor counts for big groups are in
   those games' sections.
 - **16 colours:** the 8 colours stay as players 1–8; 8 more for players 9–16 (in the board, below). The 16
@@ -51,8 +52,9 @@ is the game." PM calls within that:
   with their name under it, two rows of up to 8; the host marked with a crown; a disconnected player faded. A player
   who joins pops in and their name glows for 2 s, so the room sees it worked. The count reads "7 / 16". Board:
   the canvas "CouchPlay – 16 igrača", https://claude.ai/artifact/P4zMtXxwJBFRg6y7toKpp7.
-- **Performance:** Curve, Sumo and Tenkovi with 16 at 60 Hz must be checked on the real TV (bots or test clients for
-  the extra players), as Curve's 8-trail gate was. If the TV can't keep up, say so before cutting a game's cap.
+- **Performance:** Curve, Sumo and Tenkovi with 16 are checked by running the TV app on the Mac (bots or test
+  clients for the extra players). No real-TV check for this task (person, 2026-12-07: "Don't connect to TV, just run
+  the app on Mac"), so the TV's frame time with 16 stays unchecked.
 - Left out: a waiting list past 16, spectators, a host setting for the cap.
 
 ## Approaches considered

@@ -1108,4 +1108,4 @@ Spec: `2026-11-13-couchplay-design.md` "16 players" (+ the per-game lines it nam
 - [ ] Limit 16 in the session (bots count) and every game's min/max; 8 more player colours; Vukodlak werewolf counts and Uljez impostor choices for big groups. Tests first.
 - [ ] TV home players panel to the board: bigger characters with names, two rows of up to 8, host crown, faded when disconnected, pop + name glow on join, "N / 16".
 - [ ] Every game's TV and phone screens fit 16 (house circle, scoreboards, results, Blef answer list, Curve countdown dots, Tenkovi spacing…): no overlap, no cut names. Fix what doesn't; report what can't fit before shrinking type.
-- [ ] Review; QA on macOS release with 16 clients (bots or WebSocket test clients) in every game at 360×640 and 390×844; real-TV 60 Hz check of Curve, Sumo, Tenkovi with 16 (needs the person's yes for adb).
+- [ ] Review; QA on macOS release with 16 clients (bots or WebSocket test clients) in every game at 360×640 and 390×844 (Ideja za milijun: 8); frame time of Curve, Sumo, Tenkovi with 16 on the Mac release build. No real-TV check (person, 2026-12-07).
