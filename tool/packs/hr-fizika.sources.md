@@ -34,132 +34,101 @@ Task 44 (2026-11-17): made easier for a pub-quiz audience. 66 of the hardest que
 18. laser = light amplification by stimulated emission of radiation: https://en.wikipedia.org/wiki/Laser
 19. photon, quantum of light: https://en.wikipedia.org/wiki/Photon
 20. dioptre, reciprocal of focal length in metres: https://en.wikipedia.org/wiki/Dioptre
-21. ampere, base unit of electric current: https://en.wikipedia.org/wiki/Ampere
-22. coulomb, unit of electric charge: https://en.wikipedia.org/wiki/Coulomb
-23. table row Croatia 230/400 V 50 Hz: https://en.wikipedia.org/wiki/Mains_electricity_by_country
-24. 60 Hz (North America) or 50 Hz (Europe and most of Asia): https://en.wikipedia.org/wiki/Utility_frequency
-25. diode conducts current primarily in one direction: https://en.wikipedia.org/wiki/Diode
-26. kite experiment 1752 Benjamin Franklin: https://en.wikipedia.org/wiki/Kite_experiment
-27. voltaic pile, invented by Volta, first electrical battery that could continuously provide current: https://en.wikipedia.org/wiki/Voltaic_pile
-28. superconductivity, zero resistance, discovered 1911 by Kamerlingh Onnes: https://en.wikipedia.org/wiki/Superconductivity
-29. Faraday cage blocks electric fields: https://en.wikipedia.org/wiki/Faraday_cage
-30. step-up or step-down type to increase or decrease voltage level; AC electric power: https://en.wikipedia.org/wiki/Transformer
-31. thermal radiation travels through vacuum, Sun: https://en.wikipedia.org/wiki/Thermal_radiation
-32. density rises to a peak at 3.98 °C, often 4 °C: https://en.wikipedia.org/wiki/Properties_of_water
-33. sublimation solid to gas directly: https://en.wikipedia.org/wiki/Sublimation_(phase_transition)
-34. railways and bridges need expansion joints to avoid sun kink: https://en.wikipedia.org/wiki/Thermal_expansion
-35. boiling point falls with lower pressure at altitude: https://en.wikipedia.org/wiki/Boiling_point
-36. half-life: time required for a quantity to reduce to half, radioactive decay: https://en.wikipedia.org/wiki/Half-life
-37. Sun generates energy by nuclear fusion: https://en.wikipedia.org/wiki/Sun
-38. Chicago Pile-1, 1942, Fermi: https://en.wikipedia.org/wiki/Chicago_Pile-1
-39. discovered in 2012 by ATLAS and CMS at the LHC at CERN: https://en.wikipedia.org/wiki/Higgs_boson
-40. E = mc², c is the speed of light: https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence
-41. Geiger counter detects ionizing radiation: https://en.wikipedia.org/wiki/Geiger_counter
-42. event horizon, boundary beyond which light cannot escape: https://en.wikipedia.org/wiki/Event_horizon
-43. Hubble's law 1929: https://en.wikipedia.org/wiki/Hubble%27s_law
-44. astronomical unit = 149 597 870 700 m: https://en.wikipedia.org/wiki/Astronomical_unit
-45. Its surface gravity is about one-sixth of Earth's: https://en.wikipedia.org/wiki/Moon
-46. In 1950 he advocated for the construction of the Ruđer Bošković Institute in Zagreb and became one of its founders: https://en.wikipedia.org/wiki/Ivan_Supek
-47. radiation released outside a black hole event horizon, model developed by Stephen Hawking in 1974: https://en.wikipedia.org/wiki/Hawking_radiation
-48. served as the director of the Manhattan Project's Los Alamos Laboratory: https://en.wikipedia.org/wiki/J._Robert_Oppenheimer
-49. annus mirabilis papers 1905, special relativity: https://en.wikipedia.org/wiki/Annus_mirabilis_papers
-50. izračun
-51. izračun (f = 1/T)
-52. izračun (E = P·t)
-53. izračun (72 000 m / 3600 s)
-54. open switch breaks only its own parallel branch: https://en.wikipedia.org/wiki/Series_and_parallel_circuits
-55. short circuit: connection forcing two nodes to the same voltage, no voltage across B: https://en.wikipedia.org/wiki/Short_circuit
-56. izračun; on B the position s stays 10 m from t=2 s to t=4 s, so v = 0
-57. odbijanje istoimenih polova i privlačenje raznoimenih (S faces S only in B): https://hr.wikipedia.org/wiki/Magnet
-58. broken bar magnet gives two bar magnets, each with both a north and south pole: https://en.wikipedia.org/wiki/Magnet
-59. izračun; reflected ray at the same angle to the surface normal as the incident ray: https://en.wikipedia.org/wiki/Specular_reflection
-60. https://hr.wikipedia.org/wiki/Voda (states: 0 °c)
-61. https://hr.wikipedia.org/wiki/Barometar (states: tlak)
-62. https://hr.wikipedia.org/wiki/D%C5%BEul (states: energij)
-63. https://hr.wikipedia.org/wiki/Vat (states: snag)
-64. https://hr.wikipedia.org/wiki/Volt (states: napon)
-65. https://hr.wikipedia.org/wiki/Herc (states: frekvencij)
-66. https://en.wikipedia.org/wiki/Isaac_Newton (states: apple)
-67. https://hr.wikipedia.org/wiki/Grmljavina (states: brzin)
-68. https://hr.wikipedia.org/wiki/Gravitacija (states: privlač)
-69. https://hr.wikipedia.org/wiki/Trenje (states: trenje)
-70. https://hr.wikipedia.org/wiki/Kondenzacija (states: plinovit)
-71. https://hr.wikipedia.org/wiki/Taljenje (states: čvrst)
-72. https://en.wikipedia.org/wiki/Ice (states: less dense)
-73. https://en.wikipedia.org/wiki/Thomas_Edison (states: light bulb)
-74. https://en.wikipedia.org/wiki/Focus_(optics) (states: converge)
-75. https://en.wikipedia.org/wiki/Insulator_(electricity) (states: rubber)
-76. https://en.wikipedia.org/wiki/Silver (states: highest electrical conductivity)
-77. https://en.wikipedia.org/wiki/Electric_generator (states: mechanical energy)
-78. https://hr.wikipedia.org/wiki/Ampermetar (states: jakost)
-79. https://hr.wikipedia.org/wiki/Voltmetar (states: napon)
-80. https://hr.wikipedia.org/wiki/Kineti%C4%8Dka_energija (states: gibanj)
-81. https://hr.wikipedia.org/wiki/Potencijalna_energija (states: položaj)
-82. https://en.wikipedia.org/wiki/Human_body_temperature (states: 37)
-83. https://en.wikipedia.org/wiki/Fahrenheit (states: −40)
-84. https://hr.wikipedia.org/wiki/Kelvin (states: temperatur)
-85. https://hr.wikipedia.org/wiki/Lom_svjetlosti (states: lom)
-86. https://hr.wikipedia.org/wiki/Refleksija (states: odbij)
-87. izračun: oba imaju masu 1 kg
-88. https://en.wikipedia.org/wiki/Light-year (states: distance)
-89. https://en.wikipedia.org/wiki/Moon (states: 1.28)
-90. https://en.wikipedia.org/wiki/Ice (states: expands)
-91. https://en.wikipedia.org/wiki/Electric_battery (states: chemical energy)
-92. https://hr.wikipedia.org/wiki/Zakon_o%C4%8Duvanja_energije (states: ne može)
-93. https://hr.wikipedia.org/wiki/Decibel (states: zvuk)
-94. https://en.wikipedia.org/wiki/Weighing_scale (states: mass)
-95. https://en.wikipedia.org/wiki/Helium (states: balloon)
-96. https://en.wikipedia.org/wiki/Projectile_motion (states: parabolic)
-97. https://en.wikipedia.org/wiki/Magnet (states: attracts or repels other magnets, opposite poles (north and south) attract)
-98. https://en.wikipedia.org/wiki/Compass (states: cardinal directions)
-99. https://en.wikipedia.org/wiki/Rayleigh_scattering (states: blue)
-100. https://en.wikipedia.org/wiki/Dispersion_(optics) (states: prism)
-101. https://en.wikipedia.org/wiki/Kilogram (states: unit of mass)
-102. izračun: kilo = 1000
-103. https://en.wikipedia.org/wiki/Oscillation (states: equilibrium)
-104. https://en.wikipedia.org/wiki/Nuclear_power_plant (states: heat due to nuclear fission)
-105. https://en.wikipedia.org/wiki/Geothermal_energy (states: thermal energy generated and stored in the earth)
-106. https://en.wikipedia.org/wiki/Vacuum_flask (states: vacuum)
-107. https://en.wikipedia.org/wiki/Thermal_conduction (states: metals)
-108. en.wikipedia Solar eclipse: "A total solar eclipse occurs when the Moon completely covers the Sun's disk": https://en.wikipedia.org/wiki/Solar_eclipse ; hr.wikipedia Pomrčina Sunca: "nastaje kada se Mjesec ispriječi između Sunca i Zemlje, pa djelomično ili potpuno zakloni Sunce": https://hr.wikipedia.org/wiki/Pomrčina_Sunca ; the photo is the total eclipse of 8 April 2024 (Commons file description) (picture pass 2, 2026-11-21)
-109. en.wikipedia Thin-film interference: "The effects of thin-film interference can also be seen in oil slicks and soap bubbles": https://en.wikipedia.org/wiki/Thin-film_interference ; en.wikipedia Soap bubble: "the colours seen in a soap bubble arise from light wave interference, reflecting off the front and back surfaces of the thin soap film": https://en.wikipedia.org/wiki/Soap_bubble (picture pass 2, 2026-11-21)
-110. en.wikipedia Halo (optical phenomenon): "an optical phenomenon produced by light (typically from the Sun or Moon) interacting with ice crystals suspended in the atmosphere": https://en.wikipedia.org/wiki/Halo_(optical_phenomenon) ; hr.wikipedia Halo (optička pojava): "Ledeni kristali uz prisutnost kojih nastaje halo" and "u blizini tla kad je magla od ledenih kristala": https://hr.wikipedia.org/wiki/Halo_(optička_pojava) . The question avoids the word "halo" (hr-psihologija uses "halo efekt") (picture pass 2, 2026-11-21)
+21. coulomb, unit of electric charge: https://en.wikipedia.org/wiki/Coulomb (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Po fizičaru s ovog portreta nazvana je mjerna jedinica električnog naboja. Kako se ona zove?")
+22. table row Croatia 230/400 V 50 Hz: https://en.wikipedia.org/wiki/Mains_electricity_by_country
+23. 60 Hz (North America) or 50 Hz (Europe and most of Asia): https://en.wikipedia.org/wiki/Utility_frequency
+24. diode conducts current primarily in one direction: https://en.wikipedia.org/wiki/Diode (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Kako se zove ovaj elektronički element, koji propušta struju samo u jednom smjeru?")
+25. kite experiment 1752 Benjamin Franklin: https://en.wikipedia.org/wiki/Kite_experiment
+26. voltaic pile, invented by Volta, first electrical battery that could continuously provide current: https://en.wikipedia.org/wiki/Voltaic_pile
+27. superconductivity, zero resistance, discovered 1911 by Kamerlingh Onnes: https://en.wikipedia.org/wiki/Superconductivity
+28. Faraday cage blocks electric fields: https://en.wikipedia.org/wiki/Faraday_cage
+29. step-up or step-down type to increase or decrease voltage level; AC electric power: https://en.wikipedia.org/wiki/Transformer
+30. thermal radiation travels through vacuum, Sun: https://en.wikipedia.org/wiki/Thermal_radiation
+31. density rises to a peak at 3.98 °C, often 4 °C: https://en.wikipedia.org/wiki/Properties_of_water
+32. sublimation solid to gas directly: https://en.wikipedia.org/wiki/Sublimation_(phase_transition)
+33. railways and bridges need expansion joints to avoid sun kink: https://en.wikipedia.org/wiki/Thermal_expansion
+34. boiling point falls with lower pressure at altitude: https://en.wikipedia.org/wiki/Boiling_point
+35. half-life: time required for a quantity to reduce to half, radioactive decay: https://en.wikipedia.org/wiki/Half-life
+36. Sun generates energy by nuclear fusion: https://en.wikipedia.org/wiki/Sun
+37. Chicago Pile-1, 1942, Fermi: https://en.wikipedia.org/wiki/Chicago_Pile-1 (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Ovaj je fizičar 1942. u Chicagu pokrenuo prvi nuklearni reaktor. Tko je na fotografiji?")
+38. discovered in 2012 by ATLAS and CMS at the LHC at CERN: https://en.wikipedia.org/wiki/Higgs_boson
+39. E = mc², c is the speed of light: https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence
+40. Geiger counter detects ionizing radiation: https://en.wikipedia.org/wiki/Geiger_counter
+41. event horizon, boundary beyond which light cannot escape: https://en.wikipedia.org/wiki/Event_horizon
+42. Hubble's law 1929: https://en.wikipedia.org/wiki/Hubble%27s_law
+43. astronomical unit = 149 597 870 700 m: https://en.wikipedia.org/wiki/Astronomical_unit
+44. Its surface gravity is about one-sixth of Earth's: https://en.wikipedia.org/wiki/Moon
+45. In 1950 he advocated for the construction of the Ruđer Bošković Institute in Zagreb and became one of its founders: https://en.wikipedia.org/wiki/Ivan_Supek
+46. radiation released outside a black hole event horizon, model developed by Stephen Hawking in 1974: https://en.wikipedia.org/wiki/Hawking_radiation
+47. served as the director of the Manhattan Project's Los Alamos Laboratory: https://en.wikipedia.org/wiki/J._Robert_Oppenheimer
+48. annus mirabilis papers 1905, special relativity: https://en.wikipedia.org/wiki/Annus_mirabilis_papers
+49. izračun
+50. izračun (f = 1/T)
+51. izračun (E = P·t)
+52. izračun (72 000 m / 3600 s)
+53. open switch breaks only its own parallel branch: https://en.wikipedia.org/wiki/Series_and_parallel_circuits
+54. short circuit: connection forcing two nodes to the same voltage, no voltage across B: https://en.wikipedia.org/wiki/Short_circuit
+55. izračun; on B the position s stays 10 m from t=2 s to t=4 s, so v = 0
+56. odbijanje istoimenih polova i privlačenje raznoimenih (S faces S only in B): https://hr.wikipedia.org/wiki/Magnet
+57. broken bar magnet gives two bar magnets, each with both a north and south pole: https://en.wikipedia.org/wiki/Magnet
+58. izračun; reflected ray at the same angle to the surface normal as the incident ray: https://en.wikipedia.org/wiki/Specular_reflection
+59. https://hr.wikipedia.org/wiki/Voda (states: 0 °c)
+60. https://hr.wikipedia.org/wiki/Barometar (states: tlak)
+61. https://hr.wikipedia.org/wiki/D%C5%BEul (states: energij)
+62. https://hr.wikipedia.org/wiki/Volt (states: napon)
+63. https://hr.wikipedia.org/wiki/Herc (states: frekvencij)
+64. https://en.wikipedia.org/wiki/Isaac_Newton (states: apple)
+65. https://hr.wikipedia.org/wiki/Grmljavina (states: brzin)
+66. https://hr.wikipedia.org/wiki/Gravitacija (states: privlač)
+67. https://hr.wikipedia.org/wiki/Trenje (states: trenje)
+68. https://hr.wikipedia.org/wiki/Kondenzacija (states: plinovit)
+69. https://hr.wikipedia.org/wiki/Taljenje (states: čvrst)
+70. https://en.wikipedia.org/wiki/Ice (states: less dense)
+71. https://en.wikipedia.org/wiki/Thomas_Edison (states: light bulb)
+72. https://en.wikipedia.org/wiki/Focus_(optics) (states: converge)
+73. https://en.wikipedia.org/wiki/Insulator_(electricity) (states: rubber)
+74. https://en.wikipedia.org/wiki/Silver (states: highest electrical conductivity)
+75. https://en.wikipedia.org/wiki/Electric_generator (states: mechanical energy)
+76. https://hr.wikipedia.org/wiki/Ampermetar (states: jakost)
+77. https://hr.wikipedia.org/wiki/Voltmetar (states: napon)
+78. https://hr.wikipedia.org/wiki/Kineti%C4%8Dka_energija (states: gibanj)
+79. https://hr.wikipedia.org/wiki/Potencijalna_energija (states: položaj)
+80. https://en.wikipedia.org/wiki/Human_body_temperature (states: 37)
+81. https://en.wikipedia.org/wiki/Fahrenheit (states: −40)
+82. https://hr.wikipedia.org/wiki/Kelvin (states: temperatur)
+83. https://hr.wikipedia.org/wiki/Lom_svjetlosti (states: lom)
+84. https://hr.wikipedia.org/wiki/Refleksija (states: odbij)
+85. izračun: oba imaju masu 1 kg
+86. https://en.wikipedia.org/wiki/Light-year (states: distance)
+87. https://en.wikipedia.org/wiki/Moon (states: 1.28)
+88. https://en.wikipedia.org/wiki/Ice (states: expands)
+89. https://en.wikipedia.org/wiki/Electric_battery (states: chemical energy)
+90. https://hr.wikipedia.org/wiki/Zakon_o%C4%8Duvanja_energije (states: ne može)
+91. https://hr.wikipedia.org/wiki/Decibel (states: zvuk)
+92. https://en.wikipedia.org/wiki/Weighing_scale (states: mass)
+93. https://en.wikipedia.org/wiki/Helium (states: balloon)
+94. https://en.wikipedia.org/wiki/Projectile_motion (states: parabolic)
+95. https://en.wikipedia.org/wiki/Magnet (states: attracts or repels other magnets, opposite poles (north and south) attract)
+96. https://en.wikipedia.org/wiki/Compass (states: cardinal directions)
+97. https://en.wikipedia.org/wiki/Rayleigh_scattering (states: blue)
+98. https://en.wikipedia.org/wiki/Dispersion_(optics) (states: prism)
+99. https://en.wikipedia.org/wiki/Kilogram (states: unit of mass)
+100. izračun: kilo = 1000
+101. https://en.wikipedia.org/wiki/Oscillation (states: equilibrium)
+102. https://en.wikipedia.org/wiki/Nuclear_power_plant (states: heat due to nuclear fission)
+103. https://en.wikipedia.org/wiki/Geothermal_energy (states: thermal energy generated and stored in the earth)
+104. https://en.wikipedia.org/wiki/Vacuum_flask (states: vacuum)
+105. https://en.wikipedia.org/wiki/Thermal_conduction (states: metals)
+106. en.wikipedia Solar eclipse: "A total solar eclipse occurs when the Moon completely covers the Sun's disk": https://en.wikipedia.org/wiki/Solar_eclipse ; hr.wikipedia Pomrčina Sunca: "nastaje kada se Mjesec ispriječi između Sunca i Zemlje, pa djelomično ili potpuno zakloni Sunce": https://hr.wikipedia.org/wiki/Pomrčina_Sunca ; the photo is the total eclipse of 8 April 2024 (Commons file description) (picture pass 2, 2026-11-21)
+107. en.wikipedia Thin-film interference: "The effects of thin-film interference can also be seen in oil slicks and soap bubbles": https://en.wikipedia.org/wiki/Thin-film_interference ; en.wikipedia Soap bubble: "the colours seen in a soap bubble arise from light wave interference, reflecting off the front and back surfaces of the thin soap film": https://en.wikipedia.org/wiki/Soap_bubble (picture pass 2, 2026-11-21) (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Zbog koje se pojave tanki sloj sapunice sa slike prelijeva duginim bojama?")
+108. en.wikipedia Halo (optical phenomenon): "an optical phenomenon produced by light (typically from the Sun or Moon) interacting with ice crystals suspended in the atmosphere": https://en.wikipedia.org/wiki/Halo_(optical_phenomenon) ; hr.wikipedia Halo (optička pojava): "Ledeni kristali uz prisutnost kojih nastaje halo" and "u blizini tla kad je magla od ledenih kristala": https://hr.wikipedia.org/wiki/Halo_(optička_pojava) . The question avoids the word "halo" (hr-psihologija uses "halo efekt") (picture pass 2, 2026-11-21) (Picture dropped, text-only wording 2026-12-07 picture audit; was: "Veliki svijetli prsten oko Sunca na fotografiji nastaje kad sunčeva svjetlost prolazi kroz što u atmosferi?")
+
+## Picture audit 2026-12-07
+
+A picture stays only if the question can't be answered without it (tool/packs/PICTURE-AUDIT.md; table in tool/packs/hr-fizika.picture-audit.md). 7 of 110 questions keep one; 33 pictures and their credit lines were removed.
 
 ## Photos (2026-11-20)
 
 From tool/packs/hr-fizika.pictures.md, each one looked at; licence template read on the Commons file page. Files in photos/, named by question number; the project SVGs in img/ are unchanged. US federal government works (no agency logo in view): 38 (PD-USGov-DOE), 45 (PD-USGov-NASA).
 
-1. photos/foto-001.webp: Newton's_cradle_2.jpg. Nysam1 (English Wikipedia), {{PD-user-en|Nysam1}}, https://commons.wikimedia.org/wiki/File:Newton's_cradle_2.jpg (WebP, longest side 800 px)
-5. photos/foto-005.webp: Spring_scale._Made_in_USSR.jpg. Bestalex, {{self|Cc-zero}}, https://commons.wikimedia.org/wiki/File:Spring_scale._Made_in_USSR.jpg (WebP, longest side 800 px)
-6. photos/foto-006.webp: Hammer_throw_4695.jpg. Chris Light, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Hammer_throw_4695.jpg (left quarter cropped: banner with web address and phone number, tripod; WebP, 800 px wide)
-8. photos/foto-008.webp: Foucault_pendulum_pantheon_paris_2006.jpg. Rsk6400, {{Self|GFDL|Cc-by-sa-3.0-migrated}}, https://commons.wikimedia.org/wiki/File:Foucault_pendulum_pantheon_paris_2006.jpg (WebP, longest side 800 px)
-10. photos/foto-010.webp: Wilkins's_perpetual_motion_machine.png. Henry Dircks, {{PD-old-70}}, https://commons.wikimedia.org/wiki/File:Wilkins's_perpetual_motion_machine.png (WebP, longest side 800 px)
-12. photos/foto-012.webp: An_experiment_on_a_bird_in_the_air_pump_Wellcome_V0044807.jpg. mezzotint after Joseph Wright of Derby, c. 1780; Wellcome Collection, CC BY 4.0, {{cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:An_experiment_on_a_bird_in_the_air_pump_Wellcome_V0044807.jpg (WebP, longest side 800 px)
-14. photos/foto-014.webp: Neurological_tuning_forks.jpg. Karl Weihmann, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Neurological_tuning_forks.jpg (WebP, longest side 800 px; picture pass 2, 2026-11-21)
-17. photos/foto-017.webp: Eyeglasses_(AM_71518-7).jpg. Auckland Museum, {{CC-BY-4.0|1=Auckland Museum}}, https://commons.wikimedia.org/wiki/File:Eyeglasses_(AM_71518-7).jpg (WebP, longest side 800 px)
-18. photos/foto-018.webp: Laser_Towards_Milky_Ways_Centre.jpg. ESO / Yuri Beletsky, {{ESO}} (CC BY 4.0), https://commons.wikimedia.org/wiki/File:Laser_Towards_Milky_Ways_Centre.jpg (WebP, longest side 800 px)
-21. photos/foto-021.webp: Ampère,_PA03158.jpg. Ampère, André-Marie (1775-1836) (depicted, other), {{PD-old}}, https://commons.wikimedia.org/wiki/File:Ampère,_PA03158.jpg (WebP, longest side 800 px; cropped to the portrait, without the signature "Ampère" and the sketch below; reworded to ask what/who is shown, the picture identified by its Commons title and description)
-22. photos/foto-022.webp: Charles_de_Coulomb.png. Louis Hierle, {{PD-old-100-1923}}, https://commons.wikimedia.org/wiki/File:Charles_de_Coulomb.png (WebP, longest side 800 px; reworded to ask what/who is shown, the picture identified by its Commons title and description)
-23. photos/foto-023.webp: Small-outline_Schuko_socket_module_01(DXO).jpg. (CC0, no attribution needed), {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Small-outline_Schuko_socket_module_01(DXO).jpg (WebP, longest side 800 px)
-25. photos/foto-025.webp: Diode-closeup.jpg. John Maushammer;, {{Cc-by-sa-2.5}}, https://commons.wikimedia.org/wiki/File:Diode-closeup.jpg (WebP, longest side 800 px; reworded to ask what/who is shown, the picture identified by its Commons title and description)
-26. photos/foto-026.webp: Benjamin_Franklin_Lightning_Experiment_1752.jpg. Currier & Ives, New York, {{PD-Art|PD-old-100-expired|deathyear=1876}}, https://commons.wikimedia.org/wiki/File:Benjamin_Franklin_Lightning_Experiment_1752.jpg (WebP, longest side 800 px; cropped to remove the printed caption "Franklin's experiment, June 1752")
-28. photos/foto-028.webp: Levitation_of_a_magnet_on_a_superconductor.jpg. Julien Bobroff (user:Jubobroff), Frederic Bouquet (user:Fbouquet), Jeffrey Quilliam, LPS, Orsay, France, {{self|cc-by-sa-3.0|GFDL}}, https://commons.wikimedia.org/wiki/File:Levitation_of_a_magnet_on_a_superconductor.jpg (WebP, longest side 800 px)
-33. photos/foto-033.webp: Dry_Ice_Sublimation_1.jpg. Christopher from Salem, OR, USA, {{cc-by-sa-2.0}}, https://commons.wikimedia.org/wiki/File:Dry_Ice_Sublimation_1.jpg (WebP, longest side 800 px)
-38. photos/foto-038.webp: Enrico_Fermi_1943-49.jpg. Department of Energy-Office of Public Affairs, restored by, {{NARA-image|id=558578}} + {{PD-USGov-DOE}}, https://commons.wikimedia.org/wiki/File:Enrico_Fermi_1943-49.jpg (WebP, longest side 800 px; reworded to ask what/who is shown, the picture identified by its Commons title and description)
-39. photos/foto-039.webp: Views_of_the_LHC_tunnel_sector_3-4,_tirage_2.jpg. Maximilien Brice (CERN), {{CERN}} (CC BY-SA 3.0), https://commons.wikimedia.org/wiki/File:Views_of_the_LHC_tunnel_sector_3-4,_tirage_2.jpg (WebP, longest side 800 px)
-42. photos/foto-042.webp: Black_hole's_accretion_disk_blank.jpg. NASA GSFC / Jeremy Schnittman and cmglee, {{cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Black_hole's_accretion_disk_blank.jpg (WebP, longest side 800 px)
-45. photos/foto-045.webp: Aldrin_Apollo_11.jpg. Neil A. Armstrong, {{NASA-image|id=GPN-2001-000013|center=HQ|alternateid=AS11-40-5903}} + {{PD-USGov-NASA}}, https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg (WebP, longest side 800 px)
-49. photos/foto-049.webp: Einstein_patentoffice.jpg. Lucien Chavan  (1868 - 1942), a friend of Einstein's when he was living in Berne., {{PD-old-auto-1923|deathyear=1942}}, https://commons.wikimedia.org/wiki/File:Einstein_patentoffice.jpg (WebP, longest side 800 px)
-63. photos/foto-063.webp: Watt_James_von_Breda.jpg. Carl Frederik von Breda, {{PD-Art|PD-old-auto-expired|deathyear=1818}}, https://commons.wikimedia.org/wiki/File:Watt_James_von_Breda.jpg (WebP, longest side 800 px; reworded to ask what/who is shown, the picture identified by its Commons title and description)
-66. photos/foto-066.webp: Newton's_apple_tree_(34681046425).jpg. It's No Game from Leicestershire, UK, {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Newton's_apple_tree_(34681046425).jpg (WebP, longest side 800 px)
-67. photos/foto-067.webp: Lightning_Pritzerbe_01_(MK).jpg. Mathias Krumbholz, {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Lightning_Pritzerbe_01_(MK).jpg (WebP, longest side 800 px)
-70. photos/foto-070.webp: Dew_on_rose_leaves.jpg. Indianroots5, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Dew_on_rose_leaves.jpg (WebP, longest side 800 px)
-72. photos/foto-072.webp: Iceberg_in_the_Arctic_with_its_underside_exposed.jpg. AWeith, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Iceberg_in_the_Arctic_with_its_underside_exposed.jpg (WebP, longest side 800 px)
-85. photos/foto-085.webp: Pencil_in_glass_of_water_showing_refraction.JPG. Meganbeckett27, {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Pencil_in_glass_of_water_showing_refraction.JPG (WebP, longest side 800 px)
-100. photos/foto-100.webp: Light_spectrum_on_a_wall_caused_by_sunlight_going_through_prism_and_then_handmade_glass.jpg. Pittigrilli, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Light_spectrum_on_a_wall_caused_by_sunlight_going_through_prism_and_then_handmade_glass.jpg (WebP, longest side 800 px)
-103. photos/foto-103.webp: Foucault_pendulum_in_Tellus_Science_Museum,_2013.jpg. Stephen Rahn, {{cc-zero}}, https://commons.wikimedia.org/wiki/File:Foucault_pendulum_in_Tellus_Science_Museum,_2013.jpg (WebP, longest side 800 px)
-104. photos/foto-104.webp: Cooling_towers_of_a_nuclear_power_plant.jpg. Vsatinet, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Cooling_towers_of_a_nuclear_power_plant.jpg (WebP, longest side 800 px)
-105. photos/foto-105.webp: NesjavellirPowerPlant_edit2.jpg. Gretar Ívarsson – Edited by Fir0002, {{PD-author|Gretar Ívarsson}}, https://commons.wikimedia.org/wiki/File:NesjavellirPowerPlant_edit2.jpg (WebP, longest side 800 px)
-108. photos/foto-108.webp: April_8_2024_Solar_Eclipse_Totality.jpg. Lambda, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:April_8_2024_Solar_Eclipse_Totality.jpg (WebP, 800 px; picture pass 2, 2026-11-21)
-109. photos/foto-109.webp: Thin_Film_Interference_Soap_Bubble.jpg. Pksois23, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Thin_Film_Interference_Soap_Bubble.jpg (WebP, 800 px; picture pass 2, 2026-11-21)
-110. photos/foto-110.webp: Sun_halo_with_flower_silhouette.jpg. Sanskritidubey, {{self|cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:Sun_halo_with_flower_silhouette.jpg (WebP, 800 px; picture pass 2, 2026-11-21)
+106. photos/foto-108.webp: April_8_2024_Solar_Eclipse_Totality.jpg. Lambda, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:April_8_2024_Solar_Eclipse_Totality.jpg (WebP, 800 px; picture pass 2, 2026-11-21)

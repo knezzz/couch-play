@@ -1,5 +1,8 @@
 # hr-matematika: picture sourcing
 
+**Superseded 2026-12-07 (picture audit, tool/packs/PICTURE-AUDIT.md):** 9 questions keep a picture; see
+tool/packs/hr-matematika.picture-audit.md. The research below is history; don't re-add these pictures.
+
 Sourced 2026-11-20 for the content lead (queue task qitem-20261120143701-7140f031657b5db2, pack 10 of 12). No pack file was touched.
 
 **This pack does not suit pictures.** Most questions are arithmetic, definitions or word problems, and a picture would either add nothing or give the answer away. I did not pad it to 50 %.
