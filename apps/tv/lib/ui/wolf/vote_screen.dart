@@ -216,17 +216,17 @@ class WolfVoteScreen extends StatelessWidget {
             children: [
               PlayerDot(color, size: face, character: p.character),
               const SizedBox.square(dimension: 12),
-              Flexible(child: Text(
+              // A name too wide for its card shrinks to fit rather than being cut.
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(
                 p.name,
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 44,
                   fontWeight: FontWeight.w900,
                   color: tvText,
                   decoration: gone ? TextDecoration.lineThrough : null,
                 ),
-              )),
+              ))),
             ],
           ),
         ),

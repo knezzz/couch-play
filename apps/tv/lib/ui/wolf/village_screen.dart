@@ -28,14 +28,35 @@ class VillagePlayer {
   final bool lit;
 }
 
-/// Where each house stands: round the square, the first at the top, then clockwise.
-List<Offset> villageSpots(int n) => [
+/// Where each house stands. Up to 8: round the square, the first at the top, then clockwise. More
+/// would stack at the sides of a ring, so they frame the screen instead, clockwise from the top left:
+/// a row above, one or two down each side, a row below (16: six, two, six, two).
+List<Offset> villageSpots(int n) {
+  if (n <= 8) {
+    return [
       for (var i = 0; i < n; i++)
         Offset(
-          (960 + (n > 8 ? 760 : 560) * cos(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
+          (960 + 560 * cos(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
           (590 + 330 * sin(-pi / 2 + i * 2 * pi / n)).roundToDouble(),
         ),
     ];
+  }
+  const left = 175.0, right = 1745.0, top = 176.0, bottom = 922.0;
+  final side = n > 12 ? const [434.0, 686.0] : const [545.0];
+  final rows = n - 2 * side.length, upper = (rows + 1) ~/ 2, lower = rows - upper;
+  double x(int i, int of) => (left + i * (right - left) / (of - 1)).roundToDouble();
+  return [
+    for (var i = 0; i < upper; i++) Offset(x(i, upper), top),
+    for (final y in side) Offset(right, y),
+    for (var i = lower - 1; i >= 0; i--) Offset(x(i, lower), bottom),
+    for (final y in side.reversed) Offset(left, y),
+  ];
+}
+
+/// The trees: round the ring's edge, or inside the frame when there are more than 8 houses.
+List<Offset> villageTrees(int n) => n <= 8
+    ? const [Offset(130, 520), Offset(1790, 540), Offset(380, 960), Offset(1560, 980), Offset(700, 230), Offset(1240, 230)]
+    : const [Offset(420, 480), Offset(1500, 480), Offset(430, 720), Offset(1490, 720), Offset(540, 600), Offset(1380, 600)];
 
 /// The village (docs/design/couchplay-screens/Village.dc.html), drawn in code on a
 /// 1920x1080 canvas scaled to fit: each player's house round the square, the
@@ -171,6 +192,7 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
   }
 
   Widget _label(VillagePlayer p, Offset spot, int i, bool night) {
+    if (widget.players.length > 8) return _plate(p, spot, night);
     final angle = -pi / 2 + i * 2 * pi / widget.players.length;
     final below = sin(angle) > 0.2;
     final color = p.out ? const Color(0xFF6E6E7A) : playerColors[p.colorIndex % playerColors.length];
@@ -197,11 +219,61 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
     if (p.out) row = Opacity(opacity: 0.55, child: row);
     return Positioned(
       key: ValueKey('house-${p.id}'),
-      // Over 8 the houses stand wider apart and a long name gets more room.
-      left: spot.dx - (widget.players.length > 8 ? 165 : 130),
+      left: spot.dx - 130,
       top: below ? spot.dy + 92 : spot.dy - 156,
-      width: widget.players.length > 8 ? 330 : 260,
+      width: 260,
       child: row,
+    );
+  }
+
+  /// Over 8: the name on its own backing, above its house (below it in the bottom row). Two words take
+  /// two lines; a word still too wide shrinks to fit rather than being cut.
+  Widget _plate(VillagePlayer p, Offset spot, bool night) {
+    final below = spot.dy > 800;
+    final color = p.out ? const Color(0xFF6E6E7A) : playerColors[p.colorIndex % playerColors.length];
+    final plate = Container(
+      key: ValueKey('name-${p.id}'),
+      padding: const EdgeInsets.fromLTRB(4, 2, 10, 2),
+      decoration: BoxDecoration(
+        color: night ? const Color(0xCC070B18) : const Color(0xD9FFF6E0),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (p.character.isNotEmpty) ...[
+            Opacity(opacity: p.out ? 0.55 : 1, child: PlayerDot(color, size: 44, character: p.character)),
+            const SizedBox(width: 6),
+          ],
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                p.name.replaceFirst(' ', '\n'),
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 30,
+                  height: 1.05,
+                  fontWeight: FontWeight.w700,
+                  decoration: p.out ? TextDecoration.lineThrough : TextDecoration.none,
+                  color: night
+                      ? (p.out ? const Color(0xFF9A9AA8) : const Color(0xFFE3E8FA))
+                      : (p.out ? const Color(0xFF6E6E7A) : const Color(0xFF2A1E2E)),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Positioned(
+      key: ValueKey('house-${p.id}'),
+      left: spot.dx - 156,
+      width: 312,
+      top: below ? spot.dy + 90 : null,
+      bottom: below ? null : 1080 - (spot.dy - 98),
+      child: Center(child: plate),
     );
   }
 }
@@ -438,8 +510,6 @@ class _LivePainter extends CustomPainter {
   final _p = Paint();
   Shader? _glow;
 
-  static const _trees = [Offset(130, 520), Offset(1790, 540), Offset(380, 960), Offset(1560, 980), Offset(700, 230), Offset(1240, 230)];
-
   // Pseudo-random but fixed, like the sketch's: stars and fireflies.
   static double _rnd(int i, double m) => ((i * 9301 + 49297) % 233280) / 233280 * m;
 
@@ -461,10 +531,11 @@ class _LivePainter extends CustomPainter {
       _cloud(canvas, 220, 70, (t / 60 + 0.5) % 1);
     }
     // Trees sway.
-    for (var i = 0; i < _trees.length; i++) {
+    final trees = villageTrees(players.length);
+    for (var i = 0; i < trees.length; i++) {
       canvas
         ..save()
-        ..translate(_trees[i].dx, _trees[i].dy)
+        ..translate(trees[i].dx, trees[i].dy)
         ..rotate((wave(5, i * 0.7) * 4 - 2) * pi / 180);
       _p.color = s.trunk;
       canvas.drawRect(const Rect.fromLTWH(-6, -10, 12, 40), _p);
