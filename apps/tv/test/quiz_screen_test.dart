@@ -18,14 +18,14 @@ void _big(WidgetTester t) {
   addTearDown(t.view.reset);
 }
 
-QuizScreen _quiz({int? correct, bool svg = true, Map<int, int>? picks, Map<int, int>? points, double remaining = 0.6, Set<int> answeredIds = const {}}) =>
+QuizScreen _quiz({int? correct, List<String>? choices, bool svg = true, Map<int, int>? picks, Map<int, int>? points, double remaining = 0.6, Set<int> answeredIds = const {}}) =>
     QuizScreen(
       answeredIds: answeredIds,
       question: 'Which of these is the capital of the country in the picture? ' * 2,
       packTitle: 'World Flags',
       picture: svg ? Uint8List.fromList(utf8.encode(_svg)) : null,
       pictureName: 'p.svg',
-      choices: [_long, 'Split', _long, 'Osijek'],
+      choices: choices ?? [_long, 'Split', _long, 'Osijek'],
       number: 3,
       total: 10,
       remaining: remaining,
@@ -112,6 +112,9 @@ void main() {
     });
   });
 
+  // Answers that fit three in a row (long ones stack instead: village_sixteen_test).
+  const fit = ['Rijeka', 'Split', 'Zagreb', 'Osijek'];
+
   group('reveal', () {
     testWidgets('no overflow with long text; header says The answer is', (t) async {
       await _pump(t, _quiz(correct: 2));
@@ -121,7 +124,7 @@ void main() {
     });
 
     testWidgets('the correct tile is large, outlined white, with a check', (t) async {
-      await _pump(t, _quiz(correct: 2, svg: false));
+      await _pump(t, _quiz(choices: fit, correct: 2, svg: false));
       final big = find.byKey(const ValueKey('tile-2'));
       expect(t.getSize(big).height, 168);
       expect(find.descendant(of: big, matching: find.byIcon(Icons.check)), findsOneWidget);
@@ -134,7 +137,7 @@ void main() {
     });
 
     testWidgets('the 3 wrong tiles sit in one row as 25% tints', (t) async {
-      await _pump(t, _quiz(correct: 2));
+      await _pump(t, _quiz(choices: fit, correct: 2));
       final ys = [0, 1, 3].map((i) => t.getTopLeft(find.byKey(ValueKey('tile-$i'))).dy).toSet();
       expect(ys.length, 1);
       expect(ys.single, greaterThan(t.getTopLeft(find.byKey(const ValueKey('tile-2'))).dy));
@@ -144,7 +147,7 @@ void main() {
     });
 
     testWidgets('voters: white-ringed dots, 48 px on the correct tile, 44 px on wrong ones', (t) async {
-      await _pump(t, _quiz(correct: 2)); // picks {0:1, 1:2, 2:2}
+      await _pump(t, _quiz(choices: fit, correct: 2)); // picks {0:1, 1:2, 2:2}
       Iterable<Size> dots(int tile) => find
           .descendant(of: find.byKey(ValueKey('tile-$tile')), matching: find.byType(PlayerDot))
           .evaluate()
@@ -162,7 +165,7 @@ void main() {
     });
 
     testWidgets('Scores panel: grouped totals, +points green, +0 muted, 40 px', (t) async {
-      await _pump(t, _quiz(correct: 2));
+      await _pump(t, _quiz(choices: fit, correct: 2));
       expect(find.text(Strings.quizScores), findsOneWidget);
       expect(_fs(t, find.text(Strings.quizScores)), 44);
       expect(find.text('12 480'), findsOneWidget);
@@ -232,7 +235,7 @@ void main() {
     });
 
     testWidgets('1 or 2 voters get dots and no +N', (t) async {
-      await _pump(t, _quiz(correct: 2));
+      await _pump(t, _quiz(choices: fit, correct: 2));
       for (final i in [1, 2]) {
         expect(find.descendant(of: find.byKey(ValueKey('tile-$i')), matching: find.textContaining('+')), findsNothing);
       }

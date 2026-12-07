@@ -132,6 +132,50 @@ void main() {
     }
   });
 
+  testWidgets('Kviz reveal: the longest bundled answers are whole at 1, 4, 8 and 16 players', (t) async {
+    const long = [
+      'Nije se mogao odlučiti između dva jednaka snopa sijena',
+      'Pogubljenja Petra Zrinskog i Frana Krste Frankopana',
+      'Hrvatske akademije znanosti i umjetnosti',
+      'Jean-Auguste-Dominique Ingres',
+    ];
+    final svg = Uint8List.fromList('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3"/></svg>'.codeUnits);
+    for (final n in [1, 4, 8, 16]) {
+      final ps = [for (var i = 0; i < n; i++) PlayerInfo(i, _names[i], i, true, 0, character: characterIds[i])];
+      for (final pic in [false, true]) {
+        for (var right = 0; right < 4; right++) {
+          final why = '$n players, right $right${pic ? ', picture' : ''}';
+          await _pump(t, Scaffold(body: QuizScreen(question: 'Zašto je Buridanov magarac na kraju ipak skapao od gladi?', choices: long, number: 3, total: 5, remaining: 0, answered: n, expected: n, players: ps, correctIndex: right, picture: pic ? svg : null, pictureName: pic ? 'a.svg' : '', picks: {for (var i = 0; i < n; i++) i: (right + 1 + i % 3) % 4}, points: const {}, totals: {for (var i = 0; i < n; i++) i: 900})));
+          expect(t.takeException(), isNull, reason: why);
+          for (var i = 0; i < 4; i++) {
+            final text = find.text(long[i]);
+            expect(t.renderObject<RenderParagraph>(find.descendant(of: text, matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: '$why: answer $i cut');
+            final tile = t.getRect(find.byKey(ValueKey('tile-$i'))), r = t.getRect(text);
+            expect(tile.expandToInclude(r), tile, reason: '$why: answer $i out of its tile');
+            expect(tile.bottom, lessThanOrEqualTo(1080), reason: why);
+          }
+          for (final p in ps) {
+            expect(t.renderObject<RenderParagraph>(find.descendant(of: find.text(p.name), matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: '$why: ${p.name} cut');
+          }
+          if (right == 0 && !pic) await _shot('quiz-long-answers-$n');
+        }
+      }
+    }
+  });
+
+  testWidgets('Kviz reveal: wrong answers stay three in a row while they fit, else stack at full size', (t) async {
+    final ps = [for (var i = 0; i < 8; i++) PlayerInfo(i, _names[i], i, true, 0, character: characterIds[i])];
+    Future<void> show(List<String> choices) => _pump(t, Scaffold(body: QuizScreen(question: 'Koje je područje oslobođeno?', choices: choices, number: 3, total: 5, remaining: 0, answered: 8, expected: 8, players: ps, correctIndex: 0, picks: {for (var i = 0; i < 8; i++) i: 3}, totals: {for (var i = 0; i < 8; i++) i: 900})));
+    double top(int i) => t.getRect(find.byKey(ValueKey('tile-$i'))).top;
+    await show(const ['Zapadna Slavonija', 'Lika', 'Banovina', 'Kordun']);
+    expect(top(1), top(3));
+    await show(const ['Zapadna Slavonija', 'Lika', 'Banovina', 'Hrvatsko podunavlje']);
+    expect(top(1), lessThan(top(3)));
+    final text = find.text('Hrvatsko podunavlje');
+    expect(t.renderObject<RenderParagraph>(find.descendant(of: text, matching: find.byType(RichText))).didExceedMaxLines, isFalse);
+    await _shot('quiz-short-answers-8');
+  });
+
   testWidgets('the vote card of the one thrown out keeps the whole name', (t) async {
     for (final name in ['Aleksandra Marić', 'Wwwwwwwwwwwwwwww']) {
       final seven = [for (var i = 0; i < 7; i++) VillagePlayer(id: i, name: i == 0 ? name : _names[i], colorIndex: i, character: characterIds[i])];

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:core/core.dart';
@@ -450,8 +451,8 @@ class QuizScreen extends StatelessWidget {
 
   Widget _correctTile(int right, double height) => Container(
     key: ValueKey('tile-$right'),
-    height: height,
-    padding: const EdgeInsets.symmetric(horizontal: 40),
+    constraints: BoxConstraints(minHeight: height),
+    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
     decoration: BoxDecoration(
       color: _tileColors[right],
       borderRadius: BorderRadius.circular(24),
@@ -464,7 +465,8 @@ class QuizScreen extends StatelessWidget {
         Expanded(
           child: Text(
             choices[right],
-            maxLines: 2,
+            // Three lines hold every bundled answer; the cut is only for absurdly long custom text.
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: 56,
@@ -489,24 +491,45 @@ class QuizScreen extends StatelessWidget {
 
   Widget _wrongRow(int right, double height) {
     final wrong = [for (var i = 0; i < 4; i++) if (i != right) i];
-    if (_many) {
-      return Column(
-        children: [
-          for (final i in wrong) ...[
-            if (i != wrong.first) const SizedBox(height: 12),
-            _wrongTile(i, 88),
-          ],
-        ],
-      );
-    }
-    return Row(
+    Widget stacked() => Column(
       children: [
         for (final i in wrong) ...[
-          if (i != wrong.first) const SizedBox(width: 20),
-          Expanded(child: _wrongTile(i, height)),
+          if (i != wrong.first) const SizedBox(height: 12),
+          _wrongTile(i, 88),
         ],
       ],
     );
+    if (_many) return stacked();
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Side by side only if all three read whole at full size; else one under another, full width.
+        final tile = (box.maxWidth - 40) / 3;
+        if (!wrong.every((i) => _fitsTile(context, i, tile))) return stacked();
+        return Row(
+          children: [
+            for (final i in wrong) ...[
+              if (i != wrong.first) const SizedBox(width: 20),
+              Expanded(child: _wrongTile(i, height)),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
+  bool _fitsTile(BuildContext context, int i, double tile) {
+    final painter = TextPainter(
+      text: TextSpan(text: choices[i], style: DefaultTextStyle.of(context).style.merge(_wrongStyle)),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 2,
+    );
+    // Padding, the shape and its gap, then the faces of those who picked it.
+    final width = tile - 40 - 30 - 16 - _Voters.width(_voters(i).length);
+    painter.layout(maxWidth: width);
+    final fits = !painter.didExceedMaxLines && painter.minIntrinsicWidth <= width;
+    painter.dispose();
+    return fits;
   }
 
   Widget _revealPicture(VoidCallback onBroken) {
@@ -586,21 +609,18 @@ class QuizScreen extends StatelessWidget {
     ),
   );
 
+  static const _wrongStyle = TextStyle(
+    fontSize: 40,
+    fontWeight: FontWeight.w500,
+    height: 1.1,
+    color: tvText,
+  );
+
   /// A one-word answer shrinks before it would break mid-word beside the voters.
   Widget _wrongAnswer(String text) {
-    const style = TextStyle(
-      fontSize: 40,
-      fontWeight: FontWeight.w500,
-      height: 1.1,
-      color: tvText,
-    );
+    const style = _wrongStyle;
     if (text.contains(' ')) {
-      return Text(
-        text,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: style,
-      );
+      return Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: style);
     }
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -620,7 +640,10 @@ class QuizScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, height: 1.1, color: tvText)),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.1, color: tvText))),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -718,6 +741,9 @@ class _Voters extends StatelessWidget {
   final List<String> characters;
 
   static const _dot = 44.0, _step = 24.0, _max = 3;
+
+  /// How much of a tile the faces of [n] voters take, with the gap before them.
+  static double width(int n) => n == 0 ? 0 : 12 + _dot + _step * (min(n, _max) - 1);
 
   @override
   Widget build(BuildContext context) {
