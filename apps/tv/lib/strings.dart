@@ -138,6 +138,8 @@ abstract final class Strings {
   static const homeHelpPlay = 'igraj';
   static const homeHelpSettings = 'postavke';
   static const homeHelpBack = 'izlaz';
+  static const homeHelpCounts = 'koliko se igralo';
+  static const playCountsTitle = 'Koliko se igralo';
 
   static String _pk(String? pack) => pack == null ? '' : '$pack · ';
 

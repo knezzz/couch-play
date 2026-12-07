@@ -129,6 +129,7 @@ class _TvAppState extends State<TvApp> {
       _session.blefPacks = await loadBlefPacks(rootBundle);
       _session.tkobiPacks = await loadTkobiPacks(rootBundle);
       _session.loadSettings(File('${support.path}/settings.json'));
+      _session.loadPlayCounts(File('${support.path}/play_counts.json'));
       final server = await GameServer.start(
         webRoot: web,
         onPeer: _session.attach,
@@ -422,6 +423,7 @@ class _TvAppState extends State<TvApp> {
                   quizPacks: _session.packStore?.infos.length ?? 0,
                   quizQuestions: _session.packStore?.infos.fold<int>(0, (a, p) => a + p.questionCount) ?? 0,
                   notice: _notice,
+                  playCounts: _session.playCounts,
                   onSelect: _session.selectFromTv,
                   onPlay: _play),
     );

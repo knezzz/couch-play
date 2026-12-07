@@ -49,6 +49,7 @@ class HomeScreen extends StatefulWidget {
     this.quizQuestions = 0,
     this.notice,
     this.games = homeGames,
+    this.playCounts = const {},
     super.key,
   });
 
@@ -86,6 +87,9 @@ class HomeScreen extends StatefulWidget {
   /// A line above the help, e.g. why OK did nothing.
   final String? notice;
   final List<GameKind> games;
+
+  /// Starts per game, for the ▲ list.
+  final Map<GameKind, int> playCounts;
   final ValueChanged<GameKind> onSelect;
   final ValueChanged<GameKind> onPlay;
 
@@ -99,6 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
     widget.games.indexOf(widget.selected ?? widget.games.first),
   );
   var _localOpen = false;
+  var _counts = false; // the ▲ list is up; local, so no phone is told
 
   // Curve's power-up legend shows when the remote's ▼ opened the panel, not when the host's change did (it would cover the title).
   var _legend = false;
@@ -153,7 +158,19 @@ class _HomeScreenState extends State<HomeScreen> {
   KeyEventResult _key(FocusNode _, KeyEvent e) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
     final k = e.logicalKey;
-    if (k == LogicalKeyboardKey.arrowLeft) {
+    final ok = k == LogicalKeyboardKey.select ||
+        k == LogicalKeyboardKey.enter ||
+        k == LogicalKeyboardKey.numpadEnter ||
+        k == LogicalKeyboardKey.gameButtonA;
+    if (_counts) {
+      if (e is KeyDownEvent && (ok || k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.escape)) {
+        setState(() => _counts = false);
+      }
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowUp && !_settingsOpen) {
+      if (e is KeyDownEvent) setState(() => _counts = true);
+    } else if (k == LogicalKeyboardKey.arrowLeft) {
       _move(-1);
     } else if (k == LogicalKeyboardKey.arrowRight) {
       _move(1);
@@ -166,11 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return KeyEventResult.ignored;
       }
       _closeSettings();
-    } else if (e is KeyDownEvent &&
-        (k == LogicalKeyboardKey.select ||
-            k == LogicalKeyboardKey.enter ||
-            k == LogicalKeyboardKey.numpadEnter ||
-            k == LogicalKeyboardKey.gameButtonA)) {
+    } else if (e is KeyDownEvent && ok) {
       widget.onPlay(_game);
     } else {
       return KeyEventResult.ignored;
@@ -185,9 +198,14 @@ class _HomeScreenState extends State<HomeScreen> {
         next = widget.games[(_i + 1) % n];
     return PopScope(
       // Back closes the settings first; with them closed the system takes it (exit).
-      canPop: !_settingsOpen,
+      canPop: !_settingsOpen && !_counts,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _closeSettings();
+        if (didPop) return;
+        if (_counts) {
+          setState(() => _counts = false);
+        } else {
+          _closeSettings();
+        }
       },
       child: Focus(
         autofocus: true,
@@ -354,6 +372,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       bottom: 44,
                       child: _Help(widget.notice),
                     ),
+                    if (_counts) Positioned.fill(child: _PlayCounts(widget.games, widget.playCounts)),
                   ],
                 ),
               ),
@@ -552,12 +571,60 @@ class _Help extends StatelessWidget {
             icon(Icons.arrow_drop_down),
             const Text(Strings.homeHelpSettings, style: muted),
             const SizedBox(width: 48),
+            icon(Icons.arrow_drop_up),
+            const Text(Strings.homeHelpCounts, style: muted),
+            const SizedBox(width: 48),
             const Text(Strings.homeKeyBack, style: key),
             const SizedBox(width: 10),
             const Text(Strings.homeHelpBack, style: muted),
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Every game with how many times it was started, most played first (Task 61).
+class _PlayCounts extends StatelessWidget {
+  const _PlayCounts(this.games, this.counts);
+  final List<GameKind> games;
+  final Map<GameKind, int> counts;
+
+  @override
+  Widget build(BuildContext context) {
+    // Equal counts keep the home's order.
+    final sorted = [...games]
+      ..sort((a, b) {
+        final by = (counts[b] ?? 0).compareTo(counts[a] ?? 0);
+        return by != 0 ? by : games.indexOf(a).compareTo(games.indexOf(b));
+      });
+    const style = TextStyle(fontSize: 40, color: tvText);
+    return ColoredBox(
+      color: tvBg,
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(Strings.playCountsTitle, style: TextStyle(fontSize: 72, fontWeight: FontWeight.w900, color: tvText)),
+            const SizedBox(height: 32),
+            for (final g in sorted)
+              Container(
+                key: ValueKey('count-${g.name}'),
+                width: 900,
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 8),
+                decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(16)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(Strings.gameName(g), style: style),
+                    Text('${counts[g] ?? 0}', style: style.copyWith(fontWeight: FontWeight.w900)),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

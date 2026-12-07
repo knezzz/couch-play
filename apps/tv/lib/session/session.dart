@@ -689,6 +689,7 @@ class Session {
         if (parts.length < 2 || parts.length > 8) return PartyText.tenkoviNeedPlayers;
         _startTenkovi(parts);
     }
+    _countPlay(game);
     onStart?.call(game, packId);
     return null;
   }
@@ -873,6 +874,33 @@ class Session {
       _settings = const GameSettings();
     }
     _normalizePacks();
+  }
+
+  // ---- play counts (Task 61): shown on the TV only, never in a message or a log ----
+
+  final _playCounts = <GameKind, int>{};
+  File? _playCountsFile;
+
+  /// Starts per game; a game never started is absent.
+  Map<GameKind, int> get playCounts => Map.unmodifiable(_playCounts);
+
+  /// Reads [file] (missing or broken: nothing counted yet) and writes it on every start.
+  void loadPlayCounts(File file) {
+    _playCountsFile = file;
+    _playCounts.clear();
+    try {
+      final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      for (final g in GameKind.values) {
+        if (json[g.name] case final int n) _playCounts[g] = n;
+      }
+    } catch (_) {}
+  }
+
+  void _countPlay(GameKind game) {
+    _playCounts[game] = (_playCounts[game] ?? 0) + 1;
+    try {
+      _playCountsFile?.writeAsStringSync(jsonEncode({for (final e in _playCounts.entries) e.key.name: e.value}));
+    } catch (_) {} // not remembered, the game still starts
   }
 
   // ---- packs are multi-select: the settings keep the packs switched OFF ----
