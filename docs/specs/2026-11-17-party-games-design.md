@@ -162,7 +162,7 @@ history (git keeps the code).
 Everyone answers the same open question; the goal is to give the SAME answer as most of the room. Our own name and
 questions (no cow, no names or tokens from any existing game).
 
-- **Players:** 3–16, no bots (16 since 2026-12-07).
+- **Players:** 3–8, no bots.
 - **A question:** the TV shows an open question ("Navedi voće.", "Najbolji film svih vremena?", "Koliko jaja u
   omletu?"). Each phone has the Blef text field (≤ 30 characters) and **Pošalji**, 30 s. The TV shows who has
   answered, never the answers.

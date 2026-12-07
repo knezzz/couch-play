@@ -43,7 +43,7 @@ is the game." PM calls within that:
   (person, 2026-12-07). Busy
   screens are accepted: each game's TV and phone layouts must still fit 16 without overlap or cut names, at the
   same type sizes where possible.
-- **Per game:** Kviz 1–16; Curve, Sumo, Tenkovi 2–16; Koliko? 2–16; Blef, Tko bi?, Kao svi 3–16; Ideja za milijun 3–8;
+- **Per game:** Kviz 1–16; Curve, Sumo, Tenkovi 2–16; Koliko? 2–16; Blef, Tko bi? 3–16; Ideja za milijun 3–8;
   Objasni 4–16 (two teams of up to 8); Uljez 3–16; Vukodlak 5–16. Role and impostor counts for big groups are in
   those games' sections.
 - **16 colours:** the 8 colours stay as players 1–8; 8 more for players 9–16 (in the board, below). The 16
