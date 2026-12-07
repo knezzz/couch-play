@@ -609,7 +609,7 @@ class QuizScreen extends StatelessWidget {
     );
   }
 
-  /// A name on its own line, so 16 long names still read in full.
+  /// A name on its own line, so long names read in full.
   Widget _tallScore(PlayerInfo p) => Padding(
     padding: const EdgeInsets.only(bottom: 4),
     child: Row(
@@ -653,7 +653,7 @@ class QuizScreen extends StatelessWidget {
       for (final p in players)
         if (totals.containsKey(p.id)) p,
     ]..sort((a, b) => (totals[b.id] ?? 0).compareTo(totals[a.id] ?? 0));
-    final gap = byTotal.length > 5 ? 12.0 : 24.0;
+    final gap = byTotal.length > 5 ? 4.0 : 24.0; // 8 two-line rows fill the panel
     return Container(
       padding: _many ? const EdgeInsets.symmetric(horizontal: 28, vertical: 24) : const EdgeInsets.all(40),
       decoration: BoxDecoration(
@@ -675,41 +675,7 @@ class QuizScreen extends StatelessWidget {
           if (_many)
             twoColumns([for (final p in byTotal) _tallScore(p)], gap: 32)
           else
-          for (final p in byTotal) ...[
-            Row(
-              children: [
-                PlayerDot(_color(p), character: p.character),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Text(
-                    p.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 40, color: tvText),
-                  ),
-                ),
-                // With many players the points share the row; else they sit below.
-                if (byTotal.length > 5) ...[
-                  _points(p),
-                  const SizedBox(width: 16),
-                ],
-                Text(
-                  grouped(totals[p.id] ?? 0),
-                  style: const TextStyle(
-                    fontSize: 40,
-                    fontWeight: FontWeight.w700,
-                    color: tvText,
-                  ),
-                ),
-              ],
-            ),
-            if (byTotal.length <= 5)
-              Padding(
-                padding: const EdgeInsets.only(left: 60),
-                child: _points(p),
-              ),
-            SizedBox(height: gap),
-          ],
+            for (final p in byTotal) ...[_tallScore(p), SizedBox(height: gap)],
         ],
       ),
     );

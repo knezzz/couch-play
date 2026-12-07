@@ -219,9 +219,9 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
     if (p.out) row = Opacity(opacity: 0.55, child: row);
     return Positioned(
       key: ValueKey('house-${p.id}'),
-      left: spot.dx - 130,
+      left: spot.dx - 170,
       top: below ? spot.dy + 92 : spot.dy - 156,
-      width: 260,
+      width: 340,
       child: row,
     );
   }

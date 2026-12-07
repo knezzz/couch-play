@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tv/ui/quiz_screen.dart';
+import 'package:tv/ui/tkobi/tkobi_screen.dart';
 import 'package:tv/ui/tv_theme.dart';
 import 'package:tv/ui/wolf/village_screen.dart';
 import 'package:tv/ui/wolf/vote_screen.dart';
@@ -47,6 +49,12 @@ Future<void> _pump(WidgetTester t, Widget w) async {
 // The painted house: roof edge to roof edge, chimney top to the foot of the wall.
 Rect _house(Offset s) => Rect.fromLTRB(s.dx - 94, s.dy - 96, s.dx + 94, s.dy + 78);
 Rect _tree(Offset s) => Rect.fromLTRB(s.dx - 44, s.dy - 70, s.dx + 44, s.dy + 30);
+/// SHOTS=1 with --update-goldens writes the PNGs to .claude/t63/png.
+Future<void> _shot(String name) async {
+  if (Platform.environment['SHOTS'] == null) return;
+  await expectLater(find.byType(MaterialApp), matchesGoldenFile('../../../.claude/t63/png/tv-$name.png'));
+}
+
 const _square = Rect.fromLTRB(635, 365, 1285, 815);
 
 void main() {
@@ -74,6 +82,53 @@ void main() {
         expect(text.didExceedMaxLines, isFalse, reason: '$n: ${_names[i]} cut');
       }
       expect(t.takeException(), isNull);
+    }
+  });
+
+  // QA: long names were cut with few players too (since before 16).
+  const eight = ['Aleksandra Marić', 'Maksimilijan', 'Franjo Mlinarić', 'Iva', 'Krešimir', 'Đurđica', 'Bartol', 'Anamarija'];
+
+  void whole(WidgetTester t, String name, String why) {
+    for (final e in find.text(name).evaluate()) {
+      final p = t.renderObject<RenderParagraph>(find.descendant(of: find.byElementPredicate((x) => x == e), matching: find.byType(RichText)));
+      expect(p.didExceedMaxLines, isFalse, reason: '$why: $name cut');
+      expect(t.getRect(find.byElementPredicate((x) => x == e)).height, greaterThanOrEqualTo(p.text.style!.fontSize!), reason: '$why: $name shrunk');
+    }
+    expect(find.text(name), findsWidgets, reason: why);
+  }
+
+  testWidgets('5 to 8 in the village: long names whole, at full size, clear of the houses', (t) async {
+    for (var n = 5; n <= 8; n++) {
+      await _pump(t, VillageScreen(players: [for (var i = 0; i < n; i++) VillagePlayer(id: i, name: eight[i], colorIndex: i, character: characterIds[i])], night: false, kicker: 'DAN 1', story: 'Selo se budi.', clock: ''));
+      for (var i = 0; i < n; i++) {
+        whole(t, eight[i], 'village $n');
+        for (final (j, s) in villageSpots(n).indexed) {
+          expect(t.getRect(find.text(eight[i])).overlaps(_house(s).deflate(4)), isFalse, reason: '$n: ${eight[i]} on house $j');
+        }
+      }
+      if (n == 8) await _shot('wolf-day-8');
+    }
+  });
+
+  testWidgets('1 to 8 in the Kviz scores: long names whole, at full size', (t) async {
+    for (var n = 1; n <= 8; n++) {
+      final ps = [for (var i = 0; i < n; i++) PlayerInfo(i, eight[i], i, true, 0, character: characterIds[i])];
+      await _pump(t, Scaffold(body: QuizScreen(question: 'Koji uređaj podiže ili spušta napon?', choices: const ['Osigurač', 'Transformator', 'Akumulator', 'Ispravljač'], number: 3, total: 5, remaining: 0, answered: n, expected: n, players: ps, correctIndex: 1, picks: const {}, points: {for (var i = 0; i < n; i++) i: 956}, totals: {for (var i = 0; i < n; i++) i: 19010 - i})));
+      for (var i = 0; i < n; i++) {
+        whole(t, eight[i], 'quiz $n');
+        expect(t.getRect(find.text(eight[i])).bottom, lessThanOrEqualTo(1080), reason: 'quiz $n');
+      }
+      expect(t.takeException(), isNull, reason: 'quiz $n');
+      if (n == 8) await _shot('quiz-reveal-8');
+    }
+  });
+
+  testWidgets('up to 8 in the Tko bi? result: long names at full size', (t) async {
+    final ps = [for (var i = 0; i < 8; i++) PlayerInfo(i, eight[i], i, true, 0, character: characterIds[i])];
+    await _pump(t, TkobiScreen(TkobiBoard(number: 2, total: 5, prompt: 'Tko će pojesti tuđi čips?', players: ps, votedCount: 8, secondsLeft: 0, seconds: 15, rows: [for (final p in ps) TkobiRow(p, p.id == 0 ? 8 : 0, p.id == 0)])));
+    for (final p in ps) {
+      whole(t, p.name, 'tkobi');
+      expect(t.getRect(find.ancestor(of: find.text(p.name), matching: find.byType(FittedBox)).first).width, greaterThanOrEqualTo(t.getSize(find.text(p.name)).width), reason: '${p.name} shrunk');
     }
   });
 

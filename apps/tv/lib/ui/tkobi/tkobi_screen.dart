@@ -123,7 +123,7 @@ class TkobiScreen extends StatelessWidget {
                 const SizedBox(width: 18),
                 // A name too wide even so shrinks to fit rather than being cut.
                 SizedBox(
-                  width: two ? 420 : 280,
+                  width: 420,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
