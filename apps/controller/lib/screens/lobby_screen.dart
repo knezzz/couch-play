@@ -119,7 +119,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
 
   void _showRoles() => _pushLive(
     (l) => WolfRolesInfoScreen(
-      players: l.players.length,
+      players: whoPlays(l),
       enabled: {for (final r in l.settings.wolfRoles) r.name},
       onBack: () => Navigator.of(context).pop(),
     ),
@@ -127,7 +127,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
 
   void _pickRoles() => _pushLive(
     (l) => WolfRolesPickScreen(
-      players: l.players.length,
+      players: whoPlays(l),
       enabled: {for (final r in l.settings.wolfRoles) r.name},
       onToggle: (id) {
         final r = WolfRole.values.byName(id);

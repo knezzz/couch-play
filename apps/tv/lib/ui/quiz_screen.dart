@@ -189,11 +189,19 @@ class QuizScreen extends StatelessWidget {
         const SizedBox(width: 32),
         for (final p in players)
           if (answeredIds.contains(p.id))
-            Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: PlayerDot(_color(p), size: 52, character: p.character),
-            ),
-        if (answeredIds.isNotEmpty) const SizedBox(width: 8),
+            // Above 8 the faces overlap, so the pack's name keeps its room.
+            if (players.length > 8)
+              Align(
+                widthFactor: 0.7,
+                alignment: Alignment.centerLeft,
+                child: PlayerDot(_color(p), size: 44, character: p.character),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: PlayerDot(_color(p), size: 52, character: p.character),
+              ),
+        if (answeredIds.isNotEmpty) SizedBox(width: players.length > 8 ? 24 : 8),
         Text(
           Strings.answered(answered, expected),
           style: const TextStyle(fontSize: 40, color: tvMuted),
@@ -387,6 +395,9 @@ class QuizScreen extends StatelessWidget {
   /// Over 8 (Task 63) the scores need two columns, so the answers get narrower.
   bool get _many => totals.length > 8;
 
+  /// The scores leave the question half the width: a long one is set smaller, never cut (PM, 12-07).
+  bool get _longBesideScores => _many && question.length > 60;
+
   Widget _reveal() {
     final right = correctIndex!;
     return Row(
@@ -414,10 +425,10 @@ class QuizScreen extends StatelessWidget {
               const SizedBox(height: 32),
               Text(
                 question,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 72,
+                maxLines: _many ? null : 3,
+                overflow: _many ? null : TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: _longBesideScores ? 56 : 72,
                   fontWeight: FontWeight.w900,
                   height: 1.1,
                   letterSpacing: -1,
@@ -511,10 +522,10 @@ class QuizScreen extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 question,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 56,
+                maxLines: _many ? null : 2,
+                overflow: _many ? null : TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: _longBesideScores ? 44 : 56,
                   fontWeight: FontWeight.w900,
                   height: 1.1,
                   letterSpacing: -1,

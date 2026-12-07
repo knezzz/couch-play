@@ -79,6 +79,9 @@ List<PackInfo> packsOf(GameKind k, LobbyState l) => switch (k) {
 
 String _offKey(GameKind k) => '${k.name}OffPacks';
 
+/// How many a game without robots would take, as the TV counts them: a dropped phone does not play.
+int whoPlays(LobbyState l) => l.players.where((p) => p.connected && !p.bot).length;
+
 /// The settings rows of [k] in the order of the board.
 List<HomeRow> homeRows(GameKind k, LobbyState l) {
   final s = l.settings;
@@ -102,8 +105,7 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
 
   // The choices that fit the group, and the one that will really play.
   HomeRow impostors() {
-    // As the game counts them: a dropped phone does not play.
-    final n = l.players.where((p) => p.connected && !p.bot).length;
+    final n = whoPlays(l);
     final fits = {for (final w in [1, 2, 3]) uljezImpostorCount(n, w)}.toList();
     return HomeRow(
       key: 'uljezImpostors',

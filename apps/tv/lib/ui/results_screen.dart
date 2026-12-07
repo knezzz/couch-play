@@ -182,6 +182,10 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 }
 
+/// In two columns a long name shrinks to fit rather than being cut.
+Widget _fit(bool columns, Widget name) =>
+    columns ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: name) : name;
+
 class _PlaceRow extends StatelessWidget {
   const _PlaceRow(this.pl, this.p, {required this.dense, this.tight = false});
   final Placement pl;
@@ -194,7 +198,7 @@ class _PlaceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = Expanded(
-      child: Text(p?.name ?? Strings.unknownPlayer, maxLines: 1, overflow: TextOverflow.ellipsis),
+      child: _fit(tight, Text(p?.name ?? Strings.unknownPlayer, maxLines: 1, overflow: TextOverflow.ellipsis)),
     );
     if (pl.place == 1) {
       return Container(
@@ -272,8 +276,8 @@ class _Tonight extends StatelessWidget {
               PlayerDot(playerColors[p.colorIndex % playerColors.length], character: p.character),
               const SizedBox(width: 20),
               Expanded(
-                child: Text(p.name,
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvText)),
+                child: _fit(two,
+                    Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvText))),
               ),
               Text(grouped(p.sessionScore),
                   style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),

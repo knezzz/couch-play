@@ -208,6 +208,21 @@ void main() {
   shot('quiz-reveal', QuizScreen(question: 'Koji je glavni grad Australije?', choices: const ['Sydney', 'Canberra', 'Melbourne', 'Perth'], number: 3, total: 10, remaining: 0, answered: 16, expected: 16, players: ps, packTitle: 'Svi paketi', correctIndex: 1, picks: {for (final p in ps) p.id: p.id < 13 ? 1 : p.id % 4}, points: {for (final p in ps) p.id: p.id < 13 ? 900 - p.id * 20 : 0}, totals: {for (final p in ps) p.id: 12000 - p.id * 300}));
 
   shot('quiz-reveal-picture', QuizScreen(question: 'Koji je ovo grad snimljen iz zraka u rano jutro?', choices: const ['Sydney', 'Dubrovnik s Lokrumom', 'Melbourne', 'Perth'], number: 3, total: 10, remaining: 0, answered: 16, expected: 16, players: ps, picture: _svg, pictureName: 'p.svg', correctIndex: 1, picks: {for (final p in ps) p.id: 1}, points: {for (final p in ps) p.id: 900}, totals: {for (final p in ps) p.id: 12000 - p.id * 300}));
+  // QA's cuts, with the longest of each in the bundled packs.
+  const longQ = 'Koliko protivničkih igrača, računajući vratara, mora biti u ravnini s napadačem ili bliže gol-liniji da napadač ne bi bio u zaleđu?';
+  const longPicQ = 'Kojem se ruskom slikaru tradicionalno pripisuje izgled prve ovakve lutke, s kraja 1890-ih?';
+  const qa = ['Dva protivnička igrača', 'Jedan', 'Tri', 'Četiri'];
+  final everyone = {for (final p in ps) p.id};
+  shot('quiz-ask-longpack', QuizScreen(question: longQ, choices: qa, number: 10, total: 10, remaining: 12, answered: 16, expected: 16, answeredIds: everyone, players: ps, packTitle: 'Hrvatska – kultura i sport'));
+  shot('quiz-reveal-long', QuizScreen(question: longQ, choices: qa, number: 10, total: 10, remaining: 0, answered: 16, expected: 16, players: ps, correctIndex: 0, picks: {for (final p in ps) p.id: p.id % 4}, points: {for (final p in ps) p.id: 900}, totals: {for (final p in ps) p.id: 12000 - p.id * 300}));
+  shot('quiz-reveal-long-picture', QuizScreen(question: longPicQ, choices: qa, number: 10, total: 10, remaining: 0, answered: 16, expected: 16, players: ps, picture: _svg, pictureName: 'p.svg', correctIndex: 0, picks: {for (final p in ps) p.id: p.id % 4}, points: {for (final p in ps) p.id: 900}, totals: {for (final p in ps) p.id: 12000 - p.id * 300}));
+  // The long names in first place (the biggest row) and a 16-letter one-word name.
+  final winners = [ps[8], ps[14], PlayerInfo(99, 'Wwwwwwwwwwwwwwww', 0, true, 40, character: characterIds[0])];
+  for (var w = 0; w < winners.length; w++) {
+    final order = [winners[w], ...[for (final p in ps) if (p.id != winners[w].id) p].take(15)];
+    shot('results-winner-$w', ResultsScreen(placements: [for (var i = 0; i < 16; i++) Placement(order[i].id, i + 1, 12000 - i * 300, 16 - i)], players: order, label: 'Kviz'), settle: resultsHold * 0.3, also: (t) => expect(find.byKey(ValueKey('place-${order.first.id}')), findsOneWidget));
+    shot('results-winner-$w-tonight', ResultsScreen(placements: [for (var i = 0; i < 16; i++) Placement(order[i].id, i + 1, 12000 - i * 300, 16 - i)], players: order, label: 'Kviz'), settle: resultsHold * 0.8);
+  }
   shot('results', ResultsScreen(placements: [for (final p in ps) Placement(p.id, p.id + 1, 12000 - p.id * 300, 16 - p.id)], players: ps, label: 'Kviz'));
   // Halfway through the hold the evening's board takes over.
   shot('results-tonight', ResultsScreen(placements: [for (final p in ps) Placement(p.id, p.id + 1, 12000 - p.id * 300, 16 - p.id)], players: ps, label: 'Kviz'), settle: resultsHold * 0.8, also: (t) => expect(find.byKey(const ValueKey('tonight')), findsOneWidget));
