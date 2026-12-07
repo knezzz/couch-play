@@ -42,6 +42,11 @@ Smiljanu. Tko je na fotografiji?" (the text gives Tesla); a stand-in picture (me
   shows one (Perrault, Elizabeth I or "Braća Grimm" can be struck out). A picture that could also show a wrong
   choice (a holey cheese = Emmental or Maasdam) fails: drop it.
 
+- Text inside a picture (signature, monogram "MK 1910", old inscription) can give the answer or point to a wrong one;
+  open the full-size file, and crop it off (sips, keep WebP) instead of keeping it.
+- A text question that teaches another question's answer (a "triptih" in one text, "what is this kind of painting
+  called?" in another): reword the text question.
+
 ## Hand back
 
 1. A table in `tool/packs/<pack>.picture-audit.md`: Q number, verdict, new text for rewords, one-line reason.
