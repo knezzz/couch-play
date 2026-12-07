@@ -35,6 +35,9 @@ Smiljanu. Tko je na fotografiji?" (the text gives Tesla); a stand-in picture (me
 - A picture question that repeats another question in the pack: delete one. A text question that states the answer
   of a picture question (Q284 giving Sputnik's year to Q283): reword the text question.
 
+- A reword whose text still points to only one thing fails the cover test ("izazov sa slike" + 2014 + charity =
+  only the ALS Ice Bucket Challenge): drop the picture instead.
+
 ## Hand back
 
 1. A table in `tool/packs/<pack>.picture-audit.md`: Q number, verdict, new text for rewords, one-line reason.
