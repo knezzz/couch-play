@@ -2,7 +2,7 @@
   "id": "ideja-rijeci-kuca",
   "title": "Kuća",
   "words": [
-    "stol", "stolica", "krevet", "ormar", "polica", "ladica", "kauč", "fotelja", "sag", "zastor",
+    "stol", "stolica", "krevet", "ormar", "polica", "ladica", "kauč", "fotelja", "tepih", "zavjesa",
     "jastuk", "poplun", "deka", "plahta", "madrac", "svjetiljka", "žarulja", "svijeća", "ogledalo", "slika",
     "okvir", "vaza", "sat", "budilica", "radio", "televizor", "daljinski upravljač", "mobitel", "slušalice", "punjač",
     "baterija", "utičnica", "prekidač", "ventilator", "radijator", "kamin", "dimnjak", "prozor", "vrata", "kvaka",
@@ -18,6 +18,6 @@
     "kemijska olovka", "flomaster", "gumica", "šiljilo", "ravnalo", "ljepilo", "spajalica", "klupko", "kalendar", "karta",
     "kocka", "lopta", "lutka", "plišani medo", "slagalica", "zmaj", "balon", "bubanj", "gitara", "frula",
     "čekić", "čavao", "vijak", "odvijač", "kliješta", "pila", "bušilica", "ljestve", "uže", "ljepljiva traka",
-    "naočale", "novčanik", "naprtnjača", "kovčeg"
+    "naočale", "novčanik", "ruksak", "kovčeg"
   ]
 }
