@@ -115,9 +115,9 @@ Answered:
 | qa | check-qa@couchplay | 2026-11-13 | starting seat |
 | review | check-review@couchplay | 2026-11-13 | starting seat |
 
-| builder-2 | (removed 2026-12-04) | 2026-12-04 | added for the 9 new Tenkovi weapons (4a1e98d); removed when done, nothing queued |
+| builder-2 | running (added again 2026-12-07 by the lead) | 2026-12-07 | Task 62 Croatian packs (problems, words); remove when done |
 
-Added seats running: 0 of 3.
+Added seats running: 1 of 3.
 
 ## Changelog
 
