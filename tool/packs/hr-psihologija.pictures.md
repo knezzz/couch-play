@@ -1,5 +1,8 @@
 # hr-psihologija: picture sourcing
 
+**Superseded 2026-12-07 (picture audit, tool/packs/PICTURE-AUDIT.md):** 5 questions keep a picture; see
+tool/packs/hr-psihologija.picture-audit.md. The research below is history; don't re-add these pictures.
+
 Sourced 2026-11-20 for the content lead (queue task qitem-20261120143701-7140f031657b5db2, pack 11 of 12). No pack file was touched.
 
 **This pack suits pictures only partly.** Most questions are about experiments, dates and theories. Portraits and optical illusions work; the rest don't. I did not pad it to 50 %.

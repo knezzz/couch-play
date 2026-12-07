@@ -107,12 +107,9 @@ source found).
 90. https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2011 "| entries = 43 | finalists = 25 | debut = | return = unbulleted list| Esc|Austria | Esc|Hungary | Esc|Italy | Esc|San Marino|1862 | nonreturn = | Map Final = Y | vote = Each country awarded 12, 10, 8–1 points to their 10 favourite songs | winner = u" | https://en.wikipedia.org/wiki/Italy_in_the_Eurovision_Song_Contest "and 1990s. After a 13-year absence starting in Escyr|1998 , the country returned to the contest in escyr|2011 . Italy has won the contest three times, along with an additional 16 top-five finishes. Italy hosted the con"
 91. https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2004 "ntest 2004 was the 49th edition of the Eurovision Song Contest. It consisted —for the first time— of a semi-final on 12 May and a final on 15 May 2004, held at the Abdi İpekçi Arena in Istanbul, Turkey, and presente" | https://en.wikipedia.org/wiki/Eurovision_Song_Contest "00731103526/https://eurovision.tv/event/millstreet-1993|archive-date=31 Jul 2020|url-status=live From 2004, the contest expanded to become a multi-programme event, with a semi-final at the Escyr|2004||49th contest allowing all interested countries to compete each year; a second semi-final was added to each edition from Escyr|2008 . There"
 
+## Picture audit 2026-12-07
+
+A picture stays only if the question can't be answered without it (tool/packs/PICTURE-AUDIT.md; table in tool/packs/hr-glazba-2000.picture-audit.md). 0 of 91 questions keep one; 7 pictures and their credit lines were removed.
+
 ## Pictures
 
-19. photos/foto-019.webp: The Pyramid Stage - Glastonbury 2008 - geograph.org.uk - 870572.jpg. Sharon Loxton, CC BY-SA 2.0 (Geograph), https://commons.wikimedia.org/wiki/File:The_Pyramid_Stage_-_Glastonbury_2008_-_geograph.org.uk_-_870572.jpg (WebP, 640x480 px)
-22. photos/foto-022.webp: Sziget 2022 (17).jpg. Elekes Andor, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Sziget_2022_(17).jpg (WebP, 800x600 px)
-42. photos/foto-042.webp: Beyonce in Vancouver.jpg. J.ébey, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Beyonce_in_Vancouver.jpg (WebP, 441x612 px)
-46. photos/foto-046.webp: Rihanna concert in Washington DC (cropped).jpg. EJ Hersom (DoD News), {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Rihanna_concert_in_Washington_DC_(cropped).jpg (WebP, 585x800 px)
-51. photos/foto-051.webp: Avicii performing in Paris (cropped).jpg. Jalil Arfaoui, {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Avicii_performing_in_Paris_(cropped).jpg (WebP, 421x513 px; cropped ~7 % off the bottom: blurred gear fragment)
-67. photos/foto-067.webp: Lorde Glasto2025-23 (cropped).jpg. Raph_PH, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Lorde_Glasto2025-23_(cropped).jpg (WebP, 553x800 px)
-68. photos/foto-068.webp: Stromae @ BSF 2011 (6070934641).jpg. Eddy BERTHIER from Brussels, Belgium, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Stromae_@_BSF_2011_(6070934641).jpg (WebP, 800x533 px)
