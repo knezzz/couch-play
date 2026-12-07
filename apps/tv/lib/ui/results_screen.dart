@@ -182,9 +182,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 }
 
-/// In two columns a long name shrinks to fit rather than being cut.
-Widget _fit(bool columns, Widget name) =>
-    columns ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: name) : name;
+/// A name too wide for its row shrinks to fit rather than being cut.
+Widget _fit(Widget name) => FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: name);
 
 class _PlaceRow extends StatelessWidget {
   const _PlaceRow(this.pl, this.p, {required this.dense, this.tight = false});
@@ -198,7 +197,7 @@ class _PlaceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = Expanded(
-      child: _fit(tight, Text(p?.name ?? Strings.unknownPlayer, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      child: _fit(Text(p?.name ?? Strings.unknownPlayer, maxLines: 1)),
     );
     if (pl.place == 1) {
       return Container(
@@ -212,17 +211,17 @@ class _PlaceRow extends StatelessWidget {
           style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w900, color: tvInk),
           child: Row(
             children: [
-              SizedBox(width: tight ? 84 : 120, child: Text(Strings.place(pl.place), maxLines: 1, softWrap: false)),
+              SizedBox(width: 84, child: Text(Strings.place(pl.place), maxLines: 1, softWrap: false)),
               if (p != null && p!.character.isNotEmpty) ...[
                 const SizedBox(width: 12),
                 PlayerDot(playerColors[p!.colorIndex % playerColors.length],
                     size: dense ? 56 : 72, ring: true, character: p!.character),
               ],
-              SizedBox(width: tight ? 14 : 28),
+              SizedBox(width: tight ? 14 : 20),
               name,
-              SizedBox(width: tight ? 14 : 28),
+              SizedBox(width: tight ? 14 : 20),
               Text(grouped(pl.gameScore), style: const TextStyle(fontSize: 44)),
-              SizedBox(width: tight ? 14 : 28),
+              SizedBox(width: tight ? 14 : 20),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                 decoration: BoxDecoration(color: tvInk, borderRadius: BorderRadius.circular(999)),
@@ -243,15 +242,15 @@ class _PlaceRow extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: tight ? 84 : 120,
+              width: 84,
               child: Text(Strings.place(pl.place), maxLines: 1, softWrap: false, style: const TextStyle(color: tvMuted)),
             ),
             PlayerDot(playerColors[(p?.colorIndex ?? 0) % playerColors.length], character: p?.character ?? ''),
-            SizedBox(width: tight ? 14 : 28),
+            SizedBox(width: tight ? 14 : 20),
             name,
-            SizedBox(width: tight ? 14 : 28),
+            SizedBox(width: tight ? 14 : 20),
             Text(grouped(pl.gameScore), style: const TextStyle(fontSize: 40)),
-            SizedBox(width: tight ? 14 : 28),
+            SizedBox(width: tight ? 14 : 20),
             Text('+${pl.sessionPoints}', style: const TextStyle(fontSize: 40, color: _green)),
           ],
         ),
@@ -276,8 +275,7 @@ class _Tonight extends StatelessWidget {
               PlayerDot(playerColors[p.colorIndex % playerColors.length], character: p.character),
               const SizedBox(width: 20),
               Expanded(
-                child: _fit(two,
-                    Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvText))),
+                child: _fit(Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 40, color: tvText))),
               ),
               Text(grouped(p.sessionScore),
                   style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),

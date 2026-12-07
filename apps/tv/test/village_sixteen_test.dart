@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/ui/quiz_screen.dart';
+import 'package:tv/ui/results_screen.dart';
 import 'package:tv/ui/tkobi/tkobi_screen.dart';
 import 'package:tv/ui/tv_theme.dart';
 import 'package:tv/ui/wolf/village_screen.dart';
@@ -208,6 +209,28 @@ void main() {
     }
     printOnFailure('$smaller of ${answers.length} set smaller');
     if (Platform.environment['SHOTS'] != null) debugPrint('$smaller of ${answers.length} set smaller');
+  });
+
+  testWidgets('results with 1 to 8: long names whole beside a five-digit score, at full size', (t) async {
+    for (var n = 1; n <= 8; n++) {
+      for (final first in ['Aleksandra Marić', 'Wwwwwwwwwwwwwwww']) {
+        final names = [first, ...eight.skip(1)];
+        final ps = [for (var i = 0; i < n; i++) PlayerInfo(i, names[i], i, true, 0, character: characterIds[i])];
+        await _pump(t, ResultsScreen(placements: [for (var i = 0; i < n; i++) Placement(i, i + 1, 28130 - i, 15 - i)], players: ps, label: 'Kviz'));
+        expect(t.takeException(), isNull);
+        for (final p in ps) {
+          for (final e in find.text(p.name).evaluate()) {
+            final text = find.byElementPredicate((x) => x == e);
+            expect(t.renderObject<RenderParagraph>(find.descendant(of: text, matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: '$n: ${p.name} cut');
+            final box = find.ancestor(of: text, matching: find.byType(FittedBox));
+            if (p.name.startsWith('Www') || box.evaluate().isEmpty) continue;
+            expect(t.getSize(text).width, lessThanOrEqualTo(t.getSize(box.first).width + 0.5), reason: '$n: ${p.name} shrunk');
+          }
+        }
+        if (n == 1 && first.startsWith('Alek')) await _shot('results-1');
+        await t.pumpWidget(const SizedBox());
+      }
+    }
   });
 
   testWidgets('the vote card of the one thrown out keeps the whole name', (t) async {
