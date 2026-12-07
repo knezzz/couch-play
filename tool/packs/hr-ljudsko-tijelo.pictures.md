@@ -1,5 +1,8 @@
 # hr-ljudsko-tijelo: picture sourcing
 
+**Superseded 2026-12-07 (picture audit, tool/packs/PICTURE-AUDIT.md):** 13 questions keep a picture; see
+tool/packs/hr-ljudsko-tijelo.picture-audit.md. The research below is history; don't re-add these pictures.
+
 Sourced 2026-11-20 for the content lead (queue task qitem-20261120143701-7140f031657b5db2, pack 6 of 12). No pack file was touched.
 
 **Numbering:** question numbers are the position in `tool/packs/hr-ljudsko-tijelo/hr-ljudsko-tijelo.json` (1 to 106) as of 2026-11-20.
