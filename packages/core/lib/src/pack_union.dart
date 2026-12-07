@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 import 'blef.dart';
+import 'ideja.dart';
 import 'koliko.dart';
 import 'objasni.dart';
 import 'quiz_pack.dart';
@@ -79,3 +80,10 @@ BlefPack unionBlef(String id, String title, List<BlefPack> packs) => packs.lengt
 
 TkobiPack unionTkobi(String id, String title, List<TkobiPack> packs) =>
     packs.length == 1 ? packs.single : TkobiPack(id, title, _unique<String>([for (final p in packs) p.prompts], _fold));
+
+IdejaProblemPack unionIdejaProblems(String id, String title, List<IdejaProblemPack> packs) => packs.length == 1
+    ? packs.single
+    : IdejaProblemPack(id, title, _unique<String>([for (final p in packs) p.problems], _fold));
+
+IdejaWordPack unionIdejaWords(String id, String title, List<IdejaWordPack> packs) =>
+    packs.length == 1 ? packs.single : IdejaWordPack(id, title, _unique<String>([for (final p in packs) p.words], _fold));
