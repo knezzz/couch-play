@@ -378,7 +378,7 @@ void main() {
       );
       expect(
         t.widget<Text>(find.byKey(const ValueKey('banner-meta'))).data,
-        '3–8 igrača · Svi paketi · 7 · bez robota',
+        '3–16 igrača · Svi paketi · 7 · bez robota',
       );
       await t.tap(find.byKey(const ValueKey('inc-blefQuestions')));
       var s = (c.sent.last as SetSettings).settings;

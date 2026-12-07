@@ -10,7 +10,7 @@ abstract final class Strings {
   static const noWifi = 'Spoji TV na Wi-Fi da možemo igrati.';
   static const scanToJoin = 'Skeniraj kod mobitelom i pridruži se.';
   static const scanCaption = 'Skeniraj ili otvori u pregledniku:';
-  static String players(int n) => 'Igrači · $n od 8';
+  static String players(int n) => 'Igrači · $n od 16';
   static const badgeBot = 'ROBOT';
   static const badgeAway = 'NEMA VEZE';
   static const scoreboard = 'Bodovi';
@@ -146,17 +146,17 @@ abstract final class Strings {
 
   /// The line under the description: who can play and what is set.
   static String homeMeta(GameKind k, GameSettings s, String? pack) => switch (k) {
-        GameKind.curve => '2–8 igrača · ${curveModeName(s.curveMode)} · pauza ${s.curveCountdown} s${winPointsTail(s.curveTarget)}',
-        GameKind.quiz => '1–8 igrača · ${pack ?? '–'} · ${s.quizQuestions} pitanja · ${s.quizSeconds} s',
-        GameKind.vukodlak => '5–8 igrača · bez robota',
-        GameKind.uljez => '3–8 igrača · ${_pk(pack)}bez robota',
-        GameKind.objasni => '4–8 igrača · dvije ekipe · ${_pk(pack)}bez robota',
-        GameKind.koliko => '2–8 igrača · ${_pk(pack)}bez robota',
-        GameKind.blef => '3–8 igrača · ${_pk(pack)}bez robota',
-        GameKind.tkobi => '3–8 igrača · ${_pk(pack)}bez robota',
-        GameKind.sumo => '2–8 igrača · ${sumoMapName(s.sumoMap)} · ${s.sumoPowerUps ? 'pojačanja' : 'bez pojačanja'}${winPointsTail(s.sumoTarget)}',
-        GameKind.tenkovi => '2–8 igrača · ${tenkoviMapName(s.tenkoviMap)} · ${roundsWord(s.tenkoviRounds)}',
-        GameKind.ideja => '3–8 igrača · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',
+        GameKind.curve => '2–16 igrača · ${curveModeName(s.curveMode)} · pauza ${s.curveCountdown} s${winPointsTail(s.curveTarget)}',
+        GameKind.quiz => '1–16 igrača · ${pack ?? '–'} · ${s.quizQuestions} pitanja · ${s.quizSeconds} s',
+        GameKind.vukodlak => '5–16 igrača · bez robota',
+        GameKind.uljez => '3–16 igrača · ${_pk(pack)}bez robota',
+        GameKind.objasni => '4–16 igrača · dvije ekipe · ${_pk(pack)}bez robota',
+        GameKind.koliko => '2–16 igrača · ${_pk(pack)}bez robota',
+        GameKind.blef => '3–16 igrača · ${_pk(pack)}bez robota',
+        GameKind.tkobi => '3–16 igrača · ${_pk(pack)}bez robota',
+        GameKind.sumo => '2–16 igrača · ${sumoMapName(s.sumoMap)} · ${s.sumoPowerUps ? 'pojačanja' : 'bez pojačanja'}${winPointsTail(s.sumoTarget)}',
+        GameKind.tenkovi => '2–16 igrača · ${tenkoviMapName(s.tenkoviMap)} · ${roundsWord(s.tenkoviRounds)}',
+        GameKind.ideja => '3–16 igrača · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',
       };
 
   // --- Ideja za milijun ---
@@ -288,7 +288,7 @@ abstract final class Strings {
 
   static const reloadPage = 'Osvježi stranicu i pokušaj ponovo.';
   static const typeName = 'Upiši ime da se pridružiš.';
-  static const gameFull = 'Igra je puna (8 igrača).';
+  static const gameFull = 'Igra je puna (16 igrača).';
   static const onlyHost = 'To može samo domaćin.';
   static const nextGameSoon = 'Sljedeća igra uskoro počinje.';
   static const gameRunning = 'Igra je već u tijeku.';

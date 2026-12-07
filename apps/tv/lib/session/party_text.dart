@@ -6,11 +6,11 @@ class PartyText {
 
   static const soon = 'Ova igra još nije spremna na ovom televizoru.';
   static const noBots = 'Ova igra se igra bez botova. Ukloni botove.';
-  static const objasniNeedPlayers = 'Objasni traži 4 do 8 igrača na mobitelima.';
-  static const kolikoNeedPlayers = 'Koliko? traži 2 do 8 igrača na mobitelima.';
-  static const blefNeedPlayers = 'Blef traži 3 do 8 igrača na mobitelima.';
-  static const tkobiNeedPlayers = 'Tko bi? traži 3 do 8 igrača na mobitelima.';
-  static const tenkoviNeedPlayers = 'Tenkovi traži 2 do 8 igrača na mobitelima.';
+  static const objasniNeedPlayers = 'Objasni traži 4 do 16 igrača na mobitelima.';
+  static const kolikoNeedPlayers = 'Koliko? traži 2 do 16 igrača na mobitelima.';
+  static const blefNeedPlayers = 'Blef traži 3 do 16 igrača na mobitelima.';
+  static const tkobiNeedPlayers = 'Tko bi? traži 3 do 16 igrača na mobitelima.';
+  static const tenkoviNeedPlayers = 'Tenkovi traži 2 do 16 igrača na mobitelima.';
   static const tenkoviName = 'Tenkovi';
   static const idejaNeedPlayers = 'Treba barem 3 igrača';
   static const idejaName = 'Ideja za milijun';

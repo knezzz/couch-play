@@ -27,7 +27,7 @@ import '../strings.dart';
 
 enum Phase { lobby, quiz, curve, wolf, uljez, objasni, koliko, blef, tkobi, tenkovi, ideja, results }
 
-const maxPlayers = 8;
+const maxPlayers = 16;
 const _staleAfter = Duration(minutes: 10);
 
 Duration Function() _monotonic() {
@@ -47,7 +47,7 @@ class Player {
   final int id;
   String name;
 
-  /// 0..7, unique among current players; the lowest free one when handed out.
+  /// 0..15, unique among current players; the lowest free one when handed out.
   int colorIndex;
 
   /// An id from `characterIds`, unique among the players.
@@ -70,7 +70,7 @@ class Player {
 /// [curveEvents] as its `onEvents`. After a RoundOver the session itself waits
 /// [roundBreakTime] (the TV shows the scores while [roundBreak] is on) and then
 /// starts the next round.
-/// The sim's player ids are the players' color indexes (unique, 0..7), so the
+/// The sim's player ids are the players' color indexes (unique, 0..15), so the
 /// renderer's color list lines up with [playerColors].
 class Session {
   /// [clock] is a monotonic time since any fixed origin; the quiz runs on it.
@@ -673,13 +673,13 @@ class Session {
         if (!wolfTvReady) return Strings.vukodlakSoon;
         if (_players.any((p) => p.bot)) return WolfText.noBots;
         final parts = participants(GameKind.vukodlak);
-        if (parts.length < 5 || parts.length > 8) return WolfText.needPlayers;
+        if (parts.length < 5) return WolfText.needPlayers;
         _startWolf(parts);
       case GameKind.uljez:
         if (!uljezTvReady) return Strings.uljezSoon;
         if (_players.any((p) => p.bot)) return UljezText.noBots;
         final parts = participants(GameKind.uljez);
-        if (parts.length < 3 || parts.length > 8) return UljezText.needPlayers;
+        if (parts.length < 3) return UljezText.needPlayers;
         final pack = _unionUljez();
         if (pack == null) return Strings.packUnavailable;
         _startUljez(parts, pack);
@@ -688,7 +688,7 @@ class Session {
         if (!objasniTvReady) return PartyText.soon;
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.objasni);
-        if (parts.length < 4 || parts.length > 8) return PartyText.objasniNeedPlayers;
+        if (parts.length < 4) return PartyText.objasniNeedPlayers;
         final pack = _unionObjasni();
         if (pack == null) return Strings.packUnavailable;
         _startObjasni(parts, pack);
@@ -696,7 +696,7 @@ class Session {
         if (!kolikoTvReady) return PartyText.soon;
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.koliko);
-        if (parts.length < 2 || parts.length > 8) return PartyText.kolikoNeedPlayers;
+        if (parts.length < 2) return PartyText.kolikoNeedPlayers;
         final pack = _unionKoliko();
         if (pack == null) return Strings.packUnavailable;
         _startKoliko(parts, pack);
@@ -704,7 +704,7 @@ class Session {
         if (!blefTvReady) return PartyText.soon;
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.blef);
-        if (parts.length < 3 || parts.length > 8) return PartyText.blefNeedPlayers;
+        if (parts.length < 3) return PartyText.blefNeedPlayers;
         final pack = _unionBlef();
         if (pack == null) return Strings.packUnavailable;
         _startBlef(parts, pack);
@@ -712,19 +712,19 @@ class Session {
         if (!tkobiTvReady) return PartyText.soon;
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.tkobi);
-        if (parts.length < 3 || parts.length > 8) return PartyText.tkobiNeedPlayers;
+        if (parts.length < 3) return PartyText.tkobiNeedPlayers;
         final pack = _unionTkobi();
         if (pack == null) return Strings.packUnavailable;
         _startTkobi(parts, pack);
       case GameKind.tenkovi:
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.tenkovi);
-        if (parts.length < 2 || parts.length > 8) return PartyText.tenkoviNeedPlayers;
+        if (parts.length < 2) return PartyText.tenkoviNeedPlayers;
         _startTenkovi(parts);
       case GameKind.ideja:
         if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.ideja);
-        if (parts.length < 3 || parts.length > 8) return PartyText.idejaNeedPlayers;
+        if (parts.length < 3) return PartyText.idejaNeedPlayers;
         final problems = _union(GameKind.ideja, idejaProblemPacks, (p) => p.id, unionIdejaProblems);
         final words = _union(GameKind.ideja, idejaWordPacks, (p) => p.id, unionIdejaWords);
         if (problems == null || words == null) return Strings.packUnavailable;
@@ -1045,7 +1045,7 @@ class Session {
   TkobiPack? _unionTkobi() => _union(GameKind.tkobi, tkobiPacks, (p) => p.id, unionTkobi);
 
   /// [want] if it is a character and nobody has it, else a random free one.
-  /// 8 players at most and 16 characters: there is always one.
+  /// 16 players at most and 16 characters: there is always one.
   String _freeCharacter(String? want) {
     final taken = {for (final p in _players) p.character};
     if (want != null && isCharacter(want) && !taken.contains(want)) return want;
@@ -1096,7 +1096,7 @@ class Session {
     _panel = true;
   }
 
-  /// Sets the number of bots, clamped so players + bots <= 8. Lobby only.
+  /// Sets the number of bots, clamped so players + bots <= [maxPlayers]. Lobby only.
   void setBotCount(int count) {
     if (_phase != Phase.lobby) return;
     final humans = _players.where((p) => !p.bot).length;

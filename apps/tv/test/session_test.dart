@@ -101,12 +101,12 @@ void main() {
     expect(n, greaterThan(before + 1));
   });
 
-  test('ninth_player_gets_full_error', () {
-    final first = [for (var i = 0; i < 8; i++) join(s, 'P$i')];
-    final ninth = join(s, 'Late');
-    expect(ninth.sent, contains(full));
-    expect(ninth.all<Welcome>(), isEmpty);
-    expect(s.players.length, 8);
+  test('seventeenth_player_gets_full_error', () {
+    final first = [for (var i = 0; i < 16; i++) join(s, 'P$i')];
+    final late = join(s, 'Late');
+    expect(late.sent, contains(full));
+    expect(late.all<Welcome>(), isEmpty);
+    expect(s.players.length, 16);
     expect(s.players.every((p) => p.connected), isTrue);
     expect(first.every((p) => p.all<ErrorMsg>().isEmpty), isTrue);
   });
@@ -299,12 +299,12 @@ void main() {
 
   // --- bots ---
 
-  test('host_sets_bots_clamped_to_eight', () {
+  test('host_sets_bots_clamped_to_sixteen', () {
     final a = join(s, 'A');
     join(s, 'B');
     a.say(const SetBots(20));
-    expect(s.players.length, 8);
-    expect(s.players.where((p) => p.bot).length, 6);
+    expect(s.players.length, 16);
+    expect(s.players.where((p) => p.bot).length, 14);
     a.say(const SetBots(2));
     final bots = s.players.where((p) => p.bot).toList();
     expect([for (final b in bots) b.name], [Strings.botName(1), Strings.botName(2)]);
@@ -337,16 +337,16 @@ void main() {
   test('human_join_replaces_newest_bot_when_full', () {
     final a = join(s, 'A');
     join(s, 'B');
-    a.say(const SetBots(6));
-    expect(s.players.length, 8);
+    a.say(const SetBots(14));
+    expect(s.players.length, 16);
     final newest = s.players.last;
-    expect(newest.name, Strings.botName(6));
+    expect(newest.name, Strings.botName(14));
     final c = join(s, 'C');
     expect(c.all<Welcome>(), isNotEmpty);
     expect(c.sent, isNot(contains(full)));
-    expect(s.players.length, 8);
-    expect(s.players.where((p) => p.bot).length, 5);
-    expect(s.players.any((p) => p.name == Strings.botName(6)), isFalse);
+    expect(s.players.length, 16);
+    expect(s.players.where((p) => p.bot).length, 13);
+    expect(s.players.any((p) => p.name == Strings.botName(14)), isFalse);
     expect(c.last<Welcome>()!.colorIndex, newest.colorIndex);
   });
 

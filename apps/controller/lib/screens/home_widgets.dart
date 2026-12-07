@@ -76,14 +76,14 @@ import 'home_rows.dart';
   ),
 };
 
-/// "2–8 igrača".
+/// "2–16 igrača".
 String playersRange(GameKind k) {
   final r = switch (k) {
-    GameKind.quiz => '1–8',
-    GameKind.curve || GameKind.koliko || GameKind.sumo || GameKind.tenkovi => '2–8',
-    GameKind.vukodlak => '5–8',
-    GameKind.objasni => '4–8',
-    _ => '3–8',
+    GameKind.quiz => '1–16',
+    GameKind.curve || GameKind.koliko || GameKind.sumo || GameKind.tenkovi => '2–16',
+    GameKind.vukodlak => '5–16',
+    GameKind.objasni => '4–16',
+    _ => '3–16',
   };
   return '$r igrača';
 }

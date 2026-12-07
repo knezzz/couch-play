@@ -447,6 +447,18 @@ void main() {
     expect(find.descendant(of: card, matching: find.textContaining(Strings.settingImpostors)), findsOneWidget);
   });
 
+  testWidgets('Uljez shows the number of impostors that will play for this group', (t) async {
+    for (final (n, wanted, plays) in [(4, 2, '1'), (12, 1, '2'), (16, 3, '3')]) {
+      await _pump(t, selected: GameKind.uljez, games: homeGames, settings: GameSettings(uljezImpostors: wanted),
+          players: [for (var i = 0; i < n; i++) PlayerInfo(i, 'P$i', i, true, 0)]);
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await t.pump();
+      final card = find.byKey(const ValueKey('game-card'));
+      expect(find.descendant(of: card, matching: find.textContaining(plays, findRichText: true)), findsWidgets, reason: '$n players');
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
   group('pack line (Task 46)', () {
     testWidgets('all ticked reads Svi paketi, else the count; per game, in the settings panel', (t) async {
       const all = (ticked: 9, total: 9);

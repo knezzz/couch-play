@@ -435,7 +435,7 @@ void main() {
       );
       expect(
         t.widget<Text>(find.byKey(const ValueKey('banner-meta'))).data,
-        '4–8 igrača · Svi paketi · 60 s · 30 · bez robota',
+        '4–16 igrača · Svi paketi · 60 s · 30 · bez robota',
       );
       await t.tap(find.byKey(const ValueKey('inc-objasniSeconds')));
       var s = (c.sent.last as SetSettings).settings;

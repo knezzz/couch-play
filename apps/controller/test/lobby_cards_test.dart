@@ -61,7 +61,7 @@ void main() {
       await _show(t, _lobby(), 0);
       expect(
         t.widget<Text>(find.byKey(const ValueKey('banner-meta'))).data,
-        '1–8 igrača · Svi paketi · 10 · 20 s · 4 s · 1 rob.',
+        '1–16 igrača · Svi paketi · 10 · 20 s · 4 s · 1 rob.',
       );
       await _show(
         t,
@@ -76,12 +76,12 @@ void main() {
       );
       expect(
         t.widget<Text>(find.byKey(const ValueKey('banner-meta'))).data,
-        '1–8 igrača · 1 paket · 15 · 30 s · 4 s · 1 rob.',
+        '1–16 igrača · 1 paket · 15 · 30 s · 4 s · 1 rob.',
       );
       await _show(t, _lobby(selected: GameKind.vukodlak), 0);
       expect(
         t.widget<Text>(find.byKey(const ValueKey('banner-meta'))).data,
-        '5–8 igrača · Da · bez robota',
+        '5–16 igrača · Da · bez robota',
       );
     });
 

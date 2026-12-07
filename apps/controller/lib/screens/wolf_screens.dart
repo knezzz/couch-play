@@ -873,13 +873,13 @@ class WolfRolesPickScreen extends StatelessWidget {
   final void Function(String id) onToggle;
   final VoidCallback onBack;
 
-  /// 1 werewolf for 5-6 players, 2 for 7-8; special roles fill up to
+  /// Werewolves as in the game ([wolfCount]); special roles fill up to
   /// players - werewolves - 2 from those switched on.
   static (int wolves, int specials, int villagers) mix(
     int players,
     Set<String> enabled,
   ) {
-    final wolves = players <= 6 ? 1 : 2;
+    final wolves = wolfCount(players);
     final on = Strings.wolfRoles.where(
       (r) =>
           !r.$5 && enabled.contains(r.$1) && r.$1 != 'alpha' && r.$1 != 'lone',

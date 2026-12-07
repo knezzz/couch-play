@@ -316,6 +316,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             changed: widget.changed?.game == g ? widget.changed?.key : null,
                             legend: _legend,
                             bots: widget.players.where((p) => p.bot).length,
+                            players: widget.players.length,
                           ),
                         ),
                       )
@@ -726,7 +727,7 @@ typedef PackCount = ({int ticked, int total});
 
 /// The game's current settings (the host sets them on the phone).
 class _SettingsPanel extends StatelessWidget {
-  const _SettingsPanel(this.kind, this.settings, this.packsLine, {this.changed, this.legend = false, this.bots = 0});
+  const _SettingsPanel(this.kind, this.settings, this.packsLine, {this.changed, this.legend = false, this.bots = 0, this.players = 0});
   final GameKind kind;
   final GameSettings settings;
   final String? packsLine;
@@ -739,6 +740,9 @@ class _SettingsPanel extends StatelessWidget {
 
   /// How many robots are in (Kviz and Curve have a robots setting).
   final int bots;
+
+  /// How many are in: it decides how many impostors really play.
+  final int players;
 
   @override
   Widget build(BuildContext context) {
@@ -780,7 +784,7 @@ class _SettingsPanel extends StatelessWidget {
         ],
       GameKind.uljez => [
           [
-            (Strings.settingImpostors, '${settings.uljezImpostors}', 'uljezImpostors'),
+            (Strings.settingImpostors, '${uljezImpostorCount(players, settings.uljezImpostors)}', 'uljezImpostors'),
           ],
         ],
       GameKind.objasni => [

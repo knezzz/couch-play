@@ -412,7 +412,7 @@ void main() {
       );
       expect(
         t.widget<Text>(find.byKey(const ValueKey('banner-meta'))).data,
-        '2–8 igrača · Svi paketi · 30 s · 10 · bez robota',
+        '2–16 igrača · Svi paketi · 30 s · 10 · bez robota',
       );
       await t.tap(find.byKey(const ValueKey('inc-kolikoSeconds')));
       var s = (c.sent.last as SetSettings).settings;

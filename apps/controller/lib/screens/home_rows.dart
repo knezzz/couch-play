@@ -100,6 +100,20 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
     messageFor: (i) => SetSettings(make(values[i])),
   );
 
+  // The choices that fit the group, and the one that will really play.
+  HomeRow impostors() {
+    final n = l.players.length;
+    final fits = {for (final w in [1, 2, 3]) uljezImpostorCount(n, w)}.toList();
+    return HomeRow(
+      key: 'uljezImpostors',
+      label: Strings.impostorCount,
+      raw: uljezImpostorCount(n, s.uljezImpostors),
+      text: (r) => '$r',
+      values: fits,
+      messageFor: (i) => SetSettings(copySettings(s, uljezImpostors: fits[i])),
+    );
+  }
+
   HomeRow packs() {
     final all = packsOf(k, l);
     return HomeRow(
@@ -128,7 +142,7 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
     label: Strings.bots,
     raw: bots,
     text: (r) => '$r',
-    values: _range(0, 8 - humans, 1),
+    values: _range(0, 16 - humans, 1),
     messageFor: (i) => SetBots(i),
   );
 
@@ -205,13 +219,7 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
     ],
     GameKind.uljez => [
       packs(),
-      number(
-        'uljezImpostors',
-        Strings.impostorCount,
-        // Two impostors only count from 7 players (the TV ignores more).
-        l.players.length >= 7 ? const [1, 2] : const [1],
-        (v) => copySettings(s, uljezImpostors: v),
-      ),
+      impostors(),
     ],
     GameKind.objasni => [
       packs(),
