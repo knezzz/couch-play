@@ -173,7 +173,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
           Expanded(
             child: Text(
               '${p.name}${me ? Strings.youSuffix : ''}${p.connected ? '' : Strings.away}',
-              maxLines: 1,
+              maxLines: 2, // a long name beside Ukloni
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 20,
@@ -575,15 +575,16 @@ class _HomeHeader extends StatelessWidget {
                 ],
               ),
             ),
-            // Overlapping dots, 12 px apart: eight players take 100 px.
+            // Overlapping dots, 12 px apart: eight players take 100 px. More than eight overlap far
+            // more and take 60 px, so the own name keeps its room.
             SizedBox(
-              width: 6.0 + 12 * players.length,
+              width: players.length > 8 ? 60 : 6.0 + 12 * players.length,
               height: 22,
               child: Stack(
                 children: [
                   for (var i = 0; i < players.length; i++)
                     Positioned(
-                      left: i * 12.0,
+                      left: i * (players.length > 8 ? 42 / (players.length - 1) : 12.0),
                       child: Container(
                         width: 18,
                         height: 18,

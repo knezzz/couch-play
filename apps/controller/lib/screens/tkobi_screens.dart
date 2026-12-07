@@ -216,7 +216,8 @@ class TkobiResultScreen extends StatelessWidget {
                             _face(p, 40),
                             const SizedBox(width: 10),
                             SizedBox(
-                              width: 96,
+                              // Whole names up to 16 letters; the bar takes the rest.
+                              width: 168,
                               child: Text(
                                 p.name,
                                 overflow: TextOverflow.ellipsis,
