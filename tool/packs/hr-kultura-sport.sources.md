@@ -69,7 +69,7 @@ is confirmed on matica.hr.
 1. Europom se raširila u 17. st. posredovanjem hrvatskih vojnika: https://hr.wikipedia.org/wiki/Kravata
 2. u Rijeci je napisao stihove pjesme Horvatska domovina (Lijepa naša): https://hr.wikipedia.org/wiki/Antun_Mihanović
 3. godišnjica pobjede 14. kolovoza kojom je okončana opsada grada 1715.: https://hr.wikipedia.org/wiki/Sinjska_alka
-4. od 15. stoljeća svake godine izvodi na Korčuli: https://hr.wikipedia.org/wiki/Moreška
+4. od 15. stoljeća svake godine izvodi na Korčuli: https://hr.wikipedia.org/wiki/Moreška (Reworded 2026-12-07 picture audit; was: "Na kojem se otoku od 15. stoljeća izvodi mačevalački ples moreška?")
 5. 2010 Ojkanje singing, List in Need of Urgent Safeguarding (the only Croatian USL item; klapa 2012, bećarac 2011, Istrian scale 2009 are RL): https://en.wikipedia.org/wiki/Ojkanje and https://ich.unesco.org/en/state/croatia-HR
 6. najbogatije zvončarskim skupinama je Kastavština; UNESCO RL 2009: https://hr.wikipedia.org/wiki/Zvončari and https://en.wikipedia.org/wiki/Zvončari
 7. točno u 22 sata šest procesija istovremeno kreće (Vrbanj, Vrboska, Jelsa...): https://hr.wikipedia.org/wiki/Za_križen
@@ -79,7 +79,7 @@ is confirmed on matica.hr.
 11. jelo od blitve iz Poljica, prekriva se žeravicom: https://hr.wikipedia.org/wiki/Soparnik
 12. first edition printed in Venice by Guglielmo da Fontaneto, 13 August 1521: https://en.wikipedia.org/wiki/Judita and https://hr.wikipedia.org/wiki/Judita_(Marko_Marulić)
 13. Osman II.: https://hr.wikipedia.org/wiki/Osman_(Gundulić)
-14. najpoznatija komedija Marina Držića: https://hr.wikipedia.org/wiki/Dundo_Maroje
+14. najpoznatija komedija Marina Držića: https://hr.wikipedia.org/wiki/Dundo_Maroje (Reworded 2026-12-07 picture audit; was: "Čiji je ovo spomenik u Dubrovniku? Napisao je komediju 'Dundo Maroje'.")
 15. spjev Ivana Mažuranića, objavljen 1846.: https://hr.wikipedia.org/wiki/Smrt_Smail-age_Čengića
 16. prvi hrvatski povijesni roman (Šenoa): https://hr.wikipedia.org/wiki/Zlatarovo_zlato
 17. Matica hrvatska (Kolo) quotes the last line of Jesenje veče: Kao da je samac usred svemira: https://www.matica.hr/kolo/435/mjesto-soneta-jesenje-vece-u-matosevom-lirskom-govoru-24011/ (hkv.hr full text returned 403 this time)
@@ -98,7 +98,7 @@ is confirmed on matica.hr.
 30. Surogat, Oscar 1962. za najbolji crtani film: https://hr.wikipedia.org/wiki/Surogat_(1961.)
 31. najpoznatiji film Kreše Golika: https://hr.wikipedia.org/wiki/Tko_pjeva_zlo_ne_misli_(1970.)
 32. Hajduk je u veljači 1911. u Pragu osnovala skupina splitskih studenata: https://hr.wikipedia.org/wiki/HNK_Hajduk_Split
-33. Davor Šuker ... secure the golden boot: https://en.wikipedia.org/wiki/1998_FIFA_World_Cup
+33. Davor Šuker ... secure the golden boot: https://en.wikipedia.org/wiki/1998_FIFA_World_Cup (2026-12-07: picture dropped, the older face isn't known in a living room; text question. Was "Koji je ovo nogometaš, najbolji strijelac Svjetskog prvenstva 1998.?". Choices are four Croatian forwards of the 1990s; the notes on the wrong choices (Vlaović and Stanić also scored at that World Cup, Bokšić missed it injured) are from the writer's knowledge, not a fetched page)
 34. Ballon d'Or France Footballa 2018.: https://hr.wikipedia.org/wiki/Luka_Modrić
 35. jedini pobijedio na Wimbledonu s pozivnicom (2001.): https://hr.wikipedia.org/wiki/Goran_Ivanišević
 36. osvajačica Roland Garrosa 1997.: https://hr.wikipedia.org/wiki/Iva_Majoli
@@ -128,13 +128,13 @@ is confirmed on matica.hr.
 60. Porin je druga hrvatska opera, Lisinski: https://hr.wikipedia.org/wiki/Porin_(opera)
 61. Ivan Zajc (Rijeka, 3. kolovoza 1832.): https://hr.wikipedia.org/wiki/Ivan_Zajc
 62. obitavala u obiteljskom dvorcu u Našicama: https://hr.wikipedia.org/wiki/Dora_Pejačević
-63. zgrada HNK djelo Ferdinanda Fellnera i Hermanna Helmera; listopad 1895.: https://hr.wikipedia.org/wiki/Hrvatsko_narodno_kazalište_u_Zagrebu
+63. zgrada HNK djelo Ferdinanda Fellnera i Hermanna Helmera; listopad 1895.: https://hr.wikipedia.org/wiki/Hrvatsko_narodno_kazalište_u_Zagrebu (Reworded 2026-12-07 picture audit; was: "Koji su arhitekti projektirali zgradu zagrebačkog HNK-a, otvorenu 1895.?")
 64. festival utemeljen 1950.: https://hr.wikipedia.org/wiki/Dubrovačke_ljetne_igre
 65. Utemeljeno je 1612.: https://hr.wikipedia.org/wiki/Hvarsko_kazalište
 66. rad na humorističkoj seriji Naše malo misto iz 1970.: https://hr.wikipedia.org/wiki/Miljenko_Smoje
 67. Ivan Meštrović (Vrpolje, 15. kolovoza 1883.): https://hr.wikipedia.org/wiki/Ivan_Meštrović
 68. Vlaho Bukovac (Cavtat, 4. srpnja 1855.): https://hr.wikipedia.org/wiki/Vlaho_Bukovac
-69. Prizemljeno sunce u Zagrebu: https://hr.wikipedia.org/wiki/Ivan_Kožarić
+69. Prizemljeno sunce u Zagrebu: https://hr.wikipedia.org/wiki/Ivan_Kožarić (Reworded 2026-12-07 picture audit; was: "Tko je autor skulpture 'Prizemljeno sunce' u Zagrebu?")
 70. Grižane, 1498.; zvan Michelangelo minijature: https://hr.wikipedia.org/wiki/Julije_Klović
 71. Deaf since birth; greatest Croatian watercolorist: https://en.wikipedia.org/wiki/Slava_Raškaj
 72. gradnju je vodio Hermann Bollé (nacrti F. von Schmidta): https://hr.wikipedia.org/wiki/Zagrebačka_katedrala
@@ -178,12 +178,16 @@ is confirmed on matica.hr.
 110. European Champions Cup three consecutive years 1989–1991: https://en.wikipedia.org/wiki/KK_Split
 111. Torino 2006: zlato u kombinaciji, srebro u superveleslalomu: https://hr.wikipedia.org/wiki/Janica_Kostelić
 
+## Picture audit 2026-12-07
+
+A picture stays only if the question can't be answered without it (tool/packs/PICTURE-AUDIT.md; table in tool/packs/hr-kultura-sport.picture-audit.md). 12 of 119 questions keep one; 42 pictures and their credit lines below were removed.
+
 ## Photo questions (Task 28)
 
 Each image keeps its own licence (author, licence, file page). Changes: resized (at most 1280 px on the long side) and saved as WebP.
 
 112. photos/foto-01.webp: Luka Modrić (Commons file: Luka Modric Croatia v Portugal). Bryan Berlin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg (resized, WebP)
-113. photos/foto-02.webp: Blanka Vlašić. Eckhard Pecher (Arcimboldo), CC BY 2.5, https://commons.wikimedia.org/wiki/File:Osaka07_D9A_Blanka_Vla%C5%A1i%C4%87.jpg (resized, WebP)
+113. photos/foto-02.webp: Blanka Vlašić. Eckhard Pecher (Arcimboldo), CC BY 2.5, https://commons.wikimedia.org/wiki/File:Osaka07_D9A_Blanka_Vla%C5%A1i%C4%87.jpg (resized, WebP; 2026-12-07: bib line "OSAKA" and a tag with kanji blurred, they answered Q101)
 114. photos/foto-03.webp: Sandra Perković. Doha Stadium Plus Qatar from Doha, Qatar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Sandra_Perkovi%C4%87_Doha_2015.jpg (cropped to remove a name, resized, WebP)
 115. photos/foto-04.webp: Marin Čilić. si.robi, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Cilic_MCM22_(22)_(52036669749).jpg (resized, WebP)
 116. photos/foto-05.webp: Stadion Poljud. Quintin Soloviev, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Aerial_view_of_Poljud_Stadium_in_2024.jpg (resized, WebP)
@@ -204,52 +208,10 @@ page); Q93 (rugby match); Q109 (Cibona's hall answers the question); Q110 (Split
 (Split)"). Searched and not used: Q38 (boxing photo only {{PD-Canada}}), Q67 (Meštrović portrait {{PD-US}} only), Q96
 (no free handball picture without sponsor marks).
 
-3. photos/slika-003.webp: Sinj, Croatia, Hrvatska c. 1934. Unknown authorUnknown author, Public domain, template {{PD-Croatia}} {{PD-1996}}, https://commons.wikimedia.org/wiki/File:Sinj,_Croatia,_Hrvatska_c._1934.jpg (WebP, 800 px wide; added)
 4. photos/slika-004.webp: Moreška in Korčula. Luka Jačov, Public domain, template {{PD-user-en|Luka Jačov}}, https://commons.wikimedia.org/wiki/File:More%C5%A1ka_in_Kor%C4%8Dula.jpg (WebP, 800 px wide; {{PD-user-en}} release by the photographer, who is the uploader)
-7. photos/slika-007.webp: Za križen 20260402 04. Argo Navis, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Za_kri%C5%BEen_20260402_04.jpg (WebP, 800 px wide)
 14. photos/slika-014.webp: Marin Držić - monument in Dubrovnik. Miomir Magdevski, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Marin_Dr%C5%BEi%C4%87_-_monument_in_Dubrovnik.jpg (WebP, 800 px wide; cropped: the name on the plinth removed)
-16. photos/slika-016.webp: Kuća Šenoa -radna soba. Marko Jukić -Majkl, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Ku%C4%87a_%C5%A0enoa_-radna_soba.jpg (WebP, 800 px wide)
-21. photos/slika-021.webp: St. Lawrence Cathedral of Trogir - Radovan Portal. TimeTravelRome, CC BY 2.0, template {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:St._Lawrence_Cathedral_of_Trogir_-_Radovan_Portal.jpg (WebP, 800 px wide)
-25. photos/slika-025.webp: Vlaho Bukovac, Ilirski preporod (svecani zastor Hrvatskog narodnog kazalista u Zagrebu). Vlaho Bukovac, Public domain, template {{PD-Art|PD-old-auto-expired|deathyear=1922}}, https://commons.wikimedia.org/wiki/File:Vlaho_Bukovac,_Ilirski_preporod_(svecani_zastor_Hrvatskog_narodnog_kazalista_u_Zagrebu).jpg (WebP, 800 px wide)
-26. photos/slika-026.webp: Mirko Virius - The Reapers. Mirko Virius, Public domain, template {{PD-art|PD-old-auto|deathyear=1943}}, https://commons.wikimedia.org/wiki/File:Mirko_Virius_-_The_Reapers.jpg (WebP, 800 px wide; cropped: the painter's signature "M. Virius 1937" removed)
-33. photos/slika-033.webp: Football against poverty 2014 - Davor Šuker. Ludovic Péron, CC BY-SA 3.0, template {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Football_against_poverty_2014_-_Davor_%C5%A0uker.jpg (WebP, 800 px wide; cropped to the head: kit sponsor and brand marks removed)
-37. photos/slika-037.webp: Snow groomer redistributing snow to reopen a low piste at the end of the season, Villard-Reculas, 2026. DimiTalen, CC0, template {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Snow_groomer_redistributing_snow_to_reopen_a_low_piste_at_the_end_of_the_season,_Villard-Reculas,_2026.jpg (WebP, 800 px wide; neutral picture (ski slope); the listed Janica photo shows sponsor marks)
-39. photos/slika-039.webp: North Sydney Olympic Pool. Cabrils, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:North_Sydney_Olympic_Pool.jpg (WebP, 800 px wide; added)
-43. photos/slika-043.webp: J32 751 Stari Grad, Tvrdalj. Falk2, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:J32_751_Stari_Grad,_Tvrdalj.jpg (WebP, 800 px wide)
-44. photos/slika-044.webp: Old town gate with the Croatian flag, Nin (IMG 5484). Tomasz Chralowicz, CC BY-SA 4.0, template {{self|cc-by-sa-4.0|author=Tomasz Chralowicz, https://facts.guide}}, https://commons.wikimedia.org/wiki/File:Old_town_gate_with_the_Croatian_flag,_Nin_(IMG_5484).jpg (WebP, 800 px wide)
-55. photos/slika-055.webp: Lotrščak Tower, Zagreb. Bernard Gagnon, CC BY-SA 4.0, template {{self|GFDL|cc-by-sa-4.0,3.0,2.5,2.0,1.0}}, https://commons.wikimedia.org/wiki/File:Lotr%C5%A1%C4%8Dak_Tower,_Zagreb.jpg (WebP, 800 px wide; added)
-57. photos/slika-057.webp: Aerial view to Motovun. Ekaterina Polischuk, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Aerial_view_to_Motovun.jpg (WebP, 800 px wide; added)
 63. photos/slika-063.webp: Croatian National Theatre Zagreb 2026. Mike is Michi, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Croatian_National_Theatre_Zagreb_2026.JPG (WebP, 800 px wide)
-64. photos/slika-064.webp: Fort Lovrijenac + Bokar Fortress, Dubrovnik, 2008 (01). Bahnfrend, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Fort_Lovrijenac_%2B_Bokar_Fortress,_Dubrovnik,_2008_(01).jpg (WebP, 800 px wide)
-65. photos/slika-065.webp: Hvar arsenal. Schorle, CC BY-SA 3.0, template {{self|GFDL|cc-by-sa-3.0,2.5,2.0,1.0}}, https://commons.wikimedia.org/wiki/File:Hvar_arsenal.JPG (WebP, 800 px wide)
-66. photos/slika-066.webp: Split, Croatia from Ferry. Minestrone, CC BY-SA 4.0, template {{self|GFDL|cc-by-sa-all}}, https://commons.wikimedia.org/wiki/File:Split,_Croatia_from_Ferry.JPG (WebP, 800 px wide; added)
 69. photos/slika-069.webp: Kožarić - Prizemljeno sunce. Kožarić; foto Suradnik13, CC BY-SA 4.0, template {{self|cc-by-sa-all}}, https://commons.wikimedia.org/wiki/File:Ko%C5%BEari%C4%87_-_Prizemljeno_sunce.jpg (WebP, 800 px wide; sculpture by Ivan Kožarić (died 2020); the file page carries {{FoP-Croatia}}, the sculpture stands permanently in Bogovićeva ulica)
-70. photos/slika-070.webp: Giulio Clovio - Farnese Hours - Google Art Project. Giulio Clovio, Public domain, template {{PD-Art|PD-old-100-1923|deathyear=1578}}, https://commons.wikimedia.org/wiki/File:Giulio_Clovio_-_Farnese_Hours_-_Google_Art_Project.jpg (WebP, 800 px wide)
-71. photos/slika-071.webp: Slava Raškaj - Kišni dan u Samoborskom gorju. Slava Raškaj, Public domain, template {{PD-Art|PD-old-auto-expired|deathyear=1906}}, https://commons.wikimedia.org/wiki/File:Slava_Ra%C5%A1kaj_-_Ki%C5%A1ni_dan_u_Samoborskom_gorju.jpg (WebP, 800 px wide)
-72. photos/slika-072.webp: Main nave - Zagreb Cathedral (13024138233). Jorge Láscar from Australia, CC BY 2.0, template {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Main_nave_-_Zagreb_Cathedral_(13024138233).jpg (WebP, 800 px wide; neutral picture after the picture check: the cathedral front answered hr-geografija Q100)
-73. photos/slika-073.webp: Zrinjevac Park, Zagreb, May 2025. Hijerovit, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Zrinjevac_Park,_Zagreb,_May_2025.jpg (WebP, 800 px wide)
-74. photos/slika-074.webp: Ljelje Gorjani 2024-05-19 13 group. Iruka~enwiki, CC BY 4.0, template {{self|cc-by-4.0}}, https://commons.wikimedia.org/wiki/File:Ljelje_Gorjani_2024-05-19_13_group.jpg (WebP, 800 px wide)
-78. photos/slika-078.webp: Race of the Ring (Trka na Prstenac), Barban, Croatia. Nobility of Europe, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Race_of_the_Ring_(Trka_na_Prstenac),_Barban,_Croatia.jpg (WebP, 800 px wide; cropped: the left third with a sponsor sign removed)
-82. photos/slika-082.webp: Lumblija. AnticoMu90, CC0, template {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Lumblija.jpg (WebP, 800 px wide)
-84. photos/slika-084.webp: Vinogradi, Dingač 112004. Quahadi Añtó 09:06, 18 December 2013 (UTC), CC BY-SA 3.0, template {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Vinogradi,_Dinga%C4%8D_112004.jpg (WebP, 800 px wide)
-85. photos/slika-085.webp: Jasper Geeraards - Dessert (Fruits and Glass of Wine). Jasper Geeraards, Public domain, template {{PD-old-100}}, https://commons.wikimedia.org/wiki/File:Jasper_Geeraards_-_Dessert_(Fruits_and_Glass_of_Wine).jpg (WebP, 800 px wide; neutral picture (still life with wine); the listed bottles show producer labels)
-86. photos/slika-086.webp: Sarma - cabbage rolls. Gvjekoslav, CC0, template {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Sarma_-_cabbage_rolls.jpg (WebP, 800 px wide; added)
-88. photos/slika-088.webp: Davis Cup Praha ČRo 2012-11-28 cropped 1. Draceane, CC BY-SA 3.0, template {{self|cc-by-sa-3.0}}, https://commons.wikimedia.org/wiki/File:Davis_Cup_Praha_%C4%8CRo_2012-11-28_cropped_1.jpg (WebP, 800 px wide; added (Davis Cup trophy))
-90. photos/slika-090.webp: Arthur ashe stadium interior. Davidwboswell at English Wikipedia, CC BY-SA 3.0, template {{GFDL-user-en-with-disclaimers|1=Davidwboswell|migration=relicense}}, https://commons.wikimedia.org/wiki/File:Arthur_ashe_stadium_interior.jpg (WebP, 800 px wide; added)
-91. photos/slika-091.webp: Edgbaston Archery and Lawn Tennis society. - geograph.org.uk - 835632. Annette Randle, CC BY-SA 2.0, template {{cc-by-sa-2.0}} (geograph import), https://commons.wikimedia.org/wiki/File:Edgbaston_Archery_and_Lawn_Tennis_society._-_geograph.org.uk_-_835632.jpg (WebP, 800 px wide; neutral grass court with no player, after the picture check)
-92. photos/slika-092.webp: Paris Parc des Princes 1. Валерий Дед, CC BY 3.0, template {{cc-by-3.0}}, https://commons.wikimedia.org/wiki/File:Paris_Parc_des_Princes_1.jpg (WebP, 800 px wide)
-94. photos/slika-094.webp: Luzhniki Stadium, Moscow, Russia. Vyacheslav Argenberg, CC BY 4.0, template {{User:Argenberg/License}} (CC BY 4.0), https://commons.wikimedia.org/wiki/File:Luzhniki_Stadium,_Moscow,_Russia.jpg (WebP, 800 px wide)
-95. photos/slika-095.webp: They feared it was all over, it is now - geograph.org.uk - 1278213. Basher Eyre, CC BY-SA 2.0, template , https://commons.wikimedia.org/wiki/File:They_feared_it_was_all_over,_it_is_now_-_geograph.org.uk_-_1278213.jpg (WebP, 800 px wide; neutral picture; the listed aerial shows a US Air Force jet)
-97. photos/slika-097.webp: Water Polo Arena, 16 April 2012. EG Focus, CC BY 2.0, template {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Water_Polo_Arena,_16_April_2012.jpg (WebP, 800 px wide)
-98. photos/slika-098.webp: Palau Olímpic de Badalona (cropped). Carquinyol from Badalona, Catalunya, CC BY-SA 2.0, template {{cc-by-sa-2.0}}, https://commons.wikimedia.org/wiki/File:Palau_Ol%C3%ADmpic_de_Badalona_(cropped).jpg (WebP, 800 px wide)
-99. photos/slika-099.webp: Dvorana Dražen Petrović. Suradnik13, CC BY-SA 4.0, template {{self|cc-by-sa-all}}, https://commons.wikimedia.org/wiki/File:Dvorana_Dra%C5%BEen_Petrovi%C4%87.jpg (WebP, 800 px wide; added (Dražen Petrović hall; no club sign visible))
-100. photos/slika-100.webp: Ivica Kostelić at the 2010 Winter Olympic downhill. Jon Wick, CC BY 2.0, template {{cc-by-2.0}}, https://commons.wikimedia.org/wiki/File:Ivica_Kosteli%C4%87_at_the_2010_Winter_Olympic_downhill.jpg (WebP, 800 px wide)
-101. photos/slika-101.webp: High jump bar. Santeri Viinamäki, CC BY-SA 4.0, template {{cc-by-sa-4.0|Santeri Viinamäki}}, https://commons.wikimedia.org/wiki/File:High_jump_bar.jpg (WebP, 800 px wide; neutral picture; the listed Nagai stadium shows "JAAF" banners (Japan, the answer is Osaka); cropped: lettering on the upright removed)
-103. photos/slika-103.webp: Roman bronze copy of Myron’s Discobolos, 2nd century CE (Glyptothek Munich). No machine-readable author provided. MatthiasKabel assumed (based on copyright claims)., CC BY 2.5, template {{Self|GFDL|Cc-by-sa-3.0-migrated|Cc-by-2.5}}, https://commons.wikimedia.org/wiki/File:Roman_bronze_copy_of_Myron%E2%80%99s_Discobolos,_2nd_century_CE_(Glyptothek_Munich).jpg (WebP, 800 px wide; neutral picture after the picture check (ancient statue, no modern athlete or national kit))
-104. photos/slika-104.webp: Sara Kolak, 2017 (cropped). Silverije, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Sara_Kolak,_2017_(cropped).jpg (WebP, 800 px wide)
-106. photos/slika-106.webp: Ariake tennis park. Credit: Arne Müseler / www.arne-mueseler.com, CC BY-SA 3.0 de, template {{User:Arne Müseler/License}} = {{self|cc-by-sa-3.0-de|author=Arne Müseler / www.arne-mueseler.com}}, https://commons.wikimedia.org/wiki/File:Ariake_tennis_park.jpg (WebP, 800 px wide)
-108. photos/slika-108.webp: Stadion Maksimir areal. Suradnik13, CC BY-SA 3.0, template {{self|Cc-by-sa-3.0-migrated|Cc-by-sa-2.5,2.0,1.0}}, https://commons.wikimedia.org/wiki/File:Stadion_Maksimir_areal.jpg (WebP, 800 px wide; added)
-111. photos/slika-111.webp: Sestriere at Vialattea. Smt42, CC BY-SA 4.0, template {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:Sestriere_at_Vialattea.jpg (WebP, 800 px wide; neutral picture (Sestriere, Torino 2006 alpine venue); the listed Janica photo shows sponsor marks)
 
 2026-11-20 picture check applied: pictures dropped for Q46 (Dubrovnik shown once only, in Q64), Q76 (no free sv. Duje
 statue or procession picture; the only hit was the toe of Meštrović's Grgur Ninski) and Q80; Q72, Q91, Q103 and Q118

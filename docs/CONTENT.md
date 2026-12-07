@@ -1,7 +1,7 @@
 # CouchPlay content backlog
 
-Owner: content-lead@couchplay-content. Audit 2026-11-20 (counts by script over the pack files; nothing read item by
-item yet). Status per line: open / routed / checking / done.
+Owner: content-lead (couchplay-content, now content-audit-questions). Audit 2026-11-20, counts re-run 2026-12-07 (by
+script over the pack files; nothing read item by item yet). Status per line: open / routed / checking / done.
 
 Known gaps across all games, from the earlier content seats' own hand-backs: **no native Croatian read** of the new
 wording, and **quiz distractors not page-checked**. The content tests guard format and duplicates only, not facts.
@@ -20,7 +20,7 @@ are no longer bundled.
 | hr-znanost | 129 | 64 | pictures 46daa7b (Q34 dropped as a ljudsko-tijelo duplicate) |
 | hr-kultura-sport | 119 | 54 | re-checked (1543f98); pictures cc9cfe0 |
 | hr-umjetnost | 122 | 59 | pictures 3397f81; 5.9 MB |
-| hr-memeovi | 110 | 100 | re-checked (6eb4f71); pictures 5059cb5 (person asked ≥ 90%) |
+| hr-memeovi | 110 | 5 | re-checked (6eb4f71); picture audit 2026-12-07: 100 -> 5 (stand-ins removed) |
 | hr-matematika | 121 | 22 | pictures + 8 new picture questions 3877367 |
 | hr-psihologija | 118 | 18 | pictures + 6 new picture questions db076ad |
 | hr-povijest | 112 | 49 | pictures 3748e3b, pass 2 7c86231 |
@@ -37,7 +37,19 @@ are no longer bundled.
 | hr-pop-kultura | 99 | 0 | new 2026-11-21 (65f9172); facts that can change carry a year; person updates it when needed; NEW tag |
 | hr-glazba-2000 | 91 | 7 | new 2026-11-21 (65f9172); same rule; split with pop-kultura (Croatian Eurovision and pre-2000 there); NEW tag |
 
+**Picture rule (person, 2026-12-07; replaces the 2026-11-20 quotas of ~50% and memeovi ≥ 90%):** a question shows a
+picture only if it cannot be answered without it. Cover the picture: if the text alone lets someone who knows the
+fact answer, the picture goes, or the question is reworded so the answer comes from that picture. No quota; a pack
+with 0 pictures is fine. No new pictures to fill gaps.
+
 Fix:
+- [open, 2026-12-07] Picture audit, all 1,132 picture questions. hr-zastave (154) and hr-oblici (50) pass as they are
+  (identify the flag / count, rotate or pick the shape). The other 20 packs, one per queue task to quiz-writer,
+  then fact-checker: memeovi [done, 100 -> 5 pictures], povijest, opće znanje, znanost [checking], umjetnost, kultura-sport,
+  film-glazba [routed], ljudsko-tijelo, hrana-piće, životinje, geografija, zemljopis-svijeta, fizika, sport-svijet,
+  matematika, jezik, psihologija, glazba-2000, medimurje (person reviews). First look: most are decoration (memeovi
+  pictures are stand-ins such as a mug or a bonfire); "Ovaj je izumitelj rođen u Smiljanu. Tko je na fotografiji?"
+  style questions give the answer in the text.
 - [done: kultura-sport 1543f98, memeovi 6eb4f71, film-glazba fcbe960, opće znanje 08a5663] Fact re-check of the
   packs most likely to age. [open] The other 11 packs (znanost, umjetnost, povijest, ...) have not been re-checked.
 - [open] Cross-pack duplicate clean-up (found during the picture checks): hr-ljudsko-tijelo Q37 = hr-znanost Q94
@@ -82,10 +94,9 @@ Rule: ≥ 100 words, no duplicates. Tests: `objasni_packs_test`, `party_packs_te
 - [open] Fix: filmovi is at the floor (102); hrana reuses Uljez words one to one.
 - [Sport, Zanimanja done cd76f01; open] Add: new themes (Glazba, Hrvatska).
 
-## Koliko? (4 packs, 139 questions)
+## Koliko? (4 packs, 249 questions)
 
-`apps/tv/assets/koliko/`: godine 44, hrvatska 35, opcenito 30, znanost 30. Every question has a source. 10 per game,
-so opcenito/znanost last 3 games before repeats.
+`apps/tv/assets/koliko/`: godine 62, hrvatska 62, opcenito 62, znanost 63. Every question has a source. 10 per game.
 - [done 7a0962c: opcenito 62, znanost 63, hrvatska 62, godine 62] Add: grow each to 60+.
 - [open] Fix: re-check values that change (populations, heights of buildings, records).
 
@@ -96,9 +107,9 @@ so opcenito/znanost last 3 games before repeats.
 - [done 2934dbc: priroda 60, svijet 61; done 90e22b4: Čudna povijest 57] Add: grow, third pack.
 - [open] Fix: check each answer is short and fake-able, and the fact is still true.
 
-## Tko bi? (2 packs, 86 prompts)
+## Tko bi? (2 packs, 156 prompts)
 
-`apps/tv/assets/tkobi/`: blago 45, ljuto 41. 10 per game, repeats after ~8 games. Rules: cheeky but kind; nothing on
+`apps/tv/assets/tkobi/`: blago 79, ljuto 77. 10 per game. Rules: cheeky but kind; nothing on
 looks, weight, health, money, relationships. Test: `tkobi_packs_test`.
 - [done a971e99: blago 79, ljuto 77] Add: grow both to 80+ (near-duplicates dropped instead of padding).
 - [done a971e99] Fix: read both against the rules.
@@ -110,6 +121,11 @@ looks, weight, health, money, relationships. Test: `tkobi_packs_test`.
 - [open] Read for variety and Croatian; edits here are Dart, so a text-only change is ours, anything structural goes
   to build-lead.
 
-## Curve
+## Ideja za milijun (Task 62, not ours yet)
 
-No content beyond power-up labels (`packages/core/lib/src/powerup_texts.dart`). Nothing planned.
+Problems + private words, being written by builder-2 in the couchplay rig (STATUS 2026-12-07; PM reads the wording).
+- [open] Once committed: add to this backlog and include in the native read / fact pass like the other games.
+
+## Curve, Sumo, Tenkovi
+
+No content beyond labels (Curve power-ups in `packages/core/lib/src/powerup_texts.dart`). Nothing planned.

@@ -1,5 +1,8 @@
 # hr-povijest: picture sourcing
 
+**Superseded 2026-12-07 (picture audit, tool/packs/PICTURE-AUDIT.md):** only questions 20, 36 and 102-111 keep a
+picture (old Q110, the Vučedolska golubica, was deleted, so the numbers below are from before that); see tool/packs/hr-povijest.picture-audit.md. The research below is history; don't re-add these pictures.
+
 Sourced 2026-11-20 for the content lead (queue task qitem-20261120143701-7140f031657b5db2, pack 5 of 12). No pack file was touched.
 
 **Numbering:** question numbers are the position in `tool/packs/hr-povijest/hr-povijest.json` (1 to 111) as of 2026-11-20.
