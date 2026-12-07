@@ -898,9 +898,18 @@ class Session {
 
   void _countPlay(GameKind game) {
     _playCounts[game] = (_playCounts[game] ?? 0) + 1;
+    _save(_playCountsFile, {for (final e in _playCounts.entries) e.key.name: e.value});
+  }
+
+  /// Tmp file, flushed, then renamed over [file]: a TV switched off at the wall keeps the old
+  /// or the new content, never an empty file. A failed write is ignored (set for this run only).
+  static void _save(File? file, Object json) {
+    if (file == null) return;
     try {
-      _playCountsFile?.writeAsStringSync(jsonEncode({for (final e in _playCounts.entries) e.key.name: e.value}));
-    } catch (_) {} // not remembered, the game still starts
+      File('${file.path}.tmp')
+        ..writeAsStringSync(jsonEncode(json), flush: true)
+        ..renameSync(file.path);
+    } catch (_) {}
   }
 
   // ---- packs are multi-select: the settings keep the packs switched OFF ----
@@ -1018,9 +1027,7 @@ class Session {
     final previous = _settings;
     _settings = wanted.clamped();
     _normalizePacks(previous);
-    try {
-      _settingsFile?.writeAsStringSync(jsonEncode(_settings.toJson()));
-    } catch (_) {} // not remembered, still set for this session
+    _save(_settingsFile, _settings.toJson());
     final was = previous.toJson(), now = _settings.toJson();
     for (final k in now.keys) {
       if (jsonEncode(was[k]) != jsonEncode(now[k])) _changedSetting(k, was[k], now[k], by);

@@ -57,6 +57,25 @@ void main() {
     other.dispose();
   });
 
+  testWidgets('counts and settings are written to a .tmp and renamed over the file', (t) async {
+    final settings = File('${dir.path}/settings.json');
+    // Left by a write that was cut off.
+    File('${file().path}.tmp').writeAsStringSync('half');
+    File('${settings.path}.tmp').writeAsStringSync('half');
+    final (s, a) = room();
+    s.loadSettings(settings);
+    a.say(const SetSettings(GameSettings(quizSeconds: 40)));
+    a.say(const StartGame(GameKind.curve, null));
+    expect([for (final f in dir.listSync()) f.uri.pathSegments.last]..sort(), ['play_counts.json', 'settings.json']);
+    final next = Session()
+      ..loadPlayCounts(file())
+      ..loadSettings(settings);
+    expect(next.playCounts, {GameKind.curve: 1});
+    expect(next.settings.quizSeconds, 40);
+    s.dispose();
+    next.dispose();
+  });
+
   testWidgets('▲ lists every game, most played first; OK and Back close it; phones hear nothing', (t) async {
     t.view
       ..physicalSize = const Size(1920, 1080)
