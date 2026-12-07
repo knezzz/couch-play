@@ -6,7 +6,7 @@ script over the pack files; nothing read item by item yet). Status per line: ope
 Known gaps across all games, from the earlier content seats' own hand-backs: **no native Croatian read** of the new
 wording, and **quiz distractors not page-checked**. The content tests guard format and duplicates only, not facts.
 
-## Kviz (22 bundled packs, 2,646 questions, 1,132 with pictures = 43%; ~57 MB of zips)
+## Kviz (22 bundled packs, 2,639 questions, 481 with pictures = 18%; ~21 MB of zips)
 
 Sources in `tool/packs/` (`hr-*.json` or `hr-*/` folder + `hr-*.sources.md`); `tool/pack_zip.sh` copies/zips every
 `hr-*` into `apps/tv/assets/packs/`. The English `film-music`, `general`, `geography`, `science`, `flags`, `shapes`
@@ -14,28 +14,28 @@ are no longer bundled.
 
 | Pack | Questions | Pictures | Note |
 |---|---|---|---|
-| hr-opce-znanje | 402 | 161 | re-checked (08a5663); pictures 2c81dd5, pass 2 2479fd7; 8.0 MB (cap 8.5) |
-| hr-film-glazba | 135 | 50 | re-checked (fcbe960); pictures d86f716, a0d9944, pass 2 bbc58de |
-| hr-hrana-pice | 99 | 49 | new 2026-11-20 (b2c179d), fact-checked; NEW tag (0fbf2b1) |
-| hr-znanost | 129 | 64 | pictures 46daa7b (Q34 dropped as a ljudsko-tijelo duplicate) |
-| hr-kultura-sport | 119 | 54 | re-checked (1543f98); pictures cc9cfe0 |
-| hr-umjetnost | 122 | 59 | pictures 3397f81; 5.9 MB |
+| hr-opce-znanje | 402 | 57 | re-checked (08a5663); pictures 2c81dd5, pass 2 2479fd7; 8.0 MB (cap 8.5) |
+| hr-film-glazba | 134 | 9 | re-checked (fcbe960); pictures d86f716, a0d9944, pass 2 bbc58de |
+| hr-hrana-pice | 99 | 13 | new 2026-11-20 (b2c179d), fact-checked; NEW tag (0fbf2b1) |
+| hr-znanost | 129 | 14 | pictures 46daa7b (Q34 dropped as a ljudsko-tijelo duplicate) |
+| hr-kultura-sport | 119 | 12 | re-checked (1543f98); pictures cc9cfe0 |
+| hr-umjetnost | 121 | 49 | pictures 3397f81; 5.9 MB |
 | hr-memeovi | 110 | 5 | re-checked (6eb4f71); picture audit 2026-12-07: 100 -> 5 (stand-ins removed) |
-| hr-matematika | 121 | 22 | pictures + 8 new picture questions 3877367 |
-| hr-psihologija | 118 | 18 | pictures + 6 new picture questions db076ad |
-| hr-povijest | 112 | 49 | pictures 3748e3b, pass 2 7c86231 |
-| hr-fizika | 110 | 40 | pictures a9ee33c, pass 2 147bf73 |
-| hr-ljudsko-tijelo | 106 | 48 | pictures e2a6470 (family-safe) |
-| hr-zemljopis-svijeta | 102 | 43 | pictures a59cef2 |
-| hr-geografija | 100 | 50 | Croatia only; pictures 5fba511; 5.5 MB |
+| hr-matematika | 121 | 9 | pictures + 8 new picture questions 3877367 |
+| hr-psihologija | 117 | 5 | pictures + 6 new picture questions db076ad |
+| hr-povijest | 111 | 11 | pictures 3748e3b, pass 2 7c86231 |
+| hr-fizika | 108 | 7 | pictures a9ee33c, pass 2 147bf73 |
+| hr-ljudsko-tijelo | 106 | 13 | pictures e2a6470 (family-safe) |
+| hr-zemljopis-svijeta | 102 | 20 | pictures a59cef2 |
+| hr-geografija | 100 | 19 | Croatia only; pictures 5fba511; 5.5 MB |
 | hr-medimurje | 83 | 2 | **person reviews every change**; 5 fact-check fixes approved (b1e0ca9) |
 | hr-oblici | 50 | 50 | all generated SVG, script-checked |
 | hr-zastave | 154 | 154 | grown 2026-11-20 (2b90db6); coat-of-arms SVGs untested on the TV |
-| hr-zivotinje | 99 | 51 | new 2026-11-21 (325f919), fact-checked; NEW tag |
-| hr-sport-svijet | 99 | 39 | new 2026-11-21 (325f919), world sport only; NEW tag |
-| hr-jezik | 86 | 22 | new 2026-11-21 (325f919), two sources per fact, nothing political; Q43 accented e letters untested on the TV font; NEW tag |
+| hr-zivotinje | 98 | 32 | new 2026-11-21 (325f919), fact-checked; NEW tag |
+| hr-sport-svijet | 99 | 0 | new 2026-11-21 (325f919), world sport only; NEW tag |
+| hr-jezik | 86 | 0 | new 2026-11-21 (325f919), two sources per fact, nothing political; Q43 accented e letters untested on the TV font; NEW tag |
 | hr-pop-kultura | 99 | 0 | new 2026-11-21 (65f9172); facts that can change carry a year; person updates it when needed; NEW tag |
-| hr-glazba-2000 | 91 | 7 | new 2026-11-21 (65f9172); same rule; split with pop-kultura (Croatian Eurovision and pre-2000 there); NEW tag |
+| hr-glazba-2000 | 91 | 0 | new 2026-11-21 (65f9172); same rule; split with pop-kultura (Croatian Eurovision and pre-2000 there); NEW tag |
 
 **Picture rule (person, 2026-12-07; replaces the 2026-11-20 quotas of ~50% and memeovi ≥ 90%):** a question shows a
 picture only if it cannot be answered without it. Cover the picture: if the text alone lets someone who knows the
@@ -43,13 +43,16 @@ fact answer, the picture goes, or the question is reworded so the answer comes f
 with 0 pictures is fine. No new pictures to fill gaps.
 
 Fix:
-- [open, 2026-12-07] Picture audit, all 1,132 picture questions. hr-zastave (154) and hr-oblici (50) pass as they are
-  (identify the flag / count, rotate or pick the shape). The other 20 packs, one per queue task to quiz-writer,
-  then fact-checker: memeovi [done, 100 -> 5 pictures], povijest, opće znanje, znanost [checking], umjetnost, kultura-sport,
-  film-glazba [routed], ljudsko-tijelo, hrana-piće, životinje, geografija, zemljopis-svijeta, fizika, sport-svijet,
-  matematika, jezik, psihologija, glazba-2000, medimurje (person reviews). First look: most are decoration (memeovi
-  pictures are stand-ins such as a mug or a bonfire); "Ovaj je izumitelj rođen u Smiljanu. Tko je na fotografiji?"
-  style questions give the answer in the text.
+- [done 2026-12-07, main 2923dc6] Picture audit: 1,132 -> 481 pictures. hr-zastave (154) and hr-oblici (50) pass
+  as they are. The other 18 picture packs went quiz-writer -> fact-checker -> lead, one commit each (per-pack tables in
+  `tool/packs/<pack>.picture-audit.md`, rules and lessons in `tool/packs/PICTURE-AUDIT.md`). Merged into main in
+  four batches (f389284, 8fb3fd6, da7c13d, 2923dc6). Seven questions deleted as repeats or self-answering (povijest,
+  film-glazba, umjetnost, životinje, fizika x2, psihologija). Packs with 0 pictures now: sport-svijet, jezik,
+  glazba-2000, pop-kultura.
+- [open] hr-medimurje Q82 (Čakovec castle): guessable without the photo in a Međimurje pack (only Međimurje town
+  among the choices). Person decides: keep / Međimurje-only choices / sourced text question. Q83 passes.
+- [open, small] Empty "## Pictures" headings left in sport-svijet, jezik and glazba-2000 sources; stale picture
+  paragraph in the sport-svijet sources header. Notes only.
 - [done: kultura-sport 1543f98, memeovi 6eb4f71, film-glazba fcbe960, opće znanje 08a5663] Fact re-check of the
   packs most likely to age. [open] The other 11 packs (znanost, umjetnost, povijest, ...) have not been re-checked.
 - [open] Cross-pack duplicate clean-up (found during the picture checks): hr-ljudsko-tijelo Q37 = hr-znanost Q94
