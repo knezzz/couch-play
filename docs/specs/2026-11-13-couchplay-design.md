@@ -271,6 +271,13 @@ A hidden-word party game in the "odd one out" genre, our own name and words. Ref
 In every game, once a player has sent an answer or typed text (Koliko? number, Blef fake answer, Quiz pick, votes and
 the like), the phone hides it behind the hold-to-see card used in Vukodlak, so a neighbour can't read it.
 
+### Play counts (person, 2026-12-07)
+
+The TV counts how many times each game is started (Igraj), so the person can see which games are rarely played and
+remove some. Counts stay on the TV (kept across restarts, never sent anywhere) and are shown on the TV, reachable
+with the remote (place left to the builder, e.g. the Back menu), as a simple list, game and count, most played first. Counting starts with the install that brings this; nothing earlier
+is known.
+
 ### Sound (user request, 2026-11-16)
 
 The TV plays short sound effects from its speakers: Curve countdown, power-up pickup, crash, round and match win;

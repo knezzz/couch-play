@@ -1088,3 +1088,16 @@ Spec: `2026-11-27-action-games-design.md`, Tenkovi, "Moving, more HP, bigger ars
 - [x] Boards first, the person looks: phone move screen (◀ ▶, jump, seconds left), the 3-card offer with rarity colors at 360×640 and 390×844, the TV move phase, drag-the-barrel aiming (angle; power slider stays) on the phone over the real ground 3 tank lengths wide, a whole-map strip with your position, and visible wind on the TV map (Zemlja, Mars; strong and weak). Replaces the Task 58 picker boards.
 - [x] The 9 new weapons in the spec (confirmed by the person); core tests per weapon as in Task 58.
 - [x] Protocol, phone and TV; aim privacy unchanged (identical-bytes/sounds/pixels check). Review; QA on macOS release with 2–8 players including movement on real-feel phones (browser), every weapon seen; frame rate with 8 moving tanks noted.
+
+### Task 61: Play counts on the TV (added 2026-12-07, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, "Play counts".
+- [ ] Tests first: each Igraj counts once for that game; counts survive a restart; nothing leaves the TV. A TV screen reachable with the remote lists every game with its count, most played first. Review; QA one start of two games and the list after a restart.
+
+### Task 62: Ideja za milijun, pitch game (added 2026-12-07, person approved)
+
+Spec: `2026-11-17-party-games-design.md` §6; screens: the artifact https://claude.ai/artifact/Nprw77678qrj2JCMAEMCEJ (the person approved the flow, so no separate board round; screens follow the console look and the party-game pieces). Reuse Blef's text field, the hold card, the quiz ticker, the party-game session and placement points.
+- [ ] Core rules + pack parsers, tests first: investor order and rotation (Krugovi 1/2), private distinct words per player, one swap per game, no repeated problems, cheques (3/2/1, or 3/1 with 2 pitchers, each to a different idea), totals and ties, drop-outs (pitcher skipped, investor round skipped).
+- [ ] Protocol + session, TV screens (5 phases), phone screens (pitcher, investor, others), host settings, home card, sounds. Privacy: a player's words and idea name never reach the TV or other phones before that player's pitch (review checks the messages).
+- [ ] Packs: problems (≥ 2 packs, ≥ 60 each) and words (≥ 2 packs, ≥ 150 each), Croatian, kind, HJP-checked; PM reads the wording before acceptance.
+- [ ] Review; QA on macOS release with 3, 5 and 8 phones at 360×640 and 390×844, a full game, a swap, a drop-out of a pitcher and of the investor.

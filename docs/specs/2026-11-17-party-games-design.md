@@ -180,6 +180,44 @@ questions (no cow, no names or tokens from any existing game).
 
 ---
 
+## 6. Ideja za milijun (pitch game) (added 2026-12-07, person approved)
+
+Like the card game the person named (Everyone's an Expert), but our own game: our name, problems, words, rules and
+look; nothing copied from it. "Ideja za milijun" is a working name the person accepted. Whole flow drawn in
+https://claude.ai/artifact/Nprw77678qrj2JCMAEMCEJ (overview + 5 phase boards, TV and phones); the person said it
+"looks good", so the builder follows it.
+
+- **Players:** 3–8. Fewer than 3: Igraj says "Treba barem 3 igrača".
+- **Investors:** a random order, shown on the TV for ~5 s at the start. Each player is the investor once per krug
+  (host setting Krugovi 1 / 2, default 1). The investor doesn't pitch that round.
+- **A round:**
+  1. **Thinking (host setting 60 / 90 / 120 s, default 90):** the TV shows a problem ("Djeca neće jesti povrće.")
+     with the quiz ticker, the investor, and who has sent (characters light up). Each pitcher's phone privately shows
+     the problem and 2 random words (different for each player); once per game a player may swap one of their two
+     words (Zamijeni jednu riječ). The player types an idea name (≤ 40 characters, Blef's text field) and taps
+     Pošalji; it then hides behind the hold card. The investor's phone shows the problem and their 3 cheques. Ends
+     early when every pitcher has sent. A pitcher who sent nothing pitches with the name "(bez imena)".
+  2. **Pitches (host setting 30 / 45 / 60 s, default 45):** one at a time in random order, spoken out loud. The TV
+     shows the pitcher, the idea name and their two words (the words appear on the TV only now) with the ticker. The
+     pitcher's phone shows their name, words, time left and **Gotovo** (ends early). Other phones: "Marko predstavlja"
+     and the time. Between pitches 3 s "Sljedeći: Iva". Using both words is judged by the room, not by the app.
+  3. **Investing (no timer):** the TV shows "Ana ulaže…" and every idea (name, player, words), no money. The
+     investor's phone has cheques 3 M€, 2 M€, 1 M€: tap a cheque, then an idea; each cheque to a different idea; tap
+     again to move one; **Potvrdi** when all are placed. With 2 pitchers: cheques 3 M€ and 1 M€.
+  4. **Reveal:** the TV shows the cheques smallest first, the 3 M€ last with the winner sound; each pitcher's phone
+     shows what they got and their total (shared confetti effect on the 3 M€). Then standings (~6 s) and "Sljedeći
+     investitor: …"; the next round starts when the new investor taps **Kreni** on their phone.
+- **End:** after every player has been investor (per krug): ranking by total money, ties share a place; money
+  becomes session placement points as in the other games; back to the home.
+- **Dropping out:** a pitcher who is gone skips their pitch and gets nothing that round. If the investor drops out,
+  the round is skipped and the next investor goes. Late joiners wait for the next game.
+- **Content:** two kinds of packs, both multi-select and all on by default (Task 46): problems
+  `{"id","title","problems":[...]}` (everyday and world problems, funny, kind; ≥ 60 per pack) and words
+  `{"id","title","words":[...]}` (concrete nouns, easy to picture; ≥ 150 per pack). Croatian, checked against HJP. A
+  problem doesn't repeat in a game; a player's two words differ and don't repeat for that player in a game.
+- **Sounds:** existing set (ticker, reveal, winner).
+- Left out: bots, an audience vote, a Q&A phase after pitches, typed full pitches.
+
 ## Questions for the person (answered 2026-11-17)
 
 Answers: build all four (order: Objasni, Koliko?, Blef, Tko bi?; PM); skip costs −1; the other team sees the word
