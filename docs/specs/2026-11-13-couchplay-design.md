@@ -59,7 +59,10 @@ is the game." PM calls within that:
   says why it can't start, under the description, before anyone presses Igraj: "Previše igrača: najviše 8, vas je 16",
   "Treba barem 3 igrača, vas je 2", "Ova igra je bez robota". The host's phone shows the same line in the game's
   details with Igraj greyed out. Counted as Igraj counts (connected players); the line updates live as people join or
-  leave and disappears when the group fits. Igraj's own refusal stays as the backstop.
+  leave and disappears when the group fits. Igraj's own refusal stays as the backstop and uses the same text.
+  Curve with one player adds "Dodaj robota." (PM, 2026-12-08). With robots in the lobby, a game without robots shows a
+  **Makni robote** button under the line on the host's phone, which removes them all at once (PM, 2026-12-08: robots
+  only exist in Curve's settings, so the line alone was a dead end). Starting the game never removes them by itself.
 - Left out: a waiting list past 16, spectators, a host setting for the cap.
 
 ## Approaches considered
