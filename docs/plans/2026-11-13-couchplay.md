@@ -1113,6 +1113,6 @@ Spec: `2026-11-13-couchplay-design.md` "16 players" (+ the per-game lines it nam
 ### Task 64: Say on the card when a game doesn't fit the group (added 2026-12-08, person request)
 
 Spec: `2026-11-13-couchplay-design.md`, "16 players", "A game that doesn't fit the group". No new board: one line on the existing home card and phone details, in their current style.
-- [ ] One rule for "can this game start with this group" shared by Igraj and the new line (too many, too few, bots), with the counts in the text. Tests first.
-- [ ] TV home card shows the line under the description; host phone details show it and grey out Igraj; both update live on join/leave.
-- [ ] Review; QA on macOS release: Ideja with 9 and 16, a game with too few, a game with a bot, a player leaving so the line disappears, at 360×640 and 390×844.
+- [x] One rule for "can this game start with this group" shared by Igraj and the new line (too many, too few, bots), with the counts in the text. Tests first.
+- [x] TV home card shows the line under the description; host phone details show it and grey out Igraj; both update live on join/leave.
+- [x] Review; QA on macOS release: Ideja with 9 and 16, a game with too few, a game with a bot, a player leaving so the line disappears, at 360×640 and 390×844.
