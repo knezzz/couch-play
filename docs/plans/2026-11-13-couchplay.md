@@ -1109,3 +1109,10 @@ Spec: `2026-11-13-couchplay-design.md` "16 players" (+ the per-game lines it nam
 - [x] TV home players panel to the board: bigger characters with names, two rows of up to 8, host crown, faded when disconnected, pop + name glow on join, "N / 16".
 - [x] Every game's TV and phone screens fit 16 (house circle, scoreboards, results, Blef answer list, Curve countdown dots, Tenkovi spacing…): no overlap, no cut names. Fix what doesn't; report what can't fit before shrinking type.
 - [x] Review; QA on macOS release with 16 clients (bots or WebSocket test clients) in every game at 360×640 and 390×844 (Ideja za milijun: 8); frame time of Curve, Sumo, Tenkovi with 16 on the Mac release build. No real-TV check (person, 2026-12-07).
+
+### Task 64: Say on the card when a game doesn't fit the group (added 2026-12-08, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, "16 players", "A game that doesn't fit the group". No new board: one line on the existing home card and phone details, in their current style.
+- [ ] One rule for "can this game start with this group" shared by Igraj and the new line (too many, too few, bots), with the counts in the text. Tests first.
+- [ ] TV home card shows the line under the description; host phone details show it and grey out Igraj; both update live on join/leave.
+- [ ] Review; QA on macOS release: Ideja with 9 and 16, a game with too few, a game with a bot, a player leaving so the line disappears, at 360×640 and 390×844.

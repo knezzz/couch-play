@@ -55,6 +55,11 @@ is the game." PM calls within that:
 - **Performance:** Curve, Sumo and Tenkovi with 16 are checked by running the TV app on the Mac (bots or test
   clients for the extra players). No real-TV check for this task (person, 2026-12-07: "Don't connect to TV, just run
   the app on Mac"), so the TV's frame time with 16 stays unchecked.
+- **A game that doesn't fit the group (person, 2026-12-08):** the game still shows in its usual place, but the TV card
+  says why it can't start, under the description, before anyone presses Igraj: "Previše igrača: najviše 8, vas je 16",
+  "Treba barem 3 igrača, vas je 2", "Ova igra je bez robota". The host's phone shows the same line in the game's
+  details with Igraj greyed out. Counted as Igraj counts (connected players); the line updates live as people join or
+  leave and disappears when the group fits. Igraj's own refusal stays as the backstop.
 - Left out: a waiting list past 16, spectators, a host setting for the cap.
 
 ## Approaches considered
