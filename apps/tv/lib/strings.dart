@@ -148,17 +148,17 @@ abstract final class Strings {
 
   /// The line under the description: who can play and what is set.
   static String homeMeta(GameKind k, GameSettings s, String? pack) => switch (k) {
-        GameKind.curve => '2–16 igrača · ${curveModeName(s.curveMode)} · pauza ${s.curveCountdown} s${winPointsTail(s.curveTarget)}',
-        GameKind.quiz => '1–16 igrača · ${pack ?? '–'} · ${s.quizQuestions} pitanja · ${s.quizSeconds} s',
-        GameKind.vukodlak => '5–16 igrača · bez robota',
-        GameKind.uljez => '3–16 igrača · ${_pk(pack)}bez robota',
-        GameKind.objasni => '4–16 igrača · dvije ekipe · ${_pk(pack)}bez robota',
-        GameKind.koliko => '2–16 igrača · ${_pk(pack)}bez robota',
-        GameKind.blef => '3–16 igrača · ${_pk(pack)}bez robota',
-        GameKind.tkobi => '3–16 igrača · ${_pk(pack)}bez robota',
-        GameKind.sumo => '2–16 igrača · ${sumoMapName(s.sumoMap)} · ${s.sumoPowerUps ? 'pojačanja' : 'bez pojačanja'}${winPointsTail(s.sumoTarget)}',
-        GameKind.tenkovi => '2–16 igrača · ${tenkoviMapName(s.tenkoviMap)} · ${roundsWord(s.tenkoviRounds)}',
-        GameKind.ideja => '3–8 igrača · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',
+        GameKind.curve => '${playersRange(GameKind.curve)} · ${curveModeName(s.curveMode)} · pauza ${s.curveCountdown} s${winPointsTail(s.curveTarget)}',
+        GameKind.quiz => '${playersRange(GameKind.quiz)} · ${pack ?? '–'} · ${s.quizQuestions} pitanja · ${s.quizSeconds} s',
+        GameKind.vukodlak => '${playersRange(GameKind.vukodlak)} · bez robota',
+        GameKind.uljez => '${playersRange(GameKind.uljez)} · ${_pk(pack)}bez robota',
+        GameKind.objasni => '${playersRange(GameKind.objasni)} · dvije ekipe · ${_pk(pack)}bez robota',
+        GameKind.koliko => '${playersRange(GameKind.koliko)} · ${_pk(pack)}bez robota',
+        GameKind.blef => '${playersRange(GameKind.blef)} · ${_pk(pack)}bez robota',
+        GameKind.tkobi => '${playersRange(GameKind.tkobi)} · ${_pk(pack)}bez robota',
+        GameKind.sumo => '${playersRange(GameKind.sumo)} · ${sumoMapName(s.sumoMap)} · ${s.sumoPowerUps ? 'pojačanja' : 'bez pojačanja'}${winPointsTail(s.sumoTarget)}',
+        GameKind.tenkovi => '${playersRange(GameKind.tenkovi)} · ${tenkoviMapName(s.tenkoviMap)} · ${roundsWord(s.tenkoviRounds)}',
+        GameKind.ideja => '${playersRange(GameKind.ideja)} · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',
       };
 
   // --- Ideja za milijun ---

@@ -76,19 +76,6 @@ import 'home_rows.dart';
   ),
 };
 
-/// "2–16 igrača".
-String playersRange(GameKind k) {
-  final r = switch (k) {
-    GameKind.quiz => '1–16',
-    GameKind.curve || GameKind.koliko || GameKind.sumo || GameKind.tenkovi => '2–16',
-    GameKind.vukodlak => '5–16',
-    GameKind.objasni => '4–16',
-    GameKind.ideja => '3–8',
-    _ => '3–16',
-  };
-  return '$r igrača';
-}
-
 bool _isTarget(HomeRow r) => r.key == 'curveTarget' || r.key == 'sumoTarget';
 
 /// "Bodova do pobjede" on Automatski says nothing on the line (it is today's rule); a number says "do 30".

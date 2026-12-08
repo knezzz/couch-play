@@ -653,6 +653,9 @@ class Session {
   /// Starts [game] from the lobby, or says why not. [packId] only from an old
   /// StartGame; the host's chosen pack is used otherwise.
   String? _launch(GameKind game, String? packId) {
+    final fit = gameFit(game, playerInfos);
+    // Kviz has no refusal text: nobody starts it without a connected player.
+    if (fit != null && game != GameKind.quiz) return _refusal(game, fit.problem);
     switch (game) {
       case GameKind.quiz:
         // The host's chosen pack; a pack named in StartGame still wins (old callers).
@@ -662,70 +665,50 @@ class Session {
         _startQuiz(pack, participants(GameKind.quiz));
       case GameKind.curve:
         final parts = participants(GameKind.curve);
-        if (parts.length < 2) return Strings.curveNeedsTwo;
         _startCurve(parts);
       case GameKind.sumo:
-        if (_players.any((p) => p.bot)) return Strings.sumoNoBots;
         final parts = participants(GameKind.sumo);
-        if (parts.length < 2) return Strings.sumoNeedsTwo;
         _startSumo(parts);
       case GameKind.vukodlak:
         if (!wolfTvReady) return Strings.vukodlakSoon;
-        if (_players.any((p) => p.bot)) return WolfText.noBots;
         final parts = participants(GameKind.vukodlak);
-        if (parts.length < 5) return WolfText.needPlayers;
         _startWolf(parts);
       case GameKind.uljez:
         if (!uljezTvReady) return Strings.uljezSoon;
-        if (_players.any((p) => p.bot)) return UljezText.noBots;
         final parts = participants(GameKind.uljez);
-        if (parts.length < 3) return UljezText.needPlayers;
         final pack = _unionUljez();
         if (pack == null) return Strings.packUnavailable;
         _startUljez(parts, pack);
       // The party games: their TV screens are not built yet (the flags in game_ready.dart).
       case GameKind.objasni:
         if (!objasniTvReady) return PartyText.soon;
-        if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.objasni);
-        if (parts.length < 4) return PartyText.objasniNeedPlayers;
         final pack = _unionObjasni();
         if (pack == null) return Strings.packUnavailable;
         _startObjasni(parts, pack);
       case GameKind.koliko:
         if (!kolikoTvReady) return PartyText.soon;
-        if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.koliko);
-        if (parts.length < 2) return PartyText.kolikoNeedPlayers;
         final pack = _unionKoliko();
         if (pack == null) return Strings.packUnavailable;
         _startKoliko(parts, pack);
       case GameKind.blef:
         if (!blefTvReady) return PartyText.soon;
-        if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.blef);
-        if (parts.length < 3) return PartyText.blefNeedPlayers;
         final pack = _unionBlef();
         if (pack == null) return Strings.packUnavailable;
         _startBlef(parts, pack);
       case GameKind.tkobi:
         if (!tkobiTvReady) return PartyText.soon;
-        if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.tkobi);
-        if (parts.length < 3) return PartyText.tkobiNeedPlayers;
         final pack = _unionTkobi();
         if (pack == null) return Strings.packUnavailable;
         _startTkobi(parts, pack);
       case GameKind.tenkovi:
-        if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.tenkovi);
-        if (parts.length < 2) return PartyText.tenkoviNeedPlayers;
         _startTenkovi(parts);
       case GameKind.ideja:
-        if (_players.any((p) => p.bot)) return PartyText.noBots;
         final parts = participants(GameKind.ideja);
-        if (parts.length < 3) return PartyText.idejaNeedPlayers;
-        if (parts.length > 8) return PartyText.idejaTooMany;
         final problems = _union(GameKind.ideja, idejaProblemPacks, (p) => p.id, unionIdejaProblems);
         final words = _union(GameKind.ideja, idejaWordPacks, (p) => p.id, unionIdejaWords);
         if (problems == null || words == null) return Strings.packUnavailable;
@@ -735,6 +718,21 @@ class Session {
     onStart?.call(game, packId);
     return null;
   }
+
+  /// Igraj's own words for what [gameFit] found.
+  String _refusal(GameKind game, FitProblem problem) => switch (game) {
+        GameKind.curve || GameKind.quiz => Strings.curveNeedsTwo,
+        GameKind.sumo => problem == FitProblem.bots ? Strings.sumoNoBots : Strings.sumoNeedsTwo,
+        GameKind.vukodlak => problem == FitProblem.bots ? WolfText.noBots : WolfText.needPlayers,
+        GameKind.uljez => problem == FitProblem.bots ? UljezText.noBots : UljezText.needPlayers,
+        _ when problem == FitProblem.bots => PartyText.noBots,
+        GameKind.objasni => PartyText.objasniNeedPlayers,
+        GameKind.koliko => PartyText.kolikoNeedPlayers,
+        GameKind.blef => PartyText.blefNeedPlayers,
+        GameKind.tkobi => PartyText.tkobiNeedPlayers,
+        GameKind.tenkovi => PartyText.tenkoviNeedPlayers,
+        GameKind.ideja => problem == FitProblem.tooMany ? PartyText.idejaTooMany : PartyText.idejaNeedPlayers,
+      };
 
   void _kick(PeerSocket peer, int playerId) {
     final from = _playerOf(peer);
