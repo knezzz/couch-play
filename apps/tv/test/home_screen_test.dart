@@ -313,7 +313,7 @@ void main() {
     expect(find.text(Strings.homeCount(4)), findsOneWidget);
   });
 
-  testWidgets('a notice (e.g. nobody has joined) shows above the help line', (
+  testWidgets('a notice (e.g. nobody has joined) shows where the help line is', (
     t,
   ) async {
     await _pump(t, notice: Strings.homeNeedPlayers);

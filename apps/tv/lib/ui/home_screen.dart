@@ -269,9 +269,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                             ),
                           ),
-                          // Tighter with the fit line, so the card still ends above the settings panel (716).
-                          SizedBox(height: fit == null ? 20 : 0),
+                          // With the line the description is set tighter (1.2): 24 keeps the title's descenders as clear.
+                          SizedBox(height: fit == null ? 20 : 24),
                           Text(
+                            key: const ValueKey('blurb'),
                             Strings.gameBlurb(g, packs: widget.quizPacks, questions: widget.quizQuestions),
                             style: TextStyle(
                               fontSize: 44,
@@ -328,7 +329,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         left: 0,
                         right: 0,
                         // Curve's panel also holds the power-up legend, so it starts higher.
-                        top: g == GameKind.curve && _legend ? 278 : 716,
+                        // Lower with the fit line, which makes the card that much taller.
+                        top: g == GameKind.curve && _legend ? 278 : fit == null ? 716 : 744,
                         child: Center(
                           child: _SettingsPanel(
                             g,
@@ -704,46 +706,39 @@ class _Help extends StatelessWidget {
       color: tvText,
     );
     Widget icon(IconData d) => Icon(d, size: 40, color: tvText);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (notice != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 20),
-            child: Text(
-              notice!,
-              style: const TextStyle(
-                fontSize: 36,
-                fontWeight: FontWeight.w700,
-                color: tvAccent,
-              ),
-            ),
-          ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            icon(Icons.arrow_left),
-            icon(Icons.arrow_right),
-            const SizedBox(width: 8),
-            const Text(Strings.homeHelpMove, style: muted),
-            const SizedBox(width: 48),
-            const Text(Strings.homeKeyOk, style: key),
-            const SizedBox(width: 10),
-            const Text(Strings.homeHelpPlay, style: muted),
-            const SizedBox(width: 48),
-            icon(Icons.arrow_drop_down),
-            const Text(Strings.homeHelpSettings, style: muted),
-            const SizedBox(width: 48),
-            icon(Icons.arrow_drop_up),
-            const Text(Strings.homeHelpCounts, style: muted),
-            const SizedBox(width: 48),
-            const Text(Strings.homeKeyBack, style: key),
-            const SizedBox(width: 10),
-            const Text(Strings.homeHelpBack, style: muted),
-          ],
-        ),
-      ],
-    );
+    // The notice takes the keys' place for its few seconds: above them it ran into the settings panel.
+    if (notice != null) {
+      return Text(
+        notice!,
+        key: const ValueKey('help'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 36, height: 1.2, fontWeight: FontWeight.w700, color: tvAccent),
+      );
+    }
+    return Row(
+        key: const ValueKey('help'),
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          icon(Icons.arrow_left),
+          icon(Icons.arrow_right),
+          const SizedBox(width: 8),
+          const Text(Strings.homeHelpMove, style: muted),
+          const SizedBox(width: 48),
+          const Text(Strings.homeKeyOk, style: key),
+          const SizedBox(width: 10),
+          const Text(Strings.homeHelpPlay, style: muted),
+          const SizedBox(width: 48),
+          icon(Icons.arrow_drop_down),
+          const Text(Strings.homeHelpSettings, style: muted),
+          const SizedBox(width: 48),
+          icon(Icons.arrow_drop_up),
+          const Text(Strings.homeHelpCounts, style: muted),
+          const SizedBox(width: 48),
+          const Text(Strings.homeKeyBack, style: key),
+          const SizedBox(width: 10),
+          const Text(Strings.homeHelpBack, style: muted),
+        ],
+      );
   }
 }
 
