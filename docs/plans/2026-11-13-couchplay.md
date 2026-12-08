@@ -1116,3 +1116,10 @@ Spec: `2026-11-13-couchplay-design.md`, "16 players", "A game that doesn't fit t
 - [x] One rule for "can this game start with this group" shared by Igraj and the new line (too many, too few, bots), with the counts in the text. Tests first.
 - [x] TV home card shows the line under the description; host phone details show it and grey out Igraj; both update live on join/leave.
 - [x] Review; QA on macOS release: Ideja with 9 and 16, a game with too few, a game with a bot, a player leaving so the line disappears, at 360×640 and 390×844.
+
+### Task 65: Buzz the phone when it's your move (added 2026-12-08, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, "Your move: buzz the phone". No board: a short buzz plus a full-screen flash in the player's colour over the existing screens.
+- [ ] One "your move" signal from the TV to just the phones that must act, at the moments the spec lists per game; tests first (who gets it, not the one who just acted, at most one per second).
+- [ ] Phone: vibrate (200 ms; two short for "you're next") where the browser allows, plus the colour flash on every phone.
+- [ ] Review; QA on macOS release with Chrome phones (flash; vibrate call made, checked in the page) through one round of every game; the person's Pixel 6a for a real buzz only if they connect it and say so.

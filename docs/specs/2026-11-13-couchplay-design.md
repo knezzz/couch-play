@@ -106,6 +106,24 @@ Home (one game full screen, QR, players, the "Večeras" strip) → host picks a 
 - **D-pad scope (Claude's call):** the remote only needs to move focus and quit/back out of a game. A phone host runs the session; there is no phone-free mode in v1.
 - **Joining and leaving mid-game (Claude's call):** late joiners watch on their phone (“next game starts soon”) and enter at the next lobby. A Curve player who disconnects crashes on the spot; the win target stays fixed at the value set when the match began. A Quiz player who disconnects scores 0 for the questions they miss and keeps their points; reconnecting within the session restores them mid-game. Anyone who drops out mid-game, the host included, can come back into the same game: Quiz from the next question, Curve from the next round of the match, with what they missed scoring 0 and their earlier points kept. The host role stays with whoever has it during the game (user request, 2026-11-15). If a 2-player Curve match drops to one player, the match pauses and the TV shows "Čekamo da se <ime> vrati" for up to 30 s; it carries on if they come back and ends if they don't. A 2-player Quiz keeps going with the one player left (user answer, 2026-11-15). A 2-player Curve match that ends this way keeps its scores as they are, ties included (user answer, 2026-11-15). When nobody is connected, a game (Quiz or Curve) also waits 30 s, paused, with "Čekamo da se igrači vrate" on the TV, and ends only if nobody comes back (PM call within the user's request that games don't stop when people leave, 2026-11-15).
 
+### Your move: buzz the phone (person, 2026-12-08)
+
+The person: "vibrate the player phone when action is required. That would help a lot." So a phone that is lying on
+the sofa tells its player it's their move.
+
+- **When:** only when that phone now has something to do that it hasn't done yet, and the game is waiting on it.
+  PM calls per game: Kviz a new question; Blef, Koliko?, Tko bi? writing or picking starts; Objasni you're the next
+  explainer (Kreni), and the other team's phones when a turn starts (Prekršaj watch); Uljez your clue turn and the
+  vote starting; Vukodlak your night action and the day vote; Ideja za milijun thinking starts, you're the next
+  pitcher, you're the investor (investing and Kreni); Tenkovi a new aim turn; Curve and Sumo the countdown before a
+  round; the host when the game ends and the next step is theirs. Not for: other players' actions, scores, reveals.
+- **How:** one short buzz (about 200 ms; two short ones for "you're next" in turn games) with the browser's vibration
+  call, plus a short full-screen flash in the player's colour on every phone, because iPhones' Safari has no
+  vibration for web pages. Android Chrome only lets a page vibrate after the player has tapped it once; joining
+  counts.
+- No buzz when the phone is the one that just acted, and at most one per second.
+- Left out: a setting to turn it off, sound on the phone, iPhone haptic workarounds.
+
 ### Networking model
 
 - The TV is authoritative for all game state. Phones only send input and render what the TV tells them.
