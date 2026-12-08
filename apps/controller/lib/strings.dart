@@ -146,6 +146,7 @@ abstract final class Strings {
   // Games (host's carousel and details)
   static const back = 'Natrag';
   static const play = 'Igraj';
+  static const removeBots = 'Makni robote';
   static String gameName(GameKind k) => switch (k) {
     GameKind.quiz => quiz,
     GameKind.curve => curve,

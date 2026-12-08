@@ -69,6 +69,23 @@ void main() {
     expect(_play(t).onPressed, isNull);
   });
 
+  testWidgets('Makni robote sends SetBots(0), and Igraj comes back with the lobby', (t) async {
+    final c = await _show(t, GameKind.blef, 4, bots: 2);
+    await t.tap(find.text('Makni robote'));
+    expect(c.sent, [const SetBots(0)]);
+    await _show(t, GameKind.blef, 4); // the TV's next lobby
+    expect(_text(t), isNull);
+    expect(find.text('Makni robote'), findsNothing);
+    expect(_play(t).onPressed, isNotNull);
+  });
+
+  testWidgets('no robot button for a guest, or for another problem', (t) async {
+    await _show(t, GameKind.blef, 4, bots: 1, me: 1);
+    expect(find.text('Makni robote'), findsNothing);
+    await _show(t, GameKind.uljez, 2);
+    expect(find.text('Makni robote'), findsNothing);
+  });
+
   testWidgets('a guest sees the same line', (t) async {
     await _show(t, GameKind.ideja, 9, me: 1);
     expect(_text(t), 'Previše igrača: najviše 8, vas je 9');
@@ -88,14 +105,21 @@ void main() {
     });
     for (final size in const [Size(360, 640), Size(390, 844)]) {
       for (final me in [0, 1]) {
-        for (final (game, n) in [(GameKind.ideja, 16), (GameKind.curve, 1)]) {
+        for (final (game, n, bots) in [(GameKind.ideja, 16, 0), (GameKind.curve, 1, 0), (GameKind.blef, 14, 2)]) {
           if (me >= n) continue;
-          await _show(t, game, n, me: me, size: size);
+          await _show(t, game, n, bots: bots, me: me, size: size);
           expect(t.takeException(), isNull);
           final r = t.getRect(find.byKey(_line));
           expect(r.left, greaterThanOrEqualTo(16));
           expect(r.right, lessThanOrEqualTo(size.width - 16));
           expect(r.bottom, lessThanOrEqualTo(size.height));
+          if (bots > 0 && me == 0) {
+            final remove = t.getRect(find.byKey(const ValueKey('remove-bots')));
+            expect(remove.top, greaterThanOrEqualTo(r.bottom));
+            expect(remove.height, greaterThanOrEqualTo(48));
+            expect(t.getRect(find.byKey(const ValueKey('play'))).top, greaterThanOrEqualTo(remove.bottom));
+            expect(t.getRect(find.byKey(const ValueKey('play'))).bottom, lessThanOrEqualTo(size.height));
+          }
           if (Platform.environment['SHOTS'] == '1') {
             await expectLater(find.byType(LobbyScreen),
                 matchesGoldenFile('../../../.claude/t63/png/fit-phone-${size.width.toInt()}-$me-${game.name}.png'));

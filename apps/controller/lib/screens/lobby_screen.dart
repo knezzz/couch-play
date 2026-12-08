@@ -265,7 +265,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
   Widget _hostHome(LobbyState l, GameKind kind, PlayerInfo? me) {
     final rows = homeRows(kind, l);
     final prev = _step(kind, -1), next = _step(kind, 1);
-    final fit = gameFit(kind, l.players)?.line;
+    final fit = gameFit(kind, l.players);
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -330,7 +330,18 @@ class _LobbyScreenState extends State<LobbyScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (fit != null) _FitLine(fit),
+                  if (fit != null) _FitLine(fit.line),
+                  // Games without robots have no Roboti setting to undo them with.
+                  if (fit?.problem == FitProblem.bots)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: TextButton(
+                        key: const ValueKey('remove-bots'),
+                        onPressed: () => widget.conn.send(const SetBots(0)),
+                        style: TextButton.styleFrom(minimumSize: const Size(56, 48)),
+                        child: const Text(Strings.removeBots, style: TextStyle(fontSize: 18)),
+                      ),
+                    ),
                   SizedBox(
                 height: 64,
                 width: double.infinity,
