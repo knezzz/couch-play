@@ -8,6 +8,7 @@ import 'package:tv/session/tenkovi_match.dart';
 import 'package:tv/session/wolf_match.dart';
 
 import 'session_test.dart' show FakePeer, join;
+import 'wolf_match_test.dart' show Rig;
 
 /// Task 65: "your move" goes to just the phones that must act.
 void main() {
@@ -154,7 +155,8 @@ void main() {
   testWidgets('Vukodlak: every night task and the day vote', (t) async {
     room(5);
     start(GameKind.vukodlak);
-    expect(buzzed(), isEmpty);
+    expect(buzzed(), now(ids.skip(1)), reason: 'Spreman is waited for');
+    at += const Duration(seconds: 1);
     for (final p in ps) {
       p.say(const ReadyToPlay());
     }
@@ -205,17 +207,24 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Tenkovi: the aim turn, not the drive before it', (t) async {
+  testWidgets('Tenkovi: once a turn, as the drive phase starts', (t) async {
     room(3);
     start(GameKind.tenkovi);
     final m = s.tenkovi!;
-    expect(buzzed(), isEmpty);
+    expect(buzzed(), now(ids.skip(1)));
+    at += const Duration(seconds: 5);
     while (m.stage == TenkoviStageTv.move) {
       m.tick();
     }
-    expect(buzzed(), now(ids));
-    ps[1].say(const TenkoviFire(45, 50, TenkoviShell.grenade));
-    expect(buzzed(), isEmpty);
+    expect(buzzed(), isEmpty, reason: 'the aim turn');
+    for (final p in ps) {
+      p.say(TenkoviFire(90, 100, p.last<TenkoviTurn>()!.offer.first.$1));
+    }
+    while (m.stage == TenkoviStageTv.fly) {
+      m.tick();
+    }
+    expect(m.stage, TenkoviStageTv.move);
+    expect(buzzed(), now([for (final tank in m.round.living) tank.id]));
     s.dispose();
   });
 
@@ -238,6 +247,54 @@ void main() {
       s.dispose();
     });
   }
+
+  test('Objasni: the explainer too, when someone else presses Kreni', () {
+    room(4);
+    start(GameKind.objasni);
+    ps[0].say(const Go());
+    final o = s.objasni!;
+    expect(o.explainer, isNot(ids[0]), reason: 'the case needs a guest explainer');
+    buzzed();
+    at += const Duration(seconds: 2);
+    ps[0].say(const Go()); // the host, for an explainer who wandered off
+    expect(buzzed(), now({o.explainer!, ...o.teamMembers(1 - o.turnTeam)}.where((id) => id != ids[0])));
+    s.dispose();
+  });
+
+  test('Uljez: the caught impostor, to guess', () {
+    room(4);
+    start(GameKind.uljez);
+    final u = s.uljez!;
+    final impostor = ids.firstWhere(u.game.isImpostor);
+    for (var i = 0; i < ids.length; i++) {
+      peer(u.speaker!).say(const UljezDone());
+    }
+    for (final p in ps) {
+      p.say(const ReadyToVote(true));
+    }
+    expect(u.phase, UljezPhase.vote);
+    buzzed();
+    at += const Duration(seconds: 2);
+    peer(impostor).say(const Vote(null));
+    for (final id in ids.where((id) => id != impostor)) {
+      peer(id).say(Vote(impostor));
+    }
+    expect(u.phase, UljezPhase.guess);
+    expect(buzzed(), now([impostor]));
+    s.dispose();
+  });
+
+  testWidgets('Vukodlak: the hunter\'s shot only when the TV already shows the hunter', (t) async {
+    for (final hide in [true, false]) {
+      final r = Rig(hide: hide); // 5 is the hunter
+      r.pickAll({1: const NightPick(5), 2: const NightPick(5)});
+      final before = r.to(5).whereType<YourMove>().length;
+      await r.wait(t, 4);
+      expect(r.match.stage, WolfStage.farewell);
+      expect(r.to(5).whereType<YourMove>().length - before, hide ? 0 : 1, reason: 'hide: $hide');
+      r.match.dispose();
+    }
+  });
 
   testWidgets('the host, when a finished game is back in the lobby', (t) async {
     room(2);

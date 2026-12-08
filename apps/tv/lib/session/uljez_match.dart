@@ -223,6 +223,7 @@ class UljezMatch {
     for (final id in ids) {
       send(id, id == g ? UljezGuess(seconds: 0, options: game.guessOptions) : const Waiting(_guessing));
     }
+    send(g, const YourMove());
     notify?.call();
   }
 

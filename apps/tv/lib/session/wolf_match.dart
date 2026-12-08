@@ -153,6 +153,9 @@ class WolfMatch {
     }
     _setStage(WolfStage.ready, Duration.zero); // no clock: night 1 starts when everyone is ready
     _sendReady();
+    for (final id in present) {
+      send(id, const YourMove()); // their "Spreman"
+    }
     notify?.call();
     _checkEmpty();
   }
@@ -405,6 +408,8 @@ class WolfMatch {
     for (final id in out) {
       _shots.remove(id);
       send(id, Farewell(seconds: farewellTime.inSeconds, ids: alive));
+      // Only a hunter the TV already shows: otherwise the buzz would name them.
+      if (publicRole(id) == WolfRole.hunter) send(id, const YourMove());
     }
     notify?.call();
     _timer = Timer(farewellTime, () => _closeFarewell(then));

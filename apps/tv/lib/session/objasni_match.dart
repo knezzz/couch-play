@@ -225,7 +225,8 @@ class ObjasniMatch {
     _runClock();
     _sendTurn(ObjasniStageTv.play);
     for (final id in ids) {
-      if (_role(id) == ObjasniRole.watch) send(id, const YourMove()); // Prekršaj
+      // Prekršaj for the other team; the explainer too, unless it was their own Kreni.
+      if (_role(id) != ObjasniRole.guess) send(id, const YourMove());
     }
     notify?.call();
   }
