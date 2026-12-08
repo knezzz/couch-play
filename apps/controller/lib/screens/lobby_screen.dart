@@ -265,6 +265,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
   Widget _hostHome(LobbyState l, GameKind kind, PlayerInfo? me) {
     final rows = homeRows(kind, l);
     final prev = _step(kind, -1), next = _step(kind, 1);
+    final fit = gameFit(kind, l.players)?.line;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -326,7 +327,11 @@ class _LobbyScreenState extends State<LobbyScreen> {
                 color: bg,
                 border: Border(top: BorderSide(color: surface)),
               ),
-              child: SizedBox(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (fit != null) _FitLine(fit),
+                  SizedBox(
                 height: 64,
                 width: double.infinity,
                 child: FilledButton(
@@ -340,9 +345,11 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       borderRadius: BorderRadius.circular(18),
                     ),
                   ),
-                  onPressed: () => widget.conn.send(StartGame(kind, null)),
+                  onPressed: fit == null ? () => widget.conn.send(StartGame(kind, null)) : null,
                   child: Text(Strings.playGame(Strings.gameName(kind))),
                 ),
+              ),
+                ],
               ),
             ),
           ],
@@ -355,6 +362,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
     final rows = homeRows(kind, l);
     final c = l.changed;
     final key = changedKey(l);
+    final fit = gameFit(kind, l.players)?.line;
     final pill =
         Strings.watches(host) +
         switch (l.hostView) {
@@ -443,11 +451,17 @@ class _LobbyScreenState extends State<LobbyScreen> {
                   decoration: const BoxDecoration(
                     border: Border(top: BorderSide(color: surface)),
                   ),
-                  child: Text(
-                    Strings.startedBy(host),
-                    key: const ValueKey('started-by'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 15, color: muted),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (fit != null) _FitLine(fit),
+                      Text(
+                        Strings.startedBy(host),
+                        key: const ValueKey('started-by'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 15, color: muted),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -481,6 +495,23 @@ class _LobbyScreenState extends State<LobbyScreen> {
         ? _hostHome(l, kind, me)
         : _guestHome(l, kind, me, host?.name ?? 'Domaćin');
   }
+}
+
+/// Why the shown game can't start with this group (the TV card says the same).
+class _FitLine extends StatelessWidget {
+  const _FitLine(this.line);
+  final String line;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      line,
+      key: const ValueKey('fit-line'),
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: accent),
+    ),
+  );
 }
 
 /// The top bar: my face and name (a star when I host), "Promijeni lik", and one

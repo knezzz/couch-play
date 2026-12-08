@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv/session/party_text.dart';
 import 'package:tv/session/session.dart';
 import 'package:tv/session/tenkovi_match.dart';
 
@@ -36,11 +35,11 @@ void main() {
   test('2 to 8 humans, no bots, only the host', () {
     setUpSession(1);
     ps[0].say(const StartGame(GameKind.tenkovi, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.tenkoviNeedPlayers);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.tenkovi, s.playerInfos)!.line);
     s.dispose();
     setUpSession(2, bots: 1);
     ps[0].say(const StartGame(GameKind.tenkovi, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.noBots);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.tenkovi, s.playerInfos)!.line);
     s.dispose();
     setUpSession(3);
     ps[1].say(const StartGame(GameKind.tenkovi, null));

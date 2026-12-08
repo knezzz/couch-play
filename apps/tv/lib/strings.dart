@@ -265,8 +265,6 @@ abstract final class Strings {
   static String sumoRoundHead(int round, int target) => 'Runda $round · do $target';
   static const sumoCountdownHint = 'Povuci palcem i gurni ostale s ringa.';
   static String sumoMapName(SumoMap m) => switch (m) { SumoMap.classic => 'Klasični', SumoMap.ice => 'Led', SumoMap.random => 'Nasumično' };
-  static const sumoNeedsTwo = 'Za Sumo trebaju barem 2 igrača.';
-  static const sumoNoBots = 'Sumo se igra bez robota.';
   static const settingMap = 'Mapa';
   /// 0 is Automatski (10 x (players - 1)), else the number.
   static String winPointsName(int n) => n == 0 ? 'Automatski' : '$n';
@@ -297,7 +295,6 @@ abstract final class Strings {
   static const packUnavailable = 'Taj paket nije dostupan.';
   static const vukodlakSoon = 'Vukodlak još nije spreman na ovom televizoru.';
   static const uljezSoon = 'Uljez još nije spreman na ovom televizoru.';
-  static const curveNeedsTwo = 'Za Curve trebaju barem 2 igrača. Dodaj robota ili pozovi prijatelja.';
   static const noSuchPlayer = 'Tog igrača nema.';
   static const cannotKickSelf = 'Ne možeš izbaciti sebe.';
   static const botsBetweenGames = 'Robote možeš mijenjati samo između igara.';

@@ -4,7 +4,6 @@ import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/session/session.dart';
 import 'package:tv/session/wolf_match.dart';
-import 'package:tv/session/wolf_text.dart';
 import 'package:tv/strings.dart';
 
 import 'session_test.dart' show FakePeer, join;
@@ -56,13 +55,13 @@ void main() {
     setUpSession(4);
     ps[0].say(const StartGame(GameKind.vukodlak, null));
     expect(s.phase, Phase.lobby);
-    expect(ps[0].last<ErrorMsg>()!.message, WolfText.needPlayers);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.vukodlak, s.playerInfos)!.line);
     s.dispose();
 
     setUpSession(5, bots: 1);
     ps[0].say(const StartGame(GameKind.vukodlak, null));
     expect(s.phase, Phase.lobby, reason: 'a bot is in the lobby');
-    expect(ps[0].last<ErrorMsg>()!.message, WolfText.noBots);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.vukodlak, s.playerInfos)!.line);
     s.dispose();
   });
 

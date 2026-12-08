@@ -34,12 +34,12 @@ void main() {
     setUpSession(2);
     ps[0].say(const StartGame(GameKind.uljez, null));
     expect(s.phase, Phase.lobby);
-    expect(ps[0].last<ErrorMsg>()!.message, UljezText.needPlayers);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.uljez, s.playerInfos)!.line);
     s.dispose();
     setUpSession(3, bots: 1);
     ps[0].say(const StartGame(GameKind.uljez, null));
     expect(s.phase, Phase.lobby);
-    expect(ps[0].last<ErrorMsg>()!.message, UljezText.noBots);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.uljez, s.playerInfos)!.line);
     s.dispose();
     setUpSession(3);
     ps[1].say(const StartGame(GameKind.uljez, null));

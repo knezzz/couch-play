@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/packs/party_packs.dart';
 import 'package:tv/session/ideja_match.dart';
 import 'package:tv/strings.dart';
-import 'package:tv/session/party_text.dart';
 import 'package:tv/session/session.dart';
 
 import 'session_test.dart' show FakePeer, join;
@@ -99,7 +98,7 @@ void main() {
   test('eight players at most, and a dropped ninth does not count', () async {
     room(9);
     ps[0].say(const StartGame(GameKind.ideja, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.idejaTooMany);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.ideja, s.playerInfos)!.line);
     expect(s.phase, Phase.lobby);
     await ps[8].drop();
     ps[0].say(const StartGame(GameKind.ideja, null));
@@ -110,11 +109,11 @@ void main() {
   test('three players at least, no bots, a pack of each kind', () {
     room(2);
     ps[0].say(const StartGame(GameKind.ideja, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.idejaNeedPlayers);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.ideja, s.playerInfos)!.line);
     s.dispose();
     room(3, bots: 1);
     ps[0].say(const StartGame(GameKind.ideja, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.noBots);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.ideja, s.playerInfos)!.line);
     s.dispose();
     room(3);
     s.idejaWordPacks = [];

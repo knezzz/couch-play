@@ -38,6 +38,9 @@ void main() {
     expect(gameFit(GameKind.ideja, group(16))?.line, 'Previše igrača: najviše 8, vas je 16');
     expect(gameFit(GameKind.blef, group(2))?.line, 'Treba barem 3 igrača, vas je 2');
     expect(gameFit(GameKind.quiz, group(0))?.line, 'Treba barem 1 igrač, vas je 0');
+    // Curve is the one game short of players that robots can fill.
+    expect(gameFit(GameKind.curve, group(1))?.line, 'Treba barem 2 igrača, vas je 1. Dodaj robota.');
+    expect(gameFit(GameKind.sumo, group(1))?.line, 'Treba barem 2 igrača, vas je 1');
     expect(gameFit(GameKind.blef, group(3, bots: 1))?.line, 'Ova igra je bez robota');
   });
 

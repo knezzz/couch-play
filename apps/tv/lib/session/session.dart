@@ -22,7 +22,6 @@ import 'party_text.dart';
 import 'uljez_match.dart';
 import 'uljez_text.dart';
 import 'wolf_match.dart';
-import 'wolf_text.dart';
 import '../strings.dart';
 
 enum Phase { lobby, quiz, curve, wolf, uljez, objasni, koliko, blef, tkobi, tenkovi, ideja, results }
@@ -654,8 +653,7 @@ class Session {
   /// StartGame; the host's chosen pack is used otherwise.
   String? _launch(GameKind game, String? packId) {
     final fit = gameFit(game, playerInfos);
-    // Kviz has no refusal text: nobody starts it without a connected player.
-    if (fit != null && game != GameKind.quiz) return _refusal(game, fit.problem);
+    if (fit != null) return fit.line;
     switch (game) {
       case GameKind.quiz:
         // The host's chosen pack; a pack named in StartGame still wins (old callers).
@@ -718,21 +716,6 @@ class Session {
     onStart?.call(game, packId);
     return null;
   }
-
-  /// Igraj's own words for what [gameFit] found.
-  String _refusal(GameKind game, FitProblem problem) => switch (game) {
-        GameKind.curve || GameKind.quiz => Strings.curveNeedsTwo,
-        GameKind.sumo => problem == FitProblem.bots ? Strings.sumoNoBots : Strings.sumoNeedsTwo,
-        GameKind.vukodlak => problem == FitProblem.bots ? WolfText.noBots : WolfText.needPlayers,
-        GameKind.uljez => problem == FitProblem.bots ? UljezText.noBots : UljezText.needPlayers,
-        _ when problem == FitProblem.bots => PartyText.noBots,
-        GameKind.objasni => PartyText.objasniNeedPlayers,
-        GameKind.koliko => PartyText.kolikoNeedPlayers,
-        GameKind.blef => PartyText.blefNeedPlayers,
-        GameKind.tkobi => PartyText.tkobiNeedPlayers,
-        GameKind.tenkovi => PartyText.tenkoviNeedPlayers,
-        GameKind.ideja => problem == FitProblem.tooMany ? PartyText.idejaTooMany : PartyText.idejaNeedPlayers,
-      };
 
   void _kick(PeerSocket peer, int playerId) {
     final from = _playerOf(peer);

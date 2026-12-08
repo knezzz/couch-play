@@ -202,6 +202,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final g = _game, n = widget.games.length;
     final prev = widget.games[(_i + n - 1) % n],
         next = widget.games[(_i + 1) % n];
+    // With nobody connected the players panel already says we are waiting.
+    final fit = widget.players.any((p) => p.connected && !p.bot) ? gameFit(g, widget.players)?.line : null;
     return PopScope(
       // Back closes the settings first; with them closed the system takes it (exit).
       canPop: !_settingsOpen && !_counts,
@@ -267,13 +269,15 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          // Tighter with the fit line, so the card still ends above the settings panel (716).
+                          SizedBox(height: fit == null ? 20 : 0),
                           Text(
                             Strings.gameBlurb(g, packs: widget.quizPacks, questions: widget.quizQuestions),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 44,
-                              color: Color(0xFFE6E6F0),
-                              shadows: [
+                              height: fit == null ? null : 1.2,
+                              color: const Color(0xFFE6E6F0),
+                              shadows: const [
                                 Shadow(
                                   blurRadius: 12,
                                   offset: Offset(0, 2),
@@ -282,7 +286,19 @@ class _HomeScreenState extends State<HomeScreen> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          if (fit != null)
+                            Text(
+                              fit,
+                              key: const ValueKey('fit-line'),
+                              style: const TextStyle(
+                                fontSize: 36,
+                                height: 1.2,
+                                fontWeight: FontWeight.w700,
+                                color: tvAccent,
+                                shadows: [Shadow(blurRadius: 12, offset: Offset(0, 2), color: Color(0xB3000000))],
+                              ),
+                            ),
+                          SizedBox(height: fit == null ? 20 : 8),
                           Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 200,

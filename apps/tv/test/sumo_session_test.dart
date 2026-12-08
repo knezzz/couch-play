@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/session/session.dart';
-import 'package:tv/strings.dart';
 
 import 'session_test.dart' show FakePeer, join;
 
@@ -55,12 +54,12 @@ void main() {
   test('needs two players and no robots', () {
     final ps = lobby(1);
     ps.first.say(const StartGame(GameKind.sumo, null));
-    expect(ps.first.last<ErrorMsg>(), const ErrorMsg(Strings.sumoNeedsTwo));
+    expect(ps.first.last<ErrorMsg>(), ErrorMsg(gameFit(GameKind.sumo, s.playerInfos)!.line));
     expect(s.phase, Phase.lobby);
     final qs = lobby(2);
     qs.first.say(const SetBots(1));
     qs.first.say(const StartGame(GameKind.sumo, null));
-    expect(qs.first.last<ErrorMsg>(), const ErrorMsg(Strings.sumoNoBots));
+    expect(qs.first.last<ErrorMsg>(), ErrorMsg(gameFit(GameKind.sumo, s.playerInfos)!.line));
     expect(s.phase, Phase.lobby);
     s.dispose();
   });

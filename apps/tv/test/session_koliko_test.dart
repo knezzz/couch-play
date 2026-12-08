@@ -46,11 +46,11 @@ void main() {
   test('2 to 8 humans, no bots, only the host, a pack', () {
     setUpSession(1);
     ps[0].say(const StartGame(GameKind.koliko, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.kolikoNeedPlayers);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.koliko, s.playerInfos)!.line);
     s.dispose();
     setUpSession(2, bots: 1);
     ps[0].say(const StartGame(GameKind.koliko, null));
-    expect(ps[0].last<ErrorMsg>()!.message, PartyText.noBots);
+    expect(ps[0].last<ErrorMsg>()!.message, gameFit(GameKind.koliko, s.playerInfos)!.line);
     s.dispose();
     setUpSession(2);
     ps[1].say(const StartGame(GameKind.koliko, null));

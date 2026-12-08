@@ -159,7 +159,7 @@ void main() {
       s.sfx = FakeSfx();
       expect(s.startFromTv(GameKind.quiz), Strings.homeNeedPlayers, reason: 'nobody has joined');
       a = join(s, 'Ana', token: 'ta');
-      expect(s.startFromTv(GameKind.curve), Strings.curveNeedsTwo);
+      expect(s.startFromTv(GameKind.curve), 'Treba barem 2 igrača, vas je 1. Dodaj robota.');
       expect(s.phase, Phase.lobby);
       expect((s.sfx as FakeSfx).played.where((x) => x == Sound.menuConfirm), isEmpty);
       s.dispose();

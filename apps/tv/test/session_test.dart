@@ -375,7 +375,7 @@ void main() {
     a.say(const StartGame(GameKind.curve, null));
     expect(
         a.sent.last,
-        const ErrorMsg(Strings.curveNeedsTwo));
+        const ErrorMsg('Treba barem 2 igrača, vas je 1. Dodaj robota.'));
     expect(s.phase, Phase.lobby);
     expect(started, isEmpty);
     a.say(const SetBots(1));

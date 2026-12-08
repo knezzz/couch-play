@@ -28,7 +28,8 @@ String playersRange(GameKind game) {
   final n = group.where((p) => !p.bot && p.connected).length + (game == GameKind.curve ? bots : 0);
   final (least, most) = playerLimits(game);
   if (n < least) {
-    return (problem: FitProblem.tooFew, line: 'Treba barem $least ${least == 1 ? 'igrač' : 'igrača'}, vas je $n');
+    final hint = game == GameKind.curve ? '. Dodaj robota.' : ''; // the one game robots can fill
+    return (problem: FitProblem.tooFew, line: 'Treba barem $least ${least == 1 ? 'igrač' : 'igrača'}, vas je $n$hint');
   }
   if (n > most) return (problem: FitProblem.tooMany, line: 'Previše igrača: najviše $most, vas je $n');
   return null;
