@@ -117,6 +117,11 @@ the sofa tells its player it's their move.
   vote starting; Vukodlak your night action and the day vote; Ideja za milijun thinking starts, you're the next
   pitcher, you're the investor (investing and Kreni); Tenkovi a new aim turn; Curve and Sumo the countdown before a
   round; the host when the game ends and the next step is theirs. Not for: other players' actions, scores, reveals.
+  Added from the build (PM, 2026-12-08): Uljez the caught impostor's guess; Vukodlak "Spreman" before night 1 and
+  the night for every living player (buzzing only the roles that act would give them away); the hunter's farewell
+  shot only if the hunter is already revealed on the TV; Tenkovi at the drive phase instead of the aim turn (one buzz
+  for both); Objasni the explainer whenever their turn starts without their own Kreni. Silent: the optional "Idemo
+  glasati" wish, the host's team-confirm Kreni.
 - **How:** one short buzz (about 200 ms; two short ones for "you're next" in turn games) with the browser's vibration
   call, plus a short full-screen flash in the player's colour on every phone, because iPhones' Safari has no
   vibration for web pages. Android Chrome only lets a page vibrate after the player has tapped it once; joining
