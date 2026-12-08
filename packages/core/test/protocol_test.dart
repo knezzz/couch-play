@@ -49,6 +49,8 @@ void main() {
       const Results([Placement(1, 1, 7, 3)]),
       const Effect('confetti'),
       const Pong(123),
+      const YourMove(),
+      const YourMove(next: true),
       const Waiting('Waiting for the host.'),
       const ErrorMsg('The game is full (8 players).'),
       const Kicked(),

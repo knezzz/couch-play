@@ -584,6 +584,7 @@ sealed class Message with _JsonEq {
             ground: _tkGround(m['ground'] as List?),
             x: _tkX(m['x'] as int?)),
         'pong' => Pong(m['t'] as int),
+        'yourMove' => YourMove(next: m['next'] as bool),
         'waiting' => Waiting(m['reason'] as String),
         'error' => ErrorMsg(m['message'] as String),
         'kicked' => const Kicked(),
@@ -973,6 +974,17 @@ class Pong extends Message {
   String get type => 'pong';
   @override
   Map<String, Object?> get fields => {'t': t};
+}
+
+/// TV to one phone: the game now waits on you. [next] is the turn games'
+/// "you're next" (two short buzzes), otherwise one.
+class YourMove extends Message {
+  final bool next;
+  const YourMove({this.next = false});
+  @override
+  String get type => 'yourMove';
+  @override
+  Map<String, Object?> get fields => {'next': next};
 }
 
 class Waiting extends Message {
