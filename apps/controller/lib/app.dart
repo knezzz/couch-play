@@ -49,8 +49,11 @@ class SavedJoin {
 
 /// Routes the TV's messages to a screen. No web imports, so it runs in tests.
 class App extends StatefulWidget {
-  const App(this.conn, {this.addPack, this.saved, this.onSave, super.key});
+  const App(this.conn, {this.addPack, this.saved, this.onSave, this.vibrate, super.key});
   final Connection conn;
+
+  /// Browser-only: buzz in milliseconds on, off, on (see main); null in tests.
+  final void Function(List<int> pattern)? vibrate;
 
   /// A name kept from an earlier join: send Join at once instead of asking.
   final SavedJoin? saved;
@@ -135,8 +138,20 @@ class _AppState extends State<App> {
     );
   }
 
+  /// The game now waits on this phone: a buzz, and a flash for phones that
+  /// can't (iPhone Safari has no web vibration).
+  void _yourMove(YourMove m) {
+    try {
+      widget.vibrate?.call(m.next ? const [100, 100, 100] : const [200]);
+    } catch (_) {
+      // No vibration in this browser: the flash is enough.
+    }
+    _playEffect(const Effect('colorPulse'));
+  }
+
   void _onMessage(Message m) {
     if (m is Effect) return _playEffect(m);
+    if (m is YourMove) return _yourMove(m);
     final before = _screen;
     setState(() {
       switch (m) {

@@ -1,3 +1,4 @@
+import 'dart:js_interop';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -38,6 +39,10 @@ void _save(SavedJoin? j) {
   }
 }
 
+// Chrome refuses quietly until the page was tapped once (joining counts).
+void _vibrate(List<int> pattern) =>
+    web.window.navigator.vibrate([for (final ms in pattern) ms.toJS].toJS);
+
 void main() {
   if (Uri.base.queryParameters['spike'] == 'blef') {
     runApp(MaterialApp(theme: theme, home: const BlefSpikeScreen()));
@@ -56,6 +61,7 @@ void main() {
       addPack: pickAndUploadPack,
       saved: _saved(),
       onSave: _save,
+      vibrate: _vibrate,
     ),
   );
 }
