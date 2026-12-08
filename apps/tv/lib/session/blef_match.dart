@@ -119,6 +119,7 @@ class BlefMatch {
     sfx.play(Sound.quizStart);
     for (final id in ids) {
       send(id, _writeMsg(id));
+      send(id, const YourMove());
     }
     _runClock(_endWriting);
     notify?.call();
@@ -167,6 +168,7 @@ class BlefMatch {
     _left = pickTime.inSeconds;
     for (final id in ids) {
       send(id, _listMsg(id));
+      send(id, const YourMove());
     }
     _runClock(_endPicking);
     notify?.call();

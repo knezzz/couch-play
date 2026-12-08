@@ -211,6 +211,10 @@ class WolfMatch {
       notify?.call();
     });
     _sendPrompts();
+    // Everyone has a task; buzzing only the roles would give them away.
+    for (final id in alive) {
+      send(id, const YourMove());
+    }
     notify?.call();
     _checkEmpty();
     _checkNightDone();
@@ -483,6 +487,7 @@ class WolfMatch {
     _voteIds = alive;
     for (final id in alive) {
       send(id, VotePrompt(day: day, seconds: 0, ids: _voteIds, canVote: game.canVote(id)));
+      if (game.canVote(id)) send(id, const YourMove());
     }
     notify?.call();
     _checkEmpty();

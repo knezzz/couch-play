@@ -160,6 +160,12 @@ class ObjasniMatch {
     }
   }
 
+  /// The next explainer, whose Kreni the game waits for.
+  void _callExplainer() {
+    final id = game.explainer;
+    if (id != null && !paused) send(id, const YourMove(next: true));
+  }
+
   // ---- messages in ----
 
   void onReshuffle(int id) {
@@ -207,6 +213,7 @@ class ObjasniMatch {
     _tick?.cancel();
     if (game.teamNeedsPause) _startPause();
     _sendTurn(ObjasniStageTv.ready);
+    _callExplainer();
     notify?.call();
   }
 
@@ -217,6 +224,9 @@ class ObjasniMatch {
     sfx.play(Sound.quizStart);
     _runClock();
     _sendTurn(ObjasniStageTv.play);
+    for (final id in ids) {
+      if (_role(id) == ObjasniRole.watch) send(id, const YourMove()); // Prekršaj
+    }
     notify?.call();
   }
 
@@ -274,11 +284,13 @@ class ObjasniMatch {
 
   void setAway(int id, bool away) {
     if (!ids.contains(id) || stage == ObjasniStageTv.over) return;
+    final before = game.explainer;
     game.setAway(id, away);
     // An explainer who drops mid-turn (a locked iPhone) does not end the turn:
     // the clock runs on and they resume with the current word on return.
     if (stage == ObjasniStageTv.ready) _sendTurn(ObjasniStageTv.ready);
     _checkPause();
+    if (stage == ObjasniStageTv.ready && game.explainer != before) _callExplainer();
     notify?.call();
   }
 

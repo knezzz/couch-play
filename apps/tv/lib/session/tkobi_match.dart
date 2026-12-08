@@ -82,6 +82,7 @@ class TkobiMatch {
     sfx.play(Sound.quizStart);
     for (final id in ids) {
       send(id, _askMsg(id));
+      send(id, const YourMove());
     }
     _tick?.cancel();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {

@@ -139,6 +139,7 @@ class UljezMatch {
     }
     _broadcastTurn();
     _sendWishes();
+    send(game.speaker!, const YourMove());
     _checkEmpty();
     notify?.call();
   }
@@ -173,6 +174,7 @@ class UljezMatch {
     sfx.play(Sound.voteBell);
     for (final id in game.alive) {
       send(id, VotePrompt(day: voteNo, seconds: 0, ids: game.alive));
+      send(id, const YourMove());
     }
     notify?.call();
     _checkVoteDone();

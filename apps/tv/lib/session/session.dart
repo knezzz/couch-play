@@ -146,6 +146,29 @@ class Session {
     _changes.dispose();
   }
 
+  /// Everything a match sends a phone. "Your move" is dropped for the phone whose
+  /// own message brought it about, and within a second of its last one (bots and
+  /// dropped phones have no socket).
+  void _send(int id, Message m) {
+    final socket = _byId(id)?.socket;
+    if (socket == null) return;
+    if (m is YourMove) {
+      final now = _clock(), last = _buzzed[id];
+      if (id == _actor || (last != null && now - last < const Duration(seconds: 1))) return;
+      _buzzed[id] = now;
+    }
+    socket.send(m);
+  }
+
+  final _buzzed = <int, Duration>{};
+  int? _actor; // whose message is being handled
+
+  void _yourMove(Iterable<int> ids) {
+    for (final id in ids) {
+      _send(id, const YourMove());
+    }
+  }
+
   void _notify() {
     _tellHost();
     _tellPlayers();
@@ -286,6 +309,15 @@ class Session {
   }
 
   void _onMessage(PeerSocket peer, Message m) {
+    _actor = _playerOf(peer)?.id;
+    try {
+      _handle(peer, m);
+    } finally {
+      _actor = null;
+    }
+  }
+
+  void _handle(PeerSocket peer, Message m) {
     switch (m) {
       case Ping(:final t):
         peer.send(Pong(t));
@@ -1147,7 +1179,7 @@ class Session {
       ids: [for (final p in parts) p.id],
       pack: pack,
       settings: _settings,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       clock: _clock,
       random: _random,
       sfx: sfx,
@@ -1202,7 +1234,7 @@ class Session {
       ids: [for (final p in parts) p.id],
       settings: _settings,
       clock: _clock,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       random: _random,
       sfx: sfx,
       notify: _notify,
@@ -1228,7 +1260,7 @@ class Session {
       problems: problems,
       words: words,
       settings: _settings,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       random: _random,
       sfx: sfx,
       notify: _notify,
@@ -1257,7 +1289,7 @@ class Session {
       ids: [for (final p in parts) p.id],
       pack: pack,
       settings: _settings,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       clock: _clock,
       random: _random,
       sfx: sfx,
@@ -1287,7 +1319,7 @@ class Session {
       ids: [for (final p in parts) p.id],
       pack: pack,
       settings: _settings,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       clock: _clock,
       random: _random,
       sfx: sfx,
@@ -1319,7 +1351,7 @@ class Session {
       pack: pack,
       settings: _settings,
       hostId: () => hostId,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       clock: _clock,
       random: _random,
       sfx: sfx,
@@ -1352,7 +1384,7 @@ class Session {
       ids: [for (final p in parts) p.id],
       pack: pack,
       settings: _settings,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       clock: _clock,
       random: _random,
       avoid: _lastImpostors,
@@ -1390,7 +1422,7 @@ class Session {
       ids: [for (final p in parts) p.id],
       nameOf: (id) => _byId(id)?.name ?? '',
       settings: _settings,
-      send: (id, m) => _byId(id)?.socket?.send(m),
+      send: _send,
       clock: _clock,
       random: _random,
       sfx: sfx,
@@ -1425,6 +1457,7 @@ class Session {
     _gameHost = hostId;
     _phase = Phase.curve;
     _sendStatuses();
+    _yourMove(_simIdOf.keys);
     _notify();
   }
 
@@ -1447,6 +1480,7 @@ class Session {
     _gameHost = hostId;
     _phase = Phase.curve;
     _sendStatuses();
+    _yourMove(_simIdOf.keys);
     _notify();
   }
 
@@ -1580,8 +1614,9 @@ class Session {
     sfx.play(Sound.quizStart);
     final msg = _questionFor(q);
     for (final id in _quizIds) {
-      _byId(id)?.socket?.send(msg);
+      _send(id, msg);
     }
+    _yourMove(_quizIds);
   }
 
   int? _lastBeatSec; // the last second whose heartbeat played, this question
@@ -1832,6 +1867,7 @@ class Session {
     sim.startRound();
     _curveRound++;
     _sendStatuses();
+    _yourMove(_simIdOf.keys);
   }
 
   /// Ends the match at once when fewer than 2 are still in it, or when no
@@ -2022,6 +2058,7 @@ class Session {
     sim.startRound();
     _curveRound++;
     _sendStatuses();
+    _yourMove(_simIdOf.keys);
     _notify();
   }
 
@@ -2069,6 +2106,7 @@ class Session {
 
   /// Leaves the results phase. The TV calls it 8 s after [finishGame].
   void returnToLobby() {
+    final finished = _phase == Phase.results || _wolf?.stage == WolfStage.over;
     _phase = Phase.lobby;
     _closeHostView();
     _gameHost = null;
@@ -2098,6 +2136,8 @@ class Session {
     _simIdOf.clear();
     _gone.clear();
     _broadcastLobby();
+    final host = hostId;
+    if (finished && host != null) _yourMove([host]);
     _notify();
   }
 }

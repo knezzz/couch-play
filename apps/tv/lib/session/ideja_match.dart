@@ -192,6 +192,9 @@ class IdejaMatch {
     _clock(settings.idejaThink, _closeThinking);
     _watchInvestor();
     _tell();
+    for (final id in game.pitchers) {
+      send(id, const YourMove());
+    }
   }
 
   void _closeIfAllSent() {
@@ -202,6 +205,9 @@ class IdejaMatch {
     _tick?.cancel();
     game.closeThinking();
     _startPitch();
+    // The first pitcher had no "you're next" screen.
+    final first = pitcher;
+    if (first != null) send(first, const YourMove());
   }
 
   void _startPitch() {
@@ -223,12 +229,15 @@ class IdejaMatch {
     stage = IdejaStage.next;
     _timer = Timer(nextTime, _startPitch);
     _tell();
+    final up = game.upNext;
+    if (up != null) send(up, const YourMove(next: true));
   }
 
   void _invest() {
     stage = IdejaStage.invest;
     _watchInvestor();
     _tell();
+    send(game.investor, const YourMove());
   }
 
   void _reveal() {
@@ -263,6 +272,12 @@ class IdejaMatch {
     _watchInvestor();
     if (game.nextInvestor == null) _timer = Timer(standingsTime, _end);
     _tell();
+    _callNextInvestor();
+  }
+
+  void _callNextInvestor() {
+    final id = game.nextInvestor;
+    if (id != null) send(id, const YourMove()); // their Kreni
   }
 
   void _end() {
@@ -307,6 +322,7 @@ class IdejaMatch {
     _watchInvestor();
     if (game.nextInvestor == null) _timer = Timer(standingsTime, _end);
     _tell();
+    _callNextInvestor();
   }
 
   /// [kicked]: gone for good, so nothing waits for them.

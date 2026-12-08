@@ -71,7 +71,9 @@ void main() {
     // the full message streams of the impostor and a villager have the same shape and timing
     final villager = r.match.ids.firstWhere((i) => i != r.impostor);
     await r.toVote(t);
-    expect([for (final e in r.sent[r.impostor]!) '${e.$1}${shape(e.$2)}'], [for (final e in r.sent[villager]!) '${e.$1}${shape(e.$2)}']);
+    // YourMove follows the clue turns, which the whole room sees, so it is left out.
+    List<String> stream(int id) => [for (final e in r.sent[id]!) if (e.$2 is! YourMove) '${e.$1}${shape(e.$2)}'];
+    expect(stream(r.impostor), stream(villager));
     r.match.dispose();
   });
 

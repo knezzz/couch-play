@@ -207,6 +207,9 @@ class TenkoviTvMatch {
     _loop?.cancel();
     stage = TenkoviStageTv.aim;
     _tellAll();
+    for (final t in round.living) {
+      send(t.id, const YourMove());
+    }
     _maybeFire(); // everyone left may be away
     _checkStall();
     notify?.call();
