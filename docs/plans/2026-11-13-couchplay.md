@@ -1127,6 +1127,6 @@ Spec: `2026-11-13-couchplay-design.md`, "Your move: buzz the phone". No board: a
 ### Task 66: Resizable TV window, every screen scaled to fit (added 2026-12-09, person request)
 
 Spec: `2026-11-13-couchplay-design.md`, "Visual style", "Any window size". No board.
-- [ ] Every TV screen and overlay (games, results, pause, home) sits on the 1920×1080 canvas scaled to the window (`TvCanvas` or the same FittedBox); a test per screen family that a 16:9 and a wider/taller window draw without overflow.
-- [ ] Minimum window size on macOS (and Windows if it's one line); window stays resizable.
-- [ ] Review. No visual QA (person: just make it fit and respect the bounds).
+- [x] Every TV screen and overlay (games, results, pause, home) sits on the 1920×1080 canvas scaled to the window (`TvCanvas` or the same FittedBox); a test per screen family that a 16:9 and a wider/taller window draw without overflow.
+- [x] Minimum window size on macOS (and Windows if it's one line); window stays resizable.
+- [x] Review. No visual QA (person: just make it fit and respect the bounds).
