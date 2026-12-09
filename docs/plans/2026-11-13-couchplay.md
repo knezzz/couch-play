@@ -1123,3 +1123,10 @@ Spec: `2026-11-13-couchplay-design.md`, "Your move: buzz the phone". No board: a
 - [x] One "your move" signal from the TV to just the phones that must act, at the moments the spec lists per game; tests first (who gets it, not the one who just acted, at most one per second).
 - [x] Phone: vibrate (200 ms; two short for "you're next") where the browser allows, plus the colour flash on every phone.
 - [x] Review; QA on macOS release with Chrome phones (flash; vibrate call made, checked in the page) through one round of every game; the person's Pixel 6a for a real buzz only if they connect it and say so.
+
+### Task 66: Resizable TV window, every screen scaled to fit (added 2026-12-09, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, "Visual style", "Any window size". No board.
+- [ ] Every TV screen and overlay (games, results, pause, home) sits on the 1920×1080 canvas scaled to the window (`TvCanvas` or the same FittedBox); a test per screen family that a 16:9 and a wider/taller window draw without overflow.
+- [ ] Minimum window size on macOS (and Windows if it's one line); window stays resizable.
+- [ ] Review. No visual QA (person: just make it fit and respect the bounds).

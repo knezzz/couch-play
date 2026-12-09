@@ -354,6 +354,11 @@ screens" (https://claude.ai/artifact/SX8ertCTfhPyLpSpti4PKe), with a copy of its
 The built screens follow it. Tokens: background #14141E, surface #1F1F2C, raised #2A2A3A, text #F4F4F8, muted #A9A9BC,
 accent and focus #4DD9FF; Roboto; TV text at least 40 px, phone text at least 16 px, phone buttons at least 56–64 px.
 
+**Any window size (person, 2026-12-09):** the TV app's window (Mac, Windows) can be resized freely. Every TV screen
+draws on the 1920×1080 canvas, scaled to fit the window with bars on the sides or top (`TvCanvas`), so nothing spills
+past the window or gets cut off. Landscape only; tall or odd window shapes just get bigger bars. A small minimum window
+size keeps it from collapsing. Left out: layouts that reflow for other shapes, and checking how small windows look.
+
 ### Phone home, live with the TV (person approved, 2026-11-21)
 
 Reference: canvas "Phone Home Redesign" (https://claude.ai/artifact/KubYHAdsEemypKYNBZH8LK), copy in
