@@ -2,12 +2,15 @@ import 'dart:math';
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/session/blef_match.dart' show BlefStageTv;
 import 'package:tv/session/objasni_match.dart' show ObjasniStageTv;
 import 'package:tv/session/tenkovi_match.dart';
 import 'package:tv/session/uljez_match.dart';
 import 'package:tv/session/wolf_match.dart';
+import 'package:tv/strings.dart';
+import 'package:tv/ui/back_guard.dart';
 import 'package:tv/ui/blef/blef_screen.dart';
 import 'package:tv/ui/curve/name_strip.dart';
 import 'package:tv/ui/curve/round_break_card.dart';
@@ -142,6 +145,46 @@ void main() {
       inside('tenkovi');
       await t.pumpWidget(const SizedBox());
       tenkovi.dispose();
+    });
+
+    testWidgets('${size.width.toInt()}x${size.height.toInt()}: the Back dialogs (end, kick list, kick confirm) stay inside the window', (t) async {
+      t.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final nav = GlobalKey<NavigatorState>();
+      await t.pumpWidget(MaterialApp(
+        theme: tvTheme(),
+        navigatorKey: nav,
+        builder: (_, child) => BackGuard(navigatorKey: nav, active: () => true, changes: ValueNotifier(0), onEnd: () {}, players: () => eight, onKick: (_) {}, child: child!),
+        home: const Scaffold(body: Center(child: Text('game'))),
+      ));
+      void inside(String what, List<Finder> finders) {
+        expect(t.takeException(), isNull, reason: what);
+        for (final f in finders) {
+          expect(f, findsWidgets, reason: what);
+          final r = t.getRect(f.first);
+          expect(r.left, greaterThanOrEqualTo(-1), reason: '$what $r');
+          expect(r.top, greaterThanOrEqualTo(-1), reason: '$what $r');
+          expect(r.right, lessThanOrEqualTo(size.width + 1), reason: '$what $r');
+          expect(r.bottom, lessThanOrEqualTo(size.height + 1), reason: '$what $r');
+        }
+      }
+
+      Future<void> settle() async {
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 400));
+      }
+
+      await t.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle();
+      inside('end dialog', [find.text(Strings.endGameTitle), find.text(Strings.no), find.text(Strings.yes), find.text(Strings.kickPlayer).last]);
+      await t.tap(find.text(Strings.kickPlayer).last);
+      await settle();
+      inside('kick list', [find.text(Strings.kickPlayer).first, find.textContaining('Igrac1'), find.textContaining('Igrac8')]);
+      await t.tap(find.textContaining('Igrac1'));
+      await settle();
+      inside('kick confirm', [find.textContaining('Igrac1'), find.text(Strings.no), find.text(Strings.yes)]);
     });
   }
 }

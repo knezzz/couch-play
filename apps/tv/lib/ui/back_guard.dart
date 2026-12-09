@@ -74,7 +74,7 @@ class _BackGuardState extends State<BackGuard> with WidgetsBindingObserver {
     if (ctx == null) return;
     _open = true;
     final canKick = widget.players != null && widget.onKick != null;
-    final r = await showDialog<_Choice>(context: ctx, builder: (_) => _EndGameDialog(canKick: canKick));
+    final r = await showDialog<_Choice>(context: ctx, builder: (_) => _onCanvas(_EndGameDialog(canKick: canKick)));
     if (r == _Choice.kick && mounted) await _kick(ctx);
     _open = false;
     if (r == _Choice.end && mounted) widget.onEnd();
@@ -82,11 +82,11 @@ class _BackGuardState extends State<BackGuard> with WidgetsBindingObserver {
 
   Future<void> _kick(BuildContext ctx) async {
     final people = widget.players!();
-    final id = await showDialog<int>(context: ctx, builder: (_) => _KickDialog(people));
+    final id = await showDialog<int>(context: ctx, builder: (_) => _onCanvas(_KickDialog(people)));
     if (id == null || !mounted) return;
     final name = people.where((p) => p.id == id).firstOrNull?.name ?? '';
     if (!ctx.mounted) return;
-    final yes = await showDialog<bool>(context: ctx, builder: (_) => _KickConfirm(name));
+    final yes = await showDialog<bool>(context: ctx, builder: (_) => _onCanvas(_KickConfirm(name)));
     if (yes == true && mounted) widget.onKick!(id);
   }
 
@@ -126,6 +126,9 @@ class _BackGuardState extends State<BackGuard> with WidgetsBindingObserver {
 }
 
 enum _Choice { end, kick }
+
+/// The dialogs sit above every screen's own canvas, so scale them on the 1920x1080 canvas like the screens.
+Widget _onCanvas(Widget dialog) => FittedBox(child: SizedBox(width: 1920, height: 1080, child: dialog));
 
 class _EndGameDialog extends StatelessWidget {
   const _EndGameDialog({required this.canKick});
