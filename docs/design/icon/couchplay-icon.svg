@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
+  <!-- CouchPlay app icon, A6 in red (person, 2026-12-10). Background square is the full tile; platforms add their own mask/margin. -->
+  <rect width="100" height="100" rx="22" fill="#14141E"/>
+  <rect x="18" y="28" width="64" height="32" rx="13" fill="#FF4D6D"/>
+  <rect x="8" y="46" width="21" height="32" rx="10" fill="#FF4D6D"/>
+  <rect x="71" y="46" width="21" height="32" rx="10" fill="#FF4D6D"/>
+  <rect x="24" y="58" width="52" height="17" rx="6" fill="#D7263D"/>
+  <polygon points="44,35 44,53 59,44" fill="#F4F4F8"/>
+</svg>

@@ -1130,3 +1130,9 @@ Spec: `2026-11-13-couchplay-design.md`, "Visual style", "Any window size". No bo
 - [x] Every TV screen and overlay (games, results, pause, home) sits on the 1920×1080 canvas scaled to the window (`TvCanvas` or the same FittedBox); a test per screen family that a 16:9 and a wider/taller window draw without overflow.
 - [x] Minimum window size on macOS (and Windows if it's one line); window stays resizable.
 - [x] Review. No visual QA (person: just make it fit and respect the bounds).
+
+### Task 67: App icon (added 2026-12-10, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon". Board: canvas "CouchPlay – ikona", artboard "Odabrana". Source `docs/design/icon/couchplay-icon.svg`.
+- [ ] Icons from the SVG for macOS (AppIcon set), Android TV (launcher icon; the TV banner shown in the TV's app row), Windows (app .ico) and the phone controller (favicon and web manifest icons). Follow each platform's own size and margin rules.
+- [ ] Review; QA: Mac release build shows the icon in the Dock and Finder; controller tab shows it in Chrome. TV install only with the person's yes.
