@@ -358,6 +358,8 @@ accent and focus #4DD9FF; Roboto; TV text at least 40 px, phone text at least 16
 play button in the backrest, on #14141E. Source: `docs/design/icon/couchplay-icon.svg`; options and the pick in the canvas
 "CouchPlay – ikona" (https://claude.ai/artifact/FN3w3KY1Tw4DmGn59a1qWM, artboard "Odabrana"). Used for the Mac,
 Android TV (launcher icon and TV banner), Windows and the phone page's browser tab. Left out: a new splash screen.
+The app's shown name is "CouchPlay" everywhere: the Mac app (Dock, Finder, menu), and the phone page's web manifest
+(home-screen shortcut) (person, 2026-12-10).
 
 **Any window size (person, 2026-12-09):** the TV app's window (Mac, Windows) can be resized freely. Every TV screen
 draws on the 1920×1080 canvas, scaled to fit the window with bars on the sides or top (`TvCanvas`), so nothing spills

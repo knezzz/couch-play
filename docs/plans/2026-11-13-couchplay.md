@@ -1136,3 +1136,9 @@ Spec: `2026-11-13-couchplay-design.md`, "Visual style", "Any window size". No bo
 Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon". Board: canvas "CouchPlay – ikona", artboard "Odabrana". Source `docs/design/icon/couchplay-icon.svg`.
 - [x] Icons from the SVG for macOS (AppIcon set), Android TV (launcher icon; the TV banner shown in the TV's app row), Windows (app .ico) and the phone controller (favicon and web manifest icons). Follow each platform's own size and margin rules.
 - [x] Review; QA: Mac release build shows the icon in the Dock and Finder; controller tab shows it in Chrome. TV install only with the person's yes.
+
+### Task 68: Shown name "CouchPlay" on the Mac and the phone shortcut (added 2026-12-10, person request)
+
+Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon" (last line).
+- [ ] Mac app shows as CouchPlay (Dock, Finder, menu bar, About); controller manifest name/short_name CouchPlay and a real description; check the Android TV and Windows labels say CouchPlay too.
+- [ ] Review; QA: Mac release build's Dock/menu name, the served manifest.
