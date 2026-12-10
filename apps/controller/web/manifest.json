@@ -1,11 +1,11 @@
 {
-    "name": "controller",
-    "short_name": "controller",
+    "name": "CouchPlay",
+    "short_name": "CouchPlay",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#14141E",
     "theme_color": "#14141E",
-    "description": "A new Flutter project.",
+    "description": "Upravljač za CouchPlay igre na televizoru",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
