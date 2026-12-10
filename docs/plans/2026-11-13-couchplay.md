@@ -1134,5 +1134,5 @@ Spec: `2026-11-13-couchplay-design.md`, "Visual style", "Any window size". No bo
 ### Task 67: App icon (added 2026-12-10, person request)
 
 Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon". Board: canvas "CouchPlay – ikona", artboard "Odabrana". Source `docs/design/icon/couchplay-icon.svg`.
-- [ ] Icons from the SVG for macOS (AppIcon set), Android TV (launcher icon; the TV banner shown in the TV's app row), Windows (app .ico) and the phone controller (favicon and web manifest icons). Follow each platform's own size and margin rules.
-- [ ] Review; QA: Mac release build shows the icon in the Dock and Finder; controller tab shows it in Chrome. TV install only with the person's yes.
+- [x] Icons from the SVG for macOS (AppIcon set), Android TV (launcher icon; the TV banner shown in the TV's app row), Windows (app .ico) and the phone controller (favicon and web manifest icons). Follow each platform's own size and margin rules.
+- [x] Review; QA: Mac release build shows the icon in the Dock and Finder; controller tab shows it in Chrome. TV install only with the person's yes.
