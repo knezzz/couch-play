@@ -20,18 +20,18 @@ void _couch(Canvas c) {
   c.drawPath(Path()..moveTo(44, 35)..lineTo(44, 53)..lineTo(59, 44)..close(), Paint()..color = _play..isAntiAlias = true);
 }
 
-/// [margin]: fraction of the canvas left empty around the tile. [rounded]: false = full-bleed square.
-/// [couchWidth]: when set, no tile shape of its own: the couch alone (or on [fill]) at that fraction of the canvas.
-typedef _Draw = void Function(Canvas c, double s);
+typedef _Draw = void Function(Canvas c);
 
 Future<Uint8List> _png(int w, int h, _Draw draw) async {
   final rec = PictureRecorder();
-  draw(Canvas(rec), 1);
+  draw(Canvas(rec));
   final img = await rec.endRecording().toImage(w, h);
   return (await img.toByteData(format: ImageByteFormat.png))!.buffer.asUint8List();
 }
 
-_Draw _tile(int size, {double margin = 0, bool rounded = true, double couch = 1}) => (c, _) {
+/// The tile with the couch. [margin]: fraction of the canvas left empty around the tile. [rounded]: false = full-bleed
+/// square. [couch]: the couch's size against the SVG's.
+_Draw _tile(int size, {double margin = 0, bool rounded = true, double couch = 1}) => (c) {
       final box = size * (1 - 2 * margin);
       c.translate(size * margin, size * margin);
       c.scale(box / 100);
@@ -48,7 +48,7 @@ _Draw _tile(int size, {double margin = 0, bool rounded = true, double couch = 1}
     };
 
 /// The couch alone on a transparent layer ([size] square), [frac] of the layer wide (Android adaptive foreground).
-_Draw _layer(int size, double frac) => (c, _) {
+_Draw _layer(int size, double frac) => (c) {
       final k = size * frac / 84;
       c.translate(size / 2, size / 2);
       c.scale(k);
@@ -57,7 +57,7 @@ _Draw _layer(int size, double frac) => (c, _) {
     };
 
 /// The TV banner: the couch on the dark background.
-_Draw _banner(int w, int h) => (c, _) {
+_Draw _banner(int w, int h) => (c) {
       c.drawRect(Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()), Paint()..color = _bg);
       final k = h * 0.62 / 50;
       c.translate(w / 2, h / 2);
@@ -82,7 +82,7 @@ void main() {
       const res = 'apps/tv/android/app/src/main/res';
       for (final (d, legacy, layer) in [('mdpi', 48, 108), ('hdpi', 72, 162), ('xhdpi', 96, 216), ('xxhdpi', 144, 324), ('xxxhdpi', 192, 432)]) {
         await put('$res/mipmap-$d/ic_launcher.png', legacy, legacy, _tile(legacy));
-        await put('$res/mipmap-$d/ic_launcher_foreground.png', layer, layer, _layer(layer, 0.6));
+        await put('$res/mipmap-$d/ic_launcher_foreground.png', layer, layer, _layer(layer, 0.56));
       }
       await put('$res/drawable/banner.png', 320, 180, _banner(320, 180));
       await put('$res/drawable-xhdpi/banner.png', 640, 360, _banner(640, 360));
