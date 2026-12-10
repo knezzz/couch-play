@@ -1140,5 +1140,5 @@ Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon". Board: canva
 ### Task 68: Shown name "CouchPlay" on the Mac and the phone shortcut (added 2026-12-10, person request)
 
 Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon" (last line).
-- [ ] Mac app shows as CouchPlay (Dock, Finder, menu bar, About); controller manifest name/short_name CouchPlay and a real description; check the Android TV and Windows labels say CouchPlay too.
-- [ ] Review; QA: Mac release build's Dock/menu name, the served manifest.
+- [x] Mac app shows as CouchPlay (Dock, Finder, menu bar, About); controller manifest name/short_name CouchPlay and a real description; check the Android TV and Windows labels say CouchPlay too.
+- [x] Review; QA: Mac release build's Dock/menu name, the served manifest.
