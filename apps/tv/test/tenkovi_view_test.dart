@@ -46,17 +46,33 @@ List<PlayerInfo> _players(int n) => [
       for (var i = 1; i <= n; i++) PlayerInfo(i, 'Igrač $i', i - 1, true, 0, character: _chars[(i - 1) % 8]),
     ];
 
-Future<void> _show(WidgetTester t, TenkoviTvMatch m, int n) async {
+Future<void> _show(WidgetTester t, TenkoviTvMatch m, int n, {String? join}) async {
   t.view.physicalSize = const Size(1920, 1080);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(MaterialApp(theme: tvTheme(), home: ValueListenableBuilder<int>(
     valueListenable: _changes,
-    builder: (_, _, _) => TenkoviView(match: m, players: _players(n)),
+    builder: (_, _, _) => TenkoviView(match: m, players: _players(n), joinAddress: join),
   )));
 }
 
 void main() {
+  testWidgets('the join address sits in the top bar, clear of the wind pill and the ready count', (t) async {
+    final m = _match(8);
+    await _show(t, m, 8, join: '192.168.100.100:8080');
+    final a = t.getRect(find.byKey(const ValueKey('tenkovi-join')));
+    expect(find.text('Pridruži se: 192.168.100.100:8080'), findsOneWidget);
+    expect(a.bottom, lessThan(100), reason: 'in the top bar, not over the field');
+    // The slot between the wind pill (ends near 1110 with the real font) and the ready count (starts near 1560).
+    // The test font is wider than the real one, so the pill and the count cannot be measured here.
+    expect(a.left, greaterThanOrEqualTo(1180));
+    expect(a.right, lessThanOrEqualTo(1540));
+    expect(a.overlaps(t.getRect(find.byKey(const ValueKey('tenkovi-header')))), isFalse);
+    await _show(t, m, 8);
+    expect(find.byKey(const ValueKey('tenkovi-join')), findsNothing, reason: 'without a URL there is no line');
+    m.dispose();
+  });
+
   testWidgets('aim stage: round, map, wind and only a count of who is ready', (t) async {
     final m = _match(8);
     await _show(t, m, 8);

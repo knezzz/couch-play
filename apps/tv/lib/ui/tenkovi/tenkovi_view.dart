@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../session/tenkovi_match.dart';
+import '../../strings.dart';
 import '../curve/curve_game.dart';
 import '../curve/name_strip.dart';
 import '../curve/winner_banner.dart';
@@ -29,9 +30,13 @@ import 'tenkovi_text.dart';
 /// laid out once per round) and no per-frame Path building (trails grow one Path
 /// per shell).
 class TenkoviView extends StatefulWidget {
-  const TenkoviView({required this.match, required this.players, super.key});
+  const TenkoviView({required this.match, required this.players, this.joinAddress, super.key});
   final TenkoviTvMatch match;
   final List<PlayerInfo> players;
+
+  /// "192.168.1.5:8080": shown small in the top bar between the wind and the status, off the field
+  /// (board UiJoinCornerCurve's address-only line).
+  final String? joinAddress;
 
   @override
   State<TenkoviView> createState() => _TenkoviViewState();
@@ -793,6 +798,24 @@ class _TenkoviViewState extends State<TenkoviView>
                                 ? _DrivePill(left: r.moveLeft)
                                 : _WindPill(wind: r.wind),
                           ),
+                          if (widget.joinAddress != null)
+                            Positioned(
+                              left: 1180,
+                              top: 0,
+                              width: 360,
+                              height: 100,
+                              child: Center(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    '${Strings.joinCornerCurve} ${widget.joinAddress}',
+                                    key: const ValueKey('tenkovi-join'),
+                                    maxLines: 1,
+                                    style: const TextStyle(fontSize: 30, color: Color(0xFFA9A9BC)),
+                                  ),
+                                ),
+                              ),
+                            ),
                           Positioned(
                             right: 40,
                             top: 0,

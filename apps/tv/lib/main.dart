@@ -131,6 +131,7 @@ class _TvAppState extends State<TvApp> {
       _session.objasniPacks = await loadObjasniPacks(rootBundle);
       _session.kolikoPacks = await loadKolikoPacks(rootBundle);
       _session.foraPacks = await loadForaPacks(rootBundle);
+      _session.jekaPacks = await loadJekaPacks(rootBundle);
       _session.postotakPacks = await loadPostotakPacks(rootBundle);
       _session.skalaPacks = await loadSkalaPacks(rootBundle);
       _session.blefPacks = await loadBlefPacks(rootBundle);
@@ -426,7 +427,7 @@ class _TvAppState extends State<TvApp> {
               : _session.phase == Phase.tenkovi && _session.tenkovi != null
               ? Scaffold(
                   body: Stack(fit: StackFit.expand, children: [
-                    TenkoviView(match: _session.tenkovi!, players: _session.playerInfos),
+                    TenkoviView(match: _session.tenkovi!, players: _session.playerInfos, joinAddress: _session.joinUrl == null ? null : joinAddress(_session.joinUrl!)),
                     ?_pauseOverlay(),
                   ]),
                 )
