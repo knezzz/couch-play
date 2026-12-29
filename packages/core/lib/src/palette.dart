@@ -28,6 +28,6 @@ const List<String> playerShapes = [
 ];
 
 /// Board UiShapeTable: slots 9-16 start 3 shapes on, so look-alike colours
-/// (2/10, 3/11, 5/13) never share a shape.
+/// (board slots 2/10, 3/11, 5/13, 1-based) never share a shape.
 String playerShape(int colorIndex) =>
     playerShapes[(colorIndex < 8 ? colorIndex : colorIndex + 3) % playerShapes.length];
