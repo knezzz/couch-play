@@ -403,6 +403,25 @@ sealed class Message with _JsonEq {
         'readyToVote' => ReadyToVote(m['on'] as bool),
         'readyToPlay' => const ReadyToPlay(),
         'guess' => Guess(m['index'] as int),
+        'postotakSet' => PostotakSet(m['value'] as int),
+        'postotakGuess' => PostotakGuess(m['higher'] as bool),
+        'postotakAsk' => PostotakAsk(
+            number: m['number'] as int,
+            total: m['total'] as int,
+            seconds: m['seconds'] as int,
+            q: m['q'] as String,
+            who: m['who'] as String,
+            year: m['year'] as int,
+            setterId: m['setterId'] as int,
+            said: m['said'] as int?,
+            mine: m['mine'] as bool?),
+        'postotakResult' => PostotakResult(
+            percent: m['percent'] as int,
+            setterId: m['setterId'] as int,
+            said: m['said'] as int?,
+            mine: m['mine'] as bool?,
+            points: m['points'] as int,
+            total: m['total'] as int),
         'number' => NumberAnswer((m['value'] as num).toDouble()),
         'blefFake' => BlefFake(m['text'] as String),
         'blefPick' => BlefPick(m['index'] as int),
@@ -1491,6 +1510,83 @@ class KolikoResult extends Message {
   @override
   Map<String, Object?> get fields =>
       {'answer': answer, 'value': value, 'rank': rank, 'points': points, 'total': total, 'unit': unit};
+}
+
+// Postotak (what share of people). The true percent travels only in [PostotakResult].
+
+/// Phone -> TV: the setter's number, 0-100. The first one counts.
+class PostotakSet extends Message {
+  final int value;
+  const PostotakSet(this.value);
+  @override
+  String get type => 'postotakSet';
+  @override
+  Map<String, Object?> get fields => {'value': value};
+}
+
+/// Phone -> TV: Više (true) or Manje (false). The first one counts.
+class PostotakGuess extends Message {
+  final bool higher;
+  const PostotakGuess(this.higher);
+  @override
+  String get type => 'postotakGuess';
+  @override
+  Map<String, Object?> get fields => {'higher': higher};
+}
+
+/// TV -> every phone: a round is open. [setterId] is who sets; that phone shows
+/// the slider, the others Više / Manje once [said] (the setter's number) is
+/// there. [mine] is this phone's own guess if it already answered (a reload).
+/// The true percent is not here.
+class PostotakAsk extends Message {
+  final int number, total, seconds, year, setterId;
+  final String q, who;
+  final int? said;
+  final bool? mine;
+  const PostotakAsk(
+      {required this.number,
+      required this.total,
+      required this.seconds,
+      required this.q,
+      required this.who,
+      required this.year,
+      required this.setterId,
+      this.said,
+      this.mine});
+  @override
+  String get type => 'postotakAsk';
+  @override
+  Map<String, Object?> get fields => {
+        'number': number,
+        'total': total,
+        'seconds': seconds,
+        'q': q,
+        'who': who,
+        'year': year,
+        'setterId': setterId,
+        'said': said,
+        'mine': mine
+      };
+}
+
+/// TV -> one phone after the reveal: the true percent, the setter's number
+/// (null: sent nothing), this phone's own guess (null: none), its points and total.
+class PostotakResult extends Message {
+  final int percent, setterId, points, total;
+  final int? said;
+  final bool? mine;
+  const PostotakResult(
+      {required this.percent,
+      required this.setterId,
+      required this.said,
+      required this.mine,
+      required this.points,
+      required this.total});
+  @override
+  String get type => 'postotakResult';
+  @override
+  Map<String, Object?> get fields =>
+      {'percent': percent, 'setterId': setterId, 'said': said, 'mine': mine, 'points': points, 'total': total};
 }
 
 // Blef (bluff trivia). Nobody sees another player's fake before the list.
