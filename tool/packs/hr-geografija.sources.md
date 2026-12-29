@@ -162,3 +162,17 @@ Choices and answers are unchanged. Q4, Q7, Q54, Q74 and Q75 keep their text: the
 106. Revansh geo-233: https://en.wikipedia.org/wiki/St._Mark's_Church,_Zagreb
 107. Revansh geo-234: https://en.wikipedia.org/wiki/Šibenik_Cathedral
 108. Revansh geo-236: https://en.wikipedia.org/wiki/Karlovac
+109. Revansh geo-482: https://en.wikipedia.org/wiki/Drava
+110. Revansh geo-512: https://en.wikipedia.org/wiki/Zlatni_Rat
+111. Revansh geo-514: https://en.wikipedia.org/wiki/Galešnjak
+112. Revansh geo-515: https://en.wikipedia.org/wiki/Lokrum
+113. Revansh geo-690: https://en.wikipedia.org/wiki/Rijeka
+114. Revansh geo-691: https://en.wikipedia.org/wiki/Istria_County
+115. Revansh geo-692: https://en.wikipedia.org/wiki/Brijuni
+116. Revansh geo-693: https://en.wikipedia.org/wiki/Cres
+117. Revansh geo-694: https://en.wikipedia.org/wiki/Zlarin
+118. Revansh geo-695: https://en.wikipedia.org/wiki/Krapanj
+119. Revansh geo-696: https://en.wikipedia.org/wiki/Brač
+120. Revansh geo-697: https://en.wikipedia.org/wiki/Hvar
+121. Revansh geo-698: https://en.wikipedia.org/wiki/Velebit
+122. Revansh geo-699: https://en.wikipedia.org/wiki/Slavonia

@@ -132,6 +132,7 @@
     {"q": "Koji je grad stoljećima bio republika zvana Ragusa?", "choices": ["Dubrovnik", "Split", "Trst", "Venecija"], "answer": 0},
     {"q": "Što je Dioklecijan dao dovesti iz Egipta za svoju palaču u Splitu?", "choices": ["Malu piramidu", "Krokodile", "Sfinge", "Čamce od papirusa"], "answer": 2},
     {"q": "Zašto strani turisti do 1989. nisu smjeli na Vis?", "choices": ["Zbog nestašice vode", "Zbog zmija", "Zbog vojske", "Jer nije imao luku"], "answer": 2},
-    {"q": "Tko je, kako se vjeruje, sastavio glagoljicu?", "choices": ["Sveti Ćiril", "Kralj Tomislav", "Marko Polo", "Sveti Vlaho"], "answer": 0}
+    {"q": "Tko je, kako se vjeruje, sastavio glagoljicu?", "choices": ["Sveti Ćiril", "Kralj Tomislav", "Marko Polo", "Sveti Vlaho"], "answer": 0},
+    {"q": "Koliko ima crvenih i bijelih polja na glavnom štitu hrvatskoga grba?", "choices": ["16", "25", "36", "64"], "answer": 1}
   ]
 }
