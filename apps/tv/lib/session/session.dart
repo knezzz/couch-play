@@ -882,7 +882,7 @@ class Session {
     _jeka?.setAway(target.id, true, kicked: true);
     _fora?.setAway(target.id, true, kicked: true);
     _postotak?.setAway(target.id, true, kicked: true);
-    _skala?.setAway(target.id, true);
+    _skala?.setAway(target.id, true, kicked: true);
     _blef?.setAway(target.id, true);
     _ideja?.setAway(target.id, true, kicked: true);
     _tkobi?.setAway(target.id, true);

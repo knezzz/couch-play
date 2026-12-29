@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/packs/party_packs.dart';
 import 'package:tv/session/session.dart';
+import 'package:tv/session/skala_match.dart';
 import 'package:tv/strings.dart';
 
 import 'session_test.dart' show FakePeer, join;
@@ -77,6 +78,20 @@ void main() {
     await g.drop();
     final again = join(s, 'P$gi', token: 't$gi');
     expect(again.sent.whereType<SkalaAsk>().last.target, target);
+    s.dispose();
+  });
+
+  test('the host kicking the giver ends the round at once; the guesser kick does not', () {
+    setUpSession(4);
+    ps[0].say(const StartGame(GameKind.skala, null));
+    final giver = s.skala!.giverId;
+    final host = ps.first;
+    final other = ps.firstWhere((p) => idOf(p) != giver && idOf(p) != idOf(host));
+    host.say(Kick(idOf(other)));
+    expect(s.skala!.stage, SkalaStageTv.clue, reason: 'a kicked guesser does not end the clue step');
+    expect(giver, isNot(idOf(host)), reason: 'the host cannot kick themself; pick another seed if this ever fails');
+    host.say(Kick(giver));
+    expect(s.skala!.stage, SkalaStageTv.reveal);
     s.dispose();
   });
 }

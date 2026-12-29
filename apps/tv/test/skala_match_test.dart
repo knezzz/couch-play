@@ -156,4 +156,60 @@ void main() {
     expect(r.match.stage, SkalaStageTv.reveal);
     r.match.dispose();
   });
+
+  group('a kick and a drop', () {
+    testWidgets('a kicked giver ends the round at once, in the clue step and in the guess step', (t) async {
+      final r = Rig();
+      final g = r.giver;
+      r.match.setAway(g, true, kicked: true);
+      expect(r.match.stage, SkalaStageTv.reveal, reason: 'no 45 s wait for a clue that will not come');
+      final r2 = Rig();
+      r2.match.onClue(r2.giver, const SkalaClue('toplo'));
+      expect(r2.match.stage, SkalaStageTv.guess);
+      r2.match.setAway(r2.giver, true, kicked: true);
+      expect(r2.match.stage, SkalaStageTv.reveal);
+      r.match.dispose();
+      r2.match.dispose();
+    });
+
+    testWidgets('a kicked guesser: the round reveals once everyone still in has guessed', (t) async {
+      final r = Rig();
+      r.match.onClue(r.giver, const SkalaClue('toplo'));
+      final [a, b, c] = r.guessers;
+      r.match.onGuess(a, const SkalaGuess(50));
+      r.match.setAway(c, true, kicked: true);
+      expect(r.match.stage, SkalaStageTv.guess, reason: 'b has not guessed yet');
+      r.match.onGuess(b, const SkalaGuess(40));
+      expect(r.match.stage, SkalaStageTv.reveal);
+      r.match.dispose();
+    });
+
+    testWidgets('a dropped giver keeps the round and can still send the clue after coming back', (t) async {
+      final r = Rig();
+      r.match.setAway(r.giver, true);
+      expect(r.match.stage, SkalaStageTv.clue);
+      await r.wait(t, 10);
+      r.match.setAway(r.giver, false);
+      r.match.onClue(r.giver, const SkalaClue('toplo'));
+      expect(r.match.stage, SkalaStageTv.guess);
+      r.match.dispose();
+    });
+
+    testWidgets('a giver kicked earlier has no turn: nobody waits for their clue', (t) async {
+      final r = Rig();
+      final later = r.guessers.first; // not the giver of round 1; their turn comes later
+      r.match.setAway(later, true, kicked: true);
+      for (var round = 0; round < 4; round++) {
+        if (r.giver != later) {
+          r.match.onClue(r.giver, const SkalaClue('toplo'));
+          for (final id in r.guessers.where((id) => id != later)) {
+            r.match.onGuess(id, const SkalaGuess(50));
+          }
+          expect(r.match.stage, SkalaStageTv.reveal);
+        }
+        await r.wait(t, 9); // a reveal lasts 8 s; the kicked giver's round adds no 45 s
+      }
+      expect(r.result, isNotNull, reason: 'four rounds in about 4 reveals');
+    });
+  });
 }
