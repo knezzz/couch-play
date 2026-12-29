@@ -59,8 +59,8 @@ Widget _page(List<Widget> children) => Scaffold(
       ),
     );
 
-/// Counts [seconds] down once a second for a screen that shows the clock.
-mixin _Clock<T extends StatefulWidget> on State<T> {
+/// Counts [clockStart] seconds down once a second for a screen that shows the clock (read it as [left]).
+mixin ScreenClock<T extends StatefulWidget> on State<T> {
   late int left = clockStart;
   Timer? _tick;
   int get clockStart;
@@ -127,7 +127,7 @@ class PostotakSetterScreen extends StatefulWidget {
   State<PostotakSetterScreen> createState() => _SetterState();
 }
 
-class _SetterState extends State<PostotakSetterScreen> with _Clock<PostotakSetterScreen> {
+class _SetterState extends State<PostotakSetterScreen> with ScreenClock<PostotakSetterScreen> {
   var _v = 50.0;
   late var _sent = widget.sent;
 
@@ -211,7 +211,7 @@ class PostotakGuessScreen extends StatefulWidget {
   State<PostotakGuessScreen> createState() => _GuessState();
 }
 
-class _GuessState extends State<PostotakGuessScreen> with _Clock<PostotakGuessScreen> {
+class _GuessState extends State<PostotakGuessScreen> with ScreenClock<PostotakGuessScreen> {
   late var _sent = widget.mine != null;
 
   @override
@@ -304,7 +304,7 @@ class PostotakResultScreen extends StatefulWidget {
   State<PostotakResultScreen> createState() => _ResultState();
 }
 
-class _ResultState extends State<PostotakResultScreen> with _Clock<PostotakResultScreen> {
+class _ResultState extends State<PostotakResultScreen> with ScreenClock<PostotakResultScreen> {
   @override
   int get clockStart => widget.next;
 
