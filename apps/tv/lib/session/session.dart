@@ -287,6 +287,9 @@ class Session {
 
   /// The placements of the game that just ended; empty outside the results
   /// phase. The TV's results screen draws these.
+  /// Up to 3 awards from the last game's own numbers (empty if it keeps none).
+  List<Award> get awards => List.unmodifiable(_awards);
+  var _awards = <Award>[];
   List<Placement> get placements => List.unmodifiable(_placements);
   var _placements = <Placement>[];
 
@@ -1385,7 +1388,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.blefName),
+      onOver: (scores) => finishGame(scores, game: PartyText.blefName, kind: GameKind.blef, stats: _blef!.game.awardStats),
     )..start();
     _notify();
   }
@@ -1415,7 +1418,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.kolikoName),
+      onOver: (scores) => finishGame(scores, game: PartyText.kolikoName, kind: GameKind.koliko, stats: _koliko!.game.awardStats),
     )..start();
     _notify();
   }
@@ -1440,7 +1443,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.jekaName),
+      onOver: (scores) => finishGame(scores, game: PartyText.jekaName, kind: GameKind.jeka, stats: _jeka!.awardStats),
     )..start();
     _notify();
   }
@@ -1489,7 +1492,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.postotakName),
+      onOver: (scores) => finishGame(scores, game: PartyText.postotakName, kind: GameKind.postotak, stats: _postotak!.awardStats),
     )..start();
     _notify();
   }
@@ -2261,7 +2264,7 @@ class Session {
   /// Ends the running game: adds placement points to [sessionScores], sends
   /// Results, and moves to the results phase. [gameScores] is keyed by player
   /// id. Quiz calls this too (Task 11).
-  void finishGame(Map<int, int> gameScores, {String? game}) {
+  void finishGame(Map<int, int> gameScores, {String? game, GameKind? kind, AwardStats? stats}) {
     _lastGame = game ?? (_sim is SumoSim ? Strings.gameSumo : _quizPack == null ? Strings.gameCurve : Strings.gameQuiz(_quizPack!.title));
     // Someone kicked mid-game is no longer a player and gets no place.
     final placements = placementPoints({
@@ -2278,7 +2281,8 @@ class Session {
     _stopWait();
     _placements = placements;
     _stopQuiz();
-    final results = Results(placements);
+    _awards = kind == null || stats == null ? const [] : pickAwards(kind, stats, gameScores);
+    final results = Results(placements, awards: _awards);
     final winners = {for (final pl in placements) if (pl.place == 1) pl.playerId};
     for (final p in _players) {
       p.socket?.send(results);
@@ -2301,6 +2305,7 @@ class Session {
     _gameHost = null;
     _stopWait();
     _placements = [];
+    _awards = [];
     _stopQuiz();
     _wolf?.dispose();
     _wolf = null;

@@ -56,6 +56,7 @@ class JekaMatch {
   int get checkerId => _game.checker;
   int get secondsLeft => _left;
   Set<int> get written => _game.written;
+  AwardStats get awardStats => _game.awardStats;
   Map<int, int> get totals => Map.of(_game.totals);
 
   /// The surviving clues without names: only from the guess step on.
