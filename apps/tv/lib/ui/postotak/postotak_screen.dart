@@ -270,19 +270,7 @@ class PostotakScreen extends StatelessWidget {
     );
   }
 
-  /// 100 small figures, the first [percent] lit (shown at once; the fill-up animation is left out).
-  Widget _figures(int percent) => GridView.count(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: 10,
-        mainAxisSpacing: 4,
-        crossAxisSpacing: 6,
-        childAspectRatio: 38 / 56,
-        children: [
-          for (var i = 0; i < 100; i++)
-            CustomPaint(key: ValueKey('fig-$i-${i < percent ? 'on' : 'off'}'), painter: _FigurePainter(i < percent ? tvAccent : tvRaised)),
-        ],
-      );
+  Widget _figures(int percent) => PostotakFigures(percent);
 
   Widget _resultCards(PostotakRevealData r) => scoreCards(players: b.players, totals: b.totals, points: {b.setter.id: r.setterPoints, for (final x in r.rows) x.player.id: x.points});
 }
@@ -384,4 +372,55 @@ class PostotakGauge extends CustomPainter {
 
   @override
   bool shouldRepaint(PostotakGauge o) => o.value != value;
+}
+
+/// 100 small figures that light up one by one to [percent] (1.6 s, then it stops). With animations
+/// off (the system setting) they show the end state at once.
+class PostotakFigures extends StatefulWidget {
+  const PostotakFigures(this.percent, {super.key});
+  final int percent;
+  static const duration = Duration(milliseconds: 1600);
+
+  @override
+  State<PostotakFigures> createState() => _FiguresState();
+}
+
+class _FiguresState extends State<PostotakFigures> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: PostotakFigures.duration);
+  var _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _c.value = 1;
+    } else {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (_, _) {
+          final lit = (widget.percent * Curves.easeOut.transform(_c.value)).round();
+          return GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 10,
+            mainAxisSpacing: 4,
+            crossAxisSpacing: 6,
+            childAspectRatio: 38 / 56,
+            children: [for (var i = 0; i < 100; i++) CustomPaint(key: ValueKey('fig-$i-${i < lit ? 'on' : 'off'}'), painter: _FigurePainter(i < lit ? tvAccent : tvRaised))],
+          );
+        },
+      );
 }

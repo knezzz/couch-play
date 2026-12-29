@@ -18,6 +18,7 @@ class SkalaStrings {
   static const oneClue = 'Jedan trag, najviše 30 znakova';
   static const noDigits = 'Bez brojeva';
   static const tooLong = 'Najviše 30 znakova';
+  static const sendClue = 'Pošalji trag';
   static const hint = 'Bez brojeva. Riječi s ljestvice (Hladno, Vruće) bolje ne pisati.';
   static const fieldHint = 'Trag';
   static const dragHint = 'Pomakni klizač na mjesto koje trag opisuje.';
@@ -29,7 +30,9 @@ class SkalaStrings {
 
 Widget _page(List<Widget> children, {bool scroll = false}) {
   final col = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
-  return Scaffold(body: SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), child: scroll ? SingleChildScrollView(child: col) : col)));
+  // A scrolling page (the keyboard is up) is at least as tall as its content needs, else the screen: a pinned button stays at the bottom.
+  final body = scroll ? LayoutBuilder(builder: (_, c) => SingleChildScrollView(child: SizedBox(height: c.maxHeight < 540 ? 540 : c.maxHeight, child: col))) : col;
+  return Scaffold(body: SafeArea(child: Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), child: body)));
 }
 
 Widget _ends(String left, String right, double size) => Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -153,9 +156,18 @@ class _GiverState extends State<SkalaGiverScreen> {
       const SizedBox(height: 8),
       const Text(SkalaStrings.oneClue, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       const SizedBox(height: 12),
-      BlefField(onSend: _send, enabled: _left > 0, maxLength: 30, hint: SkalaStrings.fieldHint, error: _error),
-      const SizedBox(height: 12),
-      const Text(SkalaStrings.hint, style: TextStyle(fontSize: 14, color: muted, height: 1.4)),
+      Expanded(
+        child: BlefField(
+          onSend: _send,
+          enabled: _left > 0,
+          maxLength: 30,
+          hint: SkalaStrings.fieldHint,
+          error: _error,
+          sendLabel: SkalaStrings.sendClue,
+          footer: const Text(SkalaStrings.hint, style: TextStyle(fontSize: 14, color: muted, height: 1.4)),
+          pinSend: true,
+        ),
+      ),
     ], scroll: true); // the keyboard takes half the phone
   }
 }

@@ -47,9 +47,11 @@ class PostotakFlow extends StatelessWidget {
         mine: r.mine,
         points: r.points,
         total: r.total,
+        next: r.next,
+        standings: [for (final x in r.standings) if (info(x[0]) case final p?) (p, x[1])],
       );
     }
-    final subline = '${a.who}, ${a.year}';
+    final subline = '${a.source.isEmpty ? a.who : a.source}, ${a.year}';
     if (a.setterId == myId) {
       return PostotakSetterScreen(
         key: ValueKey('postotak-set-${a.number}'),

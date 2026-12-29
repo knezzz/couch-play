@@ -184,7 +184,7 @@ class SkalaScreen extends StatelessWidget {
   }
 
   /// Faces at their guesses; two within 80 px of each other go to the next lane up, so none hides another.
-  List<Widget> _faces(List<SkalaRow> rows) {
+  List<Widget> _faces(List<SkalaRow> rows, double slide) {
     final guessed = [for (final r in rows) if (r.guess != null) r]..sort((x, y) => x.guess!.compareTo(y.guess!));
     final laneEnd = <double>[];
     final out = <Widget>[];
@@ -197,13 +197,17 @@ class SkalaScreen extends StatelessWidget {
       } else {
         laneEnd[lane] = x;
       }
-      out.add(Positioned(key: ValueKey('guess-${r.player.id}'), left: x - 36, top: -30.0 - lane * 80, child: _face(r.player, 72)));
+      out.add(Positioned(key: ValueKey('guess-${r.player.id}'), left: x * slide - 36, top: -30.0 - lane * 80, child: Opacity(opacity: slide, child: _face(r.player, 72))));
     }
     return out;
   }
 
-  Widget _reveal(SkalaRevealData r) {
+  Widget _reveal(SkalaRevealData r) => _RevealAnim(builder: (t) => _revealBody(r, t));
+
+  /// [t] 0..1: the faces slide onto the bar first (0-0.5), then the target zone and line fade in (0.6-0.9).
+  Widget _revealBody(SkalaRevealData r, double t) {
     final lanes = r.rows.length > 12 ? 4 : 3;
+    final zoneIn = ((t - 0.6) / 0.3).clamp(0.0, 1.0);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(height: 40.0 + lanes * 70),
       SizedBox(
@@ -211,11 +215,11 @@ class SkalaScreen extends StatelessWidget {
         height: 140,
         child: Stack(clipBehavior: Clip.none, children: [
           const Positioned(left: 0, right: 0, top: 60, height: 40, child: _ramp),
-          _zone(r.target, 15, _z15, 0.55),
-          _zone(r.target, 10, _z10, 0.65),
-          _zone(r.target, 5, _z5, 0.85),
-          Positioned(key: const ValueKey('target'), left: r.target / 100 * _barW - 3, top: 30, width: 6, height: 110, child: const ColoredBox(color: tvBg)),
-          ..._faces(r.rows),
+          _zone(r.target, 15, _z15, 0.55 * zoneIn),
+          _zone(r.target, 10, _z10, 0.65 * zoneIn),
+          _zone(r.target, 5, _z5, 0.85 * zoneIn),
+          Positioned(key: const ValueKey('target'), left: r.target / 100 * _barW - 3, top: 30, width: 6, height: 110, child: Opacity(opacity: zoneIn, child: const ColoredBox(color: tvBg))),
+          ..._faces(r.rows, Curves.easeOutCubic.transform((t / 0.5).clamp(0.0, 1.0))),
         ]),
       ),
       _ends(),
@@ -238,4 +242,39 @@ class SkalaScreen extends StatelessWidget {
       ]);
 
   Widget _cards(SkalaRevealData r) => scoreCards(players: b.players, totals: b.totals, points: {b.giver.id: r.giverPoints, for (final x in r.rows) x.player.id: x.points});
+}
+
+/// Runs 0 -> 1 once over 2.4 s (then stops); with animations off it starts at 1.
+class _RevealAnim extends StatefulWidget {
+  const _RevealAnim({required this.builder});
+  final Widget Function(double t) builder;
+
+  @override
+  State<_RevealAnim> createState() => _RevealAnimState();
+}
+
+class _RevealAnimState extends State<_RevealAnim> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+  var _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _c.value = 1;
+    } else {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(animation: _c, builder: (_, _) => widget.builder(_c.value));
 }

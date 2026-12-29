@@ -13,6 +13,8 @@ void main() {
           number: 2, total: 3, seconds: 9, q: 'q', who: 'w', year: 2024, setterId: 2, said: 40, mine: false),
       const PostotakResult(percent: 42, setterId: 2, said: 40, mine: true, points: 1, total: 4),
       const PostotakResult(percent: 42, setterId: 2, said: null, mine: null, points: 0, total: 0),
+      const PostotakAsk(number: 1, total: 3, seconds: 30, q: 'q', who: 'w', year: 2025, setterId: 2, source: 'YouGov, SAD'),
+      const PostotakResult(percent: 42, setterId: 2, said: 40, mine: true, points: 1, total: 4, standings: [[2, 3], [1, 1]], next: 8),
     ];
     for (final m in ms) {
       expect(Message.decode(m.encode()), m, reason: m.encode());

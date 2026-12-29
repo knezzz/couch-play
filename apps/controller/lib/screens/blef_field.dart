@@ -15,11 +15,23 @@ class BlefField extends StatefulWidget {
     this.maxLength = 40,
     this.error,
     this.hint = Strings.blefHint,
+    this.sendLabel = Strings.send,
+    this.footer,
+    this.pinSend = false,
   });
   final void Function(String text) onSend;
   final bool enabled;
   final int maxLength;
   final String hint;
+
+  /// The button's text.
+  final String sendLabel;
+
+  /// Something between the field and the button (Skala's hint line).
+  final Widget? footer;
+
+  /// The button sits at the bottom of the room it is given (the parent must give it a height).
+  final bool pinSend;
 
   /// A line under the field, red (the TV's "To je točan odgovor!").
   final String? error;
@@ -95,11 +107,13 @@ class _BlefFieldState extends State<BlefField> {
             style: const TextStyle(fontSize: 18, color: Colors.redAccent),
           ),
         ),
+      if (widget.footer != null) ...[const SizedBox(height: 12), widget.footer!],
+      if (widget.pinSend) const Spacer(),
       const SizedBox(height: 12),
       FilledButton(
         key: const ValueKey('blef-send'),
         onPressed: widget.enabled ? _send : null,
-        child: const Text(Strings.send),
+        child: Text(widget.sendLabel),
       ),
     ],
   );

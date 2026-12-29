@@ -414,14 +414,17 @@ sealed class Message with _JsonEq {
             year: m['year'] as int,
             setterId: m['setterId'] as int,
             said: m['said'] as int?,
-            mine: m['mine'] as bool?),
+            mine: m['mine'] as bool?,
+            source: (m['source'] as String?) ?? ''),
         'postotakResult' => PostotakResult(
             percent: m['percent'] as int,
             setterId: m['setterId'] as int,
             said: m['said'] as int?,
             mine: m['mine'] as bool?,
             points: m['points'] as int,
-            total: m['total'] as int),
+            total: m['total'] as int,
+            standings: [for (final x in (m['standings'] as List? ?? const [])) [for (final v in x as List) v as int]],
+            next: (m['next'] as int?) ?? 0),
         'skalaClue' => SkalaClue(m['text'] as String),
         'skalaGuess' => SkalaGuess(m['value'] as int),
         'skalaAsk' => SkalaAsk(
@@ -1575,6 +1578,9 @@ class PostotakGuess extends Message {
 class PostotakAsk extends Message {
   final int number, total, seconds, year, setterId;
   final String q, who;
+
+  /// Who ran the survey ("YouGov, SAD"); empty if the pack gave none.
+  final String source;
   final int? said;
   final bool? mine;
   const PostotakAsk(
@@ -1586,7 +1592,8 @@ class PostotakAsk extends Message {
       required this.year,
       required this.setterId,
       this.said,
-      this.mine});
+      this.mine,
+      this.source = ''});
   @override
   String get type => 'postotakAsk';
   @override
@@ -1599,28 +1606,33 @@ class PostotakAsk extends Message {
         'year': year,
         'setterId': setterId,
         'said': said,
-        'mine': mine
+        'mine': mine,
+        'source': source
       };
 }
 
 /// TV -> one phone after the reveal: the true percent, the setter's number
 /// (null: sent nothing), this phone's own guess (null: none), its points and total.
+/// [standings] is the game's top 3 so far as [player id, points] pairs; [next] the seconds to the next round.
 class PostotakResult extends Message {
-  final int percent, setterId, points, total;
+  final int percent, setterId, points, total, next;
   final int? said;
   final bool? mine;
+  final List<List<int>> standings;
   const PostotakResult(
       {required this.percent,
       required this.setterId,
       required this.said,
       required this.mine,
       required this.points,
-      required this.total});
+      required this.total,
+      this.standings = const [],
+      this.next = 0});
   @override
   String get type => 'postotakResult';
   @override
   Map<String, Object?> get fields =>
-      {'percent': percent, 'setterId': setterId, 'said': said, 'mine': mine, 'points': points, 'total': total};
+      {'percent': percent, 'setterId': setterId, 'said': said, 'mine': mine, 'points': points, 'total': total, 'standings': standings, 'next': next};
 }
 
 // Skala (a clue on a scale). The target travels only to the clue-giver's phone

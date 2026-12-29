@@ -88,6 +88,14 @@ void main() {
         await res(setter: true, said: null);
         expect(find.text('Nisi poslao broj'), findsOneWidget);
       });
+
+      testWidgets('result: the standings list and a countdown to the next round', (t) async {
+        await _show(t, PostotakResultScreen(me: _me, percent: 62, setterName: 'Ana', isSetter: false, said: 58, mine: true, points: 1, total: 8, next: 5, standings: [(_me, 8)]), size);
+        expect(find.text('Bodovi u ovoj igri'), findsOneWidget);
+        expect(find.text('Sljedeća runda za 5 s'), findsOneWidget);
+        await t.pump(const Duration(seconds: 2));
+        expect(find.text('Sljedeća runda za 3 s'), findsOneWidget);
+      });
     });
   }
 }
