@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'awards.dart';
 import 'protocol.dart' show CurveMode;
 
 class CurveConfig {
@@ -255,7 +256,13 @@ class CurveSim implements RoundSim {
   final List<CurvePowerUp> _powerUps = [];
   var _segments = <TrailSegment>[];
   List<CurveEvent>? _events;
-  int _tick = 0, _countdownLeft = 0, _dead = 0;
+  int _tick = 0, _countdownLeft = 0, _countdownTotal = 0, _dead = 0;
+  final Map<int, int> _longest = {}; // sim id -> most ticks alive in one round, after the countdown
+
+  /// Counters for the awards (by sim id): the longest stay alive in a round, in whole seconds of sim time.
+  AwardStats get awardStats => {'survival': {for (final e in _longest.entries) e.key: e.value ~/ config.tickHz}};
+
+  void _lived(int id) => _longest[id] = max(_longest[id] ?? 0, max(0, _tick - _countdownTotal));
   int _spawnLeft = 0, _wrapLeft = 0, _nextPowerUpId = 0;
   bool _cleared = false;
 
@@ -391,7 +398,7 @@ class CurveSim implements RoundSim {
     _tick = 0;
     _dead = _gone.length; // everyone still racing has outlived them
     roundOver = false;
-    _countdownLeft = (config.countdown * config.tickHz).round();
+    _countdownLeft = _countdownTotal = (config.countdown * config.tickHz).round();
     final placed = <_Head>[];
     for (final h in _heads.values) {
       h.alive = !_gone.contains(h.id);
@@ -701,6 +708,7 @@ class CurveSim implements RoundSim {
     // Everyone dying on the same tick ties for the same points.
     for (final h in _pending) {
       scores[h.id] = scores[h.id]! + _dead;
+      _lived(h.id);
       _emit(Died(h.id));
     }
     _dead += _pending.length;
@@ -709,7 +717,10 @@ class CurveSim implements RoundSim {
     if (n - _dead > (n > 1 ? 1 : 0)) return;
     roundOver = true;
     final survivor = _heads.values.where((h) => h.alive).firstOrNull;
-    if (survivor != null) scores[survivor.id] = scores[survivor.id]! + _dead;
+    if (survivor != null) {
+      scores[survivor.id] = scores[survivor.id]! + _dead;
+      _lived(survivor.id);
+    }
     _emit(RoundOver(survivor?.id));
     final best = scores.values.fold(0, max);
     final leaders = scores.entries.where((e) => e.value == best);

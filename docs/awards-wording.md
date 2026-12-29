@@ -25,14 +25,14 @@ Izvor teksta je `packages/core/lib/src/awards.dart` (`awardDefs`); test provjera
 | Jeka | jeka-trail | Trag | Tragova koji su doveli do riječi: {n} | natuknica koja je preživjela i dovela do točnog pogotka |
 | Kviz | quiz-fast | Munja | Najbržih točnih odgovora: {n} | pitanja gdje je prvi točno odgovorio |
 | Kviz | quiz-right | Enciklopedija | Točnih odgovora: {n} | točni odgovori |
-| Curve | curve-survived | Žilavost | Preživljenih rundi: {n} | runde koje je dočekao kao zadnji |
+| Curve | curve-survival | Žilavost | Najdulji opstanak u rundi: {n} s | najdulje vrijeme života u jednoj rundi, cijele sekunde, bez odbrojavanja |
 | Sumo | sumo-knock | Buldožer | Izbačenih protivnika: {n} | protivnik koji je izletio iz ringa nakon njegova dodira |
 | Tenkovi | tenkovi-hits | Snajper | Pogodaka: {n} | pogodak tuđeg tenka |
 | Tenkovi | tenkovi-taken | Živi zid | Izdržanih pogodaka: {n} | pogodak koji je tenk primio od tuđeg metka |
 | Uljez | uljez-right | Detektiv | Glasova za pravog uljeza: {n} | glas za uljeza |
 | Tko bi? | tkobi-votes | Miljenik | Dobivenih glasova: {n} | primljeni glasovi |
 | Objasni | objasni-explained | Govornik | Objašnjenih riječi: {n} | riječ označena kao točna dok je objašnjavao |
-| Ideja za milijun | ideja-millions | Zlatna ideja | Dobivenih milijuna: {n} | milijuni uloženi u njegovu ideju |
+| Ideja za milijun | ideja-millions | Zlatna ideja | Najviše milijuna u jednoj rundi: {n} | najveći ulog u njegovu ideju u jednoj rundi |
 
 ## Čeka
 

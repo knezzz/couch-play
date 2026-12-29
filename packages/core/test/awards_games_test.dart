@@ -67,10 +67,11 @@ void main() {
     expect(pickAwards(GameKind.uljez, g.awardStats, {others[1]: 5}).single.playerId, others[1], reason: 'ties go to the higher score');
   });
 
-  test('Ideja: the millions a player was given over the game', () {
+  test('Ideja: the most millions a player got in one round, not the total', () {
     final g = IdejaGame([1, 2, 3, 4], IdejaProblemPack('p', 'P', [for (var i = 0; i < 60; i++) 'Problem $i.']),
         IdejaWordPack('w', 'W', [for (var i = 0; i < 150; i++) 'rijec$i']),
         krugovi: 1, random: Random(1));
+    final best = <int, int>{};
     while (g.phase != IdejaPhase.over) {
       g.closeThinking();
       while (g.phase == IdejaPhase.pitching) {
@@ -81,12 +82,31 @@ void main() {
       for (var i = 0; i < g.cheques.length; i++) {
         g.place(g.investor, g.cheques[i], ids[i]);
       }
+      g.placed.forEach((m, id) => best[id] = max(best[id] ?? 0, m));
       g.confirm(g.investor);
       g.next();
     }
-    expect(g.awardStats['millions'], g.totals);
-    final a = pickAwards(GameKind.ideja, g.awardStats, {}).single;
-    expect(g.totals[a.playerId], g.totals.values.reduce(max));
+    expect(g.awardStats['millions'], best);
+    // the award goes by the best single round, whoever has the higher total
+    final a = pickAwards(GameKind.ideja, {'millions': {1: 5, 2: 3}}, {2: 20, 1: 4}).single;
+    expect(a, const Award('ideja-millions', 1, 5));
+  });
+
+  test('Curve: the longest time alive in one round, in whole seconds of sim time, without the countdown', () {
+    final s = CurveSim([0, 1], config: const CurveConfig(countdown: 1), random: Random(1));
+    var ticks = 0;
+    while (!s.roundOver && ticks < 60 * 120) {
+      s.tick();
+      ticks++;
+    }
+    expect(s.roundOver, isTrue);
+    final lived = s.awardStats['survival']!;
+    expect(lived.values.reduce(max), (ticks - 60) ~/ 60, reason: 'the last one standing lived until the round ended');
+    expect(lived.length, 2);
+    // the longest survivor wins the award even with the lower game score
+    final a = pickAwards(GameKind.curve, {'survival': {0: 9, 1: 4}}, {1: 7, 0: 2}).single;
+    expect(a, const Award('curve-survival', 0, 9));
+    expect(a.reason, 'Najdulji opstanak u rundi: 9 s');
   });
 
   test('Sumo: a wrestler pushed out is a knock-out for the one who touched them last', () {

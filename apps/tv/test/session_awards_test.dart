@@ -24,17 +24,25 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Curve: rounds survived are counted per player and become the Žilavost award', (t) async {
+  testWidgets('Curve: the longest time alive in a round reaches the right player as Žilavost', (t) async {
     final s = Session(random: Random(1));
     final a = join(s, 'Ana', token: 'ta'), b = join(s, 'Ben', token: 'tb');
     a.say(const StartGame(GameKind.curve, null));
     await t.pump();
     final aid = a.sent.whereType<Welcome>().first.playerId, bid = b.sent.whereType<Welcome>().first.playerId;
-    s.curveEvents([Died(1), RoundOver(0)]); // Ana (colour 0) outlasts Ben
-    s.curveEvents([Died(1), RoundOver(0)]);
-    s.curveEvents([Died(0), RoundOver(1)]);
-    s.finishGame({aid: 6, bid: 3});
-    expect(s.awards.map((x) => (x.id, x.playerId, x.value)), [('curve-survived', aid, 2)]);
+    final sim = s.sim!;
+    for (var i = 0; i < 60 * 300 && !sim.roundOver; i++) {
+      sim.tick();
+    }
+    final lived = sim.awardStats['survival']!; // by colour: 0 is Ana, 1 is Ben
+    s.finishGame({aid: 9, bid: 1});
+    final want = lived[1]! > lived[0]! ? (bid, lived[1]!) : (aid, lived[0]!);
+    final got = s.awards.where((x) => x.id == 'curve-survival').toList();
+    if (want.$2 == 0) {
+      expect(got, isEmpty);
+    } else {
+      expect([got.single.playerId, got.single.value], [want.$1, want.$2]);
+    }
     s.dispose();
   });
 

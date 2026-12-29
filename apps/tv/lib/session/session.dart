@@ -1637,7 +1637,6 @@ class Session {
       ..clear()
       ..addEntries(parts.map((p) => MapEntry(p.id, p.colorIndex)));
     _gone.clear();
-    _survived.clear();
     final sim = CurveSim([for (final p in parts) p.colorIndex],
         config: CurveConfig.forMode(_settings.curveMode,
             countdown: _settings.curveCountdown.toDouble()),
@@ -2129,9 +2128,6 @@ class Session {
         case RoundOver(:final survivorId):
           roundOver = true;
           survivor = survivorId;
-          for (final p in _simIdOf.entries) {
-            if (p.value == survivorId) _survived[p.key] = (_survived[p.key] ?? 0) + 1;
-          }
         case MatchOver(:final winnerId):
           matchOver = true;
           matchWinner = winnerId;
@@ -2277,8 +2273,8 @@ class Session {
         return _quiz == null ? null : (GameKind.quiz, _quiz!.awardStats);
       case Phase.curve when sim is SumoSim:
         return (GameKind.sumo, _byPlayer(sim.awardStats));
-      case Phase.curve:
-        return (GameKind.curve, {'survived': _survived});
+      case Phase.curve when sim is CurveSim:
+        return (GameKind.curve, _byPlayer(sim.awardStats));
       default:
         return null;
     }
@@ -2292,8 +2288,6 @@ class Session {
                 if (p.value == e.key) p.key: e.value,
           },
       };
-
-  final _survived = <int, int>{}; // Curve: rounds each player was the last one standing, by player id
 
   void finishGame(Map<int, int> gameScores, {String? game, GameKind? kind, AwardStats? stats}) {
     _lastGame = game ?? (_sim is SumoSim ? Strings.gameSumo : _quizPack == null ? Strings.gameCurve : Strings.gameQuiz(_quizPack!.title));

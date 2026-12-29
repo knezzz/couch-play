@@ -54,7 +54,7 @@ const Map<GameKind, List<AwardDef>> awardDefs = {
     AwardDef('quiz-right', 'right', 'Enciklopedija', 'Točnih odgovora: {n}'),
   ],
   GameKind.curve: [
-    AwardDef('curve-survived', 'survived', 'Žilavost', 'Preživljenih rundi: {n}'),
+    AwardDef('curve-survival', 'survival', 'Žilavost', 'Najdulji opstanak u rundi: {n} s'),
   ],
   GameKind.sumo: [
     AwardDef('sumo-knock', 'knock', 'Buldožer', 'Izbačenih protivnika: {n}'),
@@ -73,7 +73,7 @@ const Map<GameKind, List<AwardDef>> awardDefs = {
     AwardDef('objasni-explained', 'explained', 'Govornik', 'Objašnjenih riječi: {n}'),
   ],
   GameKind.ideja: [
-    AwardDef('ideja-millions', 'millions', 'Zlatna ideja', 'Dobivenih milijuna: {n}'),
+    AwardDef('ideja-millions', 'millions', 'Zlatna ideja', 'Najviše milijuna u jednoj rundi: {n}'),
   ],
   GameKind.koliko: [
     AwardDef('koliko-exact', 'exact', 'Snajper', 'Točnih pogodaka: {n}'),

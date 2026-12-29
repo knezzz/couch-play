@@ -247,7 +247,10 @@ class IdejaGame {
   /// Potvrdi: only with every cheque on an idea.
   bool confirm(int by) {
     if (phase != IdejaPhase.investing || by != investor || placed.length != cheques.length) return false;
-    placed.forEach((m, id) => totals[id] = totals[id]! + m);
+    placed.forEach((m, id) {
+      totals[id] = totals[id]! + m;
+      _best[id] = max(_best[id] ?? 0, m);
+    });
     phase = IdejaPhase.reveal;
     return true;
   }
@@ -294,7 +297,9 @@ class IdejaGame {
     return true;
   }
 
-  AwardStats get awardStats => {'millions': Map.of(totals)};
+  AwardStats get awardStats => {'millions': Map.of(_best)};
+
+  final Map<int, int> _best = {}; // the most millions one player got in a single round
 
   Map<int, int> get sessionScores => phase == IdejaPhase.over ? Map.of(totals) : const {};
 }
