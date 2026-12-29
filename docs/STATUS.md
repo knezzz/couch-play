@@ -78,6 +78,7 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 
 - Task 14 Step 5 leftovers: play with 3+ phones at once, including an Android phone in Chrome.
 - TV A/B for the frame-time fix: reconnect adb when convenient (~10 min).
+- 2026-12-29 Revansh: which game ideas and UI ideas to build (list in docs/research/2026-12-29-revansh.md). Nothing routed until the person picks.
 - Task 59: with holes passing over trails, cheese makes a line trail-proof ~45-60% of the time (60-75% slowed). Kept as is unless the person says otherwise (asked 2026-12-02).
 
 Answered:
@@ -457,3 +458,4 @@ Added seats running: 0 of 3.
 - 2026-12-10: Person said yes to renaming: Task 68 (f07925f), routed. Task 68 accepted (main 5f7dc66): Mac app CouchPlay.app (bundle id dev.couchplay.tv kept), Android label, controller manifest + title. Not checked: TV label, RunnerTests, Windows, home screens.
 - 2026-12-11: Person: "Install latest on tv" (adb yes for this install). TV install of fccd4db (Tasks 65-68): APK 91.5 MB (+16.7 KB), adb Success, not started, no logcat. APK label CouchPlay with new icon/banner; the Google TV home row still showed the cached Flutter icon and "tv" (no reboot; person's call).
 - 2026-12-17: Person: "Build the mac app and send it to me over some hosting". Mac build of main 0ede926 (Tasks 65-68), signed Developer ID, notarized (acd529bc, Accepted), stapled, spctl accepted. Litterbox returned 500 twice; uploaded to gofile.io (https://gofile.io/d/p3g2FapN, 56 MB zip; gofile removes files after a period without downloads). Not checked: launching the app.
+- 2026-12-29: Person asked to mine github.com/crnc3vic/Revansh (MIT code, content CC BY 4.0) for game ideas, UI ideas and quiz content. Findings: docs/research/2026-12-29-revansh.md (10,904 EN+HR quiz questions vs our 2,639; Blef 256, Koliko 314, Objasni/Uljez ~1,200 words; 8 game ideas, 7 UI ideas). Content import routed to content-lead@content-audit-questions (qitem-20261229204719-21c45a6cf921d889): verify, dedupe, credit, Kviz first. Game/UI ideas wait on the person's pick.
