@@ -226,6 +226,16 @@ void main() {
     });
   });
 
+  test('a phone can be told its own clue and the guess for a reload', () {
+    final g = game(5);
+    final w = writers(g);
+    g.clue(w[0], 'moj');
+    expect(g.clueOf(w[0]), 'moj');
+    expect(g.clueOf(w[1]), isNull);
+    clues(g, ['x']..clear());
+    expect(g.guessOf, isNull);
+  });
+
   test('scores only when over', () {
     final g = game(4);
     expect(g.sessionScores, isEmpty);

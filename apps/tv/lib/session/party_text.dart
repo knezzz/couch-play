@@ -9,6 +9,7 @@ class PartyText {
   static const idejaName = 'Ideja za milijun';
   static const objasniName = 'Objasni';
   static const kolikoName = 'Koliko?';
+  static const jekaName = 'Jeka';
   static const foraName = 'Fora';
   static const postotakName = 'Postotak';
   static const skalaName = 'Skala';
