@@ -459,7 +459,13 @@ sealed class Message with _JsonEq {
             answers: [for (final e in m['answers'] as List) e as String],
             canVote: m['canVote'] as bool,
             picked: m['picked'] as int?),
-        'foraResult' => ForaResult(points: m['points'] as int, total: m['total'] as int),
+        'foraResult' => ForaResult(
+            points: m['points'] as int,
+            total: m['total'] as int,
+            authors: [for (final x in (m['authors'] as List? ?? const [])) x as int],
+            scores: [for (final x in (m['scores'] as List? ?? const [])) x as int],
+            bonus: (m['bonus'] as int?) ?? -1,
+            standings: [for (final x in (m['standings'] as List? ?? const [])) [for (final v in x as List) v as int]]),
         'jekaClue' => JekaClue(m['text'] as String),
         'jekaCross' => JekaCross(m['a'] as int, m['b'] as int),
         'jekaGuess' => JekaGuess(m['text'] as String),
@@ -2202,14 +2208,18 @@ class ForaBallot extends Message {
 }
 
 /// TV -> one phone after the reveal: the points this phone got for the group
-/// just voted on, and its total.
+/// just voted on, and its total. After the reveal the names are no secret: [authors] (player ids) and
+/// [scores] (points incl. bonus) follow the ballot's order, [bonus] is the ballot index the whole room
+/// voted for (-1: none), [standings] the game's top 3 as [id, points].
 class ForaResult extends Message {
-  final int points, total;
-  const ForaResult({required this.points, required this.total});
+  final int points, total, bonus;
+  final List<int> authors, scores;
+  final List<List<int>> standings;
+  const ForaResult({required this.points, required this.total, this.authors = const [], this.scores = const [], this.bonus = -1, this.standings = const []});
   @override
   String get type => 'foraResult';
   @override
-  Map<String, Object?> get fields => {'points': points, 'total': total};
+  Map<String, Object?> get fields => {'points': points, 'total': total, 'authors': authors, 'scores': scores, 'bonus': bonus, 'standings': standings};
 }
 
 // Jeka (one clue each). The secret word reaches no phone but the writers', and

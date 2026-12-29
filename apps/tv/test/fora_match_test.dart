@@ -135,6 +135,22 @@ void main() {
     m.dispose();
   });
 
+  testWidgets('a reload during the reveal gets the ballot and then the result', (t) async {
+    setUpMatch();
+    writeAll();
+    for (final id in m.voters.toList()) {
+      m.onVote(id, const ForaVote(0));
+    }
+    expect(m.stage, ForaStageTv.reveal);
+    sent.clear();
+    m.rejoin(3);
+    final got = to(3);
+    expect(got.map((x) => x.runtimeType), [ForaBallot, ForaResult]);
+    expect((got.last as ForaResult).authors, isNotEmpty);
+    await t.pump(ForaMatch.revealTime);
+    m.dispose();
+  });
+
   testWidgets('two rounds, then the scores go out', (t) async {
     setUpMatch();
     for (var round = 0; round < 2; round++) {

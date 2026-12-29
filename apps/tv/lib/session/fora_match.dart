@@ -46,6 +46,10 @@ class ForaMatch {
   Duration _stageEnd = Duration.zero;
 
   int get round => _game.round;
+
+  /// The group being voted on, 1-based, and how many there are (1 while writing: every group writes at once).
+  int get pair => stage == ForaStageTv.write ? 1 : _game.groups.indexOf(_game.currentGroup) + 1;
+  int get pairs => _game.groups.length;
   int get secondsLeft => _left;
   Set<int> get answered => _game.answered;
   Set<int> get voted => _game.voted;
@@ -133,7 +137,15 @@ class ForaMatch {
 
   ForaResult _resultMsg(int id) {
     final e = _game.lastReveal!.entries.where((e) => e.authorId == id).firstOrNull;
-    return ForaResult(points: e?.points ?? 0, total: _game.totals[id]!);
+    final r = _game.lastReveal!;
+    final top = _game.totals.entries.toList()..sort((a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
+    return ForaResult(
+        points: e?.points ?? 0,
+        total: _game.totals[id]!,
+        authors: [for (final x in r.entries) x.authorId],
+        scores: [for (final x in r.entries) x.points],
+        bonus: r.entries.indexWhere((x) => x.bonus),
+        standings: [for (final x in top.take(3)) [x.key, x.value]]);
   }
 
   void onAnswer(int id, ForaAnswer m) {
@@ -210,12 +222,15 @@ class ForaMatch {
   /// A reload: the open step with the phone's own answer or vote, or its result.
   void rejoin(int id) {
     if (!ids.contains(id) || stage == ForaStageTv.over) return;
-    send(
-        id,
-        switch (stage) {
-          ForaStageTv.write => _writeMsg(id),
-          ForaStageTv.vote => _ballotMsg(id),
-          _ => _resultMsg(id),
-        });
+    switch (stage) {
+      case ForaStageTv.write:
+        send(id, _writeMsg(id));
+      case ForaStageTv.vote:
+        send(id, _ballotMsg(id));
+      default:
+        // The phone's reveal screen needs the ballot (answers, its own pick) as well as the result.
+        send(id, _ballotMsg(id));
+        send(id, _resultMsg(id));
+    }
   }
 }
