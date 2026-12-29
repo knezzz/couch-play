@@ -8,6 +8,8 @@ import 'blef.dart' show blefFold;
 ///  * 4-16 players. The guesser rotates in random order, each once, at most 12
 ///    rounds. Everyone else sees the word and writes one clue (1-20 characters,
 ///    first one counts) in [clueSeconds].
+///  * A clue equal to the word (same matching) is refused on the phone
+///    ([jekaClueProblem]) and crossed out here if it still gets through.
 ///  * Clues that match after lower-casing, removing spaces and diacritics
 ///    ([blefFold]) are all crossed out, however many (a pair too).
 ///  * Then the checker (the host; the next player when the host guesses) has
@@ -40,6 +42,17 @@ class JekaPack {
   }
 }
 
+/// What is wrong with a clue, null if nothing: the one check the writer's phone
+/// uses (the game itself refuses empty and too long clues, and crosses out one
+/// equal to [word] if it still gets through).
+String? jekaClueProblem(String clue, String word) {
+  final t = clue.trim();
+  if (t.isEmpty) return 'Upiši natuknicu';
+  if (t.length > JekaGame.maxClue) return 'Najviše ${JekaGame.maxClue} znakova';
+  if (blefFold(t) == blefFold(word)) return 'To je tajna riječ';
+  return null;
+}
+
 enum JekaPhase { clues, cancelling, guess, revealed, over }
 
 class JekaReveal {
@@ -70,6 +83,7 @@ class JekaGame {
   static const clueSeconds = 45;
   static const crossSeconds = 15;
   static const guessSeconds = 30;
+  static const maxClue = 20;
 
   final List<int> ids;
   final int hostId;
@@ -130,7 +144,7 @@ class JekaGame {
     if (_phase != JekaPhase.clues || id == guesser || !ids.contains(id) || !_present(id) || _clues.containsKey(id)) {
       return false;
     }
-    if (t.isEmpty || t.length > 20) return false;
+    if (t.isEmpty || t.length > maxClue) return false;
     _clues[id] = t;
     return true;
   }
@@ -148,6 +162,8 @@ class JekaGame {
     for (final g in groups.values) {
       if (g.length > 1) _crossed.addAll(g);
     }
+    // A clue equal to the word gives it away: crossed out, scores nothing.
+    _crossed.addAll(groups[blefFold(word)] ?? const []);
     _missed.clear();
     _phase = JekaPhase.cancelling;
     if (survivors.isEmpty) reveal(); // nothing to guess from

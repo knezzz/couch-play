@@ -109,6 +109,32 @@ void main() {
     });
   });
 
+  group('a clue equal to the secret word', () {
+    test('the phone check refuses it with the same matching, and empty or long clues', () {
+      for (final c in ['Jabuka', ' jabuka ', 'JABUKA']) {
+        expect(jekaClueProblem(c, 'jabuka'), 'To je tajna riječ', reason: c);
+      }
+      expect(jekaClueProblem('Čaša', 'casa'), 'To je tajna riječ');
+      expect(jekaClueProblem('voće', 'jabuka'), isNull);
+      expect(jekaClueProblem('  ', 'jabuka'), isNotNull);
+      expect(jekaClueProblem('x' * 21, 'jabuka'), isNotNull);
+      expect(jekaClueProblem('x' * 20, 'jabuka'), isNull);
+    });
+
+    test('one that slips through is crossed out and scores nothing', () {
+      final g = game(5);
+      final w = writers(g);
+      clues(g, [g.word.toUpperCase(), 'voće', 'drvo', 'crveno']);
+      g.closeClues();
+      expect(g.survivors.map((s) => s.$2), ['voće', 'drvo', 'crveno']);
+      g.closeCancelling();
+      g.guess(g.guesser, g.word);
+      g.reveal();
+      expect(g.totals[w[0]], 0);
+      expect(g.totals[w[1]], 1);
+    });
+  });
+
   group('the checker', () {
     test('the host checks; when the host guesses, the next player does', () {
       for (var seed = 0; seed < 30; seed++) {
