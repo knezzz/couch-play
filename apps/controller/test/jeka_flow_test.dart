@@ -72,7 +72,31 @@ void main() {
     await t.tap(find.byKey(const ValueKey('clue-2')));
     await t.pump();
     expect(c.sent.last, const JekaCross(0, 2));
-    await _send(t, c, const JekaCheck(seconds: 12, canCheck: true, clues: ['pedala']));
-    expect(find.byKey(const ValueKey('clue-1')), findsNothing, reason: 'the TV sent the shorter list');
+    expect(find.text('prekriženo'), findsNWidgets(2), reason: 'this phone strikes out the rows it crossed');
+    await _send(t, c, const JekaCheck(seconds: 12, canCheck: true, clues: ['kotači', 'pedala', 'kotač'])); // the TV's re-send: same list
+    expect(find.text('prekriženo'), findsNWidgets(2));
+    await t.tap(find.byKey(const ValueKey('clue-0')));
+    await t.pump();
+    expect(c.sent.whereType<JekaCross>().length, 1, reason: 'a crossed row cannot be tapped again');
+  });
+
+  testWidgets('Jeka checker: (0,1) then (2,3) go out as two pairs on the same list', (t) async {
+    final c = await _app(t, 0);
+    await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 45, guesserId: 1, word: 'bicikl'));
+    await _send(t, c, const JekaCheck(seconds: 15, canCheck: true, clues: ['A', 'B', 'C', 'D', 'E', 'F']));
+    for (final i in [0, 1, 2, 3]) {
+      await t.tap(find.byKey(ValueKey('clue-$i')));
+      await t.pump();
+    }
+    expect(c.sent.whereType<JekaCross>().toList(), [const JekaCross(0, 1), const JekaCross(2, 3)]);
+  });
+
+  testWidgets('Jeka: a reloaded phone (empty inbox) gets JekaWrite then the stage message and shows the right screen', (t) async {
+    final c = await _app(t, 1);
+    await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 30, guesserId: 1));
+    await _send(t, c, const JekaGuessAsk(seconds: 22, canGuess: true, clues: ['pedala']));
+    expect(find.byKey(const ValueKey('blef-field')), findsOneWidget, reason: 'the guesser can guess after a reload');
+    await _send(t, c, const JekaResult(word: 'bicikl', guess: 'x', right: false, points: 0, total: 0));
+    expect(find.text('bicikl'), findsOneWidget);
   });
 }

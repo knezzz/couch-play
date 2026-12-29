@@ -128,7 +128,7 @@ class JekaGuesserWaitScreen extends StatelessWidget {
 }
 
 /// The checker (the next player when the host guesses): tap one clue, then a look-alike, and the pair goes to the TV
-/// at once; the TV sends back the shorter list (identical clues are already gone).
+/// at once. The list stays as sent for the whole step; this phone strikes out the rows it crossed.
 class JekaHostScreen extends StatefulWidget {
   const JekaHostScreen({required this.me, required this.clues, required this.seconds, required this.onCross, this.score, super.key});
   final PlayerInfo me;
@@ -145,17 +145,14 @@ class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> 
   int? _picked;
   var _done = false;
 
+  /// Rows this phone crossed: the list does not change during the step, so a position is always the same clue.
+  final _crossed = <int>{};
+
   @override
   int get clockStart => widget.seconds;
 
-  @override
-  void didUpdateWidget(JekaHostScreen old) {
-    super.didUpdateWidget(old);
-    if (old.clues.length != widget.clues.length) _picked = null; // a new list: positions moved
-  }
-
   void _tap(int i) {
-    if (left <= 0) return;
+    if (left <= 0 || _crossed.contains(i)) return;
     setState(() {
       if (_picked == null) {
         _picked = i;
@@ -164,28 +161,29 @@ class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> 
       } else {
         final a = _picked!;
         _picked = null;
+        _crossed.addAll([a, i]);
         widget.onCross(a, i);
       }
     });
   }
 
   Widget _tile(int i) {
-    final picked = _picked == i;
+    final picked = _picked == i, out = _crossed.contains(i);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: surface,
+        color: out ? bg : surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: picked ? _amber : raised, width: 3)),
         child: InkWell(
           key: ValueKey('clue-$i'),
           borderRadius: BorderRadius.circular(16),
-          onTap: () => _tap(i),
+          onTap: out ? null : () => _tap(i),
           child: Container(
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(children: [
-              Expanded(child: Text(widget.clues[i], maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: textColor))),
-              Text(picked ? JekaStrings.picked : '', style: const TextStyle(fontSize: 14, color: muted)),
+              Expanded(child: Text(widget.clues[i], maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: out ? const Color(0xFF6A6A80) : textColor, decoration: out ? TextDecoration.lineThrough : null))),
+              Text(out ? JekaStrings.crossedNow : picked ? JekaStrings.picked : '', style: const TextStyle(fontSize: 14, color: muted)),
             ]),
           ),
         ),
@@ -248,7 +246,7 @@ class JekaResultScreen extends StatelessWidget {
       ]);
 }
 
-/// The guesser types one word (up to 30 characters) while the clues are on the TV.
+/// The guesser types one word (up to 40 characters) while the clues are on the TV.
 class JekaGuessScreen extends StatefulWidget {
   const JekaGuessScreen({required this.me, required this.seconds, required this.onSend, this.score, this.sent = false, super.key});
   final PlayerInfo me;

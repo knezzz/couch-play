@@ -102,7 +102,8 @@ void main() {
     m.onCross(other, const JekaCross(0, 1));
     expect(to(c).whereType<JekaCheck>().last.clues.length, 3, reason: 'not the checker');
     m.onCross(c, const JekaCross(0, 1));
-    expect(to(c).whereType<JekaCheck>().last.clues, ['pas']);
+    expect(to(c).whereType<JekaCheck>().last.clues, list, reason: 'the list the phone holds does not change during the step');
+    expect(m.survivorCount, 1);
     m.onCross(c, const JekaCross(0, 5)); // out of range: ignored
     m.dispose();
   });
@@ -221,5 +222,58 @@ void main() {
     expect(seen.toSet().length, 4);
     expect(m.stage, JekaStageTv.over);
     expect(over, isNotNull);
+  });
+
+  testWidgets('a reload gets the round\'s JekaWrite first, then the open step (check, guess, reveal)', (t) async {
+    setUpMatch();
+    final w = writers();
+    for (final id in w) {
+      m.onClue(id, JekaClue('trag$id'));
+    }
+    expect(m.stage, JekaStageTv.cross);
+    sent.clear();
+    m.rejoin(w[0]);
+    expect(to(w[0]).map((x) => x.runtimeType), [JekaWrite, JekaCheck]);
+    await t.pump(const Duration(seconds: JekaGame.crossSeconds));
+    expect(m.stage, JekaStageTv.guess);
+    sent.clear();
+    m.rejoin(m.guesserId);
+    expect(to(m.guesserId).map((x) => x.runtimeType), [JekaWrite, JekaGuessAsk]);
+    expect((to(m.guesserId).first as JekaWrite).word, isNull, reason: 'the guesser still gets no word');
+    m.onGuess(m.guesserId, const JekaGuess('x'));
+    expect(m.stage, JekaStageTv.reveal);
+    sent.clear();
+    m.rejoin(m.guesserId);
+    expect(to(m.guesserId).map((x) => x.runtimeType), [JekaWrite, JekaResult]);
+    await t.pump(JekaMatch.revealTime);
+    m.dispose();
+  });
+
+  testWidgets('the cross list stays fixed: (0,1) then (2,3) before any re-send cross the clues the phone showed', (t) async {
+    sent = [];
+    m = JekaMatch(
+      ids: [1, 2, 3, 4, 5, 6, 7, 8],
+      pack: pack(),
+      hostId: 1,
+      send: (id, msg) => sent.add((id, msg)),
+      clock: () => at,
+      random: Random(1),
+    )..start();
+    final w = [for (final i in [1, 2, 3, 4, 5, 6, 7, 8]) if (i != m.guesserId) i];
+    for (var k = 0; k < w.length; k++) {
+      m.onClue(w[k], JekaClue('trag${'ABCDEFG'[k]}'));
+    }
+    expect(m.stage, JekaStageTv.cross);
+    final shown = [for (final c in to(m.checkerId).whereType<JekaCheck>().last.clues) c];
+    expect(shown.length, 7);
+    m.onCross(m.checkerId, const JekaCross(0, 1));
+    m.onCross(m.checkerId, const JekaCross(2, 3));
+    expect(m.survivorCount, 3);
+    await t.pump(const Duration(seconds: JekaGame.crossSeconds));
+    expect(m.stage, JekaStageTv.guess);
+    expect(m.clues.toSet(), shown.sublist(4).toSet());
+    await t.pump(const Duration(seconds: JekaGame.guessSeconds));
+    await t.pump(JekaMatch.revealTime);
+    m.dispose();
   });
 }

@@ -183,8 +183,8 @@ class JekaMatch {
   void onCross(int id, JekaCross m) {
     if (stage != JekaStageTv.cross) return;
     if (m.a < 0 || m.b < 0 || m.a >= _checkList.length || m.b >= _checkList.length) return;
+    // _checkList stays as sent for the whole step: a tap on position i always means the clue the phone showed.
     if (!_game.crossOut(id, _checkList[m.a].$1, _checkList[m.b].$1)) return;
-    _checkList = _game.survivors;
     send(id, _checkMsg(id));
     notify?.call();
   }
@@ -266,13 +266,17 @@ class JekaMatch {
   /// A reload: the open step with the phone's own clue or guess, or its result.
   void rejoin(int id) {
     if (!ids.contains(id) || stage == JekaStageTv.over) return;
-    send(
-        id,
-        switch (stage) {
-          JekaStageTv.clue => _writeMsg(id),
-          JekaStageTv.cross => _checkMsg(id),
-          JekaStageTv.guess => _guessMsg(id),
-          _ => _resultMsg(id),
-        });
+    // A reloaded phone has an empty inbox and the flow needs the round's JekaWrite before any later step's message.
+    send(id, _writeMsg(id));
+    switch (stage) {
+      case JekaStageTv.clue:
+        break;
+      case JekaStageTv.cross:
+        send(id, _checkMsg(id));
+      case JekaStageTv.guess:
+        send(id, _guessMsg(id));
+      default:
+        send(id, _resultMsg(id));
+    }
   }
 }
