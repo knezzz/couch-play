@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Postotak mobitel: postavljač</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; padding: 40px 16px 24px; background: #14141E; color: #F4F4F8; font-family: Roboto, system-ui, sans-serif; position: relative; overflow: hidden; display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;align-items:center;gap:12px;background:#1F1F2C;border-radius:16px;padding:8px 14px;height:56px;box-sizing:border-box"><span style="position:relative;display:inline-flex;width:40px;height:40px;flex:none"><dc-import name="Face" animal="owl" color="#FFB020" size="{{s40}}" hint-size="40px,40px"></dc-import><span style="position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#14141E;box-shadow:0 0 0 2px #F4F4F8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="12" height="12" aria-label="šesterokut" style="flex:none"><polygon points="88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0 50.0,6.0 88.1,28.0" stroke-linejoin="round" fill="#FFB020" /></svg></span></span><span style="font-size:18px;font-weight:700;flex-grow:1;margin-left:6px">Ana</span><span style="font-size:18px;font-weight:700">7</span></div>
+<div style="font-size:14px;color:#A9A9BC">Ti postavljaš · 30 s</div>
+<div style="font-size:20px;font-weight:700;line-height:1.25">Koliko od 100 Amerikanaca jede pizzu nožem i vilicom?</div>
+<div style="font-size:14px;color:#A9A9BC">YouGov, SAD, 2025</div>
+<div style="text-align:center;font-size:96px;font-weight:900;line-height:1;margin-top:8px;color:#4DD9FF">58<span style="font-size:48px"> %</span></div>
+<div style="position:relative;height:72px;margin:6px 8px"><div style="position:absolute;left:0;right:0;top:28px;height:16px;background:#2A2A3A;border-radius:999px"></div><div style="position:absolute;left:0;width:58%;top:28px;height:16px;background:#4DD9FF;border-radius:999px"></div><div style="position:absolute;left:calc(58% - 32px);top:4px;width:64px;height:64px;border-radius:50%;background:#F4F4F8;box-shadow:0 0 0 6px #4DD9FF"></div></div><div style="display:flex;justify-content:space-between;font-size:16px;color:#A9A9BC;margin:0 4px"><span>0</span><span>100</span></div>
+<div style="font-size:14px;color:#A9A9BC;text-align:center">Pomakni klizač. Točan broj ne znaš, procijeni.</div>
+<div style="margin-top:auto"><div style="height:64px;border-radius:20px;background:#4DD9FF;color:#14141E;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center">Potvrdi</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return { s24: 24, s28: 28, s32: 32, s36: 36, s40: 40, s44: 44, s48: 48, s52: 52, s56: 56, s64: 64, s68: 68, s72: 72, s76: 76, s88: 88, s96: 96, s120: 120, s140: 140, s160: 160 }; }
+}
+</script>
+</body>
+</html>
