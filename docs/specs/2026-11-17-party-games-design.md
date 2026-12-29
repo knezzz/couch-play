@@ -269,7 +269,8 @@ Players 3–16 unless stated.
 ### 10. Jeka (one clue each)
 
 - **A round:** the guesser rotates (each once; 12 rounds max). Every other phone shows the secret word; the TV does
-  not. Each of them writes one clue word (≤ 20 characters, 45 s).
+  not. Each of them writes one clue word (≤ 20 characters, 45 s). A clue that matches the secret word (same matching
+  as below) is refused on the phone: "To je tajna riječ" (PM, 2026-12-29).
 - **Cancelling:** clues that match after lower-casing, trimming and removing diacritics are all crossed out; the
   host's phone (the next player's when the host guesses) may also cross out near-matches by tapping two clues (15 s,
   like Kao svi did). Until then the TV shows only who has written.
