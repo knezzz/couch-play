@@ -20,3 +20,12 @@ const List<Color> playerColors = [
   Color(0xFFD7263D),
   Color(0xFF3D6BFF),
 ];
+
+/// The 8 player shapes. A slot's shape is `playerShape(colorIndex)`: slots 9-16
+/// repeat the shapes with new colours, so colour + shape is unique for 16 and a
+/// rejoining player keeps both with their colorIndex.
+const List<String> playerShapes = [
+  'krug', 'kvadrat', 'trokut', 'romb', 'zvijezda', 'šesterokut', 'srce', 'križ', //
+];
+
+String playerShape(int colorIndex) => playerShapes[colorIndex % playerShapes.length];
