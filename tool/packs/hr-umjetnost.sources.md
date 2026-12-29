@@ -722,3 +722,14 @@ Resized to 800 px wide, WebP. "Work" = the artist of the pictured work and why i
 617. Revansh art-705: https://en.wikipedia.org/wiki/Ban_Jelačić_Square
 618. Revansh art-706: https://en.wikipedia.org/wiki/Lovrijenac
 619. Revansh art-708: https://en.wikipedia.org/wiki/Stained_glass
+620. Revansh spo-319: https://en.wikipedia.org/wiki/Limbo_(dance)
+621. Revansh spo-547: https://en.wikipedia.org/wiki/Tap_dance
+622. Revansh spo-548: https://en.wikipedia.org/wiki/Foxtrot
+623. Revansh spo-549: https://en.wikipedia.org/wiki/Lindy_Hop
+624. Revansh spo-550: https://en.wikipedia.org/wiki/Paso_doble
+625. Revansh spo-551: https://en.wikipedia.org/wiki/Pas_de_deux
+626. Revansh spo-552: https://en.wikipedia.org/wiki/Pointe_shoe
+627. Revansh spo-553: https://en.wikipedia.org/wiki/Maypole
+628. Revansh spo-554: https://en.wikipedia.org/wiki/Lion_dance
+629. Revansh spo-555: https://en.wikipedia.org/wiki/Morris_dance
+630. Revansh spo-556: https://en.wikipedia.org/wiki/Hula

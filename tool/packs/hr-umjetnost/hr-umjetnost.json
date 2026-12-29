@@ -621,6 +621,17 @@
     {"q": "U čemu je Juraj Julije Klović bio majstor?", "choices": ["U vitrajima", "U igračkama na navijanje", "U sitnim slikama u knjigama", "U golemim brončanim konjima"], "answer": 2},
     {"q": "Kip bana Jelačića vratio se u Zagreb 1990. Što se promijenilo?", "choices": ["Napravljen je od drva", "Ostao je bez kape", "Dobio je novog konja", "Okrenut je na drugu stranu"], "answer": 3},
     {"q": "Koja se predstava slavno igra na dubrovačkoj tvrđavi Lovrijenac?", "choices": ["„Hamlet“", "„U očekivanju Godota“", "„Carmen“", "„Mačke“"], "answer": 0},
-    {"q": "Koji metal drži komadiće starog vitraja zajedno?", "choices": ["Olovo", "Željezo", "Zlato", "Bakar"], "answer": 0}
+    {"q": "Koji metal drži komadiće starog vitraja zajedno?", "choices": ["Olovo", "Željezo", "Zlato", "Bakar"], "answer": 0},
+    {"q": "Što plesači rade u limbu?", "choices": ["Hodaju na rukama", "Prolaze ispod niske šipke", "Vrte se na glavi", "Preskaču vatru"], "answer": 1},
+    {"q": "Što stvara zvuk pod cipelama step-plesača?", "choices": ["Staklene perle", "Mali zvončići", "Metalne pločice", "Drvene žlice"], "answer": 2},
+    {"q": "Po čemu je fokstrot vjerojatno dobio ime?", "choices": ["Po lovačkoj pjesmi", "Po lisici u vrtu", "Po plesaču zvanom Fox", "Po crvenom kaputu"], "answer": 2},
+    {"q": "Ples lindy hop vjerojatno je nazvan po slavnom čovjeku. Što je bio?", "choices": ["Boksač", "Džokej", "Pjevač jazza", "Pilot"], "answer": 3},
+    {"q": "Što oponaša ples paso doble?", "choices": ["Vjenčanje", "Nogometnu utakmicu", "Borbu s bikovima", "Oluju na moru"], "answer": 2},
+    {"q": "Koliko plesača izvodi baletni „pas de deux“?", "choices": ["Petero", "Dvoje", "Samo jedan", "Cijeli ansambl"], "answer": 1},
+    {"q": "Što vrh baletne špice tradicionalno čini tako tvrdim?", "choices": ["Komad drva", "Kamenčić", "Čelična kapica", "Slojevi tkanine i ljepila"], "answer": 3},
+    {"q": "Što plesači često drže dok kruže oko svibanjskog stupa?", "choices": ["Kišobrane", "Svijeće", "Vrpce", "Mačeve"], "answer": 2},
+    {"q": "Koliko je ljudi obično u jednom kineskom plesnom lavu?", "choices": ["Šestero", "Dvadesetero", "Dvoje", "Jedan"], "answer": 2},
+    {"q": "Što engleski „morris“ plesači često nose ispod koljena?", "choices": ["Koturaljke", "Ogledala", "Zvončiće", "Krzno"], "answer": 2},
+    {"q": "Što rade pokreti ruku u havajskom plesu hula?", "choices": ["Dozivaju hranu", "Odbrojavaju vrijeme", "Tjeraju muhe", "Pričaju priču"], "answer": 3}
   ]
 }
