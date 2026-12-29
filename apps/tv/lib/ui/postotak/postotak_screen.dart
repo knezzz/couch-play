@@ -22,6 +22,8 @@ class PostotakText {
   static const points = 'Bodovi';
   static String valueOf(int v) => '$v %';
   static const noNumber = 'nije poslao broj';
+  /// Up to this many guessers the reveal lists who voted Više / Manje; more, and it shows the counts.
+  static const namesMax = 4;
   static const more = 'Više';
   static const less = 'Manje';
   static String forWord(bool higher) => higher ? 'za „više“' : 'za „manje“';
@@ -100,7 +102,7 @@ class PostotakScreen extends StatelessWidget {
           _face(b.setter, 64),
           const SizedBox(width: 14),
           const Text('${PostotakText.sets} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          Text(b.setter.name, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
+          Flexible(child: Text(b.setter.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
           const Spacer(),
           // The address over the clock (the header's own row is full with a long name).
           SizedBox(
@@ -238,21 +240,22 @@ class PostotakScreen extends StatelessWidget {
     final said = b.said;
     final diff = said == null ? null : (r.percent - said).abs();
     String names(bool h) => [for (final x in r.rows) if (x.higher == h) x.player.name].join(', ');
+    int count(bool h) => r.rows.where((x) => x.higher == h).length;
     // Direction only counts when the setter was off by more than 2.
     final rightWord = (diff == null || diff <= 2) ? null : r.percent > said!;
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.only(top: 4),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(b.question, style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, height: 1.15, color: tvText)),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Text(PostotakText.valueOf(r.percent), key: const ValueKey('percent'), style: const TextStyle(fontSize: 200, fontWeight: FontWeight.w900, height: 0.9, color: tvText)),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Text(b.subline, style: const TextStyle(fontSize: 40, color: tvMuted)),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               if (said == null)
                 Text('${b.setter.name} ${PostotakText.noNumber}', key: const ValueKey('setter-line'), style: const TextStyle(fontSize: 40, color: tvMuted))
               else
@@ -262,11 +265,15 @@ class PostotakScreen extends StatelessWidget {
                   Text('· razlika $diff', style: const TextStyle(fontSize: 40, color: tvText)),
                   if (r.setterPoints > 0) _chip('+${r.setterPoints}'),
                 ]),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               if (said != null)
                 Wrap(spacing: 14, crossAxisAlignment: WrapCrossAlignment.center, key: const ValueKey('votes-line'), children: [
-                  Text('${PostotakText.more}: ${names(true)}', style: const TextStyle(fontSize: 40, color: tvText)),
-                  Text('· ${PostotakText.less}: ${names(false)}', style: const TextStyle(fontSize: 40, color: tvText)),
+                  // Names up to PostotakText.namesMax guessers; past that, counts (15 long names do not fit at 40 px).
+                  if (r.rows.length <= PostotakText.namesMax) ...[
+                    Text('${PostotakText.more}: ${names(true)}', style: const TextStyle(fontSize: 40, color: tvText)),
+                    Text('· ${PostotakText.less}: ${names(false)}', style: const TextStyle(fontSize: 40, color: tvText)),
+                  ] else
+                    Text('${PostotakText.more}: ${count(true)} · ${PostotakText.less}: ${count(false)}', style: const TextStyle(fontSize: 40, color: tvText)),
                   if (rightWord != null) ...[_chip('+1'), Text(PostotakText.forWord(rightWord), style: const TextStyle(fontSize: 40, color: tvMuted))],
                 ]),
             ]),
