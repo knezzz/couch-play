@@ -113,6 +113,25 @@
     {"q": "Koga prikazuje ovo poprsje u Zagrebu?", "image": "photos/foto-07.webp", "choices": ["Petra Zrinskog", "Nikolu Jurišića", "Nikolu Šubića Zrinskog", "Frana Krstu Frankopana"], "answer": 2},
     {"q": "Tko je na ovom portretu?", "image": "photos/foto-08.webp", "choices": ["Ivan Gundulić", "Marin Getaldić", "Ruđer Bošković", "Faust Vrančić"], "answer": 2},
     {"q": "Kako se zove ovaj kameni spomenik s glagoljskim natpisom?", "image": "photos/foto-10.webp", "choices": ["Plominski natpis", "Krčki natpis", "Bašćanska ploča", "Valunska ploča"], "answer": 2},
-    {"q": "Iznad kojeg se grada uzdiže ova utvrda?", "image": "photos/foto-112.webp", "choices": ["Omiša", "Senja", "Klisa", "Knina"], "answer": 1}
+    {"q": "Iznad kojeg se grada uzdiže ova utvrda?", "image": "photos/foto-112.webp", "choices": ["Omiša", "Senja", "Klisa", "Knina"], "answer": 1},
+    {"q": "Jugoslavenski autić „fićo“ bio je inačica automobila koje marke?", "choices": ["Fiata", "Renaulta", "Forda", "Volkswagena"], "answer": 0},
+    {"q": "Koja je životinja Zagi, maskota Univerzijade u Zagrebu 1987.?", "choices": ["Roda", "Jež", "Vjeverica", "Medvjed"], "answer": 2},
+    {"q": "Kojoj je državi Hrvatska pripadala 1980. godine?", "choices": ["Italiji", "Austro-Ugarskoj", "Jugoslaviji", "Čehoslovačkoj"], "answer": 2},
+    {"q": "Tko se u rimsko doba borio u pulskoj Areni?", "choices": ["Vikinzi", "Vitezovi", "Gladijatori", "Gusari"], "answer": 2},
+    {"q": "Što se za sreću dodiruje na kipu Grgura Ninskog u Splitu?", "choices": ["Nos", "Nožni palac", "Brada", "Knjiga"], "answer": 1},
+    {"q": "Što je ronilac 1990-ih našao na dnu mora kraj Lošinja?", "choices": ["Brončanog sportaša", "Zlatnu krunu", "Mramornog konja", "Vikinški brod"], "answer": 0},
+    {"q": "Dubrovčanin Ruđer Bošković 1740-ih savjetovao je papu kako popraviti što?", "choices": ["Toranj u Pisi", "Kupolu svetog Petra", "Papinu kočiju", "Koloseum"], "answer": 1},
+    {"q": "Što kopljem gađaju konjanici u Sinju svakog kolovoza?", "choices": ["Jabuku", "Drveni štit", "Mali željezni obruč", "Lutku od slame"], "answer": 2},
+    {"q": "Koji je izumitelj na hrvatskim kovanicama od 10, 20 i 50 centi?", "choices": ["Thomas Edison", "Karl Benz", "Guglielmo Marconi", "Nikola Tesla"], "answer": 3},
+    {"q": "Koji hrvatski otok tvrdi da je na njemu rođen Marko Polo?", "choices": ["Brač", "Korčula", "Pag", "Krk"], "answer": 1},
+    {"q": "Koji je hrvatski grad nastao u palači rimskog cara?", "choices": ["Varaždin", "Osijek", "Split", "Zagreb"], "answer": 2},
+    {"q": "Čime se iz središta Rijeke tradicionalno penje na Trsat?", "choices": ["Stubama, i to stotinama", "Mrežom od užeta", "Brodskim jarbolom", "Ledenjakom"], "answer": 0},
+    {"q": "Čime možeš obići cijelu dubrovačku staru jezgru?", "choices": ["Prugom", "Zidinama", "Staklenim mostom", "Akvaduktom"], "answer": 1},
+    {"q": "Što je Titov brod Galeb prevozio kad je sagrađen 1938.?", "choices": ["Trkaće automobile", "Cirkuske životinje", "Mramor", "Banane"], "answer": 3},
+    {"q": "Koji je hrvatski otok poznat po čipki šivanoj iglom?", "choices": ["Mljet", "Vis", "Cres", "Pag"], "answer": 3},
+    {"q": "Ugarski kralj Matija Korvin dobio je ime po ptici s grba. Kojoj?", "choices": ["Gavranu", "Labudu", "Rodi", "Pijetlu"], "answer": 0},
+    {"q": "Čime se od 1893. bez hodanja stiže na zagrebački Gornji grad?", "choices": ["Podzemnom", "Uspinjačom", "Trajektom", "Skijaškim liftom"], "answer": 1},
+    {"q": "Koje je ptice Nikola Tesla volio i hranio u New Yorku?", "choices": ["Patke", "Papige", "Golubove", "Sove"], "answer": 2},
+    {"q": "Što u dubrovačkom samostanu Male braće radi još od 1317.?", "choices": ["Klobučarnica", "Pekarnica", "Knjižara", "Ljekarna"], "answer": 3}
   ]
 }
