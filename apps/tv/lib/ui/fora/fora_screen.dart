@@ -121,8 +121,8 @@ class ForaScreen extends StatelessWidget {
         const SizedBox(width: 28),
         Text(ForaText.round(b.round, b.rounds, b.pair, b.pairs), style: const TextStyle(fontSize: 40, color: tvMuted)),
         const SizedBox(width: 40),
-        Flexible(child: Row(mainAxisSize: MainAxisSize.min, children: [for (final w in who) w is Flexible ? w : Flexible(child: w)])),
-        const Spacer(),
+        Expanded(child: Align(alignment: Alignment.centerLeft, child: Row(mainAxisSize: MainAxisSize.min, // Only the last part gives way (the label keeps its size, the names take what is left).
+          children: [for (final (i, w) in who.indexed) i == who.length - 1 && w is! Flexible ? Flexible(child: w) : w]))),
         // The address over the clock at 40 px (~620 px wide); the names ellipsize first.
         SizedBox(
           width: 640,

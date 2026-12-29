@@ -102,8 +102,7 @@ class SkalaScreen extends StatelessWidget {
           _face(b.giver, 64),
           const SizedBox(width: 14),
           const Text('${SkalaText.gives} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          Flexible(child: Text(b.giver.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-          const Spacer(),
+          Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(b.giver.name, key: const ValueKey('giver-name'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)))),
           // The address over the clock at 40 px (~620 px wide); the name ellipsizes first.
           SizedBox(
             width: 640,

@@ -123,8 +123,7 @@ class JekaScreen extends StatelessWidget {
           _face(b.guesser, 64),
           const SizedBox(width: 14),
           const Text('${JekaText.guesses} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          Flexible(flex: 3, child: Text(b.guesser.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-          const Spacer(),
+          Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(b.guesser.name, key: const ValueKey('guesser-name'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)))),
           // The address over the clock at 40 px (~620 px wide); the name ellipsizes first.
           SizedBox(
             width: 640,
