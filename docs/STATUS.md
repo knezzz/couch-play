@@ -83,6 +83,7 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 
 - Task 14 Step 5 leftovers: play with 3+ phones at once, including an Android phone in Chrome.
 - TV A/B for the frame-time fix: reconnect adb when convenient (~10 min).
+- Optional: a native read of hr-film-glazba (1,196 questions) for Croatian film/series titles; content team used original titles where unsure.
 - In-app credits line for the Revansh content (CC BY 4.0): needed only if the app ships outside the family; for now credits are in each pack's .sources.md.
 - Task 59: with holes passing over trails, cheese makes a line trail-proof ~45-60% of the time (60-75% slowed). Kept as is unless the person says otherwise (asked 2026-12-02).
 
@@ -473,3 +474,4 @@ Added seats running: 1 of 3 (builder-2).
 - 2026-12-29: Removed check.design (boards done, queue empty). Postotak: real pack only (61091ac); review found survey links could leak answers, so screens show only the organisation (4af8f21, test over all 182). PM: keep "Anketa: <org>, <year>" during the round; DZS source name to Croatian (content-lead).
 - 2026-12-29: Merged Revansh batch 2: Blef +195 (new pack hr-blef-kultura), Koliko +144, Kviz +879 (svjetska povijest 614, umjetnost, zemljopis svijeta, jezik, pop kultura, geografija, povijest), DZS name in Croatian. Totals: Kviz 4,740, Blef 373, Koliko 393. PM read samples; PM ran bundled_packs, pack_duplicates, party_packs, session_blef: 16 pass. Content rule added by content-lead: no Kviz question that spoils a Blef/Koliko item.
 - 2026-12-29/30: PM calls for the lead: Jeka refuses a clue equal to the secret word (f8ac490); Fora voter faces stay; awards for every game incl. old ones (UI change the person approved; no rule changes); join corner falls back to an address line where no QR fits, play never covered (adbea00); Jeka Gotovo ends the 15 s check early.
+- 2026-12-30: Merged Revansh report 3: nature, science, arts, sport, geography, film and music batches; 81 Kviz questions removed that spoiled Blef/Koliko. Kviz now 7,518 questions in 23 packs (was 2,639 on 2026-12-29). PM read 27 samples; PM ran bundled_packs + pack_duplicates: pass. Only nature-2 left in the import.
