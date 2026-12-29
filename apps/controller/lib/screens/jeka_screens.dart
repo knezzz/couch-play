@@ -5,7 +5,7 @@ import '../theme.dart';
 import 'blef_field.dart';
 import 'postotak_screens.dart' show PostotakBar, PostotakSentScreen, ScreenClock;
 
-const _struck = Color(0xFF6A6A80), _amber = Color(0xFFFFB020);
+const _amber = Color(0xFFFFB020);
 
 /// Croatian texts of the Jeka phone screens (own file: the shared strings file stays untouched).
 class JekaStrings {
@@ -15,6 +15,8 @@ class JekaStrings {
   static const sendClue = 'Pošalji trag';
   static const clueSent = 'Trag je poslan.';
   static const youGuess = 'Ti pogađaš';
+  static const lookAtTv = 'Pogledaj tragove na TV-u.';
+  static const hostChecking = 'Domaćin provjerava tragove.';
   static const youGuessNote = 'Ne gledaj tuđe mobitele. Ostali pišu tragove.';
   static String host(int s) => 'Domaćin · $s s';
   static const hostHelp = 'Dodirni dva slična traga da ih prekrižiš';
@@ -23,10 +25,12 @@ class JekaStrings {
   static const picked = 'odabrano';
   static const crossedNow = 'prekriženo';
   static const done = 'Gotovo';
-  static const checked = 'Provjera je poslana.';
+  static const checked = 'Provjera je gotova.';
   static String guess(int s) => 'Pogađaš · $s s · pogledaj tragove na TV-u';
   static const yourGuess = 'Tvoj pogodak, jedna riječ';
   static const sendGuess = 'Pošalji pogodak';
+  static const wordWas = 'Riječ je bila';
+  static const noGuess = 'Bez pogotka';
   static const guessSent = 'Pogodak je poslan.';
   static const tooLong = 'Predugo';
 }
@@ -54,9 +58,17 @@ class JekaWriteScreen extends StatefulWidget {
 
 class _WriteState extends State<JekaWriteScreen> with ScreenClock<JekaWriteScreen> {
   late var _sent = widget.sent;
+  String? _error;
 
   @override
   int get clockStart => widget.seconds;
+
+  void _send(String t) {
+    final bad = jekaClueProblem(t, widget.word); // core's check: empty, over 20, or the secret word
+    if (bad != null) return setState(() => _error = bad);
+    setState(() => _sent = true);
+    widget.onSend(t.trim());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,10 +88,8 @@ class _WriteState extends State<JekaWriteScreen> with ScreenClock<JekaWriteScree
       const SizedBox(height: 12),
       Expanded(
         child: BlefField(
-          onSend: (t) {
-            setState(() => _sent = true);
-            widget.onSend(t);
-          },
+          onSend: _send,
+          error: _error,
           enabled: left > 0,
           maxLength: 20,
           hint: '',
@@ -94,8 +104,9 @@ class _WriteState extends State<JekaWriteScreen> with ScreenClock<JekaWriteScree
 
 /// The guesser while the others write and the host checks: nothing to do, and no word.
 class JekaGuesserWaitScreen extends StatelessWidget {
-  const JekaGuesserWaitScreen({required this.me, this.score, super.key});
+  const JekaGuesserWaitScreen({required this.me, this.score, this.note = JekaStrings.youGuessNote, super.key});
   final PlayerInfo me;
+  final String note;
   final int? score;
 
   @override
@@ -106,64 +117,58 @@ class JekaGuesserWaitScreen extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(20)),
-            child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(JekaStrings.youGuess, textAlign: TextAlign.center, style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900)),
-              SizedBox(height: 12),
-              Text(JekaStrings.youGuessNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, color: muted, height: 1.3)),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const Text(JekaStrings.youGuess, textAlign: TextAlign.center, style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 12),
+              Text(note, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: muted, height: 1.3)),
             ]),
           ),
         ),
       ]);
 }
 
-/// One clue on the host's phone; [same] ones are already crossed out (identical after lower-casing and removing diacritics).
-class JekaHostClue {
-  const JekaHostClue(this.text, this.same);
-  final String text;
-  final bool same;
-}
-
-/// The host (the next player when the host guesses): tap one clue, then a look-alike, and both are crossed out.
-/// Gotovo hands back the indexes the host crossed (not the already identical ones).
+/// The checker (the next player when the host guesses): tap one clue, then a look-alike, and the pair goes to the TV
+/// at once. The list stays as sent for the whole step; this phone strikes out the rows it crossed.
 class JekaHostScreen extends StatefulWidget {
-  const JekaHostScreen({required this.me, required this.clues, required this.seconds, required this.onDone, this.score, this.sent = false, super.key});
+  const JekaHostScreen({required this.me, required this.clues, required this.seconds, required this.onCross, this.score, super.key});
   final PlayerInfo me;
-  final List<JekaHostClue> clues;
+  final List<String> clues;
   final int seconds;
   final int? score;
-  final bool sent;
-  final void Function(Set<int> crossed) onDone;
+  final void Function(int a, int b) onCross;
 
   @override
   State<JekaHostScreen> createState() => _HostState();
 }
 
 class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> {
-  final _crossed = <int>{};
   int? _picked;
-  late var _sent = widget.sent;
+  var _done = false;
+
+  /// Rows this phone crossed: the list does not change during the step, so a position is always the same clue.
+  final _crossed = <int>{};
 
   @override
   int get clockStart => widget.seconds;
 
-  bool _out(int i) => widget.clues[i].same || _crossed.contains(i);
-
   void _tap(int i) {
-    if (_out(i) || left <= 0) return;
+    if (left <= 0 || _crossed.contains(i)) return;
     setState(() {
       if (_picked == null) {
         _picked = i;
       } else if (_picked == i) {
         _picked = null;
       } else {
-        _crossed.addAll([_picked!, i]);
+        final a = _picked!;
         _picked = null;
+        _crossed.addAll([a, i]);
+        widget.onCross(a, i);
       }
     });
   }
 
   Widget _tile(int i) {
-    final out = _out(i), picked = _picked == i;
+    final picked = _picked == i, out = _crossed.contains(i);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
@@ -177,8 +182,8 @@ class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> 
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(children: [
-              Expanded(child: Text(widget.clues[i].text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: out ? _struck : textColor, decoration: out ? TextDecoration.lineThrough : null))),
-              Text(widget.clues[i].same ? JekaStrings.same : _crossed.contains(i) ? JekaStrings.crossedNow : picked ? JekaStrings.picked : '', style: const TextStyle(fontSize: 14, color: muted)),
+              Expanded(child: Text(widget.clues[i], maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: out ? const Color(0xFF6A6A80) : textColor, decoration: out ? TextDecoration.lineThrough : null))),
+              Text(out ? JekaStrings.crossedNow : picked ? JekaStrings.picked : '', style: const TextStyle(fontSize: 14, color: muted)),
             ]),
           ),
         ),
@@ -188,7 +193,7 @@ class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> 
 
   @override
   Widget build(BuildContext context) {
-    if (_sent) return PostotakSentScreen(me: widget.me, score: widget.score, note: JekaStrings.checked);
+    if (_done) return PostotakSentScreen(me: widget.me, score: widget.score, note: JekaStrings.checked);
     return _page([
       PostotakBar(me: widget.me, score: widget.score),
       const SizedBox(height: 12),
@@ -205,20 +210,43 @@ class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> 
       const SizedBox(height: 12),
       SizedBox(
         height: 64,
-        child: FilledButton(
-          key: const ValueKey('done'),
-          onPressed: () {
-            setState(() => _sent = true);
-            widget.onDone({..._crossed});
-          },
-          child: const Text(JekaStrings.done),
-        ),
+        child: FilledButton(key: const ValueKey('done'), onPressed: () => setState(() => _done = true), child: const Text(JekaStrings.done)),
       ),
     ]);
   }
 }
 
-/// The guesser types one word (up to 30 characters) while the clues are on the TV.
+/// After the reveal: the word, the guess and this phone's points. Plain, no board for it.
+class JekaResultScreen extends StatelessWidget {
+  const JekaResultScreen({required this.me, required this.word, required this.guess, required this.right, required this.points, required this.total, super.key});
+  final PlayerInfo me;
+  final String word;
+  final String? guess;
+  final bool right;
+  final int points, total;
+
+  @override
+  Widget build(BuildContext context) => _page([
+        PostotakBar(me: me, score: total),
+        const SizedBox(height: 12),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(20)),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const Text(JekaStrings.wordWas, style: TextStyle(fontSize: 16, color: muted)),
+              FittedBox(fit: BoxFit.scaleDown, child: Text(word, key: const ValueKey('word'), style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900))),
+              const SizedBox(height: 16),
+              Text(guess == null ? JekaStrings.noGuess : '${right ? '✓' : '✗'} $guess', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: right ? const Color(0xFF2ECC71) : muted)),
+              const SizedBox(height: 16),
+              Text(points > 0 ? '+$points' : '', key: const ValueKey('points'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900)),
+            ]),
+          ),
+        ),
+      ]);
+}
+
+/// The guesser types one word (up to 40 characters) while the clues are on the TV.
 class JekaGuessScreen extends StatefulWidget {
   const JekaGuessScreen({required this.me, required this.seconds, required this.onSend, this.score, this.sent = false, super.key});
   final PlayerInfo me;
@@ -254,7 +282,7 @@ class _GuessState extends State<JekaGuessScreen> with ScreenClock<JekaGuessScree
             widget.onSend(t);
           },
           enabled: left > 0,
-          maxLength: 30,
+          maxLength: 40,
           hint: '',
           sendLabel: JekaStrings.sendGuess,
           pinSend: true,
