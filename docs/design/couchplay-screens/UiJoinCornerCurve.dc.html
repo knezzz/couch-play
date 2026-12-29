@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>TV kut za pridruživanje, Curve</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 64px 96px; background: #14141E; color: #F4F4F8; font-family: Roboto, system-ui, sans-serif; position: relative; overflow: hidden; padding:0;">
+
+<div style="position:absolute;left:0;right:0;top:0;height:88px;display:flex;align-items:center;gap:36px;padding:0 40px;background:#14141E">
+ <span style="font-size:36px;font-weight:700;color:#A9A9BC">Runda 3 · do 30</span><span style="display:flex;align-items:center;gap:10px;font-size:36px"><svg viewBox="0 0 100 100" width="36" height="36" aria-label="zvijezda" style="flex:none"><polygon points="50.0,8.0 61.8,37.8 93.7,39.8 69.0,60.2 77.0,91.2 50.0,74.0 23.0,91.2 31.0,60.2 6.3,39.8 38.2,37.8" stroke-linejoin="round" fill="#FF4D6D" /></svg>Luka <b>12</b></span><span style="display:flex;align-items:center;gap:10px;font-size:36px"><svg viewBox="0 0 100 100" width="36" height="36" aria-label="šesterokut" style="flex:none"><polygon points="88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0 50.0,6.0 88.1,28.0" stroke-linejoin="round" fill="#FFB020" /></svg>Ana <b>9</b></span><span style="display:flex;align-items:center;gap:10px;font-size:36px"><svg viewBox="0 0 100 100" width="36" height="36" aria-label="srce" style="flex:none"><path d="M50 88 C10 58 6 36 22 22 C34 12 46 20 50 30 C54 20 66 12 78 22 C94 36 90 58 50 88 Z" fill="#2ECC71" /></svg>Marko <b>7</b></span><span style="display:flex;align-items:center;gap:10px;font-size:36px"><svg viewBox="0 0 100 100" width="36" height="36" aria-label="križ" style="flex:none"><path d="M36 8 H64 V36 H92 V64 H64 V92 H36 V64 H8 V36 H36 Z" stroke-linejoin="round" fill="#22B8F0" /></svg>Ivana <b>4</b></span>
+ <span style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:36px;color:#A9A9BC">Pridruži se: <b style="color:#F4F4F8">192.168.1.5:8080</b></span></div>
+<svg style="position:absolute;left:0;top:88px" viewBox="0 0 1920 992" width="1920" height="992"><rect width="1920" height="992" fill="#14141E"/><path d="M40 4 L1916 4 L1916 988 L40 988 Z" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<path d="M300 820 C420 600 380 420 600 380 S900 520 1000 360 S1180 160 1320 260" fill="none" stroke="#FF4D6D" stroke-width="10" stroke-linecap="round"/>
+<path d="M1700 860 C1500 820 1460 700 1300 720 S1000 860 860 760" fill="none" stroke="#FFB020" stroke-width="10" stroke-linecap="round"/>
+<path d="M1600 120 C1560 300 1700 420 1640 560" fill="none" stroke="#2ECC71" stroke-width="10" stroke-linecap="round"/></svg>
+<div style="position:absolute;left:96px;bottom:40px;width:1100px;font-size:40px;color:#F4F4F8;line-height:1.25;background:#1F1F2C;padding:16px 24px;border-radius:20px">Curve: igralište je cijeli ekran, pa kut ne smije u njega. Ovdje ide u gornju traku, samo adresa (QR koji stane ne bi se skenirao s kauča). Tko treba QR, skenira ga s predvorja.</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return { s24: 24, s28: 28, s32: 32, s36: 36, s40: 40, s44: 44, s48: 48, s52: 52, s56: 56, s64: 64, s68: 68, s72: 72, s76: 76, s88: 88, s96: 96, s120: 120, s140: 140, s160: 160 }; }
+}
+</script>
+</body>
+</html>
