@@ -41,6 +41,7 @@ class ForaMatch {
   late ForaGame _game;
   ForaStageTv stage = ForaStageTv.write;
   Timer? _tick, _timer;
+  final _kicked = <int>{};
   var _left = 0;
   Duration _stageEnd = Duration.zero;
 
@@ -151,8 +152,12 @@ class ForaMatch {
     if (stage != ForaStageTv.write || !_game.answer(id, m.text)) return;
     send(id, _writeMsg(id)); // the ack
     notify?.call();
-    if (_game.allAnswered) _closeWriting();
+    if (_everyoneAnswered) _closeWriting();
   }
+
+  /// Writing closes early only when every player still in the game has answered,
+  /// away ones included (a locked phone keeps its place); else the clock runs.
+  bool get _everyoneAnswered => ids.where((i) => !_kicked.contains(i)).every(_game.answered.contains);
 
   void onVote(int id, ForaVote m) {
     if (stage != ForaStageTv.vote || !_game.vote(id, m.index)) return;
@@ -197,12 +202,13 @@ class ForaMatch {
     onOver?.call(_game.sessionScores);
   }
 
-  /// Nobody waits for a player who is away: a step closes when everyone present
-  /// has answered (the clock still runs for the rest).
-  void setAway(int id, bool away) {
+  /// A drop keeps the writing step open for the 60 s; a [kicked] player is gone
+  /// for good, so nothing waits for them. The vote step does not wait for an away voter.
+  void setAway(int id, bool away, {bool kicked = false}) {
     if (!ids.contains(id) || stage == ForaStageTv.over) return;
+    if (kicked) _kicked.add(id);
     _game.setAway(id, away);
-    if (stage == ForaStageTv.write && _game.allAnswered && _game.answered.isNotEmpty) {
+    if (stage == ForaStageTv.write && kicked && _game.answered.isNotEmpty && _everyoneAnswered) {
       _closeWriting();
       return;
     }

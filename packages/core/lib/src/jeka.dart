@@ -98,6 +98,10 @@ class JekaGame {
   int get checker => guesser != hostId ? hostId : ids[(ids.indexOf(hostId) + 1) % ids.length];
   bool get checkerGone => !_present(checker);
   Set<int> get written => {..._clues.keys};
+  String? clueOf(int id) => _clues[id];
+
+  /// The guesser's accepted guess in this round.
+  String? get guessOf => _guess;
   Set<int> get away => Set.unmodifiable(_away);
 
   /// The clues that are still in (author, text), in the order they were written.

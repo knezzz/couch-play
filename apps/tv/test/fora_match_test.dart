@@ -82,6 +82,38 @@ void main() {
     m.dispose();
   });
 
+  testWidgets('a drop while writing keeps the place: the step stays open and the pair is still voted on', (t) async {
+    setUpMatch();
+    m.setAway(1, true);
+    for (final id in [2, 3, 4]) {
+      m.onAnswer(id, ForaAnswer('odgovor $id'));
+    }
+    expect(m.stage, ForaStageTv.write);
+    m.setAway(1, false);
+    m.onAnswer(1, const ForaAnswer('odgovor 1'));
+    expect(m.stage, ForaStageTv.vote);
+    final seen = <int>{...m.group};
+    for (final id in m.voters.toList()) {
+      m.onVote(id, const ForaVote(0));
+    }
+    await t.pump(ForaMatch.revealTime);
+    seen.addAll(m.group);
+    expect(seen, {1, 2, 3, 4});
+    expect(m.ballot.length, 2);
+    m.dispose();
+  });
+
+  testWidgets('a kicked player during writing closes the step once the others answered', (t) async {
+    setUpMatch();
+    for (final id in [2, 3, 4]) {
+      m.onAnswer(id, ForaAnswer('odgovor $id'));
+    }
+    expect(m.stage, ForaStageTv.write);
+    m.setAway(1, true, kicked: true);
+    expect(m.stage, ForaStageTv.vote);
+    m.dispose();
+  });
+
   testWidgets('writing has 60 s, voting 15 s', (t) async {
     setUpMatch();
     expect(m.secondsLeft, 60);
