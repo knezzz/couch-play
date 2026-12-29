@@ -17,10 +17,14 @@ class SkalaStrings {
   static const target = 'cilj';
   static const oneClue = 'Jedan trag, najviše 30 znakova';
   static const noDigits = 'Bez brojeva';
+  static const tooLong = 'Najviše 30 znakova';
   static const hint = 'Bez brojeva. Riječi s ljestvice (Hladno, Vruće) bolje ne pisati.';
   static const fieldHint = 'Trag';
   static const dragHint = 'Pomakni klizač na mjesto koje trag opisuje.';
   static const clueSent = 'Trag je poslan.';
+  static const yourClue = 'Tvoj trag';
+  static const noGuess = 'Bez odgovora';
+  static String yourGuess(int v) => 'Tvoj pogodak: $v';
 }
 
 Widget _page(List<Widget> children, {bool scroll = false}) {
@@ -126,7 +130,8 @@ class _GiverState extends State<SkalaGiverScreen> {
   }
 
   void _send(String text) {
-    if (RegExp(r'\p{Nd}', unicode: true).hasMatch(text)) return setState(() => _error = SkalaStrings.noDigits);
+    final bad = skalaClueProblem(text);
+    if (bad != null) return setState(() => _error = bad == SkalaClueResult.hasDigit ? SkalaStrings.noDigits : SkalaStrings.tooLong);
     setState(() {
       _sent = true;
       _error = null;
@@ -223,4 +228,40 @@ class _GuessState extends State<SkalaGuessScreen> {
       ),
     ]);
   }
+}
+
+/// After the reveal: where the target was, where you put yours, and your points.
+class SkalaResultScreen extends StatelessWidget {
+  const SkalaResultScreen({required this.me, required this.target, required this.clue, required this.guess, required this.isGiver, required this.points, required this.total, super.key});
+  final PlayerInfo me;
+  final int target, points, total;
+  final String clue;
+  final int? guess;
+  final bool isGiver;
+
+  @override
+  Widget build(BuildContext context) => _page([
+        PostotakBar(me: me, score: total),
+        const SizedBox(height: 12),
+        Text.rich(
+          TextSpan(style: const TextStyle(fontSize: 14, color: muted), children: [
+            const TextSpan(text: 'Cilj: '),
+            TextSpan(text: '$target', style: const TextStyle(color: textColor, fontWeight: FontWeight.w700)),
+            if (clue.isNotEmpty) TextSpan(text: ' · „$clue“'),
+          ]),
+          key: const ValueKey('target-line'),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(20)),
+          child: Column(children: [
+            Text(isGiver ? SkalaStrings.yourClue : guess == null ? SkalaStrings.noGuess : SkalaStrings.yourGuess(guess!), key: const ValueKey('label'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: muted)),
+            const SizedBox(height: 6),
+            Text(points > 0 ? '+$points' : '0', key: const ValueKey('points'), style: TextStyle(fontSize: 64, fontWeight: FontWeight.w900, height: 1, color: points > 0 ? const Color(0xFF2ECC71) : muted)),
+          ]),
+        ),
+        const Spacer(),
+        const Text(PostotakStrings.nextSoon, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: muted)),
+      ]);
 }

@@ -16,6 +16,8 @@ import 'screens/wait_screen.dart';
 import 'screens/blef_flow.dart';
 import 'screens/ideja_flow.dart';
 import 'screens/koliko_flow.dart';
+import 'screens/postotak_flow.dart';
+import 'screens/skala_flow.dart';
 import 'screens/objasni_flow.dart';
 import 'screens/tenkovi_flow.dart';
 import 'screens/tkobi_flow.dart';
@@ -38,6 +40,8 @@ enum _Screen {
   tkobi,
   tenkovi,
   ideja,
+  postotak,
+  skala,
   kicked,
 }
 
@@ -92,6 +96,8 @@ class _AppState extends State<App> {
   final _uljez = UljezInbox();
   final _objasni = ObjasniInbox();
   final _koliko = KolikoInbox();
+  final _postotak = PostotakInbox();
+  final _skala = SkalaInbox();
   final _blef = BlefInbox();
   IdejaState? _ideja;
   final _tkobi = TkobiInbox();
@@ -219,6 +225,12 @@ class _AppState extends State<App> {
           if (m is BlefWrite) _error = null;
           _blef.on(m);
           _screen = _Screen.blef;
+        case PostotakAsk() || PostotakResult():
+          _postotak.on(m);
+          _screen = _Screen.postotak;
+        case SkalaAsk() || SkalaResult():
+          _skala.on(m);
+          _screen = _Screen.skala;
         case KolikoAsk() || KolikoResult():
           _koliko.on(m);
           _screen = _Screen.koliko;
@@ -355,6 +367,8 @@ class _AppState extends State<App> {
       onSend: () => setState(() => _error = null),
     ),
     _Screen.koliko => KolikoFlow(widget.conn, _koliko),
+    _Screen.postotak => _lobby == null ? const Scaffold(body: Center(child: CircularProgressIndicator())) : PostotakFlow(widget.conn, _lobby!, _myId, _postotak),
+    _Screen.skala => _lobby == null ? const Scaffold(body: Center(child: CircularProgressIndicator())) : SkalaFlow(widget.conn, _lobby!, _myId, _skala),
     _Screen.objasni =>
       _lobby == null
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
