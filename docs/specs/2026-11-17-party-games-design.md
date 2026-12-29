@@ -221,6 +221,61 @@ https://claude.ai/artifact/Nprw77678qrj2JCMAEMCEJ (overview + 5 phase boards, TV
 - **Sounds:** existing set (ticker, reveal, winner).
 - Left out: bots, an audience vote, a Q&A phase after pitches, typed full pitches.
 
+---
+
+## 7–10. Four games from the Revansh ideas (added 2026-12-29, person approved)
+
+The person read the ideas in `docs/research/2026-12-29-revansh.md` and said "i like the new games only. dont change
+anything": these four are new cards; no existing game's rules change. They are our own versions of party genres,
+with our names, rules and look. Starter content is adapted from Revansh (CC BY 4.0, credited in each pack's
+`.sources.md`), verified and rewritten by the content rig. Working names; the person may rename. All follow "What
+every game here shares" above (no bots, packs in `apps/tv/assets/<game>/`, placement points, late joiners wait).
+Players 3–16 unless stated.
+
+### 7. Postotak (what share of people)
+
+- **A round:** one player is the setter, in a random order, each once per game (16+ players: 12 rounds max). The TV
+  shows a survey question with who was asked and when ("Koliko od 100 Amerikanaca jede pizzu nožem i vilicom?
+  (YouGov, 2025)"). The setter's phone has a 0–100 slider and **Potvrdi** (30 s). The TV needle then moves to the
+  setter's number; every other phone shows **Više** / **Manje** (15 s).
+- **Reveal:** 100 small figures on the TV fill to the true percent, then the source line.
+- **Points:** setter: 3 if within 5, 2 within 10, 1 within 20. Others: 1 for the right direction; nobody else
+  scores if the setter is within 2 (exact).
+- **Content:** `{"id","title","surveys":[{"q","percent","who","year","source"}]}`; percent whole 0–100; real
+  published surveys only, the question names the country and year.
+
+### 8. Skala (a clue on a scale)
+
+- **A round:** the clue-giver rotates (each once; 12 rounds max). The TV shows a scale with two ends ("Hladno" –
+  "Vruće"). Only the clue-giver's phone shows a hidden target spot (random 5–95) and types one clue (≤ 30 characters,
+  Blef's field, 45 s), shown on the TV. Every other phone has a slider for the same scale and **Potvrdi** (30 s);
+  the TV shows who has sent, not where.
+- **Reveal:** all guesses as the players' characters on the scale, then the target zone.
+- **Points:** each guesser 3 within 5, 2 within 10, 1 within 15. The clue-giver gets the guessers' average, rounded.
+- **Content:** `{"id","title","scales":[{"left","right"}]}`; opposites that anything can sit between.
+
+### 9. Fora (the funnier answer)
+
+- **A round:** players are paired at random; each pair gets the same prompt ("Najgore ime za zubara"). Each writes an
+  answer (≤ 60 characters, 60 s); nobody knows their pair. With an odd count, one prompt goes to three players.
+- **Votes:** pair by pair, the TV shows the prompt and the answers without names; everyone not in the pair votes on
+  their phone (15 s). Then the names appear. Points: 1 per vote; the whole room for one answer also earns +2.
+- **Game:** 2 rounds (host setting 2 / 3), new pairs each round; then placement points.
+- **Content:** `{"id","title","prompts":[...]}`; kind humour, no jokes about groups of people or real private people.
+- Left out: a final round with one prompt for all, an audience.
+
+### 10. Jeka (one clue each)
+
+- **A round:** the guesser rotates (each once; 12 rounds max). Every other phone shows the secret word; the TV does
+  not. Each of them writes one clue word (≤ 20 characters, 45 s).
+- **Cancelling:** clues that match after lower-casing, trimming and removing diacritics are all crossed out; the
+  host's phone (the next player's when the host guesses) may also cross out near-matches by tapping two clues (15 s,
+  like Kao svi did). Until then the TV shows only who has written.
+- **Guess:** the TV shows the surviving clues; the guesser types one guess (30 s). Right (same matching): the guesser
+  +2 and each player whose clue survived +1. Wrong: nobody scores.
+- **Players:** 4–16. **Content:** `{"id","title","words":[...]}`, concrete nouns; reuses the Objasni/Uljez word
+  lists where they fit.
+
 ## Questions for the person (answered 2026-11-17)
 
 Answers: build all four (order: Objasni, Koliko?, Blef, Tko bi?; PM); skip costs −1; the other team sees the word

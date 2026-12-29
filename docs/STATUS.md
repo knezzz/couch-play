@@ -66,6 +66,11 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 | 60 | Tenkovi: 5 s move round (drive, jump, fall damage), 200 HP, pick 1 of 3 random weapons each turn with 4 rarity tiers, weak Granata burst of 3, 9 new weapons, drag-the-barrel aiming, visible wind (person, 2026-12-04) | done (b445754 … 0724e9a; core 648, TV 929, phone 400; review clean; QA macOS release pass); on the TV in be98e3a (TV frame time unchecked) | lead; core + app + builder-2 |
 | 61 | Play counts on the TV: count each game start, list on the TV (person, 2026-12-07) | done (db745aa, 68275e1; TV 933; review clean after 1 fix; QA macOS release pass); ▲ on the home opens "Koliko se igralo"; on the TV in cfe5cdf | lead; app |
 | 68 | Shown name CouchPlay: Mac app (was "tv"), phone manifest (was "controller") (person, 2026-12-10) | done (5f7dc66; TV 1111, controller 462; review clean; QA PASS: Dock, menu, About, window title, Chrome tab, manifest); Mac app is now CouchPlay.app; on the TV in fccd4db (launcher still showed cached "tv" after install) | lead; app + controller |
+| 69 | Postotak: guess what share of people (person, 2026-12-29) | todo: board by design, then build | lead |
+| 70 | Skala: one clue on a scale (person, 2026-12-29) | todo: board by design, then build | lead |
+| 71 | Fora: the funnier answer (person, 2026-12-29) | todo | lead |
+| 72 | Jeka: one clue each, equal clues cancel (person, 2026-12-29) | todo | lead |
+| 73 | UI ideas from Revansh: player shapes, join corner, card line, score strip, progress bar, awards (person, 2026-12-29) | todo: board by design first | lead |
 | 67 | App icon: red couch with play button (A6 red), Mac, Android TV, Windows, phone tab (person, 2026-12-10) | done (962e0b4, 3931cfc; TV 1111, controller 462; review clean after 1 fix; QA PASS: Dock, app icon, Chrome tab); on the TV in fccd4db (launcher cache showed old icon); not seen on Windows or a phone home screen | lead; app + controller |
 | 66 | Resizable TV window: every screen scaled to fit, min size (person, 2026-12-09) | done (6840981, a9fad52; TV 1111; review clean after 1 fix; no visual QA, person's choice); no window opened live; Windows min size skipped | lead; app |
 | 65 | Buzz + colour flash on the phone when it's your move (person, 2026-12-08) | done (f508612, 5f0b345, ccbdfd2, 41deb98; core 683, TV 1051, controller 462; review clean; QA macOS release pass); real vibration unchecked; on the TV in fccd4db | lead; core + app |
@@ -78,7 +83,7 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 
 - Task 14 Step 5 leftovers: play with 3+ phones at once, including an Android phone in Chrome.
 - TV A/B for the frame-time fix: reconnect adb when convenient (~10 min).
-- 2026-12-29 Revansh: which game ideas and UI ideas to build (list in docs/research/2026-12-29-revansh.md). Nothing routed until the person picks.
+- In-app credits line for the Revansh content (CC BY 4.0): needed only if the app ships outside the family; for now credits are in each pack's .sources.md.
 - Task 59: with holes passing over trails, cheese makes a line trail-proof ~45-60% of the time (60-75% slowed). Kept as is unless the person says otherwise (asked 2026-12-02).
 
 Answered:
@@ -121,10 +126,11 @@ Answered:
 | app | build-app@couchplay | 2026-11-13 | starting seat |
 | qa | check-qa@couchplay | 2026-11-13 | starting seat |
 | review | check-review@couchplay | 2026-11-13 | starting seat |
+| design | check-design@couchplay | 2026-12-29 | added: boards for Tasks 69-73 |
 
 | builder-2 | (removed 2026-12-07) | 2026-12-07 | Task 62 packs (70f8e77, 3a9ca1e); removed when done |
 
-Added seats running: 0 of 3.
+Added seats running: 1 of 3 (design).
 
 ## Changelog
 
@@ -459,3 +465,4 @@ Added seats running: 0 of 3.
 - 2026-12-11: Person: "Install latest on tv" (adb yes for this install). TV install of fccd4db (Tasks 65-68): APK 91.5 MB (+16.7 KB), adb Success, not started, no logcat. APK label CouchPlay with new icon/banner; the Google TV home row still showed the cached Flutter icon and "tv" (no reboot; person's call).
 - 2026-12-17: Person: "Build the mac app and send it to me over some hosting". Mac build of main 0ede926 (Tasks 65-68), signed Developer ID, notarized (acd529bc, Accepted), stapled, spctl accepted. Litterbox returned 500 twice; uploaded to gofile.io (https://gofile.io/d/p3g2FapN, 56 MB zip; gofile removes files after a period without downloads). Not checked: launching the app.
 - 2026-12-29: Person asked to mine github.com/crnc3vic/Revansh (MIT code, content CC BY 4.0) for game ideas, UI ideas and quiz content. Findings: docs/research/2026-12-29-revansh.md (10,904 EN+HR quiz questions vs our 2,639; Blef 256, Koliko 314, Objasni/Uljez ~1,200 words; 8 game ideas, 7 UI ideas). Content import routed to content-lead@content-audit-questions (qitem-20261229204719-21c45a6cf921d889): verify, dedupe, credit, Kviz first. Game/UI ideas wait on the person's pick.
+- 2026-12-29: Person: "i like the new games only. dont change anything", "yes to all ui changes". Spec §7-10 (Postotak, Skala, Fora, Jeka) + "UI ideas from Revansh"; plan Tasks 69-73. Room code (UI item 2) not built: LAN play already needs the address, a code adds nothing (PM call, told to the person). Added check.design (1 of 3) for boards. Routed: boards to design, 69 + 73 core to lead, game packs to content-lead.

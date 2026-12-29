@@ -1142,3 +1142,19 @@ Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon". Board: canva
 Spec: `2026-11-13-couchplay-design.md`, "Visual style", "App icon" (last line).
 - [x] Mac app shows as CouchPlay (Dock, Finder, menu bar, About); controller manifest name/short_name CouchPlay and a real description; check the Android TV and Windows labels say CouchPlay too.
 - [x] Review; QA: Mac release build's Dock/menu name, the served manifest.
+
+### Tasks 69–72: Postotak, Skala, Fora, Jeka (added 2026-12-29, person approved)
+
+Spec: `2026-11-17-party-games-design.md` §7–10. One task per game, in this order (69 Postotak, 70 Skala, 71 Fora, 72 Jeka); 69 and 70 may run in parallel. Boards: check.design draws each game's TV and phone screens in the console look before the build (one board per phase), PM accepts by comparing per board. Reuse Blef's text field, the quiz ticker, the hold card, the party-game session and placement points. Content: the content rig delivers the packs (Revansh lists, verified); a builder ships with a small test pack until then.
+- [ ] Core rules + pack parser per game, tests first (rotation and round cap, timers, points bands, ties, drop-outs; Fora pairing incl. odd counts; Jeka cancelling and guess matching without diacritics).
+- [ ] Protocol + session, TV screens, phone screens, home card, host settings, sounds. Privacy: Skala's target and Jeka's word never reach the TV or the guesser's phone before the reveal (review checks the messages).
+- [ ] Packs from the content rig, ≥ 60 items each to start; PM reads the wording before acceptance.
+- [ ] Review; QA on macOS release with 3, 5 and 16 phones (Jeka 4) at 360×640 and 390×844: a full game, a drop-out, a late joiner.
+
+### Task 73: UI ideas from Revansh (added 2026-12-29, person approved)
+
+Spec: `2026-11-13-couchplay-design.md`, "UI ideas from Revansh" items 1, 3–7 (item 2 not built). Board first by check.design (shapes on the 16 characters, join corner, card line, score strip, progress bar, awards), PM accepts per board. May run alongside 69–72; the new games use the strip and awards once they exist.
+- [ ] Player shape assignment (unique colour + shape for 16, kept on reconnect) in core, tests first; shape badge on characters and in place of colour dots on TV and phone.
+- [ ] Join corner on game and results screens; card line with players/length and host name.
+- [ ] Score strip with +N chips at every scoring reveal; progress-to-target bar in Curve, Sumo, Tenkovi; awards on the results screen with each game's list (tests for who gets which award).
+- [ ] Review; QA on macOS release with 3 and 16 players through one round of every game: nothing overlaps, corner never covers play.
