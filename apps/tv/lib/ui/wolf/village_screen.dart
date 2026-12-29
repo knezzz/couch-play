@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 /// One player's house on the village: just what the square may show. There is
@@ -154,7 +155,10 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
                     Text(widget.kicker,
                         style: TextStyle(
                             fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: 4, color: night ? const Color(0xFF8FA0D8) : const Color(0xFF7A3A2A))),
-                    const SizedBox(height: 8),
+                    // The address under the kicker: the ring of houses has no free row.
+                    const SizedBox(height: 4),
+                    const SizedBox(height: 30, child: JoinLine(fontSize: 24, alignment: Alignment.center)),
+                    const SizedBox(height: 4),
                     // A long story scales down to fit the square.
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxHeight: 170, maxWidth: 600),

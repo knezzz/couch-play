@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'awards.dart';
 import 'quiz_pack.dart';
 import 'scoring.dart';
 
@@ -48,6 +49,8 @@ class QuizRound {
   final _answered = <int>{};
   final _totals = <int, int>{};
   final _last = <int, int>{};
+  final _right = <int, int>{}, _fast = <int, int>{};
+  var _hadCorrect = false;
   var _phaseStart = Duration.zero;
   var _index = 0;
   var _step = QuizStep.asking;
@@ -57,6 +60,7 @@ class QuizRound {
   int get total => _questions.length;
   ShownQuestion get current => _questions[min(_index, total - 1)];
   Map<int, int> get totals => Map.unmodifiable(_totals);
+  AwardStats get awardStats => {'fast': Map.of(_fast), 'right': Map.of(_right)};
   Map<int, int> get lastPoints => Map.unmodifiable(_last);
 
   /// The first answer counts. Unknown players, a gone player, an index outside
@@ -75,6 +79,11 @@ class QuizRound {
         elapsed: elapsed.isNegative ? Duration.zero : elapsed,
         limit: limit);
     _last[playerId] = pts;
+    if (index == current.correctIndex) {
+      _right[playerId] = (_right[playerId] ?? 0) + 1;
+      if (!_hadCorrect) _fast[playerId] = (_fast[playerId] ?? 0) + 1; // answers arrive in order: the first right one is the fastest
+      _hadCorrect = true;
+    }
     _totals[playerId] = _totals[playerId]! + pts;
   }
 
@@ -107,6 +116,7 @@ class QuizRound {
         } else {
           _index++;
           _answered.clear();
+          _hadCorrect = false;
           _last.clear();
           _step = QuizStep.asking;
           _phaseStart = now;

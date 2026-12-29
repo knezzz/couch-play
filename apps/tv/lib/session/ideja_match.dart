@@ -46,6 +46,8 @@ class IdejaMatch {
 
   @visibleForTesting
   late IdejaGame game;
+
+  AwardStats get awardStats => game.awardStats;
   IdejaStage stage = IdejaStage.order;
   Timer? _tick, _timer, _grace;
   int? _graceFor;

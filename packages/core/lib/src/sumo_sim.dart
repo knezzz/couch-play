@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'awards.dart';
 import 'curve_sim.dart';
 import 'protocol.dart' show SumoMap;
 
@@ -68,6 +69,7 @@ class _W {
   double x = 0, y = 0, vx = 0, vy = 0;
   bool alive = true, wantDash = false;
   int dir = 0, force = 0, dashCd = 0;
+  int? lastHit; // who touched this wrestler last (round-local), for the knock-out count
   int waited = 0; // ticks a countdown press has waited for the go
   final Int32List fx = Int32List(SumoPower.values.length);
   bool has(SumoPower k) => fx[k.index] > 0;
@@ -111,6 +113,10 @@ class SumoSim implements RoundSim {
 
   @override
   final Map<int, int> scores = {};
+  final Map<int, int> _knock = {};
+
+  /// Counters for the awards (by sim id): opponents knocked out of the ring.
+  AwardStats get awardStats => {'knock': Map.of(_knock)};
   @override
   final int target;
   @override
@@ -278,6 +284,7 @@ class SumoSim implements RoundSim {
         ..force = 0
         ..wantDash = false
         ..waited = 0
+        ..lastHit = null
         ..dashCd = 0
         ..dir = ((atan2(w.y, -w.x) / (pi / 8)).round()) & 15;
       w.fx.fillRange(0, w.fx.length, 0);
@@ -348,6 +355,7 @@ class SumoSim implements RoundSim {
       if (w.alive && (ring <= 0 || w.x * w.x + w.y * w.y > ring * ring)) {
         w.alive = false;
         _pending.add(w);
+        if (w.lastHit != null) _knock[w.lastHit!] = (_knock[w.lastHit!] ?? 0) + 1; // shortcut: the last wrestler to touch them, however long ago
       }
     }
     if (_powerUps.isNotEmpty) _pickups(ring);
@@ -370,6 +378,8 @@ class SumoSim implements RoundSim {
           var dx = b.x - a.x, dy = b.y - a.y;
           var d = sqrt(dx * dx + dy * dy);
           if (d >= ra + rb) continue;
+          a.lastHit = b.id;
+          b.lastHit = a.id;
           if (d < 1e-6) {
             dx = 1;
             dy = 0;

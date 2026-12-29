@@ -4,6 +4,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../../strings.dart';
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _amber = Color(0xFFFFB020), _red = Color(0xFFFF4D6D), _green = Color(0xFF2ECC71);
@@ -112,7 +113,7 @@ class KolikoScreen extends StatelessWidget {
 
   Widget _header() => Row(children: [
         Text(Strings.kolikoQuestionOf(b.number, b.total), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvMuted)),
-        const Spacer(),
+        const Expanded(child: Padding(padding: EdgeInsets.only(left: 24, right: 24), child: JoinLine())),
         if (!_reveal) Text('${b.secondsLeft}', key: const ValueKey('seconds'), style: TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: _urgent ? _red : tvText)),
       ]);
 

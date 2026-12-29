@@ -58,6 +58,8 @@ class BlefMatch {
   /// The rules. Holds the true answer and every fake: not for the TV to show from.
   @visibleForTesting
   late BlefGame game;
+
+  AwardStats get awardStats => game.awardStats;
   BlefStageTv stage = BlefStageTv.write;
   Timer? _tick, _timer;
   var _left = 0;

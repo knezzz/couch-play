@@ -2,6 +2,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../postotak/postotak_screen.dart' show scoreCards;
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _green = Color(0xFF2ECC71), _struck = Color(0xFF6A6A80);
@@ -122,8 +123,8 @@ class JekaScreen extends StatelessWidget {
           _face(b.guesser, 64),
           const SizedBox(width: 14),
           const Text('${JekaText.guesses} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          Text(b.guesser.name, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
-          const Spacer(),
+          Flexible(flex: 3, child: Text(b.guesser.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
+          const Expanded(flex: 2, child: Padding(padding: EdgeInsets.symmetric(horizontal: 24), child: JoinLine())),
           if (b.stage != JekaStageView.reveal) ...[
             Container(
               width: 360,

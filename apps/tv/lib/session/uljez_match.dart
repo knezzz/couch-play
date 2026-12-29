@@ -53,6 +53,8 @@ class UljezMatch {
   static const emptyHold = Duration(minutes: 10);
 
   late UljezGame game;
+
+  AwardStats get awardStats => game.awardStats;
   Timer? _timer; // only the end hold
   Timer? _emptyTimer;
   Duration _stageEnd = Duration.zero;

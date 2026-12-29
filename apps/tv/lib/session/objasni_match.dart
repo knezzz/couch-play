@@ -53,6 +53,8 @@ class ObjasniMatch {
   /// The rules. Not for the TV to display from: it holds the current word.
   @visibleForTesting
   late ObjasniGame game;
+
+  AwardStats get awardStats => game.awardStats;
   ObjasniStageTv stage = ObjasniStageTv.setup;
   Timer? _tick, _timer;
   var _left = 0; // seconds left in the turn

@@ -180,8 +180,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                       Strings.backToLobby((left / 1000).ceil().clamp(0, 99)),
                       style: const TextStyle(fontSize: 40, color: tvMuted),
                     ),
-                    // Only when main.dart gave an address (the corner stepped aside for three awards).
-                    const Expanded(child: JoinLine(fontSize: 40)),
+                    const Expanded(child: Padding(padding: EdgeInsets.only(left: 24), child: JoinLine())),
                   ],
                 ),
               ],

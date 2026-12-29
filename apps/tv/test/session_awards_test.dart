@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/session/session.dart';
+import 'package:tv/session/tenkovi_match.dart';
+import 'package:tv/sound/sfx.dart';
 
 import 'session_test.dart' show FakePeer, join;
 
@@ -21,4 +23,58 @@ void main() {
     expect(ps[0].last<Results>()!.awards, s.awards);
     s.dispose();
   });
+
+  testWidgets('Curve: rounds survived are counted per player and become the Žilavost award', (t) async {
+    final s = Session(random: Random(1));
+    final a = join(s, 'Ana', token: 'ta'), b = join(s, 'Ben', token: 'tb');
+    a.say(const StartGame(GameKind.curve, null));
+    await t.pump();
+    final aid = a.sent.whereType<Welcome>().first.playerId, bid = b.sent.whereType<Welcome>().first.playerId;
+    s.curveEvents([Died(1), RoundOver(0)]); // Ana (colour 0) outlasts Ben
+    s.curveEvents([Died(1), RoundOver(0)]);
+    s.curveEvents([Died(0), RoundOver(1)]);
+    s.finishGame({aid: 6, bid: 3});
+    expect(s.awards.map((x) => (x.id, x.playerId, x.value)), [('curve-survived', aid, 2)]);
+    s.dispose();
+  });
+
+  testWidgets('Sumo: knock-outs by sim id reach the right player', (t) async {
+    final s = Session(random: Random(1));
+    final a = join(s, 'Ana', token: 'ta'), b = join(s, 'Ben', token: 'tb');
+    a.say(const StartGame(GameKind.sumo, null));
+    await t.pump();
+    final aid = a.sent.whereType<Welcome>().first.playerId, bid = b.sent.whereType<Welcome>().first.playerId;
+    final sim = s.sumo!;
+    sim.place(1, 430, 0);
+    sim.place(0, 380, 0);
+    sim.setVelocity(0, 300, 0);
+    for (var i = 0; i < 400 && !sim.roundOver; i++) {
+      sim.tick();
+    }
+    s.finishGame({aid: 2, bid: 1});
+    expect(s.awards.map((x) => (x.id, x.playerId, x.value)), [('sumo-knock', aid, 1)]);
+    s.dispose();
+  });
+
+  test('Tenkovi: hits on others and hits taken; hitting yourself counts for neither', () {
+    final m = TenkoviTvMatch(
+      ids: [1, 2, 3],
+      settings: const GameSettings(),
+      send: (_, __) {},
+      random: Random(1),
+      sfx: _Quiet(),
+      breakTime: const Duration(seconds: 2),
+    )..start();
+    m.countHurts([TkHurt(2, 30, 1), TkHurt(3, 20, 1), TkHurt(3, 20, 2), TkHurt(1, 10, 1)]);
+    expect(m.awardStats['hits'], {1: 2, 2: 1});
+    expect(m.awardStats['taken'], {2: 1, 3: 2});
+    final a = pickAwards(GameKind.tenkovi, m.awardStats, {1: 5, 2: 9, 3: 1});
+    expect(a.map((x) => (x.id, x.playerId)), [('tenkovi-hits', 1), ('tenkovi-taken', 3)]);
+    m.dispose();
+  });
+}
+
+class _Quiet implements Sfx {
+  @override
+  void play(Sound s) {}
 }

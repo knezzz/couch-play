@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _green = Color(0xFF2ECC71);
@@ -101,7 +102,14 @@ class PostotakScreen extends StatelessWidget {
           const Text('${PostotakText.sets} ', style: TextStyle(fontSize: 40, color: tvMuted)),
           Text(b.setter.name, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
           const Spacer(),
-          if (b.reveal == null) _clock(),
+          // The address over the clock (the header's own row is full with a long name).
+          SizedBox(
+            width: 490,
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const SizedBox(height: 30, child: JoinLine(fontSize: 24)),
+              if (b.reveal == null) _clock(),
+            ]),
+          ),
         ]),
       );
 

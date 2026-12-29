@@ -51,7 +51,7 @@ void main() {
   testWidgets('scores panel and reveal voters show the players\' characters', (t) async {
     await _pump(t, _quiz(correct: 1));
     expect(t.takeException(), isNull);
-    // Everyone is in the Scores panel.
+    // Everyone is in the score strip.
     for (var i = 0; i < 4; i++) {
       expect(_face(characterIds[i]), findsWidgets, reason: 'player $i');
     }
@@ -164,20 +164,54 @@ void main() {
       }
     });
 
-    testWidgets('Scores panel: grouped totals, +points green, +0 muted, 40 px', (t) async {
+    testWidgets('Score strip (UiScoreStrip): everyone with grouped total, +points chip green, none for 0', (t) async {
       await _pump(t, _quiz(choices: fit, correct: 2));
-      expect(find.text(Strings.quizScores), findsOneWidget);
-      expect(_fs(t, find.text(Strings.quizScores)), 44);
-      expect(find.text('12 480'), findsOneWidget);
-      expect(find.text('2 710'), findsOneWidget);
-      expect(_fs(t, find.text('12 480')), 40);
-      expect(t.widget<Text>(find.text('+960')).style!.color, const Color(0xFF2ECC71));
-      expect(t.widget<Text>(find.text('+0').first).style!.color, tvMuted);
-      double y(String s) => t.getTopLeft(find.text(s)).dy;
-      expect(y('12 480'), lessThan(y('2 710')), reason: 'sorted by total');
+      expect(find.byKey(const ValueKey('score-strip')), findsOneWidget);
+      expect(find.text(grouped(12480)), findsOneWidget);
+      expect(find.text(grouped(2710)), findsOneWidget);
+      expect(find.text('+960'), findsOneWidget);
+      expect(find.text('+771'), findsOneWidget);
+      expect(find.byKey(const ValueKey('strip-chip-0')), findsNothing, reason: 'player 0 scored nothing: no chip');
+      expect(find.byKey(const ValueKey('strip-chip-1')), findsOneWidget);
+      // The tiles sit along the bottom, in one row, under the answers.
+      final tile = t.getRect(find.byKey(const ValueKey('strip-tile-1')));
+      expect(tile.top, greaterThan(t.getRect(find.byKey(const ValueKey('tile-0'))).bottom));
+      expect(t.getRect(find.byKey(const ValueKey('strip-tile-2'))).top, tile.top);
+      // The chip goes after 3 s.
+      await t.pump(const Duration(seconds: 4));
+      expect(t.widget<FadeTransition>(find.ancestor(of: find.byKey(const ValueKey('strip-chip-1')), matching: find.byType(FadeTransition)).first).opacity.value, 0);
     });
 
-    testWidgets('Scores lists only players in the quiz', (t) async {
+    testWidgets('Score strip, 16 players: only the scorers, names 40 px, two rows past 8', (t) async {
+      _big(t);
+      final ps = [for (var i = 0; i < 16; i++) PlayerInfo(i, 'Igrac $i', i, true, 0, character: characterIds[i % characterIds.length])];
+      await t.pumpWidget(MaterialApp(
+        theme: tvTheme(),
+        home: QuizScreen(
+          question: 'q',
+          packTitle: 'P',
+          choices: const ['a', 'b', 'c', 'd'],
+          number: 1,
+          total: 2,
+          remaining: 0.5,
+          answered: 16,
+          expected: 16,
+          correctIndex: 0,
+          players: ps,
+          totals: {for (var i = 0; i < 16; i++) i: 100 + i},
+          points: {for (var i = 0; i < 12; i++) i: 500},
+        ),
+      ));
+      expect(t.takeException(), isNull);
+      for (var i = 0; i < 16; i++) {
+        expect(find.byKey(ValueKey('strip-tile-$i')), i < 12 ? findsOneWidget : findsNothing, reason: 'player $i');
+      }
+      final tops = {for (var i = 0; i < 12; i++) t.getTopLeft(find.byKey(ValueKey('strip-tile-$i'))).dy};
+      expect(tops, hasLength(2), reason: '12 scorers: two rows of 6');
+      expect(_fs(t, find.text('Igrac 3')), 40);
+    });
+
+    testWidgets('the strip lists only players in the quiz', (t) async {
       _big(t);
       await t.pumpWidget(MaterialApp(
         theme: tvTheme(),
