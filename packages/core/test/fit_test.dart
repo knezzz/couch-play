@@ -21,6 +21,8 @@ const limits = {
   GameKind.ideja: (3, 8),
   GameKind.postotak: (3, 16),
   GameKind.skala: (3, 16),
+  GameKind.fora: (4, 16),
+  GameKind.jeka: (4, 16),
 };
 
 void main() {

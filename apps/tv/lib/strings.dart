@@ -35,7 +35,7 @@ abstract final class Strings {
         CurveMode.onlyYou => 'Samo za tebe',
       };
   /// The host's game card on the lobby, same words as the phone's game details.
-  static String gameName(GameKind k) => switch (k) { GameKind.quiz => 'Kviz', GameKind.curve => 'Curve', GameKind.vukodlak => 'Vukodlak', GameKind.uljez => 'Uljez', GameKind.objasni => 'Objasni', GameKind.koliko => 'Koliko?', GameKind.blef => 'Blef', GameKind.tkobi => 'Tko bi?', GameKind.sumo => 'Sumo', GameKind.tenkovi => 'Tenkovi', GameKind.ideja => 'Ideja za milijun', GameKind.postotak => 'Postotak', GameKind.skala => 'Skala' };
+  static String gameName(GameKind k) => switch (k) { GameKind.quiz => 'Kviz', GameKind.curve => 'Curve', GameKind.vukodlak => 'Vukodlak', GameKind.uljez => 'Uljez', GameKind.objasni => 'Objasni', GameKind.koliko => 'Koliko?', GameKind.blef => 'Blef', GameKind.tkobi => 'Tko bi?', GameKind.sumo => 'Sumo', GameKind.tenkovi => 'Tenkovi', GameKind.ideja => 'Ideja za milijun', GameKind.fora => 'Fora', GameKind.jeka => 'Jeka', GameKind.postotak => 'Postotak', GameKind.skala => 'Skala' };
   /// 2000 -> '2 000' (no-break space).
   static String _g(int n) => n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => '\u00A0');
 
@@ -59,6 +59,8 @@ abstract final class Strings {
         GameKind.tkobi => 'Tko bi se najvjerojatnije...? Glasaj za nekoga u sobi.',
         GameKind.sumo => 'Gurni ostale s ringa.',
         GameKind.tenkovi => 'Svi ciljaju, svi pucaju odjednom.',
+        GameKind.fora => 'Napiši smješniji odgovor. Ostali glasaju.',
+        GameKind.jeka => 'Svatko piše jednu natuknicu. Pogodi riječ.',
         GameKind.postotak => 'Pogodi koliko posto ljudi. Više ili manje?',
         GameKind.skala => 'Nađi pogodak na skali.',
         GameKind.ideja => 'Riješi problem s dvije nasumične riječi i uvjeri investitora.',
@@ -160,6 +162,8 @@ abstract final class Strings {
         GameKind.tkobi => '${playersRange(GameKind.tkobi)} · ${_pk(pack)}bez robota',
         GameKind.sumo => '${playersRange(GameKind.sumo)} · ${sumoMapName(s.sumoMap)} · ${s.sumoPowerUps ? 'pojačanja' : 'bez pojačanja'}${winPointsTail(s.sumoTarget)}',
         GameKind.tenkovi => '${playersRange(GameKind.tenkovi)} · ${tenkoviMapName(s.tenkoviMap)} · ${roundsWord(s.tenkoviRounds)}',
+        GameKind.fora => '${playersRange(GameKind.fora)} · bez robota',
+        GameKind.jeka => '${playersRange(GameKind.jeka)} · bez robota',
         GameKind.postotak => '${playersRange(GameKind.postotak)} · bez robota',
         GameKind.skala => '${playersRange(GameKind.skala)} · bez robota',
         GameKind.ideja => '${playersRange(GameKind.ideja)} · ${idejaRoundsWord(s.idejaRounds)} · smišljanje ${s.idejaThink} s · pitch ${s.idejaPitch} s · ${_pk(pack)}bez robota',

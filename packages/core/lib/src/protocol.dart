@@ -5,7 +5,7 @@ import 'tenkovi.dart';
 import 'uljez.dart';
 import 'wolf.dart';
 
-enum GameKind { quiz, curve, vukodlak, uljez, objasni, koliko, blef, tkobi, sumo, tenkovi, ideja, postotak, skala }
+enum GameKind { quiz, curve, vukodlak, uljez, objasni, koliko, blef, tkobi, sumo, tenkovi, ideja, postotak, skala, fora, jeka }
 
 /// Value equality from the JSON form, so every wire type compares by content.
 mixin _JsonEq {

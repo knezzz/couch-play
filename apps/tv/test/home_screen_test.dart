@@ -67,7 +67,7 @@ Finder _face(String id) =>
     find.byWidgetPredicate((w) => w is CharacterFace && w.id == id);
 
 // Postotak and Skala have no card until the board is accepted (Tasks 69, 70).
-final _games = GameKind.values.where((k) => k != GameKind.postotak && k != GameKind.skala).toList();
+final _games = GameKind.values.where((k) => k != GameKind.postotak && k != GameKind.skala && k != GameKind.fora && k != GameKind.jeka).toList();
 
 void main() {
   testWidgets('the blurbs are the canvas\'s (V2Home); Kviz says how much there is to play', (t) async {
