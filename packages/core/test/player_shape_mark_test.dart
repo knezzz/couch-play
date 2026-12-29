@@ -47,4 +47,16 @@ void main() {
     ));
     expect(find.byType(PlayerShapeMark), findsNWidgets(2));
   });
+
+  testWidgets('PlayerFace: badge from 40 px, shape alone without a character, nothing for a stray colour', (t) async {
+    Widget host(Widget w) => Directionality(textDirection: TextDirection.ltr, child: Center(child: w));
+    await t.pumpWidget(host(PlayerFace('fox', 40, playerColors[3])));
+    expect(find.byType(ShapeBadge), findsOneWidget);
+    await t.pumpWidget(host(PlayerFace('fox', 30, playerColors[3])));
+    expect(find.byType(ShapeBadge), findsNothing);
+    await t.pumpWidget(host(PlayerFace('', 40, playerColors[3])));
+    expect(t.widget<PlayerShapeMark>(find.byType(PlayerShapeMark)).name, playerShape(3));
+    await t.pumpWidget(host(const PlayerFace('fox', 40, Color(0xFF123456))));
+    expect(find.byType(ShapeBadge), findsNothing);
+  });
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'character_face.dart';
 import 'palette.dart';
 
 /// The 8 player shapes of board UiShapes, in its 100 x 100 box. Painted, not
@@ -119,6 +120,43 @@ class ShapeBadge extends StatelessWidget {
         ),
         child: PlayerShapeMark(shape, d * 0.69, color),
       ),
+    );
+  }
+}
+
+/// A player's character with the shape badge on it (board UiShapesPhone: a 40 px
+/// face carries an 18 px badge). Without a character the shape stands in for
+/// the old colour dot. A colour that is not a player colour gets no shape.
+class PlayerFace extends StatelessWidget {
+  const PlayerFace(this.character, this.size, this.color, {super.key, this.badgeMin = 40});
+  final String character;
+  final double size;
+  final Color color;
+
+  /// Faces smaller than this carry no badge.
+  final double badgeMin;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = playerColors.indexOf(color);
+    final shape = i < 0 ? null : playerShape(i);
+    if (character.isEmpty) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: Center(
+          child: shape == null
+              ? Container(width: size * 0.6, height: size * 0.6, decoration: BoxDecoration(color: color, shape: BoxShape.circle))
+              : PlayerShapeMark(shape, size * 0.7, color),
+        ),
+      );
+    }
+    final face = CharacterFace(character, size, color);
+    if (shape == null || size < badgeMin) return face;
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(clipBehavior: Clip.none, children: [face, ShapeBadge(shape: shape, color: color, size: size)]),
     );
   }
 }

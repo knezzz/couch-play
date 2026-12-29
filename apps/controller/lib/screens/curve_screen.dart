@@ -131,7 +131,7 @@ class _CurveScreenState extends State<CurveScreen> {
                 child: Row(
                   children: [
                     if (widget.character.isNotEmpty) ...[
-                      CharacterFace(widget.character, 40, color),
+                      PlayerFace(widget.character, 40, color),
                       const SizedBox(width: 10),
                     ],
                     Expanded(
