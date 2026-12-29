@@ -70,6 +70,7 @@ flutter:
     - assets/controller.zip
     - assets/packs/
     - assets/koliko/
+    - assets/fora/
     - assets/postotak/
     - assets/skala/
     - assets/blef/

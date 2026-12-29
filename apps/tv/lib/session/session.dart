@@ -15,6 +15,7 @@ import 'game_ready.dart';
 import 'blef_match.dart';
 import 'ideja_match.dart';
 import 'koliko_match.dart';
+import 'fora_match.dart';
 import 'postotak_match.dart';
 import 'skala_match.dart';
 import 'tenkovi_match.dart';
@@ -139,6 +140,7 @@ class Session {
     _uljez?.dispose();
     _objasni?.dispose();
     _koliko?.dispose();
+    _fora?.dispose();
     _postotak?.dispose();
     _skala?.dispose();
     _blef?.dispose();
@@ -191,6 +193,7 @@ class Session {
       Phase.uljez => _uljez == null ? null : [..._uljez!.alive, ?_uljez!.game.guesser],
       Phase.objasni => _objasni?.ids,
       Phase.koliko => _koliko?.ids,
+      Phase.fora => _fora?.ids,
       Phase.postotak => _postotak?.ids,
       Phase.skala => _skala?.ids,
       Phase.blef => _blef?.ids,
@@ -415,6 +418,12 @@ class Session {
       case NumberAnswer():
         final p = _playerOf(peer);
         if (p != null) _koliko?.onNumber(p.id, m);
+      case ForaAnswer():
+        final p = _playerOf(peer);
+        if (p != null) _fora?.onAnswer(p.id, m);
+      case ForaVote():
+        final p = _playerOf(peer);
+        if (p != null) _fora?.onVote(p.id, m);
       case PostotakSet():
         final p = _playerOf(peer);
         if (p != null) _postotak?.onSet(p.id, m);
@@ -496,7 +505,7 @@ class Session {
     if (old != null && old != peer) old.close();
     peer.send(Welcome(p.id, p.colorIndex, p.token, character: p.character));
     // The (public) lobby too: a reloaded phone needs the names and colours.
-    if (_phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi || _phase == Phase.ideja || _phase == Phase.skala || _phase == Phase.postotak) peer.send(_lobbyMsg());
+    if (_phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi || _phase == Phase.ideja || _phase == Phase.skala || _phase == Phase.postotak || _phase == Phase.fora) peer.send(_lobbyMsg());
     final host = hostId;
     if (_phase != Phase.lobby && host != null) peer.send(HostIs(host)); // after the lobby state
     final gp = _gamePlayers();
@@ -556,6 +565,12 @@ class Session {
           peer.send(_waiting);
         }
       case Phase.fora:
+        if (_fora?.ids.contains(p.id) == true) {
+          _fora!.setAway(p.id, false);
+          _fora!.rejoin(p.id);
+        } else {
+          peer.send(_waiting);
+        }
       case Phase.jeka:
         peer.send(_waiting);
       case Phase.postotak:
@@ -611,6 +626,7 @@ class Session {
     _uljez?.setAway(p.id, true);
     _objasni?.setAway(p.id, true);
     _koliko?.setAway(p.id, true);
+    _fora?.setAway(p.id, true);
     _postotak?.setAway(p.id, true);
     _skala?.setAway(p.id, true);
     _blef?.setAway(p.id, true);
@@ -775,6 +791,9 @@ class Session {
         final parts = participants(GameKind.tenkovi);
         _startTenkovi(parts);
       case GameKind.fora:
+        final pack = foraPacks.firstOrNull;
+        if (pack == null) return Strings.packUnavailable;
+        _startFora(participants(GameKind.fora), pack);
       case GameKind.jeka:
         return PartyText.soon;
       case GameKind.postotak:
@@ -834,6 +853,7 @@ class Session {
     _objasni?.setAway(target.id, true); // and Objasni counts it as gone
     _objasni?.kicked(target.id);
     _koliko?.setAway(target.id, true);
+    _fora?.setAway(target.id, true);
     _postotak?.setAway(target.id, true, kicked: true);
     _skala?.setAway(target.id, true);
     _blef?.setAway(target.id, true);
@@ -1375,6 +1395,31 @@ class Session {
       sfx: sfx,
       notify: _notify,
       onOver: (scores) => finishGame(scores, game: PartyText.kolikoName),
+    )..start();
+    _notify();
+  }
+
+  // --- Fora ---
+
+  List<ForaPack> foraPacks = [];
+  ForaMatch? _fora;
+  ForaMatch? get fora => _fora;
+
+  void _startFora(List<Player> parts, ForaPack pack) {
+    _fora?.dispose();
+    _gameHost = hostId;
+    _closeHostView();
+    _phase = Phase.fora;
+    _fora = ForaMatch(
+      ids: [for (final p in parts) p.id],
+      pack: pack,
+      rounds: 2, // host setting 2 / 3 comes with the board's settings row
+      send: _send,
+      clock: _clock,
+      random: _random,
+      sfx: sfx,
+      notify: _notify,
+      onOver: (scores) => finishGame(scores, game: PartyText.foraName),
     )..start();
     _notify();
   }
@@ -2199,7 +2244,7 @@ class Session {
   /// The host's Back + Yes: abandons a running quiz or Curve match. No
   /// placement points, scores stay as they were; phones go back to the lobby.
   void endGame() {
-    if (_phase == Phase.quiz || _phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi || _phase == Phase.ideja || _phase == Phase.skala || _phase == Phase.postotak) returnToLobby();
+    if (_phase == Phase.quiz || _phase == Phase.curve || _phase == Phase.wolf || _phase == Phase.uljez || _phase == Phase.objasni || _phase == Phase.koliko || _phase == Phase.blef || _phase == Phase.tkobi || _phase == Phase.tenkovi || _phase == Phase.ideja || _phase == Phase.skala || _phase == Phase.postotak || _phase == Phase.fora) returnToLobby();
   }
 
   /// Leaves the results phase. The TV calls it 8 s after [finishGame].
@@ -2220,6 +2265,8 @@ class Session {
     _objasni = null;
     _koliko?.dispose();
     _koliko = null;
+    _fora?.dispose();
+    _fora = null;
     _postotak?.dispose();
     _postotak = null;
     _skala?.dispose();
