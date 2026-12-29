@@ -117,6 +117,11 @@ class JekaMatch {
           if (id != _game.guesser) send(id, const YourMove());
         }
       case JekaPhase.cancelling:
+        if (_kicked.contains(_game.checker)) {
+          // nobody to wait for: no near-matches to cross out this round
+          _game.closeCancelling();
+          return _enter();
+        }
         stage = JekaStageTv.cross;
         _startClock(JekaGame.crossSeconds, _closeCross);
         _checkList = _game.survivors;
