@@ -48,7 +48,7 @@ class _PostotakViewState extends State<PostotakView> {
       number: m.number,
       total: m.total,
       question: m.q,
-      subline: 'Anketa: ${m.who}, ${m.year}',
+      subline: 'Anketa: ${m.source.isEmpty ? m.who : m.source}, ${m.year}',
       setter: setter,
       players: inGame,
       totals: m.totals,

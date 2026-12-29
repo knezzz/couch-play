@@ -37,6 +37,8 @@ void main() {
         await _show(t, SkalaGiverScreen(me: _me, left: 'Hladno', right: 'Vruće', target: 71, seconds: 45, onSend: sent.add), size);
         expect(find.byKey(const ValueKey('target')), findsOneWidget);
         expect(find.text('Hladno'), findsOneWidget);
+        expect(find.text('Pošalji trag'), findsOneWidget);
+        expect(t.getRect(find.byKey(const ValueKey('blef-send'))).bottom, closeTo(size.height - 24, 1), reason: 'pinned to the bottom');
         await t.enterText(find.byKey(const ValueKey('blef-field')), 'top 10');
         await t.tap(find.byKey(const ValueKey('blef-send')));
         await t.pump();

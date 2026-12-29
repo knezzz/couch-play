@@ -44,6 +44,9 @@ void main() {
     final results = sent.map((e) => e.$2).whereType<PostotakResult>().toList();
     expect(results.length, 3);
     expect(results.every((r) => r.percent == 73 && r.said == 60), isTrue);
+    expect(results.every((r) => r.next == 8 && r.standings.length == 3), isTrue, reason: 'the list and the countdown ride on the result only');
+    expect(sent.map((e) => e.$2).whereType<PostotakAsk>().every((a) => a.source == 'test'), isTrue);
+    expect(m.source, 'test');
     m.dispose();
   });
 

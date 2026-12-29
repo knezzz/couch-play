@@ -68,6 +68,8 @@ void main() {
     const r = PostotakRevealData(percent: 62, setterPoints: 3, rows: []);
     final rows = [PostotakRow(_ps[1], true, 1), PostotakRow(_ps[2], false, 0), PostotakRow(_ps[3], true, 1)];
     await _show(t, _b(said: 58, reveal: PostotakRevealData(percent: r.percent, setterPoints: r.setterPoints, rows: rows)));
+    expect(find.byKey(const ValueKey('fig-0-off')), findsOneWidget, reason: 'the fill starts empty');
+    await t.pump(PostotakFigures.duration);
     expect(find.text('62 %'), findsOneWidget);
     expect(find.byKey(const ValueKey('fig-61-on')), findsOneWidget);
     expect(find.byKey(const ValueKey('fig-62-off')), findsOneWidget);

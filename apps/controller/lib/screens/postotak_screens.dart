@@ -29,6 +29,7 @@ class PostotakStrings {
   static String yourNumber(int v) => 'Tvoj broj: $v %';
   static const noNumber = 'Nisi poslao broj';
   static const gameScores = 'Bodovi u ovoj igri';
+  static String nextIn(int s) => 'Sljedeća runda za $s s';
   static const nextSoon = 'Sljedeća runda uskoro';
 }
 
@@ -272,7 +273,7 @@ class _GuessState extends State<PostotakGuessScreen> with _Clock<PostotakGuessSc
 }
 
 /// After the reveal: the true percent, what you got and why, and (when the flow has them) the standings.
-class PostotakResultScreen extends StatelessWidget {
+class PostotakResultScreen extends StatefulWidget {
   const PostotakResultScreen({
     required this.me,
     required this.percent,
@@ -283,6 +284,7 @@ class PostotakResultScreen extends StatelessWidget {
     required this.points,
     required this.total,
     this.standings = const [],
+    this.next = 0,
     super.key,
   });
   final PlayerInfo me;
@@ -294,6 +296,27 @@ class PostotakResultScreen extends StatelessWidget {
 
   /// This game's points per player, best first; empty = not shown.
   final List<(PlayerInfo, int)> standings;
+
+  /// Seconds to the next round; 0 = no countdown.
+  final int next;
+
+  @override
+  State<PostotakResultScreen> createState() => _ResultState();
+}
+
+class _ResultState extends State<PostotakResultScreen> with _Clock<PostotakResultScreen> {
+  @override
+  int get clockStart => widget.next;
+
+  PlayerInfo get me => widget.me;
+  int get percent => widget.percent;
+  int get points => widget.points;
+  int get total => widget.total;
+  String get setterName => widget.setterName;
+  bool get isSetter => widget.isSetter;
+  int? get said => widget.said;
+  bool? get mine => widget.mine;
+  List<(PlayerInfo, int)> get standings => widget.standings;
 
   String get _label {
     if (isSetter) return said == null ? PostotakStrings.noNumber : PostotakStrings.yourNumber(said!);
@@ -341,6 +364,6 @@ class PostotakResultScreen extends StatelessWidget {
             ),
         ],
         const Spacer(),
-        const Text(PostotakStrings.nextSoon, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: muted)),
+        Text(widget.next > 0 ? PostotakStrings.nextIn(left) : PostotakStrings.nextSoon, key: const ValueKey('next'), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: muted)),
       ]);
 }
