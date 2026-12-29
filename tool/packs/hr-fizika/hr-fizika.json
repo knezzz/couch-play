@@ -112,7 +112,6 @@
     {"q": "Zbog koje se pojave tanki sloj sapunice prelijeva duginim bojama?", "choices": ["Interferencije svjetlosti", "Fluorescencije", "Polarizacije svjetlosti", "Apsorpcije svjetlosti"], "answer": 0},
     {"q": "Veliki svijetli prsten koji se ponekad vidi oko Sunca nastaje kad sunčeva svjetlost prolazi kroz što u atmosferi?", "choices": ["Kapljice kiše", "Čestice prašine", "Ledene kristaliće", "Molekule ozona"], "answer": 2},
     {"q": "Što je glavni uzrok plime i oseke?", "choices": ["Podmorski potresi", "Mjesečeva gravitacija", "Vjetar nad morem", "Otapanje polarnog leda"], "answer": 1},
-    {"q": "Što Mjesec radi, ali jako polako?", "choices": ["Približava nam se", "Vrti se sve brže", "Udaljava se od nas", "Raste"], "answer": 2},
     {"q": "Na koliko se stupnjeva Fahrenheita ledi voda?", "choices": ["0", "50", "32", "12"], "answer": 2},
     {"q": "Koji se od ovih metala lijepi za magnet?", "choices": ["Bakar", "Zlato", "Željezo", "Aluminij"], "answer": 2},
     {"q": "Što bi bez Einsteinove teorije relativnosti davalo krive podatke?", "choices": ["Čitač crtičnog koda", "Mikrovalna pećnica", "Digitalni fotoaparat", "Satelitska navigacija"], "answer": 3},
