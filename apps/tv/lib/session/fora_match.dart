@@ -52,6 +52,7 @@ class ForaMatch {
   int get pairs => _game.groups.length;
   int get secondsLeft => _left;
   Set<int> get answered => _game.answered;
+  AwardStats get awardStats => _game.awardStats;
   Set<int> get voted => _game.voted;
   Map<int, int> get totals => Map.of(_game.totals);
 

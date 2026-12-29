@@ -87,6 +87,8 @@ void main() {
     }
     expect(s.phase, Phase.results);
     expect(s.lastGameLabel, PartyText.foraName);
+    expect(s.awards, isNotEmpty, reason: 'every vote went to the first answer: room bonuses and votes');
+    expect(ps[0].last<Results>()!.awards, s.awards);
     s.returnToLobby();
     expect(s.fora, isNull);
     s.dispose();

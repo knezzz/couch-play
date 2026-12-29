@@ -1,7 +1,6 @@
 import 'package:core/core.dart';
 
-/// The games this phone can play. Objasni, Koliko?, Blef and Tko bi? join the
-/// list as their screens land (core already knows them).
+/// The games this phone can play (Fora and Jeka join as their screens land).
 const supportedGames = [
   GameKind.quiz,
   GameKind.curve,
@@ -14,4 +13,6 @@ const supportedGames = [
   GameKind.sumo,
   GameKind.tenkovi,
   GameKind.ideja,
+  GameKind.postotak,
+  GameKind.skala,
 ];

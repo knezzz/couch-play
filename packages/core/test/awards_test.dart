@@ -132,6 +132,37 @@ void main() {
       expect(g.awardStats['setter'], {g.setter: 3});
     });
 
+    test('Fora: votes received and answers the whole room chose', () {
+      final g = ForaGame([1, 2, 3, 4], ForaPack('p', 'P', [for (var i = 0; i < 24; i++) 'Prompt $i']), rounds: 2, random: Random(1));
+      for (final id in g.ids) {
+        g.answer(id, 'a$id');
+      }
+      g.closeWriting();
+      for (final v in g.voters) {
+        g.vote(v, 0); // both voters pick the first answer: the whole room
+      }
+      final r = g.reveal();
+      final winner = r.entries.firstWhere((e) => e.votes == 2).authorId;
+      expect(g.awardStats['votes'], {winner: 2});
+      expect(g.awardStats['room'], {winner: 1});
+      expect(pickAwards(GameKind.fora, g.awardStats, g.totals).single.id, 'fora-room');
+    });
+
+    test('Skala: guesses within 5 and points as the giver', () {
+      final g = SkalaGame([1, 2, 3, 4], SkalaPack('p', 'P', [for (var i = 0; i < 12; i++) SkalaScale('l$i', 'r$i')]), random: Random(1));
+      g.sendClue(g.giver, 'trag');
+      g.startGuessing();
+      final t = g.targetFor(g.giver)!;
+      final gs = [1, 2, 3, 4].where((i) => i != g.giver).toList();
+      g.sendGuess(gs[0], t); // within 5
+      g.sendGuess(gs[1], (t + 30).clamp(0, 100)); // far
+      g.sendGuess(gs[2], (t - 8).clamp(0, 100)); // within 10
+      g.reveal();
+      expect(g.awardStats['bullseye'], {gs[0]: 1});
+      expect(g.awardStats['giver']!.keys, {g.giver});
+      expect(pickAwards(GameKind.skala, g.awardStats, g.totals).map((a) => a.id), contains('skala-bullseye'));
+    });
+
     test('Jeka: words guessed and clues that led to them', () {
       final g = JekaGame([1, 2, 3, 4], JekaPack('p', 'P', [for (var i = 0; i < 12; i++) 'Riječ$i']), hostId: 1, random: Random(1));
       final w = [1, 2, 3, 4].where((i) => i != g.guesser).toList();
@@ -155,6 +186,8 @@ void main() {
     final old = Message.decode('{"type":"results","placements":[]}') as Results;
     expect(old.awards, isEmpty);
     expect(const Results([]).encode(), isNot(contains('awards')));
+    const unknown = Award('nova-nagrada', 1, 4);
+    expect([unknown.name, unknown.reason], ['nova-nagrada', '4']);
   });
 
   test('the wording file for the PM lists every award', () {

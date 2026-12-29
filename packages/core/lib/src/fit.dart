@@ -20,6 +20,14 @@ String playersRange(GameKind game) {
   return '$least–$most igrača';
 }
 
+/// A rough length of one game with the default settings, for the home card ("~10 min").
+String gameLength(GameKind game) => '~${switch (game) {
+      GameKind.vukodlak || GameKind.objasni => 20,
+      GameKind.ideja => 25,
+      GameKind.uljez || GameKind.blef || GameKind.tenkovi => 15,
+      _ => 10,
+    }} min';
+
 /// Null when [game] fits. [group] is everyone in the lobby: dropped phones don't
 /// count; bots play Curve, sit out Kviz and stop every other game.
 ({FitProblem problem, String line})? gameFit(GameKind game, Iterable<PlayerInfo> group) {

@@ -22,6 +22,8 @@ const homeGames = [
   GameKind.sumo,
   GameKind.tenkovi,
   GameKind.ideja,
+  GameKind.postotak,
+  GameKind.skala,
 ];
 
 /// The console home (docs/design/couchplay-screens/V2Home.dc.html), on a 1920x1080
@@ -197,6 +199,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return KeyEventResult.handled;
   }
 
+  /// The host, when they are in the room.
+  PlayerInfo? get _host {
+    for (final p in widget.players) {
+      if (p.id == widget.hostId && p.connected) return p;
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final g = _game, n = widget.games.length;
@@ -321,6 +331,19 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                           ),
+                          if (_host != null) ...[
+                            const SizedBox(height: 14),
+                            // Board UiHomeCard: who picks the game (their character, no gender in the words).
+                            Row(
+                              key: const ValueKey('host-line'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                PlayerFace(_host!.character, 44, playerColors[_host!.colorIndex % playerColors.length]),
+                                const SizedBox(width: 14),
+                                Text(Strings.homeHost(_host!.name), style: const TextStyle(fontSize: 30, color: Color(0xFFC9C9D8))),
+                              ],
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -1165,7 +1188,9 @@ class _Backdrop extends StatelessWidget {
           GameKind.tkobi => const [Color(0xFF2A1030), Color(0xFF3A1430)],
           GameKind.sumo => const [Color(0xFF2A1020), Color(0xFF15101E)],
           GameKind.tenkovi => const [Color(0xFF0E1A2E), Color(0xFF2A1A12)],
-          GameKind.postotak || GameKind.skala || GameKind.fora || GameKind.jeka => const [Color(0xFF0B1F1A), Color(0xFF12304A)],
+          GameKind.postotak => const [Color(0xFF1A0F2B), Color(0xFF0F2A3A)],
+          GameKind.skala => const [Color(0xFF2B160F), Color(0xFF0F1F3A)],
+          GameKind.fora || GameKind.jeka => const [Color(0xFF0B1F1A), Color(0xFF12304A)],
           GameKind.ideja => const [Color(0xFF3A2E10), Color(0xFF14141E)],
         },
       ),
@@ -1320,9 +1345,22 @@ class _ArtPainter extends CustomPainter {
           canvas.drawCircle(Offset(x, hillY(x) - 22), 34, Paint()..color = playerColors[i * 3].withValues(alpha: 0.7));
         }
       case GameKind.postotak:
+        // A pie with a slice cut out, and a faint ring round it.
+        final pie = Rect.fromCircle(center: const Offset(1500, 600), radius: 280);
+        canvas.drawArc(pie, -pi / 2, 2 * pi * 0.62, true, Paint()..color = const Color(0x3822B8F0));
+        canvas.drawArc(pie.translate(26, -26), -pi / 2 + 2 * pi * 0.62, 2 * pi * 0.38, true, Paint()..color = const Color(0x40FF4D6D));
+        canvas.drawCircle(const Offset(1500, 600), 340, Paint()..color = const Color(0x1AFFFFFF)..style = PaintingStyle.stroke..strokeWidth = 10);
+      case GameKind.skala:
+        // A scale with its ticks and a needle on it, cold to hot.
+        final scale = Paint()..color = const Color(0x55FFFFFF)..strokeWidth = 8..strokeCap = StrokeCap.round;
+        canvas.drawLine(const Offset(160, 820), const Offset(1760, 820), scale);
+        for (var i = 0; i <= 10; i++) {
+          canvas.drawLine(Offset(160 + i * 160.0, 795), Offset(160 + i * 160.0, 845), scale);
+        }
+        canvas.drawLine(const Offset(1240, 700), const Offset(1240, 860), Paint()..color = const Color(0xAAFF4D6D)..strokeWidth = 14..strokeCap = StrokeCap.round);
+        canvas.drawCircle(const Offset(1240, 690), 30, Paint()..color = const Color(0xAAFF4D6D));
       case GameKind.fora:
       case GameKind.jeka:
-      case GameKind.skala:
         break;
       case GameKind.ideja:
         // Cheques on the left, word cards on the right.

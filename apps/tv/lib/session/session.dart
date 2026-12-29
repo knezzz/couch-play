@@ -1468,7 +1468,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.foraName),
+      onOver: (scores) => finishGame(scores, game: PartyText.foraName, kind: GameKind.fora, stats: _fora!.awardStats),
     )..start();
     _notify();
   }
@@ -1516,7 +1516,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.skalaName),
+      onOver: (scores) => finishGame(scores, game: PartyText.skalaName, kind: GameKind.skala, stats: _skala!.awardStats),
     )..start();
     _notify();
   }
@@ -2281,7 +2281,14 @@ class Session {
     _stopWait();
     _placements = placements;
     _stopQuiz();
-    _awards = kind == null || stats == null ? const [] : pickAwards(kind, stats, gameScores);
+    // Like the placements: someone kicked mid-game is no longer a player and wins no award.
+    _awards = kind == null || stats == null
+        ? const []
+        : pickAwards(kind, {
+            for (final e in stats.entries) e.key: {for (final c in e.value.entries) if (_byId(c.key) != null) c.key: c.value}
+          }, {
+            for (final c in gameScores.entries) if (_byId(c.key) != null) c.key: c.value
+          });
     final results = Results(placements, awards: _awards);
     final winners = {for (final pl in placements) if (pl.place == 1) pl.playerId};
     for (final p in _players) {

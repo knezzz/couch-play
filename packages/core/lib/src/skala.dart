@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Skala: a clue on a scale, pure Dart.
 ///
 /// Rule readings (simplest):
@@ -105,6 +107,7 @@ class SkalaGame {
   late final List<int> _givers;
   late final List<SkalaScale> _scales;
   final Map<int, int> totals = {};
+  final Map<int, int> _bullseye = {}, _giverPts = {};
   final Map<int, int> _guesses = {};
   final Set<int> _away = {};
   final Set<int> _missed = {}; // away at some point during this step
@@ -204,8 +207,10 @@ class SkalaGame {
     final giverPts = n == 0 ? 0 : (2 * sum + n) ~/ (2 * n); // average, .5 rounds up
     for (final e in entries) {
       totals[e.id] = totals[e.id]! + e.points;
+      if (e.points == 3) _bullseye[e.id] = (_bullseye[e.id] ?? 0) + 1;
     }
     totals[giver] = totals[giver]! + giverPts;
+    if (giverPts > 0) _giverPts[giver] = (_giverPts[giver] ?? 0) + giverPts;
     return lastReveal = SkalaReveal(_target, entries, giverPts);
   }
 
@@ -221,6 +226,9 @@ class SkalaGame {
     _phase = SkalaPhase.clue;
     if (!over) _draw();
   }
+
+  /// Counters for the awards: guesses within 5 of the target, points as the giver.
+  AwardStats get awardStats => {'bullseye': Map.of(_bullseye), 'giver': Map.of(_giverPts)};
 
   /// The game's points per player; empty until the game is over.
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};
