@@ -23,17 +23,20 @@ Izvor teksta je `packages/core/lib/src/awards.dart` (`awardDefs`); test provjera
 | Skala | skala-giver | Jasnoća | Bodova za tragove: {n} | bodovi kao zadavatelj traga |
 | Jeka | jeka-guess | Telepatija | Pogođenih riječi: {n} | pogođena riječ kao pogađač |
 | Jeka | jeka-trail | Trag | Tragova koji su doveli do riječi: {n} | natuknica koja je preživjela i dovela do točnog pogotka |
+| Kviz | quiz-fast | Munja | Najbržih točnih odgovora: {n} | pitanja gdje je prvi točno odgovorio |
+| Kviz | quiz-right | Enciklopedija | Točnih odgovora: {n} | točni odgovori |
+| Curve | curve-survived | Žilavost | Preživljenih rundi: {n} | runde koje je dočekao kao zadnji |
+| Sumo | sumo-knock | Buldožer | Izbačenih protivnika: {n} | protivnik koji je izletio iz ringa nakon njegova dodira |
+| Tenkovi | tenkovi-hits | Snajper | Pogodaka: {n} | pogodak tuđeg tenka |
+| Tenkovi | tenkovi-taken | Živi zid | Izdržanih pogodaka: {n} | pogodak koji je tenk primio od tuđeg metka |
+| Uljez | uljez-right | Detektiv | Glasova za pravog uljeza: {n} | glas za uljeza |
+| Tko bi? | tkobi-votes | Miljenik | Dobivenih glasova: {n} | primljeni glasovi |
+| Objasni | objasni-explained | Govornik | Objašnjenih riječi: {n} | riječ označena kao točna dok je objašnjavao |
+| Ideja za milijun | ideja-millions | Zlatna ideja | Dobivenih milijuna: {n} | milijuni uloženi u njegovu ideju |
 
-## Predloženo, još bez brojača (igra još ne pokaže nagrade)
+## Čeka
 
-| Igra | Naziv | Razlog | Treba brojati |
+| Igra | Naziv | Razlog | Zašto čeka |
 |---|---|---|---|
-| Kviz | Munja | Najbržih točnih odgovora: {n} | tko je prvi točno odgovorio |
-| Kviz | Enciklopedija | Točnih odgovora: {n} | točni odgovori |
-| Curve | Žilavost | Preživljenih rundi: {n} | runde do kraja |
-| Sumo | Potiskivanje | Izbačenih protivnika: {n} | tko je koga izbacio |
-| Tenkovi | Snajper | Pogodaka: {n} | pogoci protivnika |
-| Vukodlak | Njuh | Točnih glasova: {n} | glas za stvarnog vukodlaka |
-| Uljez | Detektiv | Glasova za pravog uljeza: {n} | glas za uljeza |
-| Tko bi? | Miljenik | Dobivenih glasova: {n} | primljeni glasovi |
-| Objasni, Ideja za milijun | (nema prijedloga) | | |
+| Vukodlak | Njuh | Točnih glasova: {n} | igra nakon kraja vraća u predvorje bez ekrana rezultata, pa se nagrada nigdje ne bi vidjela |
+| Tenkovi | Fair play | (nema) | u Tenkovima nema timova, pa "0 pogodaka u svoj tim" nema smisla; ispušteno |

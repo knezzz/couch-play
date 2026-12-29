@@ -43,6 +43,8 @@ class TkobiMatch {
   /// The rules. Holds every vote: not for the TV to show from.
   @visibleForTesting
   late TkobiGame game;
+
+  AwardStats get awardStats => game.awardStats;
   TkobiStageTv stage = TkobiStageTv.ask;
   Timer? _tick, _timer;
   var _left = 0;

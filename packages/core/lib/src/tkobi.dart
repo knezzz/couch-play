@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Tko bi? (who in the room), pure Dart.
 ///
 /// Rule readings (simplest):
@@ -60,6 +62,7 @@ class TkobiGame {
   final List<int> ids;
   late final List<String> _drawn;
   final Map<int, int> totals = {};
+  final Map<int, int> _got = {};
   final Map<int, int> _votes = {}; // private: voter -> target
   final Set<int> _away = {};
   final Set<int> _missed = {};
@@ -112,6 +115,7 @@ class TkobiGame {
     final crowned = top == 0 ? <int>[] : [for (final e in counts.entries) if (e.value == top) e.key];
     final points = {for (final id in ids) id: crowned.contains(_votes[id]) ? 1 : 0};
     points.forEach((id, p) => totals[id] = totals[id]! + p);
+    counts.forEach((id, n) => _got[id] = (_got[id] ?? 0) + n);
     return lastReveal = TkobiReveal(counts, crowned, points);
   }
 
@@ -124,6 +128,8 @@ class TkobiGame {
     _revealed = false;
     lastReveal = null;
   }
+
+  AwardStats get awardStats => {'votes': {for (final e in _got.entries) if (e.value > 0) e.key: e.value}};
 
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};
 }

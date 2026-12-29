@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Ideja za milijun (pitch game), pure Dart. Rules: party games spec, §6.
 ///
 /// Rule readings (simplest):
@@ -291,6 +293,8 @@ class IdejaGame {
     }
     return true;
   }
+
+  AwardStats get awardStats => {'millions': Map.of(totals)};
 
   Map<int, int> get sessionScores => phase == IdejaPhase.over ? Map.of(totals) : const {};
 }

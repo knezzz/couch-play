@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:core/core.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../sound/sfx.dart';
 
@@ -72,6 +73,21 @@ class TenkoviTvMatch {
   /// What happened in the ticks since the TV last looked (blasts to draw, sounds are
   /// played here). The TV drains it.
   final events = <TenkoviEvent>[];
+
+  final _hits = <int, int>{}, _taken = <int, int>{};
+
+  /// Counters for the awards: hits on other tanks, hits taken from them (own shots count for neither).
+  AwardStats get awardStats => {'hits': Map.of(_hits), 'taken': Map.of(_taken)};
+
+  @visibleForTesting
+  void countHurts(Iterable<TenkoviEvent> ev) {
+    for (final e in ev) {
+      if (e is TkHurt && e.by != e.id) {
+        _hits[e.by] = (_hits[e.by] ?? 0) + 1;
+        _taken[e.id] = (_taken[e.id] ?? 0) + 1;
+      }
+    }
+  }
 
   TenkoviRound get round => match.round!;
   int get roundNo => stage == TenkoviStageTv.end || stage == TenkoviStageTv.over
@@ -251,6 +267,7 @@ class TenkoviTvMatch {
   void tick() {
     if (paused || !_running) return;
     final ev = round.tick(connected);
+    countHurts(ev);
     for (final e in ev) {
       switch (e) {
         case TkMoveDone(:final over):

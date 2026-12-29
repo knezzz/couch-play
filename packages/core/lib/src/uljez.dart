@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Uljez: a hidden-word game, pure Dart. Everyone gets the same word, except
 /// the impostor(s), who get the pair's other word and do not know it.
 ///
@@ -101,6 +103,7 @@ class UljezGame {
   final Set<int> _out = {};
   final List<int> _caught = [];
   final Map<int, int?> _votes = {};
+  final Map<int, int> _right = {};
 
   UljezPhase phase = UljezPhase.clues;
   UljezWinner? winner;
@@ -157,6 +160,10 @@ class UljezGame {
     for (final e in votes.entries) {
       final t = e.value;
       if (t != null && alive.contains(e.key) && alive.contains(t)) tally[t] = (tally[t] ?? 0) + 1;
+    }
+    for (final e in votes.entries) {
+      final t = e.value;
+      if (t != null && alive.contains(e.key) && alive.contains(t) && isImpostor(t)) _right[e.key] = (_right[e.key] ?? 0) + 1;
     }
     votesLeft--;
     int? out;
@@ -267,6 +274,8 @@ class UljezGame {
   }
 
   /// 1 for the winning side, 0 for the rest; empty until the game is over.
+  AwardStats get awardStats => {'right': Map.of(_right)};
+
   Map<int, int> get scores => winner == null
       ? const {}
       : {

@@ -1278,7 +1278,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.tkobiName),
+      onOver: (scores) => finishGame(scores, game: PartyText.tkobiName, kind: GameKind.tkobi, stats: _tkobi!.awardStats),
     )..start();
     _notify();
   }
@@ -1332,7 +1332,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.tenkoviName),
+      onOver: (scores) => finishGame(scores, game: PartyText.tenkoviName, kind: GameKind.tenkovi, stats: _tenkovi!.awardStats),
     )..start();
     _notify();
   }
@@ -1358,7 +1358,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.idejaName),
+      onOver: (scores) => finishGame(scores, game: PartyText.idejaName, kind: GameKind.ideja, stats: _ideja!.awardStats),
     )..start();
     _notify();
   }
@@ -1388,7 +1388,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.blefName, kind: GameKind.blef, stats: _blef!.game.awardStats),
+      onOver: (scores) => finishGame(scores, game: PartyText.blefName, kind: GameKind.blef, stats: _blef!.awardStats),
     )..start();
     _notify();
   }
@@ -1418,7 +1418,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.kolikoName, kind: GameKind.koliko, stats: _koliko!.game.awardStats),
+      onOver: (scores) => finishGame(scores, game: PartyText.kolikoName, kind: GameKind.koliko, stats: _koliko!.awardStats),
     )..start();
     _notify();
   }
@@ -1548,7 +1548,7 @@ class Session {
       random: _random,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: PartyText.objasniName),
+      onOver: (scores) => finishGame(scores, game: PartyText.objasniName, kind: GameKind.objasni, stats: _objasni!.awardStats),
     )..start();
     _notify();
   }
@@ -1582,7 +1582,7 @@ class Session {
       avoid: _lastImpostors,
       sfx: sfx,
       notify: _notify,
-      onOver: (scores) => finishGame(scores, game: UljezText.name),
+      onOver: (scores) => finishGame(scores, game: UljezText.name, kind: GameKind.uljez, stats: _uljez!.awardStats),
     )
       ..onAbandon = returnToLobby
       ..start();
@@ -1637,6 +1637,7 @@ class Session {
       ..clear()
       ..addEntries(parts.map((p) => MapEntry(p.id, p.colorIndex)));
     _gone.clear();
+    _survived.clear();
     final sim = CurveSim([for (final p in parts) p.colorIndex],
         config: CurveConfig.forMode(_settings.curveMode,
             countdown: _settings.curveCountdown.toDouble()),
@@ -2014,7 +2015,7 @@ class Session {
       _stopWait();
       if (_phase == Phase.curve) finishGame(_gameScores());
       if (_phase == Phase.quiz && _quiz != null) finishGame(Map.of(_quiz!.totals));
-      if (_phase == Phase.tenkovi && _tenkovi != null) finishGame(_tenkovi!.scores, game: PartyText.tenkoviName);
+      if (_phase == Phase.tenkovi && _tenkovi != null) finishGame(_tenkovi!.scores, game: PartyText.tenkoviName, kind: GameKind.tenkovi, stats: _tenkovi!.awardStats);
     });
     if (who == null) return; // nobody to tell
     final msg = Waiting(Strings.waitingForReturn(who.name));
@@ -2128,6 +2129,9 @@ class Session {
         case RoundOver(:final survivorId):
           roundOver = true;
           survivor = survivorId;
+          for (final p in _simIdOf.entries) {
+            if (p.value == survivorId) _survived[p.key] = (_survived[p.key] ?? 0) + 1;
+          }
         case MatchOver(:final winnerId):
           matchOver = true;
           matchWinner = winnerId;
@@ -2264,8 +2268,41 @@ class Session {
   /// Ends the running game: adds placement points to [sessionScores], sends
   /// Results, and moves to the results phase. [gameScores] is keyed by player
   /// id. Quiz calls this too (Task 11).
+  /// The award counters of the games that finish through the plain [finishGame] call
+  /// (Quiz, Curve, Sumo), by player id.
+  (GameKind, AwardStats)? _liveAwards() {
+    final sim = _sim;
+    switch (_phase) {
+      case Phase.quiz:
+        return _quiz == null ? null : (GameKind.quiz, _quiz!.awardStats);
+      case Phase.curve when sim is SumoSim:
+        return (GameKind.sumo, _byPlayer(sim.awardStats));
+      case Phase.curve:
+        return (GameKind.curve, {'survived': _survived});
+      default:
+        return null;
+    }
+  }
+
+  AwardStats _byPlayer(AwardStats bySim) => {
+        for (final s in bySim.entries)
+          s.key: {
+            for (final e in s.value.entries)
+              for (final p in _simIdOf.entries)
+                if (p.value == e.key) p.key: e.value,
+          },
+      };
+
+  final _survived = <int, int>{}; // Curve: rounds each player was the last one standing, by player id
+
   void finishGame(Map<int, int> gameScores, {String? game, GameKind? kind, AwardStats? stats}) {
     _lastGame = game ?? (_sim is SumoSim ? Strings.gameSumo : _quizPack == null ? Strings.gameCurve : Strings.gameQuiz(_quizPack!.title));
+    // Before the phase changes: the live game's counters (Quiz, Curve, Sumo) are read here.
+    if (kind == null) {
+      final live = _liveAwards();
+      kind = live?.$1;
+      stats = live?.$2;
+    }
     // Someone kicked mid-game is no longer a player and gets no place.
     final placements = placementPoints({
       for (final e in gameScores.entries)

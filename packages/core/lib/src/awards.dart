@@ -49,6 +49,32 @@ class AwardDef {
 /// Every game's awards, most wanted first. Games that keep no counters yet are
 /// not listed and show none.
 const Map<GameKind, List<AwardDef>> awardDefs = {
+  GameKind.quiz: [
+    AwardDef('quiz-fast', 'fast', 'Munja', 'Najbržih točnih odgovora: {n}'),
+    AwardDef('quiz-right', 'right', 'Enciklopedija', 'Točnih odgovora: {n}'),
+  ],
+  GameKind.curve: [
+    AwardDef('curve-survived', 'survived', 'Žilavost', 'Preživljenih rundi: {n}'),
+  ],
+  GameKind.sumo: [
+    AwardDef('sumo-knock', 'knock', 'Buldožer', 'Izbačenih protivnika: {n}'),
+  ],
+  GameKind.tenkovi: [
+    AwardDef('tenkovi-hits', 'hits', 'Snajper', 'Pogodaka: {n}'),
+    AwardDef('tenkovi-taken', 'taken', 'Živi zid', 'Izdržanih pogodaka: {n}'),
+  ],
+  GameKind.uljez: [
+    AwardDef('uljez-right', 'right', 'Detektiv', 'Glasova za pravog uljeza: {n}'),
+  ],
+  GameKind.tkobi: [
+    AwardDef('tkobi-votes', 'votes', 'Miljenik', 'Dobivenih glasova: {n}'),
+  ],
+  GameKind.objasni: [
+    AwardDef('objasni-explained', 'explained', 'Govornik', 'Objašnjenih riječi: {n}'),
+  ],
+  GameKind.ideja: [
+    AwardDef('ideja-millions', 'millions', 'Zlatna ideja', 'Dobivenih milijuna: {n}'),
+  ],
   GameKind.koliko: [
     AwardDef('koliko-exact', 'exact', 'Snajper', 'Točnih pogodaka: {n}'),
     AwardDef('koliko-closest', 'closest', 'Preciznost', 'Najbližih odgovora: {n}'),

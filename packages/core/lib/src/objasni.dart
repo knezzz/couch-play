@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Objasni: explain the word to your team, two teams, pure Dart.
 ///
 /// Rule readings (simplest):
@@ -183,7 +185,10 @@ class ObjasniGame {
     return true;
   }
 
+  final Map<int, int> _explained = {};
+
   bool _mark(ObjasniMark m, int delta) {
+    if (m == ObjasniMark.correct && explainer != null) _explained[explainer!] = (_explained[explainer!] ?? 0) + 1;
     turnWords.add(ObjasniMarked(word!, m));
     _score[turnTeam] += delta;
     word = _nextWord();
@@ -246,6 +251,8 @@ class ObjasniGame {
     explainer = null;
     winnerTeam = _score[0] == _score[1] ? null : (_score[0] > _score[1] ? 0 : 1);
   }
+
+  AwardStats get awardStats => {'explained': Map.of(_explained)};
 
   /// 1 for each player of the winning team, 0 for the rest; empty until over.
   Map<int, int> get sessionScores => phase != ObjasniPhase.over

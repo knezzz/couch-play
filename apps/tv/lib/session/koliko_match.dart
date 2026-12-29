@@ -43,6 +43,8 @@ class KolikoMatch {
   /// The rules. Holds the answer: the TV shows it only through [reveal].
   @visibleForTesting
   late KolikoGame game;
+
+  AwardStats get awardStats => game.awardStats;
   KolikoStageTv stage = KolikoStageTv.ask;
   Timer? _tick, _timer;
   var _left = 0;
