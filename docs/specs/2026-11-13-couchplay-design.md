@@ -371,18 +371,21 @@ size keeps it from collapsing. Left out: layouts that reflow for other shapes, a
 From `docs/research/2026-12-29-revansh.md`, adapted to what we already have (characters, home corner QR, Večeras
 strip). Game rules don't change.
 
-1. **Shape per player:** each player also gets one of 8 shapes (krug, kvadrat, trokut, romb, zvijezda, šesterokut,
-   srce, križ); colour + shape is unique for 16 players. The shape shows as a small badge on the character, and
+1. **Shape per player:** each player also gets one of 8 shapes (zvijezda, šesterokut, srce, križ, peterokut,
+   mjesec, kap, munja; not krug/kvadrat/trokut/romb, which the quiz answer tiles use, PM 2026-12-29); colour + shape
+   is unique for 16 players, and look-alike colours (3/11, 5/13, 2/10) never share a shape. The shape shows as a small badge on the character, and
    replaces the plain colour dot wherever a player is too small for the character (Curve heads' labels, Sumo,
    Tenkovi, score lists, the phone header).
 2. **Room code: not built.** With LAN-only play the phone must reach the TV's address anyway, and once it has, a code
    adds nothing; the address already shows under the QR (PM call, told to the person).
 3. **Join corner on every screen:** a small QR + address in a TV corner during games and results, so a newcomer can
-   join now and play from the next game. Dimmed and small so it never covers play.
-4. **Game card details:** the home card adds one line "3–16 igrača · ~10 min" (per-game counts and rough length)
+   join now and play from the next game. Dimmed and small so it never covers play. Curve: only the address, in its
+   top bar (a QR small enough to fit would not scan from the couch).
+4. **Game card details:** the home card adds one line "3–16 igrača · ~10 min" (counts from the same rule as Task 64, rough length per game)
    and, under it, "Ana bira igru i pokreće" (the host's name).
 5. **Score strip with +N:** at every scoring reveal, a strip of player tiles (character, shape, name, score) along the
-   bottom, with a "+3" chip popping above each player who scored. Reuses the Večeras strip's look.
+   bottom, with a "+3" chip popping above each player who scored. Reuses the Večeras strip's look. With 9+ players
+   only the players who scored are shown (names, 40 px), two rows if more than 8 scored.
 6. **Progress to the target:** in first-to-N games (Curve, Sumo, Tenkovi) a bar along the bottom with each player's
    shape at their score, the target at the right end, shown between rounds.
 7. **Awards after a game:** up to 3 fun awards on the results screen, from the game's own numbers, named by
