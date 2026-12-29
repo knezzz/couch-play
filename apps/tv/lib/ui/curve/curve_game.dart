@@ -307,10 +307,11 @@ class CurveGame extends FlameGame {
       ellipsis: '…',
     )..layout(maxWidth: arenaW / 4); // keeps clamp() below valid for any name
     final face = characters[id] ?? '';
-    const pad = 6.0, tail = 20.0, faceSize = 56.0, between = 10.0;
+    const pad = 6.0, tail = 20.0, faceSize = 56.0, between = 10.0, shapeSize = 34.0;
     final chipH = faceSize + 2 * pad;
     final lead = face.isEmpty ? 0.0 : faceSize + between;
-    final chipW = pad + lead + tp.width + tail;
+    final shape = playerShapeOfColor(_color(id)); // board UiShapes: the shape stands where the dot was
+    final chipW = pad + lead + tp.width + (shape == null ? tail : between + shapeSize + pad);
     // Never over the dot or the arrow (that is what the countdown is for), never into the hint band.
     final base = sim.config.lineWidth;
     final rect = _pills[id] ??= nameRect(x, y, heading, base, chipW, chipH, arenaW, arenaH, taken: [
@@ -329,6 +330,9 @@ class CurveGame extends FlameGame {
       canvas.restore();
     }
     tp.paint(canvas, Offset(left + pad + lead, top + (chipH - tp.height) / 2));
+    if (shape != null) {
+      paintPlayerShape(canvas, shape, Offset(left + pad + lead + tp.width + between, top + (chipH - shapeSize) / 2), shapeSize, _color(id));
+    }
   }
 
   /// A pickup on the board: [kind]'s icon, ink on the colour disc, radius [r]. The drawing is

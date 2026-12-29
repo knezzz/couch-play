@@ -172,8 +172,10 @@ void main() {
   testWidgets('the ring starts below the bar at a small size too', (t) async {
     final g = SumoGame(sim(n: 2), playerColors, bottomBand: CurveGame.bandFraction)..onGameResize(Vector2(960, 540));
     final d = await shot(t, g, 960, 540);
+    // Bar items (a face, a shape, a score) can sit near the middle; the ring would fill every column there.
     for (var y = 0; y < g.barHeight.floor() - 1; y++) {
-      expect(alpha(d, 480, y, 960), 0, reason: 'row $y at the middle is empty: only the ring could be there');
+      final empty = [for (var x = 400; x <= 560; x += 8) alpha(d, x, y, 960)].where((a) => a == 0).length;
+      expect(empty, greaterThan(0), reason: 'row $y near the middle has a gap: a ring there would have none');
     }
     expect(alpha(d, 480, (g.barHeight + 20).round(), 960), 255, reason: 'the ring just below');
   });
