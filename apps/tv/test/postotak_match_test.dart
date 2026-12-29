@@ -1,0 +1,122 @@
+import 'dart:math';
+
+import 'package:core/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tv/session/postotak_match.dart';
+
+/// Task 69: one Postotak game on the TV. Test pack: every survey is 73 %.
+PostotakPack pack() =>
+    PostotakPack('t', 'Test', [for (var i = 0; i < 12; i++) PostotakSurvey('q$i', 73, '100 ljudi', 2025, 'test')]);
+
+void main() {
+  late PostotakMatch m;
+  late List<(int, Message)> sent;
+  Map<int, int>? over;
+  var at = Duration.zero;
+
+  void setUpMatch() {
+    sent = [];
+    over = null;
+    at = Duration.zero;
+    m = PostotakMatch(
+      ids: [1, 2, 3],
+      pack: pack(),
+      send: (id, msg) => sent.add((id, msg)),
+      clock: () => at,
+      random: Random(1),
+      onOver: (s) => over = s,
+    )..start();
+  }
+
+  List<int> others() => [1, 2, 3].where((i) => i != m.setterId).toList();
+
+  testWidgets('nothing before the result carries the true percent', (t) async {
+    setUpMatch();
+    m.onSet(m.setterId, const PostotakSet(60));
+    m.onGuess(others()[0], const PostotakGuess(true));
+    expect(m.reveal, isNull);
+    for (final (_, msg) in sent) {
+      expect(msg, isNot(isA<PostotakResult>()));
+      expect(msg.encode(), isNot(contains('73')), reason: msg.encode());
+    }
+    m.onGuess(others()[1], const PostotakGuess(false));
+    expect(m.reveal!.percent, 73);
+    final results = sent.map((e) => e.$2).whereType<PostotakResult>().toList();
+    expect(results.length, 3);
+    expect(results.every((r) => r.percent == 73 && r.said == 60), isTrue);
+    m.dispose();
+  });
+
+  testWidgets('a full round: points go to the phones and the totals', (t) async {
+    setUpMatch();
+    final s = m.setterId, o = others();
+    m.onSet(s, const PostotakSet(70)); // within 5: 3 points
+    m.onGuess(o[0], const PostotakGuess(true)); // right
+    m.onGuess(o[1], const PostotakGuess(false)); // wrong
+    final r = {for (final e in sent) if (e.$2 is PostotakResult) e.$1: e.$2 as PostotakResult};
+    expect(r[s]!.points, 3);
+    expect(r[o[0]]!.points, 1);
+    expect(r[o[0]]!.mine, isTrue);
+    expect(r[o[1]]!.points, 0);
+    expect(m.totals[s], 3);
+    m.dispose();
+  });
+
+  testWidgets('the setter has 30 s; sending nothing skips the round', (t) async {
+    setUpMatch();
+    await t.pump(const Duration(seconds: 29));
+    expect(m.stage, PostotakStageTv.set);
+    await t.pump(const Duration(seconds: 1));
+    expect(m.stage, PostotakStageTv.reveal);
+    expect(m.reveal!.setterValue, isNull);
+    expect(m.totals.values.every((v) => v == 0), isTrue);
+    m.dispose();
+  });
+
+  testWidgets('the guessers have 15 s', (t) async {
+    setUpMatch();
+    m.onSet(m.setterId, const PostotakSet(10));
+    expect(m.secondsLeft, 15);
+    await t.pump(const Duration(seconds: 15));
+    expect(m.stage, PostotakStageTv.reveal);
+    m.dispose();
+  });
+
+  testWidgets('a setter who drops out ends the round at once', (t) async {
+    setUpMatch();
+    m.setAway(m.setterId, true);
+    expect(m.stage, PostotakStageTv.reveal);
+    expect(m.totals.values.every((v) => v == 0), isTrue);
+    m.dispose();
+  });
+
+  testWidgets('a reload gets the open round with its own answer, or its result', (t) async {
+    setUpMatch();
+    final o = others()[0];
+    m.onSet(m.setterId, const PostotakSet(10));
+    m.onGuess(o, const PostotakGuess(true));
+    sent.clear();
+    m.rejoin(o);
+    final a = sent.single.$2 as PostotakAsk;
+    expect([a.said, a.mine], [10, true]);
+    m.onGuess(others()[1], const PostotakGuess(true));
+    sent.clear();
+    m.rejoin(o);
+    expect(sent.single.$2, isA<PostotakResult>());
+    m.dispose();
+  });
+
+  testWidgets('every player sets once, then the scores go out', (t) async {
+    setUpMatch();
+    final setters = <int>[];
+    for (var i = 0; i < 3; i++) {
+      setters.add(m.setterId);
+      m.onSet(m.setterId, const PostotakSet(73));
+      await t.pump(const Duration(seconds: 15)); // guessing ends, reveal
+      await t.pump(PostotakMatch.revealTime);
+    }
+    expect(setters.toSet().length, 3);
+    expect(m.stage, PostotakStageTv.over);
+    expect(over, {1: 3, 2: 3, 3: 3});
+  });
+}

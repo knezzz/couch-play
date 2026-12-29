@@ -65,6 +65,12 @@ void main() {
       expect(setters.toSet().length, 12);
     });
 
+    test('a short pack caps the rounds, so every round has a survey', () {
+      final p = PostotakPack('t', 'T', [for (var i = 0; i < 5; i++) PostotakSurvey('q$i', 50, 'w', 2025, 's')]);
+      final g = PostotakGame([for (var i = 1; i <= 8; i++) i], p, random: Random(1));
+      expect(g.total, 5);
+    });
+
     test('2 or 17 players is refused', () {
       expect(() => game(2), throwsArgumentError);
       expect(() => game(17), throwsArgumentError);
