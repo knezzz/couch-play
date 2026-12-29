@@ -28,3 +28,4 @@ export 'src/tenkovi_icon.dart';
 export 'src/ideja.dart';
 export 'src/fit.dart';
 export 'src/postotak.dart';
+export 'src/fora.dart';
