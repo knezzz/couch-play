@@ -33,15 +33,18 @@ class JoinAddress extends InheritedWidget {
 /// "Pridruži se: 192.168.1.5:8080", one muted line to go inside a screen's existing header or footer.
 /// Nothing (and no room taken) when there is no address. Scales down rather than wrapping or cutting.
 class JoinLine extends StatelessWidget {
-  const JoinLine({this.fontSize = 28, this.alignment = Alignment.centerRight, super.key});
+  const JoinLine({this.fontSize = 28, this.alignment = Alignment.centerRight, this.width, super.key});
   final double fontSize;
+
+  /// A fixed width for use in a Row that gives no bound; it is only taken when there is an address.
+  final double? width;
   final Alignment alignment;
 
   @override
   Widget build(BuildContext context) {
     final a = JoinAddress.of(context);
     if (a == null) return const SizedBox.shrink();
-    return Align(
+    final line = Align(
       alignment: alignment,
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -53,6 +56,7 @@ class JoinLine extends StatelessWidget {
         ),
       ),
     );
+    return width == null ? line : SizedBox(width: width, child: line);
   }
 }
 

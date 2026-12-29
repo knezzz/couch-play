@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
+import 'join_corner.dart';
 import 'tv_theme.dart';
 import '../strings.dart';
 
@@ -171,6 +172,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                       Strings.backToLobby((left / 1000).ceil().clamp(0, 99)),
                       style: const TextStyle(fontSize: 40, color: tvMuted),
                     ),
+                    const Expanded(child: Padding(padding: EdgeInsets.only(left: 24), child: JoinLine())),
                   ],
                 ),
               ],
