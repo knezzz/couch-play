@@ -67,7 +67,7 @@ const Map<GameKind, List<AwardDef>> awardDefs = {
   ],
   GameKind.skala: [
     AwardDef('skala-bullseye', 'bullseye', 'Meta', 'Pogodaka u metu: {n}'),
-    AwardDef('skala-giver', 'giver', 'Jasnoća', 'Bodova za natuknice: {n}'),
+    AwardDef('skala-giver', 'giver', 'Jasnoća', 'Bodova za tragove: {n}'),
   ],
   GameKind.jeka: [
     AwardDef('jeka-guess', 'guess', 'Telepatija', 'Pogođenih riječi: {n}'),
