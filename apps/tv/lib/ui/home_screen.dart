@@ -780,21 +780,23 @@ class _PlayCounts extends StatelessWidget {
         return by != 0 ? by : games.indexOf(a).compareTo(games.indexOf(b));
       });
     // A tight line height: eleven rows must clear the TV's overscan.
-    const style = TextStyle(fontSize: 40, color: tvText, height: 1.15);
+    // Thirteen games: a size down so they still clear it.
+    final tight = games.length > 11;
+    final style = TextStyle(fontSize: tight ? 34 : 40, color: tvText, height: 1.15);
     return ColoredBox(
       color: tvBg,
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(Strings.playCountsTitle, style: TextStyle(fontSize: 72, fontWeight: FontWeight.w900, color: tvText)),
-            const SizedBox(height: 32),
+            Text(Strings.playCountsTitle, style: TextStyle(fontSize: tight ? 60 : 72, fontWeight: FontWeight.w900, color: tvText)),
+            SizedBox(height: tight ? 20 : 32),
             for (final g in sorted)
               Container(
                 key: ValueKey('count-${g.name}'),
                 width: 900,
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 8),
+                margin: EdgeInsets.only(bottom: tight ? 6 : 8),
+                padding: EdgeInsets.symmetric(horizontal: 40, vertical: tight ? 5 : 8),
                 decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(16)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

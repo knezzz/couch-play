@@ -43,12 +43,12 @@ void main() {
     await pump(t);
     expect(find.text('Sumo'), findsWidgets);
     expect(find.text('Gurni ostale s ringa.'), findsOneWidget);
-    expect(find.text('2–16 igrača · Klasični · pojačanja'), findsOneWidget);
+    expect(find.text('2–16 igrača · ~10 min · Klasični · pojačanja'), findsOneWidget);
   });
 
   testWidgets('the settings change the line: Led and without power-ups', (t) async {
     await pump(t, settings: const GameSettings(sumoMap: SumoMap.ice, sumoPowerUps: false));
-    expect(find.text('2–16 igrača · Led · bez pojačanja'), findsOneWidget);
+    expect(find.text('2–16 igrača · ~10 min · Led · bez pojačanja'), findsOneWidget);
   });
 
   testWidgets('the settings panel shows the map and the power-ups, and marks the one the host changed', (t) async {
