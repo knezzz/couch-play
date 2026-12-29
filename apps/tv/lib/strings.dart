@@ -133,6 +133,8 @@ abstract final class Strings {
   static String tkobiVoted(int n, int total) => 'Glasalo: $n od $total';
   static const legendTitle = 'Pojačanja';
   static const homeJoin = 'Skeniraj i pridruži se';
+  static const joinCornerTitle = 'Pridruži se';
+  static const joinCornerCurve = 'Pridruži se:';
   static const homeJoinOr = 'ili otvori u pregledniku:';
   static String homeCount(int n) => '$n / 16';
   // No verb that takes the player's gender.

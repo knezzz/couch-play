@@ -1,6 +1,8 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
+import '../../strings.dart';
+
 /// One player of the match: a name for the strip or the winner banner.
 class StripName {
   const StripName({required this.name, required this.colorIndex, required this.alive, this.character = '', this.points, this.place});
@@ -16,8 +18,12 @@ class StripName {
 /// crashed player keeps place and colour, dimmed, with a small x before the name. It is built
 /// when a round starts and on each crash, never per frame.
 class NameStrip extends StatelessWidget {
-  const NameStrip({required this.names, super.key});
+  const NameStrip({required this.names, this.address, super.key});
   final List<StripName> names;
+
+  /// The join address (board UiJoinCornerCurve: a QR would not scan from the couch), the last item of
+  /// the last line, so it scales with the names and never covers the field or a name.
+  final String? address;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +63,11 @@ class NameStrip extends StatelessWidget {
                   style: TextStyle(fontSize: 44, height: 1.15, fontWeight: FontWeight.w700, color: playerColors[names[i].colorIndex % playerColors.length]),
                 ),
               ),
+            ],
+            if (address != null && to == names.length) ...[
+              const SizedBox(width: 48),
+              Text('${Strings.joinCornerCurve} $address',
+                  maxLines: 1, style: const TextStyle(fontSize: 32, height: 1.15, color: Color(0xFFA9A9BC))),
             ],
           ],
         ),
