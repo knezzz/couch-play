@@ -73,8 +73,6 @@ class PostotakScreen extends StatelessWidget {
   const PostotakScreen(this.b, {super.key});
   final PostotakBoard b;
 
-  Widget _face(PlayerInfo p, double size) => PlayerDot(playerColors[p.colorIndex % playerColors.length], size: size, character: p.character);
-
   @override
   Widget build(BuildContext context) => TvCanvas(
         child: Material(
@@ -228,12 +226,6 @@ class PostotakScreen extends StatelessWidget {
     );
   }
 
-  Widget _chip(String t) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 2),
-        decoration: BoxDecoration(color: _green, borderRadius: BorderRadius.circular(999)),
-        child: Text(t, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: tvInk)),
-      );
-
   Widget _reveal(PostotakRevealData r) {
     final said = b.said;
     final diff = said == null ? null : (r.percent - said).abs();
@@ -292,34 +284,44 @@ class PostotakScreen extends StatelessWidget {
         ],
       );
 
-  Widget _resultCards(PostotakRevealData r) {
-    final pts = <int, int>{b.setter.id: r.setterPoints, for (final x in r.rows) x.player.id: x.points};
-    final n = b.players.length;
-    final wide = n <= 8; // a crowd gets faces and numbers only
-    final w = wide ? 200.0 : (1728 - 12.0 * (n - 1)) / n;
-    return SizedBox(
-      height: 220,
-      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        for (final p in b.players)
-          Padding(
-            padding: EdgeInsets.only(right: wide ? 20 : 12),
-            child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-              Container(
-                width: w,
-                padding: const EdgeInsets.fromLTRB(4, 30, 4, 12),
-                decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(20)),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  _face(p, wide ? 56 : 48),
-                  if (wide) Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
-                  FittedBox(fit: BoxFit.scaleDown, child: Text('${b.totals[p.id] ?? 0}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: tvText))),
-                ]),
-              ),
-              if ((pts[p.id] ?? 0) > 0) Positioned(top: -22, child: _chip('+${pts[p.id]}')),
-            ]),
-          ),
-      ]),
+  Widget _resultCards(PostotakRevealData r) => scoreCards(players: b.players, totals: b.totals, points: {b.setter.id: r.setterPoints, for (final x in r.rows) x.player.id: x.points});
+}
+
+Widget _face(PlayerInfo p, double size) => PlayerDot(playerColors[p.colorIndex % playerColors.length], size: size, character: p.character);
+
+Widget _chip(String t) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 2),
+      decoration: BoxDecoration(color: _green, borderRadius: BorderRadius.circular(999)),
+      child: Text(t, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: tvInk)),
     );
-  }
+
+/// The row of player cards at a reveal: face, name, total, and a green +points chip on top (shared by Postotak and Skala).
+Widget scoreCards({required List<PlayerInfo> players, required Map<int, int> totals, required Map<int, int> points}) {
+  final n = players.length;
+  final wide = n <= 8; // a crowd gets faces and numbers only
+  final w = wide ? 200.0 : (1728 - 12.0 * n) / n;
+  return SizedBox(
+    height: 220,
+    child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+      for (final p in players)
+        Padding(
+          padding: EdgeInsets.only(right: wide ? 20 : 12),
+          child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+            Container(
+              width: w,
+              padding: const EdgeInsets.fromLTRB(4, 30, 4, 12),
+              decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(20)),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                _face(p, wide ? 56 : 48),
+                if (wide) Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
+                FittedBox(fit: BoxFit.scaleDown, child: Text('${totals[p.id] ?? 0}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: tvText))),
+              ]),
+            ),
+            if ((points[p.id] ?? 0) > 0) Positioned(top: -22, child: _chip('+${points[p.id]}')),
+          ]),
+        ),
+    ]),
+  );
 }
 
 class _FigurePainter extends CustomPainter {
