@@ -36,14 +36,15 @@ Future<void> _fonts() async {
   await r.load();
 }
 
-Future<void> _show(WidgetTester t, JekaBoard b) async {
+Future<void> _show(WidgetTester t, JekaBoard b, {Size size = const Size(1920, 1080)}) async {
   await t.runAsync(_fonts);
   t.view
-    ..physicalSize = const Size(1920, 1080)
+    ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: DefaultTextStyle.merge(style: const TextStyle(fontFamily: 'Roboto'), child: JekaScreen(b))));
-  expect(t.takeException(), isNull);
+  final ex = t.takeException();
+  expect(ex, isNull, reason: '$ex');
 }
 
 void main() {
@@ -91,5 +92,23 @@ void main() {
     await _show(t, _b(JekaStageView.reveal, n: 16, reveal: r));
     await _show(t, _b(JekaStageView.check, n: 16, clueCount: 15));
     await _show(t, _b(JekaStageView.guess, n: 16, clues: [for (var i = 1; i < 16; i++) 'trag broj $i']));
+  });
+
+  testWidgets('reveal with a crossed clue at 4 players fits at both sizes (the crossed note line included)', (t) async {
+    final r = JekaRevealData(word: 'bicikl', guess: 'bicikl', right: true, guesserPoints: 2, entries: [
+      JekaEntryView(_ps[1], 'pedala', false, 1),
+      JekaEntryView(_ps[2], 'sajla', false, 1),
+      JekaEntryView(_ps[3], 'kotač', true, 0),
+    ]);
+    // The line test's case: three clues of the pack's usual length, one crossed, a wrong long guess.
+    final r2 = JekaRevealData(word: 'Bicikl', guess: 'Biciklistička staza', right: false, guesserPoints: 0, entries: [
+      JekaEntryView(_ps[1], 'trag broj 1', false, 2),
+      JekaEntryView(_ps[2], 'trag broj 2', true, 0),
+      JekaEntryView(_ps[3], 'trag broj 3', false, 2),
+    ]);
+    for (final size in const [Size(1920, 1080), Size(960, 540)]) {
+      await _show(t, _b(JekaStageView.reveal, n: 4, reveal: r2), size: size);
+      await _show(t, _b(JekaStageView.reveal, n: 4, reveal: r), size: size);
+    }
   });
 }

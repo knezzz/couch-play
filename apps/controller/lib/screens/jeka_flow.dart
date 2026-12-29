@@ -54,7 +54,7 @@ class JekaFlow extends StatelessWidget {
     }
     if (c != null) {
       if (c.canCheck) {
-        return JekaHostScreen(key: ValueKey('jeka-check-$tag'), me: me, clues: c.clues, seconds: c.seconds, onCross: (a, b) => conn.send(JekaCross(a, b)));
+        return JekaHostScreen(key: ValueKey('jeka-check-$tag'), me: me, clues: c.clues, seconds: c.seconds, onCross: (a, b) => conn.send(JekaCross(a, b)), onDone: () => conn.send(const JekaDone()));
       }
       return JekaGuesserWaitScreen(key: ValueKey('jeka-wait-$tag'), me: me, note: JekaStrings.hostChecking);
     }

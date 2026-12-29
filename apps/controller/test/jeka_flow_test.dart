@@ -91,6 +91,15 @@ void main() {
     expect(c.sent.whereType<JekaCross>().toList(), [const JekaCross(0, 1), const JekaCross(2, 3)]);
   });
 
+  testWidgets('Jeka checker: Gotovo sends JekaDone', (t) async {
+    final c = await _app(t, 0);
+    await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 45, guesserId: 1, word: 'bicikl'));
+    await _send(t, c, const JekaCheck(seconds: 15, canCheck: true, clues: ['A', 'B']));
+    await t.tap(find.byKey(const ValueKey('done')));
+    await t.pump();
+    expect(c.sent.last, const JekaDone());
+  });
+
   testWidgets('Jeka: a reloaded phone (empty inbox) gets JekaWrite then the stage message and shows the right screen', (t) async {
     final c = await _app(t, 1);
     await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 30, guesserId: 1));

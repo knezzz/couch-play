@@ -249,12 +249,12 @@ class JekaScreen extends StatelessWidget {
             child: Text(r.guess == null ? '${b.guesser.name}: ${JekaText.noGuess}' : '${r.right ? '✓' : '✗'} ${b.guesser.name}: ${r.guess}', key: const ValueKey('guess'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: r.right ? _green : tvMuted)),
           ),
         ]),
-        SizedBox(height: r.entries.length <= 10 ? 36 : 16),
+        SizedBox(height: r.entries.length <= 10 ? 28 : 16),
         Wrap(spacing: 24, runSpacing: r.entries.length <= 6 ? 24 : 12, children: [
           for (var i = 0; i < r.entries.length; i++)
             _pill(r.entries[i].text, r.entries.length, crossed: r.entries[i].crossed, foot: [_face(r.entries[i].author, r.entries.length <= 10 ? 56 : 48), if (!r.entries[i].crossed && r.entries[i].points > 0) _chip('+${r.entries[i].points}')]),
         ]),
-        const SizedBox(height: 28),
+        const SizedBox(height: 16),
         if (r.entries.any((e) => e.crossed)) const Text(JekaText.crossedNote, style: TextStyle(fontSize: 40, color: tvMuted)),
       ]),
     );

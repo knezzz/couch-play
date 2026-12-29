@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/ui/postotak/postotak_screen.dart';
@@ -35,14 +36,15 @@ Future<void> _fonts() async {
   await r.load();
 }
 
-Future<void> _show(WidgetTester t, PostotakBoard b) async {
+Future<void> _show(WidgetTester t, PostotakBoard b, {Size size = const Size(1920, 1080)}) async {
   await t.runAsync(_fonts);
   t.view
-    ..physicalSize = const Size(1920, 1080)
+    ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: DefaultTextStyle.merge(style: const TextStyle(fontFamily: 'Roboto'), child: PostotakScreen(b))));
-  expect(t.takeException(), isNull);
+  final ex = t.takeException();
+  expect(ex, isNull, reason: '$ex');
 }
 
 void main() {
@@ -89,5 +91,47 @@ void main() {
     final many = [for (var i = 0; i < 16; i++) _p(i, 'Igrac$i')];
     final b = PostotakBoard(number: 1, total: 12, question: 'q?', subline: 's', setter: many[0], players: many, totals: const {}, seconds: 30, secondsLeft: 30);
     await _show(t, b);
+  });
+
+  testWidgets('the 16-player reveal: 15 guessers with 16-character names fit at both sizes, counts instead of names', (t) async {
+    final many = [for (var i = 0; i < 16; i++) _p(i, 'Igrac${'W' * 11}$i')];
+    final rows = [for (var i = 1; i < 16; i++) PostotakRow(many[i], i % 2 == 0, i % 3 == 0 ? 1 : 0)];
+    final b = PostotakBoard(
+        number: 1,
+        total: 12,
+        question: 'Koliko posto Hrvata zna plivati i ne boji se dubine mora?',
+        subline: 'Anketa: Hrvatski zavod za statistiku, 2021',
+        setter: many[0],
+        players: many,
+        totals: const {},
+        seconds: 30,
+        secondsLeft: 30,
+        said: 40,
+        reveal: PostotakRevealData(percent: 60, setterPoints: 1, rows: rows));
+    for (final size in const [Size(1920, 1080), Size(960, 540)]) {
+      await _show(t, b, size: size);
+      expect(find.textContaining('Više: 7 · Manje: 8'), findsOneWidget, reason: '15 guessers: counts, 7 even ids, 8 odd');
+      expect(find.descendant(of: find.byKey(const ValueKey('votes-line')), matching: find.textContaining('WWWWW')), findsNothing, reason: 'no names in the votes line');
+    }
+  });
+
+  testWidgets('up to 4 guessers the reveal still names them, long names included', (t) async {
+    // 16 characters of ordinary letters (Roboto widths); the 16-player test above uses the very widest letters.
+    const long = ['Bartolomej Ivank', 'Marijana Horvati', 'Domagoj Kovačevi', 'Tihomir Jurišić', 'Antonija Perkov', 'Slavenka Mrkonji'];
+    final ps = [_p(0, 'Setter'), for (var i = 0; i < 4; i++) _p(i + 1, long[i])];
+    final rows = [for (var i = 1; i <= 4; i++) PostotakRow(ps[i], i % 2 == 0, 0)];
+    final b = PostotakBoard(number: 1, total: 12, question: 'Koliko posto Hrvata zna plivati i ne boji se dubine mora?', subline: 'Anketa: HZS, 2021', setter: ps[0], players: ps, totals: const {}, seconds: 30, secondsLeft: 30, said: 40, reveal: PostotakRevealData(percent: 60, setterPoints: 1, rows: rows));
+    await _show(t, b);
+    expect(find.textContaining('Više: ${ps[2].name}'), findsOneWidget);
+    expect(find.textContaining(ps[4].name), findsWidgets);
+  });
+
+  testWidgets('an ordinary 16-character setter name is not ellipsized in the header at 1920', (t) async {
+    final ps = [_p(0, 'Konstantina Mari'), _p(1, 'Ana')];
+    final b = PostotakBoard(number: 1, total: 12, question: 'q?', subline: 's', setter: ps[0], players: ps, totals: const {}, seconds: 30, secondsLeft: 30);
+    await _show(t, b);
+    final p = t.renderObject<RenderParagraph>(find.byKey(const ValueKey('setter-name')));
+    expect(p.didExceedMaxLines, isFalse);
+    expect(find.text('Konstantina Mari'), findsOneWidget);
   });
 }

@@ -468,6 +468,7 @@ sealed class Message with _JsonEq {
             standings: [for (final x in (m['standings'] as List? ?? const [])) [for (final v in x as List) v as int]]),
         'jekaClue' => JekaClue(m['text'] as String),
         'jekaCross' => JekaCross(m['a'] as int, m['b'] as int),
+        'jekaDone' => const JekaDone(),
         'jekaGuess' => JekaGuess(m['text'] as String),
         'jekaWrite' => JekaWrite(
             number: m['number'] as int,
@@ -2244,6 +2245,16 @@ class JekaCross extends Message {
   String get type => 'jekaCross';
   @override
   Map<String, Object?> get fields => {'a': a, 'b': b};
+}
+
+/// Checker phone -> TV: Gotovo, nothing (more) to cross out: the cross-out step ends at once and the guess starts.
+/// The TV takes it from the current checker during that step only.
+class JekaDone extends Message {
+  const JekaDone();
+  @override
+  String get type => 'jekaDone';
+  @override
+  Map<String, Object?> get fields => const {};
 }
 
 /// Guesser phone -> TV: the guess (at most 40 characters).

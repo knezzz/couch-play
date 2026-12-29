@@ -67,7 +67,8 @@ void main() {
 
       testWidgets('host: two taps send the pair at once; Gotovo ends the screen', (t) async {
         final got = <(int, int)>[];
-        await _show(t, JekaHostScreen(me: _me, clues: const ['kotači', 'pedala', 'sajla', 'vozač'], seconds: 15, onCross: (a, b) => got.add((a, b))), size);
+        var done = 0;
+        await _show(t, JekaHostScreen(me: _me, clues: const ['kotači', 'pedala', 'sajla', 'vozač'], seconds: 15, onCross: (a, b) => got.add((a, b)), onDone: () => done++), size);
         await t.tap(find.byKey(const ValueKey('clue-0')));
         await t.pump();
         expect(find.text('odabrano'), findsOneWidget);
@@ -75,13 +76,15 @@ void main() {
         await t.pump();
         expect(got, [(0, 3)]);
         expect(find.text('odabrano'), findsNothing);
+        expect(done, 0);
         await t.tap(find.byKey(const ValueKey('done')));
         await t.pump();
+        expect(done, 1, reason: 'Gotovo tells the TV');
         expect(find.text('Poslano'), findsOneWidget);
       });
 
       testWidgets('host with 15 clues scrolls and still has Gotovo', (t) async {
-        await _show(t, JekaHostScreen(me: _me, clues: [for (var i = 0; i < 15; i++) 'trag $i'], seconds: 15, onCross: (_, __) {}), size);
+        await _show(t, JekaHostScreen(me: _me, clues: [for (var i = 0; i < 15; i++) 'trag $i'], seconds: 15, onCross: (_, __) {}, onDone: () {}), size);
         expect(find.byKey(const ValueKey('done')), findsOneWidget);
       });
 
