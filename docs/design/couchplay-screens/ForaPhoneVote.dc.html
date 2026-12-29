@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Fora mobitel: glasanje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; padding: 40px 16px 24px; background: #14141E; color: #F4F4F8; font-family: Roboto, system-ui, sans-serif; position: relative; overflow: hidden; display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;align-items:center;gap:12px;background:#1F1F2C;border-radius:16px;padding:8px 14px;height:56px;box-sizing:border-box"><span style="position:relative;display:inline-flex;width:40px;height:40px;flex:none"><dc-import name="Face" animal="rabbit" color="#22B8F0" size="{{s40}}" hint-size="40px,40px"></dc-import><span style="position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#14141E;box-shadow:0 0 0 2px #F4F4F8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="12" height="12" aria-label="križ" style="flex:none"><path d="M36 8 H64 V36 H92 V64 H64 V92 H36 V64 H8 V36 H36 Z" stroke-linejoin="round" fill="#22B8F0" /></svg></span></span><span style="font-size:18px;font-weight:700;flex-grow:1;margin-left:6px">Ivana</span><span style="font-size:18px;font-weight:700">2</span></div>
+<div style="font-size:14px;color:#A9A9BC">Glasaj · 15 s · pogledaj TV</div>
+<div style="font-size:20px;font-weight:700">Najgore ime za zubara</div>
+<div style="flex:1 1 0;border-radius:20px;background:#1F1F2C;border-left:12px solid #4DD9FF;padding:0 18px;display:flex;align-items:center;gap:14px"><span style="font-size:24px;font-weight:900;color:#4DD9FF">A</span><span style="font-size:26px;font-weight:700;line-height:1.15">Dr. Bol</span></div>
+<div style="flex:1 1 0;border-radius:20px;background:#1F1F2C;border-left:12px solid #FFB020;padding:0 18px;display:flex;align-items:center;gap:14px"><span style="font-size:24px;font-weight:900;color:#FFB020">B</span><span style="font-size:26px;font-weight:700;line-height:1.15">Zubo Zubić</span></div>
+<div style="font-size:14px;color:#A9A9BC;line-height:1.4">Dodir šalje glas. Zatim isti ekran „Poslano“ kao u ostalim igrama.</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return { s24: 24, s28: 28, s32: 32, s36: 36, s40: 40, s44: 44, s48: 48, s52: 52, s56: 56, s64: 64, s68: 68, s72: 72, s76: 76, s88: 88, s96: 96, s120: 120, s140: 140, s160: 160 }; }
+}
+</script>
+</body>
+</html>

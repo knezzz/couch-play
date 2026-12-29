@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Jeka mobitel: trag</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; padding: 40px 16px 24px; background: #14141E; color: #F4F4F8; font-family: Roboto, system-ui, sans-serif; position: relative; overflow: hidden; display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;align-items:center;gap:12px;background:#1F1F2C;border-radius:16px;padding:8px 14px;height:56px;box-sizing:border-box"><span style="position:relative;display:inline-flex;width:40px;height:40px;flex:none"><dc-import name="Face" animal="fox" color="#FF4D6D" size="{{s40}}" hint-size="40px,40px"></dc-import><span style="position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#14141E;box-shadow:0 0 0 2px #F4F4F8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="12" height="12" aria-label="zvijezda" style="flex:none"><polygon points="50.0,8.0 61.8,37.8 93.7,39.8 69.0,60.2 77.0,91.2 50.0,74.0 23.0,91.2 31.0,60.2 6.3,39.8 38.2,37.8" stroke-linejoin="round" fill="#FF4D6D" /></svg></span></span><span style="font-size:18px;font-weight:700;flex-grow:1;margin-left:6px">Luka</span><span style="font-size:18px;font-weight:700">4</span></div>
+<div style="font-size:14px;color:#A9A9BC">Tajna riječ · samo ti i ostali, ne Marko · 45 s</div>
+<div style="background:#1F1F2C;border-radius:20px;text-align:center;padding:22px 0;font-size:56px;font-weight:900;letter-spacing:-1px">bicikl</div>
+<div style="font-size:16px;font-weight:700">Jedan trag, najviše 20 znakova</div>
+<div style="min-height:64px;border-radius:16px;background:#1F1F2C;border:3px solid #4DD9FF;box-sizing:border-box;display:flex;align-items:center;padding:8px 16px;font-size:22px;gap:8px"><span style="flex-grow:1">kotač</span><span style="font-size:14px;color:#A9A9BC;white-space:nowrap">5/20</span></div>
+<div style="font-size:14px;color:#A9A9BC;line-height:1.4">Isti tragovi (velika/mala slova, kvačice) se prekrižuju.</div>
+<div style="margin-top:auto"><div style="height:64px;border-radius:20px;background:#4DD9FF;color:#14141E;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center">Pošalji trag</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return { s24: 24, s28: 28, s32: 32, s36: 36, s40: 40, s44: 44, s48: 48, s52: 52, s56: 56, s64: 64, s68: 68, s72: 72, s76: 76, s88: 88, s96: 96, s120: 120, s140: 140, s160: 160 }; }
+}
+</script>
+</body>
+</html>

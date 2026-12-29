@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Jeka mobitel: pogodak</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 640px; box-sizing: border-box; padding: 40px 16px 24px; background: #14141E; color: #F4F4F8; font-family: Roboto, system-ui, sans-serif; position: relative; overflow: hidden; display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;align-items:center;gap:12px;background:#1F1F2C;border-radius:16px;padding:8px 14px;height:56px;box-sizing:border-box"><span style="position:relative;display:inline-flex;width:40px;height:40px;flex:none"><dc-import name="Face" animal="frog" color="#2ECC71" size="{{s40}}" hint-size="40px,40px"></dc-import><span style="position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#14141E;box-shadow:0 0 0 2px #F4F4F8;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="12" height="12" aria-label="srce" style="flex:none"><path d="M50 88 C10 58 6 36 22 22 C34 12 46 20 50 30 C54 20 66 12 78 22 C94 36 90 58 50 88 Z" fill="#2ECC71" /></svg></span></span><span style="font-size:18px;font-weight:700;flex-grow:1;margin-left:6px">Marko</span><span style="font-size:18px;font-weight:700">3</span></div>
+<div style="font-size:14px;color:#A9A9BC">Pogađaš · 30 s · pogledaj tragove na TV-u</div>
+<div style="font-size:16px;font-weight:700">Tvoj pogodak, jedna riječ</div>
+<div style="min-height:64px;border-radius:16px;background:#1F1F2C;border:3px solid #4DD9FF;box-sizing:border-box;display:flex;align-items:center;padding:8px 16px;font-size:22px;gap:8px"><span style="flex-grow:1">bicikl</span><span style="font-size:14px;color:#A9A9BC;white-space:nowrap">6/30</span></div>
+<div style="margin-top:auto"><div style="height:64px;border-radius:20px;background:#4DD9FF;color:#14141E;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center">Pošalji pogodak</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return { s24: 24, s28: 28, s32: 32, s36: 36, s40: 40, s44: 44, s48: 48, s52: 52, s56: 56, s64: 64, s68: 68, s72: 72, s76: 76, s88: 88, s96: 96, s120: 120, s140: 140, s160: 160 }; }
+}
+</script>
+</body>
+</html>
