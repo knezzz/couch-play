@@ -216,6 +216,20 @@ void main() {
     });
   });
 
+  test('what a phone needs for a reload: its group, answer and vote', () {
+    final g = game(4);
+    final id = g.groups.first.first;
+    expect(g.groupOf(id), 0);
+    expect(g.answerOf(id), isNull);
+    g.answer(id, 'moj');
+    expect(g.answerOf(id), 'moj');
+    writeAll(g, except: {id});
+    final v = g.voters.first;
+    expect(g.voteOf(v), isNull);
+    g.vote(v, 1);
+    expect(g.voteOf(v), 1);
+  });
+
   group('whole game', () {
     test('2 rounds then over; points only when over', () {
       final g = game(4);

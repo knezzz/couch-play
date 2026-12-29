@@ -1,5 +1,7 @@
 # hr-geografija: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-14, read-only (page wikitext fetched through the Wikipedia API). One line per question, in pack order. Q1–Q11 are the easy ones.
 
 1. Sinjal (Dinara), 1831 m, najviši vrh RH: https://hr.wikipedia.org/wiki/Dinara
@@ -149,3 +151,14 @@ Choices and answers are unchanged. Q4, Q7, Q54, Q74 and Q75 keep their text: the
 
 - Not used from the researcher's list: 21 original (shows the Bašćanska ploča, which hr-povijest Q111 asks), 57 (a Plitvice waterfall next to text naming Plitvička jezera makes Q88 "Koji je ovo nacionalni park?" a visual match), 68 (Stari Grad Plain is already hr-povijest Q79's picture, next to text naming Stari Grad), 74 original (a view of Rijeka next to text naming Rijeka answers Q91), 32 original ({{PD-self}} with author only "assumed", 641 px).
 - Added beyond the list: 19 (the researcher's spare, Bjelolasica), 53 (Tisno bridge).
+
+## From Revansh (question number, their id, the page checked)
+
+101. Revansh geo-153: https://en.wikipedia.org/wiki/Neum
+102. Revansh geo-154: https://en.wikipedia.org/wiki/Pelješac_Bridge
+103. Revansh geo-214: https://en.wikipedia.org/wiki/Dubrovnik
+104. Revansh geo-222: https://en.wikipedia.org/wiki/Plitvice_Lakes_National_Park
+105. Revansh geo-230: https://en.wikipedia.org/wiki/Lotrščak_Tower
+106. Revansh geo-233: https://en.wikipedia.org/wiki/St._Mark's_Church,_Zagreb
+107. Revansh geo-234: https://en.wikipedia.org/wiki/Šibenik_Cathedral
+108. Revansh geo-236: https://en.wikipedia.org/wiki/Karlovac

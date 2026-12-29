@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+
+import '../strings.dart';
+import 'tv_theme.dart';
+
+/// "192.168.1.5:8080" from the join URL (the lobby shows it the same way).
+String joinAddress(String url) => url.replaceFirst('http://', '').replaceFirst(RegExp(r'/$'), '');
+
+/// Board UiJoinCornerQuiz: a small dimmed QR and the address, bottom right, on the game and
+/// results screens, so a newcomer can join now and play from the next game. Drawn on the 1920x1080
+/// design and scaled with the window; it ignores touches and keys.
+class JoinCorner extends StatelessWidget {
+  const JoinCorner(this.url, {super.key});
+  final String url;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = MediaQuery.sizeOf(context).width / 1920;
+    return Positioned(
+      right: 48 * k,
+      bottom: 40 * k,
+      child: IgnorePointer(
+        child: Opacity(
+          opacity: 0.9,
+          child: Transform.scale(
+            scale: k,
+            alignment: Alignment.bottomRight,
+            child: Container(
+              key: const ValueKey('join-corner'),
+              padding: const EdgeInsets.fromLTRB(14, 14, 28, 14),
+              decoration: BoxDecoration(color: const Color(0xD114141E), borderRadius: BorderRadius.circular(24)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 160,
+                    height: 160,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                    child: QrImageView(data: url, padding: EdgeInsets.zero, backgroundColor: Colors.white),
+                  ),
+                  const SizedBox(width: 20),
+                  Material(
+                    type: MaterialType.transparency,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(Strings.joinCornerTitle, style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
+                        const SizedBox(height: 4),
+                        Text(joinAddress(url), maxLines: 1, style: const TextStyle(fontSize: 40, color: tvMuted)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

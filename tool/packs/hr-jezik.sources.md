@@ -1,5 +1,7 @@
 # hr-jezik: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Built 2026-11-21 from the "Shortlist" in tool/packs/hr-jezik.research.md: every question is one shortlist item, and its
 two sources (quoted, as checked by the researcher) are copied below; [A-1] etc. is the shortlist id. Question wording
 is ours; nothing is copied from quiz, TV-quiz or quiz-site questions. Where an item's note confirmed only part of the
@@ -197,3 +199,16 @@ A picture stays only if the question can't be answered without it (tool/packs/PI
 
 ## Pictures
 
+
+## From Revansh (question number, their id, the page checked)
+
+87. Revansh art-059: https://en.wikipedia.org/wiki/Alphabet
+88. Revansh art-265: https://en.wikipedia.org/wiki/White_elephant
+89. Revansh art-267: https://en.wiktionary.org/wiki/blue_blood
+90. Revansh art-300: https://en.wikipedia.org/wiki/Tragedy
+91. Revansh art-344: https://en.wikipedia.org/wiki/Palindrome
+92. Revansh art-345: https://en.wikipedia.org/wiki/Omega
+93. Revansh art-346: https://en.wikipedia.org/wiki/Black_sheep
+94. Revansh art-347: https://en.wikipedia.org/wiki/Burying_the_hatchet
+95. Revansh art-350: https://en.wikipedia.org/wiki/Emoji
+96. Revansh art-354: https://en.wikipedia.org/wiki/Silhouette

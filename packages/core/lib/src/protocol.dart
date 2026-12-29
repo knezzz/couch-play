@@ -444,6 +444,46 @@ sealed class Message with _JsonEq {
             guess: m['guess'] as int?,
             points: m['points'] as int,
             total: m['total'] as int),
+        'foraAnswer' => ForaAnswer(m['text'] as String),
+        'foraVote' => ForaVote(m['index'] as int),
+        'foraWrite' => ForaWrite(
+            round: m['round'] as int,
+            rounds: m['rounds'] as int,
+            seconds: m['seconds'] as int,
+            prompt: m['prompt'] as String,
+            sent: m['sent'] as String?),
+        'foraBallot' => ForaBallot(
+            seconds: m['seconds'] as int,
+            prompt: m['prompt'] as String,
+            answers: [for (final e in m['answers'] as List) e as String],
+            canVote: m['canVote'] as bool,
+            picked: m['picked'] as int?),
+        'foraResult' => ForaResult(points: m['points'] as int, total: m['total'] as int),
+        'jekaClue' => JekaClue(m['text'] as String),
+        'jekaCross' => JekaCross(m['a'] as int, m['b'] as int),
+        'jekaGuess' => JekaGuess(m['text'] as String),
+        'jekaWrite' => JekaWrite(
+            number: m['number'] as int,
+            total: m['total'] as int,
+            seconds: m['seconds'] as int,
+            guesserId: m['guesserId'] as int,
+            word: m['word'] as String?,
+            sent: m['sent'] as String?),
+        'jekaCheck' => JekaCheck(
+            seconds: m['seconds'] as int,
+            canCheck: m['canCheck'] as bool,
+            clues: [for (final e in m['clues'] as List) e as String]),
+        'jekaGuessAsk' => JekaGuessAsk(
+            seconds: m['seconds'] as int,
+            canGuess: m['canGuess'] as bool,
+            clues: [for (final e in m['clues'] as List) e as String],
+            sent: m['sent'] as String?),
+        'jekaResult' => JekaResult(
+            word: m['word'] as String,
+            guess: m['guess'] as String?,
+            right: m['right'] as bool,
+            points: m['points'] as int,
+            total: m['total'] as int),
         'number' => NumberAnswer((m['value'] as num).toDouble()),
         'blefFake' => BlefFake(m['text'] as String),
         'blefPick' => BlefPick(m['index'] as int),
@@ -2098,4 +2138,165 @@ class TenkoviTurn extends Message {
         'ground': ground,
         'x': x,
       };
+}
+
+// Fora (the funnier answer). Names reach the TV only with the reveal; a phone
+// never gets another player's name or answer except on the ballot, nameless.
+
+/// Phone -> TV: the player's answer (at most 60 characters; the TV checks it).
+class ForaAnswer extends Message {
+  final String text;
+  const ForaAnswer(this.text);
+  @override
+  String get type => 'foraAnswer';
+  @override
+  Map<String, Object?> get fields => {'text': text};
+}
+
+/// Phone -> TV: the ballot entry (index into [ForaBallot.answers]) the player picks.
+class ForaVote extends Message {
+  final int index;
+  const ForaVote(this.index);
+  @override
+  String get type => 'foraVote';
+  @override
+  Map<String, Object?> get fields => {'index': index};
+}
+
+/// TV -> every phone: write an answer to this phone's own prompt. [sent] is its
+/// accepted answer (the ack, and the restore after a reload).
+class ForaWrite extends Message {
+  final int round, rounds, seconds;
+  final String prompt;
+  final String? sent;
+  const ForaWrite({required this.round, required this.rounds, required this.seconds, required this.prompt, this.sent});
+  @override
+  String get type => 'foraWrite';
+  @override
+  Map<String, Object?> get fields =>
+      {'round': round, 'rounds': rounds, 'seconds': seconds, 'prompt': prompt, 'sent': sent};
+}
+
+/// TV -> every phone: the answers to one prompt, without names. [canVote] is
+/// false for the players in the group (they wait); [picked] is this phone's vote.
+class ForaBallot extends Message {
+  final int seconds;
+  final String prompt;
+  final List<String> answers;
+  final bool canVote;
+  final int? picked;
+  const ForaBallot(
+      {required this.seconds, required this.prompt, required this.answers, required this.canVote, this.picked});
+  @override
+  String get type => 'foraBallot';
+  @override
+  Map<String, Object?> get fields =>
+      {'seconds': seconds, 'prompt': prompt, 'answers': answers, 'canVote': canVote, 'picked': picked};
+}
+
+/// TV -> one phone after the reveal: the points this phone got for the group
+/// just voted on, and its total.
+class ForaResult extends Message {
+  final int points, total;
+  const ForaResult({required this.points, required this.total});
+  @override
+  String get type => 'foraResult';
+  @override
+  Map<String, Object?> get fields => {'points': points, 'total': total};
+}
+
+// Jeka (one clue each). The secret word reaches no phone but the writers', and
+// no screen but in [JekaResult]; clues reach the TV only after the cancelling.
+
+/// Writer phone -> TV: the player's one clue (at most 20 characters; the TV checks it).
+class JekaClue extends Message {
+  final String text;
+  const JekaClue(this.text);
+  @override
+  String get type => 'jekaClue';
+  @override
+  Map<String, Object?> get fields => {'text': text};
+}
+
+/// Checker phone -> TV: cross out the clues at these two positions of the list
+/// the checker was sent ([JekaCheck.clues]).
+class JekaCross extends Message {
+  final int a, b;
+  const JekaCross(this.a, this.b);
+  @override
+  String get type => 'jekaCross';
+  @override
+  Map<String, Object?> get fields => {'a': a, 'b': b};
+}
+
+/// Guesser phone -> TV: the guess (at most 40 characters).
+class JekaGuess extends Message {
+  final String text;
+  const JekaGuess(this.text);
+  @override
+  String get type => 'jekaGuess';
+  @override
+  Map<String, Object?> get fields => {'text': text};
+}
+
+/// TV -> every phone: a round opens. [word] is set for the writers and null for
+/// the guesser ([guesserId]). [sent] is this phone's accepted clue (ack/reload).
+class JekaWrite extends Message {
+  final int number, total, seconds, guesserId;
+  final String? word, sent;
+  const JekaWrite(
+      {required this.number,
+      required this.total,
+      required this.seconds,
+      required this.guesserId,
+      this.word,
+      this.sent});
+  @override
+  String get type => 'jekaWrite';
+  @override
+  Map<String, Object?> get fields =>
+      {'number': number, 'total': total, 'seconds': seconds, 'guesserId': guesserId, 'word': word, 'sent': sent};
+}
+
+/// TV -> every phone while the checker crosses out near-matches. [clues] (the
+/// surviving ones, without names) go to the checker only; the others get [].
+class JekaCheck extends Message {
+  final int seconds;
+  final bool canCheck;
+  final List<String> clues;
+  const JekaCheck({required this.seconds, required this.canCheck, required this.clues});
+  @override
+  String get type => 'jekaCheck';
+  @override
+  Map<String, Object?> get fields => {'seconds': seconds, 'canCheck': canCheck, 'clues': clues};
+}
+
+/// TV -> every phone: the surviving clues and the guess step. [canGuess] is true
+/// for the guesser only; [sent] is its accepted guess (ack/reload).
+class JekaGuessAsk extends Message {
+  final int seconds;
+  final bool canGuess;
+  final List<String> clues;
+  final String? sent;
+  const JekaGuessAsk({required this.seconds, required this.canGuess, required this.clues, this.sent});
+  @override
+  String get type => 'jekaGuessAsk';
+  @override
+  Map<String, Object?> get fields => {'seconds': seconds, 'canGuess': canGuess, 'clues': clues, 'sent': sent};
+}
+
+/// TV -> every phone after the reveal: the word, the guess, whether it was right,
+/// this phone's points for the round and its total.
+class JekaResult extends Message {
+  final String word;
+  final String? guess;
+  final bool right;
+  final int points, total;
+  const JekaResult(
+      {required this.word, required this.guess, required this.right, required this.points, required this.total});
+  @override
+  String get type => 'jekaResult';
+  @override
+  Map<String, Object?> get fields =>
+      {'word': word, 'guess': guess, 'right': right, 'points': points, 'total': total};
 }

@@ -1,5 +1,7 @@
 # hr-pop-kultura: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-21, read-only (hr/en.wikipedia raw page text). One
 line per question, in pack order: the fact as found on the page (quoted or as the infobox gives it), then the page(s).
 Question wording is ours; topics, style and difficulty come from pub-quiz pop-culture rounds, nothing is copied from
@@ -129,3 +131,23 @@ host cities answer hr-glazba-2000's "who won the year before" questions.
 97. infobox: voditelj = Ivan Hetrich (1980.-1984.); "prve četiri sezone kviz je vodio Ivan Hetrich": https://hr.wikipedia.org/wiki/Kviskoteka, https://hr.wikipedia.org/wiki/Oliver_Mlakar
 98. infobox: autor = Ištvan Filaković, Ognjen Sviličić, Dražen Žarković; početak_serije = 9. ožujka 2008.; kraj_serije = 29. lipnja 2014.: https://hr.wikipedia.org/wiki/Stipe_u_gostima
 99. infobox: nadimak = Pakleni (2003. – 2009.): https://hr.wikipedia.org/wiki/Hrvatska_rukometna_reprezentacija; "Mediji su tada brzopotezno reprezentaciji dali nadimak Pakleni" ... "Konačan nadimak riješen je uoči SP-a 2009.": https://www.index.hr/sport/clanak/kako-je-nastao-nadimak-kauboji/2525912.aspx
+
+## From Revansh (question number, their id, the page checked)
+
+100. Revansh art-044: https://en.wikipedia.org/wiki/The_Adventures_of_Tintin
+101. Revansh art-269: https://en.wikipedia.org/wiki/Asterix
+102. Revansh art-270: https://en.wikipedia.org/wiki/Obelix
+103. Revansh art-271: https://en.wikipedia.org/wiki/Dogmatix
+104. Revansh art-272: https://en.wikipedia.org/wiki/Lucky_Luke
+105. Revansh art-273: https://en.wikipedia.org/wiki/Superman
+106. Revansh art-274: https://en.wikipedia.org/wiki/Superman
+107. Revansh art-276: https://en.wikipedia.org/wiki/Snoopy
+108. Revansh art-277: https://en.wikipedia.org/wiki/Scrooge_McDuck
+109. Revansh art-278: https://en.wikipedia.org/wiki/Calvin_and_Hobbes
+110. Revansh art-279: https://en.wikipedia.org/wiki/Manga
+111. Revansh art-280: https://en.wikipedia.org/wiki/Doraemon
+112. Revansh art-281: https://en.wikipedia.org/wiki/Mafalda
+113. Revansh art-282: https://en.wikipedia.org/wiki/Alan_Ford_(comics)
+114. Revansh art-283: https://en.wikipedia.org/wiki/Dylan_Dog
+115. Revansh art-284: https://en.wikipedia.org/wiki/Hello_Kitty
+116. Revansh art-365: https://en.wikipedia.org/wiki/Speech_balloon

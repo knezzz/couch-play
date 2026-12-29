@@ -28,6 +28,7 @@ import 'ui/perf_log.dart';
 import 'ui/results_screen.dart';
 import 'ui/blef/blef_view.dart';
 import 'ui/ideja/ideja_view.dart';
+import 'ui/join_corner.dart';
 import 'ui/koliko/koliko_view.dart';
 import 'ui/postotak/postotak_view.dart';
 import 'ui/skala/skala_view.dart';
@@ -129,6 +130,7 @@ class _TvAppState extends State<TvApp> {
       _session.uljezPacks = await loadUljezPacks(rootBundle);
       _session.objasniPacks = await loadObjasniPacks(rootBundle);
       _session.kolikoPacks = await loadKolikoPacks(rootBundle);
+      _session.foraPacks = await loadForaPacks(rootBundle);
       _session.postotakPacks = await loadPostotakPacks(rootBundle);
       _session.skalaPacks = await loadSkalaPacks(rootBundle);
       _session.blefPacks = await loadBlefPacks(rootBundle);
@@ -252,6 +254,20 @@ class _TvAppState extends State<TvApp> {
   }
 
   /// Every player's name in their line colour under the field. Rebuilt when a round starts and on a crash.
+  /// Board UiJoinCornerQuiz: the small QR + address on game and results screens, never on the lobby
+  /// (it has the big QR) nor on Curve and Sumo (their address is in the name strip) nor Tenkovi (a
+  /// full-screen field: no board yet).
+  Widget? _joinCorner() {
+    final url = _session.joinUrl;
+    if (url == null || !_cornerPhases.contains(_session.phase)) return null;
+    return JoinCorner(url);
+  }
+
+  static const _cornerPhases = {
+    Phase.quiz, Phase.wolf, Phase.uljez, Phase.objasni, Phase.koliko, Phase.blef, Phase.tkobi, Phase.ideja,
+    Phase.postotak, Phase.skala, Phase.fora, Phase.jeka, Phase.results, //
+  };
+
   Widget? _stripOverlay() {
     final sim = _gameSim;
     if (sim == null || _session.roundBreak) return null;
@@ -260,7 +276,7 @@ class _TvAppState extends State<TvApp> {
       right: 0,
       bottom: 0,
       height: MediaQuery.sizeOf(context).height * CurveGame.bandFor(sim.heads.length),
-      child: NameStrip(names: _stripNames(sim, sim.heads.map((h) => h.id))),
+      child: NameStrip(names: _stripNames(sim, sim.heads.map((h) => h.id)), address: _session.joinUrl == null ? null : joinAddress(_session.joinUrl!)),
     );
   }
 
@@ -348,7 +364,7 @@ class _TvAppState extends State<TvApp> {
           _session.returnToLobby();
           return true;
         },
-        child: EffectLayer(child: child!),
+        child: Stack(fit: StackFit.expand, children: [EffectLayer(child: child!), ?_joinCorner()]),
       ),
       theme: tvTheme(),
       home: _error != null
