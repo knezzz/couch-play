@@ -259,6 +259,7 @@ Players 3–16 unless stated.
 
 - **A round:** players are paired at random; each pair gets the same prompt ("Najgore ime za zubara"). Each writes an
   answer (≤ 60 characters, 60 s); nobody knows their pair. With an odd count, one prompt goes to three players.
+  **Players 4–16** (with 3 nobody is left to vote; PM, 2026-12-29).
 - **Votes:** pair by pair, the TV shows the prompt and the answers without names; everyone not in the pair votes on
   their phone (15 s). Then the names appear. Points: 1 per vote; the whole room for one answer also earns +2.
 - **Game:** 2 rounds (host setting 2 / 3), new pairs each round; then placement points.
