@@ -176,3 +176,7 @@ Each image keeps its own licence (author, licence, file page). Changes: resized 
 128. Revansh his-790: https://en.wikipedia.org/wiki/Zagreb_Funicular
 129. Revansh his-791: https://en.wikipedia.org/wiki/Nikola_Tesla
 130. Revansh his-818: https://en.wikipedia.org/wiki/Dubrovnik
+131. Revansh geo-215: https://en.wikipedia.org/wiki/Republic_of_Ragusa
+132. Revansh geo-217: https://en.wikipedia.org/wiki/Diocletian's_Palace
+133. Revansh geo-220: https://en.wikipedia.org/wiki/Vis_(island)
+134. Revansh geo-326: https://en.wikipedia.org/wiki/Glagolitic_script

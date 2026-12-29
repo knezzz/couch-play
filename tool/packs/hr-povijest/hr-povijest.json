@@ -132,6 +132,10 @@
     {"q": "Ugarski kralj Matija Korvin dobio je ime po ptici s grba. Kojoj?", "choices": ["Gavranu", "Labudu", "Rodi", "Pijetlu"], "answer": 0},
     {"q": "Čime se od 1893. bez hodanja stiže na zagrebački Gornji grad?", "choices": ["Podzemnom", "Uspinjačom", "Trajektom", "Skijaškim liftom"], "answer": 1},
     {"q": "Koje je ptice Nikola Tesla volio i hranio u New Yorku?", "choices": ["Patke", "Papige", "Golubove", "Sove"], "answer": 2},
-    {"q": "Što u dubrovačkom samostanu Male braće radi još od 1317.?", "choices": ["Klobučarnica", "Pekarnica", "Knjižara", "Ljekarna"], "answer": 3}
+    {"q": "Što u dubrovačkom samostanu Male braće radi još od 1317.?", "choices": ["Klobučarnica", "Pekarnica", "Knjižara", "Ljekarna"], "answer": 3},
+    {"q": "Koji je grad stoljećima bio republika zvana Ragusa?", "choices": ["Dubrovnik", "Split", "Trst", "Venecija"], "answer": 0},
+    {"q": "Što je Dioklecijan dao dovesti iz Egipta za svoju palaču u Splitu?", "choices": ["Malu piramidu", "Krokodile", "Sfinge", "Čamce od papirusa"], "answer": 2},
+    {"q": "Zašto strani turisti do 1989. nisu smjeli na Vis?", "choices": ["Zbog nestašice vode", "Zbog zmija", "Zbog vojske", "Jer nije imao luku"], "answer": 2},
+    {"q": "Tko je, kako se vjeruje, sastavio glagoljicu?", "choices": ["Sveti Ćiril", "Kralj Tomislav", "Marko Polo", "Sveti Vlaho"], "answer": 0}
   ]
 }
