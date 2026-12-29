@@ -102,8 +102,7 @@ class PostotakScreen extends StatelessWidget {
           _face(b.setter, 64),
           const SizedBox(width: 14),
           const Text('${PostotakText.sets} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          Flexible(child: Text(b.setter.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-          const Spacer(),
+          Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(b.setter.name, key: const ValueKey('setter-name'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)))),
           // The address over the clock (the header's own row is full with a long name).
           SizedBox(
             width: 490,

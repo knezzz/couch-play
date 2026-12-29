@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/ui/postotak/postotak_screen.dart';
@@ -123,5 +124,14 @@ void main() {
     await _show(t, b);
     expect(find.textContaining('Više: ${ps[2].name}'), findsOneWidget);
     expect(find.textContaining(ps[4].name), findsWidgets);
+  });
+
+  testWidgets('an ordinary 16-character setter name is not ellipsized in the header at 1920', (t) async {
+    final ps = [_p(0, 'Konstantina Mari'), _p(1, 'Ana')];
+    final b = PostotakBoard(number: 1, total: 12, question: 'q?', subline: 's', setter: ps[0], players: ps, totals: const {}, seconds: 30, secondsLeft: 30);
+    await _show(t, b);
+    final p = t.renderObject<RenderParagraph>(find.byKey(const ValueKey('setter-name')));
+    expect(p.didExceedMaxLines, isFalse);
+    expect(find.text('Konstantina Mari'), findsOneWidget);
   });
 }
