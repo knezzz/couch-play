@@ -28,6 +28,7 @@ class ForaText {
   static String votes(int n) => n == 1 ? '1 glas' : '$n glasova';
   static const roomForOne = 'Cijela soba za jedan odgovor: +2';
   static String quoted(String t) => '„$t“';
+  static const eachPair = 'Svaki par ima svoj zadatak';
 }
 
 enum ForaStageView { write, vote, reveal }
@@ -65,7 +66,8 @@ class ForaBoard {
   });
   final ForaStageView stage;
   final int round, rounds, pair, pairs, seconds, secondsLeft;
-  final String prompt;
+  /// Null while writing: every group has its own prompt, so the TV shows none.
+  final String? prompt;
   final List<PlayerInfo> players;
   final Map<int, int> totals;
 
@@ -144,7 +146,7 @@ class ForaScreen extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.topLeft,
-              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1600), child: Text(b.prompt, key: const ValueKey('prompt'), style: const TextStyle(fontSize: 150, fontWeight: FontWeight.w900, letterSpacing: -2, color: tvText))),
+              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1600), child: Text(b.prompt ?? ForaText.eachPair, key: const ValueKey('prompt'), style: const TextStyle(fontSize: 150, fontWeight: FontWeight.w900, letterSpacing: -2, color: tvText))),
             ),
           ),
           const SizedBox(height: 36),
@@ -182,7 +184,7 @@ class ForaScreen extends StatelessWidget {
 
   Widget _promptLine() => Padding(
         padding: const EdgeInsets.only(top: 30),
-        child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(b.prompt, key: const ValueKey('prompt'), style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w700, color: tvText))),
+        child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(b.prompt ?? '', key: const ValueKey('prompt'), style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w700, color: tvText))),
       );
 
   Widget _ballot() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

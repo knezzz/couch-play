@@ -30,6 +30,7 @@ import 'ui/blef/blef_view.dart';
 import 'ui/ideja/ideja_view.dart';
 import 'ui/join_corner.dart';
 import 'ui/koliko/koliko_view.dart';
+import 'ui/fora/fora_view.dart';
 import 'ui/postotak/postotak_view.dart';
 import 'ui/skala/skala_view.dart';
 import 'ui/tenkovi/tenkovi_view.dart';
@@ -352,7 +353,7 @@ class _TvAppState extends State<TvApp> {
       navigatorKey: _nav,
       builder: (_, child) => BackGuard(
         navigatorKey: _nav,
-        active: () => _session.phase == Phase.quiz || _session.phase == Phase.curve || _session.phase == Phase.wolf || _session.phase == Phase.uljez || _session.phase == Phase.objasni || _session.phase == Phase.koliko || _session.phase == Phase.blef || _session.phase == Phase.tkobi || _session.phase == Phase.tenkovi || _session.phase == Phase.ideja || _session.phase == Phase.postotak || _session.phase == Phase.skala,
+        active: () => _session.phase == Phase.quiz || _session.phase == Phase.curve || _session.phase == Phase.wolf || _session.phase == Phase.uljez || _session.phase == Phase.objasni || _session.phase == Phase.koliko || _session.phase == Phase.blef || _session.phase == Phase.tkobi || _session.phase == Phase.tenkovi || _session.phase == Phase.ideja || _session.phase == Phase.postotak || _session.phase == Phase.skala || _session.phase == Phase.fora,
         changes: _session.changes,
         onEnd: _session.endGame,
         // Back also offers "Ukloni igrača" (the way out when a phone has left mid-game).
@@ -415,6 +416,8 @@ class _TvAppState extends State<TvApp> {
               ? KolikoView(match: _session.koliko!, players: _session.playerInfos)
               : _session.phase == Phase.postotak && _session.postotak != null
               ? PostotakView(match: _session.postotak!, players: _session.playerInfos)
+              : _session.phase == Phase.fora && _session.fora != null
+              ? ForaView(match: _session.fora!, players: _session.playerInfos)
               : _session.phase == Phase.skala && _session.skala != null
               ? SkalaView(match: _session.skala!, players: _session.playerInfos)
               : _session.phase == Phase.blef && _session.blef != null

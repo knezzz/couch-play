@@ -11,6 +11,7 @@ void main() {
       const ForaBallot(seconds: 15, prompt: 'p', answers: ['a', 'b'], canVote: true),
       const ForaBallot(seconds: 9, prompt: 'p', answers: ['a', 'b', 'c'], canVote: false, picked: 2),
       const ForaResult(points: 3, total: 5),
+      const ForaResult(points: 3, total: 5, authors: [2, 0], scores: [5, 0], bonus: 0, standings: [[2, 5], [0, 0]]),
     ];
     for (final m in ms) {
       expect(Message.decode(m.encode()), m, reason: m.encode());

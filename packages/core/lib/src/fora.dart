@@ -51,8 +51,11 @@ String? foraAnswerProblem(String text) {
 }
 
 class ForaEntry {
-  const ForaEntry(this.authorId, this.text, this.votes, this.points, this.bonus);
+  const ForaEntry(this.authorId, this.text, this.votes, this.points, this.bonus, {this.voters = const []});
   final int authorId;
+
+  /// Who voted for this answer (known to everyone once the names are shown).
+  final List<int> voters;
   final String text;
   final int votes, points;
 
@@ -234,7 +237,7 @@ class ForaGame {
       final bonus = count[i] >= 2 && count[i] == _votes.length && !silentPresent;
       final pts = count[i] + (bonus ? 2 : 0);
       totals[_ballot[i]] = totals[_ballot[i]]! + pts;
-      entries.add(ForaEntry(_ballot[i], _answers[_ballot[i]]!, count[i], pts, bonus));
+      entries.add(ForaEntry(_ballot[i], _answers[_ballot[i]]!, count[i], pts, bonus, voters: [for (final v in _votes.entries) if (v.value == i) v.key]));
     }
     _phase = ForaPhase.revealed;
     return lastReveal = ForaReveal(currentPrompt, entries, {for (final v in voters) if (!_votes.containsKey(v)) v});
