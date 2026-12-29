@@ -45,6 +45,23 @@
     ["Svjetionik", "Most"],
     ["Planina", "Brdo"],
     ["Otok", "Poluotok"],
-    ["Jezero", "Ribnjak"]
+    ["Jezero", "Ribnjak"],
+    ["Dolina", "Kanjon"],
+    ["Džungla", "Savana"],
+    ["Ledenjak", "Santa leda"],
+    ["Livada", "Polje"],
+    ["Toranj", "Neboder"],
+    ["Piramida", "Sfinga"],
+    ["Vjetrenjača", "Mlin"],
+    ["Staja", "Kokošinjac"],
+    ["Zatvor", "Policijska postaja"],
+    ["Tvornica", "Skladište"],
+    ["Dućan", "Kiosk"],
+    ["Fontana", "Spomenik"],
+    ["Selo", "Grad"],
+    ["Ulica", "Trg"],
+    ["Eiffelov toranj", "Kosi toranj u Pisi"],
+    ["Kuća strave", "Vlak smrti"],
+    ["Vrtić", "Igralište"]
   ]
 }
