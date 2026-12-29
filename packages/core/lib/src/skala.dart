@@ -6,7 +6,7 @@ import 'dart:math';
 ///  * 3-16 players. The clue-giver rotates in a random order, each once; at
 ///    most 12 rounds (and no more than the pack has scales).
 ///  * The giver sees a hidden target 5-95 and sends one clue (trimmed, 1-30
-///    characters, 45 s). The others each send one whole-number guess 0-100
+///    characters, no digits, 45 s). The others each send one whole-number guess 0-100
 ///    (30 s); the first one counts. The session runs the clocks and calls
 ///    [endClue] / [reveal] when time is up.
 ///  * Guesser points: 3 within 5, 2 within 10, 1 within 15 (limits count), else 0.
@@ -56,7 +56,8 @@ class SkalaPack {
 
 enum SkalaPhase { clue, guess, reveal }
 
-enum SkalaClueResult { ok, empty, tooLong, alreadySent, notGiver, closed }
+/// [hasDigit]: a clue may not contain a digit ("Bez brojeva"; number words are fine).
+enum SkalaClueResult { ok, empty, tooLong, hasDigit, alreadySent, notGiver, closed }
 
 /// One guesser's result. [guess] null = nothing sent.
 class SkalaEntry {
@@ -147,6 +148,7 @@ class SkalaGame {
     final t = text.trim();
     if (t.isEmpty) return SkalaClueResult.empty;
     if (t.runes.length > skalaClueMax) return SkalaClueResult.tooLong;
+    if (RegExp(r'\p{Nd}', unicode: true).hasMatch(t)) return SkalaClueResult.hasDigit;
     _clue = t;
     return SkalaClueResult.ok;
   }

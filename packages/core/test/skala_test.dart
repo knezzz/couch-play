@@ -105,6 +105,15 @@ void main() {
       expect(g.sendClue(g.giver, 'drugo'), SkalaClueResult.alreadySent);
     });
 
+    test('a clue with any digit is refused; number words are fine', () {
+      final g = game(4);
+      for (final bad in ['3', 'oko 50', 'a1b', '٣']) {
+        expect(g.sendClue(g.giver, bad), SkalaClueResult.hasDigit, reason: bad);
+      }
+      expect(g.clue, '');
+      expect(g.sendClue(g.giver, 'pedeset'), SkalaClueResult.ok);
+    });
+
     test('the target is 5-95 and only the giver sees it', () {
       for (var seed = 0; seed < 200; seed++) {
         final g = game(3, seed: seed);
