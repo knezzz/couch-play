@@ -11,7 +11,8 @@ import 'package:tv/ui/home_screen.dart';
 import 'session_test.dart' show FakePeer, join;
 
 /// The home inside the real app: what the host's phone and the remote do to it.
-final _games = GameKind.values;
+// Postotak and Skala have no card until the board is accepted (Tasks 69, 70).
+final _games = GameKind.values.where((k) => k != GameKind.postotak && k != GameKind.skala).toList();
 
 void main() {
   late Session s;

@@ -24,7 +24,7 @@ import 'uljez_text.dart';
 import 'wolf_match.dart';
 import '../strings.dart';
 
-enum Phase { lobby, quiz, curve, wolf, uljez, objasni, koliko, blef, tkobi, tenkovi, ideja, results }
+enum Phase { lobby, quiz, curve, wolf, uljez, objasni, koliko, blef, tkobi, tenkovi, ideja, postotak, skala, results }
 
 const maxPlayers = 16;
 const _staleAfter = Duration(minutes: 10);
@@ -537,6 +537,9 @@ class Session {
         } else {
           peer.send(_waiting);
         }
+      case Phase.postotak:
+      case Phase.skala:
+        peer.send(_waiting);
       case Phase.ideja:
         if (_ideja?.ids.contains(p.id) == true) {
           _ideja!.setAway(p.id, false);
@@ -737,6 +740,9 @@ class Session {
       case GameKind.tenkovi:
         final parts = participants(GameKind.tenkovi);
         _startTenkovi(parts);
+      case GameKind.postotak:
+      case GameKind.skala:
+        return PartyText.soon;
       case GameKind.ideja:
         final parts = participants(GameKind.ideja);
         final problems = _union(GameKind.ideja, idejaProblemPacks, (p) => p.id, unionIdejaProblems);

@@ -5,7 +5,7 @@ import 'tenkovi.dart';
 import 'uljez.dart';
 import 'wolf.dart';
 
-enum GameKind { quiz, curve, vukodlak, uljez, objasni, koliko, blef, tkobi, sumo, tenkovi, ideja }
+enum GameKind { quiz, curve, vukodlak, uljez, objasni, koliko, blef, tkobi, sumo, tenkovi, ideja, postotak, skala }
 
 /// Value equality from the JSON form, so every wire type compares by content.
 mixin _JsonEq {
@@ -420,6 +420,25 @@ sealed class Message with _JsonEq {
             setterId: m['setterId'] as int,
             said: m['said'] as int?,
             mine: m['mine'] as bool?,
+            points: m['points'] as int,
+            total: m['total'] as int),
+        'skalaClue' => SkalaClue(m['text'] as String),
+        'skalaGuess' => SkalaGuess(m['value'] as int),
+        'skalaAsk' => SkalaAsk(
+            number: m['number'] as int,
+            total: m['total'] as int,
+            seconds: m['seconds'] as int,
+            left: m['left'] as String,
+            right: m['right'] as String,
+            giverId: m['giverId'] as int,
+            clue: m['clue'] as String,
+            target: m['target'] as int?,
+            sent: m['sent'] as int?),
+        'skalaResult' => SkalaResult(
+            target: m['target'] as int,
+            giverId: m['giverId'] as int,
+            clue: m['clue'] as String,
+            guess: m['guess'] as int?,
             points: m['points'] as int,
             total: m['total'] as int),
         'number' => NumberAnswer((m['value'] as num).toDouble()),
@@ -1587,6 +1606,84 @@ class PostotakResult extends Message {
   @override
   Map<String, Object?> get fields =>
       {'percent': percent, 'setterId': setterId, 'said': said, 'mine': mine, 'points': points, 'total': total};
+}
+
+// Skala (a clue on a scale). The target travels only to the clue-giver's phone
+// while the round is open, and to everyone in [SkalaResult] after the reveal.
+
+/// Phone -> TV: the clue-giver's clue (the TV checks 1-30 characters).
+class SkalaClue extends Message {
+  final String text;
+  const SkalaClue(this.text);
+  @override
+  String get type => 'skalaClue';
+  @override
+  Map<String, Object?> get fields => {'text': text};
+}
+
+/// Phone -> TV: a guesser's spot on the scale, 0-100. The first one counts.
+class SkalaGuess extends Message {
+  final int value;
+  const SkalaGuess(this.value);
+  @override
+  String get type => 'skalaGuess';
+  @override
+  Map<String, Object?> get fields => {'value': value};
+}
+
+/// TV -> every phone: a round is open. [clue] is empty while the giver is
+/// still typing (the giver's phone shows the field, the others wait), then the
+/// guessers get the slider. [target] is set ONLY in the message to the giver.
+/// [sent] is this phone's own guess if it already sent one (a reload).
+class SkalaAsk extends Message {
+  final int number, total, seconds, giverId;
+  final String left, right, clue;
+  final int? target, sent;
+  const SkalaAsk(
+      {required this.number,
+      required this.total,
+      required this.seconds,
+      required this.left,
+      required this.right,
+      required this.giverId,
+      required this.clue,
+      this.target,
+      this.sent});
+  @override
+  String get type => 'skalaAsk';
+  @override
+  Map<String, Object?> get fields => {
+        'number': number,
+        'total': total,
+        'seconds': seconds,
+        'left': left,
+        'right': right,
+        'giverId': giverId,
+        'clue': clue,
+        'target': target,
+        'sent': sent
+      };
+}
+
+/// TV -> one phone after the reveal: the target, the clue (empty: none came),
+/// this phone's own guess (null: none), its points and its total. Nobody
+/// else's guess is sent to a phone.
+class SkalaResult extends Message {
+  final int target, giverId, points, total;
+  final String clue;
+  final int? guess;
+  const SkalaResult(
+      {required this.target,
+      required this.giverId,
+      required this.clue,
+      required this.guess,
+      required this.points,
+      required this.total});
+  @override
+  String get type => 'skalaResult';
+  @override
+  Map<String, Object?> get fields =>
+      {'target': target, 'giverId': giverId, 'clue': clue, 'guess': guess, 'points': points, 'total': total};
 }
 
 // Blef (bluff trivia). Nobody sees another player's fake before the list.

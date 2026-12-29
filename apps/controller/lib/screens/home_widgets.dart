@@ -68,6 +68,12 @@ import 'home_rows.dart';
     t1: const Color(0xFF7FD8A8),
     t2: const Color(0xFFFFB020),
   ),
+  GameKind.postotak || GameKind.skala => (
+    a: const Color(0xFF0B1F1A),
+    b: const Color(0xFF12304A),
+    t1: const Color(0xFF3DDCC4),
+    t2: const Color(0xFF22B8F0),
+  ),
   GameKind.ideja => (
     a: const Color(0xFF3A2E10),
     b: const Color(0xFF14141E),

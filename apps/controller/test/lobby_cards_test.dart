@@ -100,7 +100,7 @@ void main() {
         matching: find.byType(AnimatedContainer),
       );
       expect(dots, findsNWidgets(supportedGames.length));
-      expect(supportedGames.length, GameKind.values.length);
+      expect(supportedGames.length, GameKind.values.length - 2); // no card yet for Postotak, Skala
       double w(int i) => t.getSize(dots.at(i)).width;
       expect(w(0), 24 + 6); // 24 + the 3 px margins
       expect(w(1), 8 + 6);

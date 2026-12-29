@@ -19,6 +19,8 @@ const limits = {
   GameKind.sumo: (2, 16),
   GameKind.tenkovi: (2, 16),
   GameKind.ideja: (3, 8),
+  GameKind.postotak: (3, 16),
+  GameKind.skala: (3, 16),
 };
 
 void main() {

@@ -158,6 +158,8 @@ abstract final class Strings {
     GameKind.tkobi => 'Tko bi?',
     GameKind.sumo => sumoName,
     GameKind.tenkovi => 'Tenkovi',
+    GameKind.postotak => 'Postotak',
+    GameKind.skala => 'Skala',
     GameKind.ideja => idejaName,
   };
   static String gameBlurb(GameKind k) => switch (k) {
@@ -171,6 +173,8 @@ abstract final class Strings {
     GameKind.tkobi => 'Tko bi se najvjerojatnije...? Glasaj za nekoga u sobi.',
     GameKind.sumo => sumoBlurb,
     GameKind.tenkovi => 'Svi ciljaju, svi pucaju odjednom.',
+    GameKind.postotak => 'Pogodi koliko posto ljudi. Više ili manje?',
+    GameKind.skala => 'Nađi pogodak na skali.',
     GameKind.ideja => 'Riješi problem s dvije nasumične riječi i uvjeri investitora.',
   };
   static const hostTag = '★ DOMAĆIN';
