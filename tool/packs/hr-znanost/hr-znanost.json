@@ -307,6 +307,12 @@
     {"q": "Koga je Martin Cooper 1973. prvo nazvao s ručnog mobitela?", "choices": ["Suparničkog inženjera", "Svoju majku", "Predsjednika SAD-a", "Pizzeriju"], "answer": 0},
     {"q": "Što je pisalo u prvoj SMS poruci 1992. godine?", "choices": ["Sretan Božić", "Gdje si", "Pozdrav, svijete", "Nazovi me"], "answer": 0},
     {"q": "Zašto se strahovalo da će računala zakazati 1. siječnja 2000.?", "choices": ["Čipovi bi se pregrijali", "Baterije su bile prestare", "Godine su imale dvije znamenke", "Na Suncu je bila oluja"], "answer": 2},
-    {"q": "Što u većini programa napravi Ctrl+Z?", "choices": ["Zatvori program", "Kopira tekst", "Poništi zadnji korak", "Ispiše stranicu"], "answer": 2}
+    {"q": "Što u većini programa napravi Ctrl+Z?", "choices": ["Zatvori program", "Kopira tekst", "Poništi zadnji korak", "Ispiše stranicu"], "answer": 2},
+    {"q": "U koju skupinu živih bića spada šampinjon?", "choices": ["U bakterije", "U životinje", "U gljive", "U biljke"], "answer": 2},
+    {"q": "Koje drvo izraste iz žira?", "choices": ["Javor", "Vrba", "Hrast", "Bukva"], "answer": 2},
+    {"q": "Koji golemi oblak donosi grmljavinu?", "choices": ["Stratus", "Kumulonimbus", "Cirostratus", "Cirus"], "answer": 1},
+    {"q": "Od čega je nastao jantar, u kojem znaju biti zarobljeni drevni kukci?", "choices": ["Od starog meda", "Od vulkanskog stakla", "Od morske soli", "Od smole drveća"], "answer": 3},
+    {"q": "Što može nastati kad munja udari u pijesak?", "choices": ["Staklene cijevi", "Sitni biseri", "Zlatni listići", "Glinene cigle"], "answer": 0},
+    {"q": "Koji je jednostavni organizam izrastao u kopiju tokijske željezničke mreže?", "choices": ["Sluznjača", "Kiselo tijesto", "Morska spužva", "Meduza"], "answer": 0}
   ]
 }

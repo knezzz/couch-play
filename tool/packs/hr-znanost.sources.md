@@ -363,3 +363,9 @@ Q numbers in this section renumbered). Q30 and Q71 pictures replaced; Q37 reword
 303. Revansh sci-388: https://en.wikipedia.org/wiki/SMS
 304. Revansh sci-392: https://en.wikipedia.org/wiki/Year_2000_problem
 305. Revansh sci-393: https://en.wikipedia.org/wiki/Undo
+306. Revansh nat-006: https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics
+307. Revansh nat-025: https://en.wikipedia.org/wiki/Acorn
+308. Revansh nat-040: https://en.wikipedia.org/wiki/Thunderstorm
+309. Revansh nat-064: https://en.wikipedia.org/wiki/Amber
+310. Revansh nat-077: https://en.wikipedia.org/wiki/Lightning
+311. Revansh nat-097: https://en.wikipedia.org/wiki/Slime_mold
