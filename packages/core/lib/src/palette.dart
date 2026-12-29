@@ -21,11 +21,13 @@ const List<Color> playerColors = [
   Color(0xFF3D6BFF),
 ];
 
-/// The 8 player shapes. A slot's shape is `playerShape(colorIndex)`: slots 9-16
-/// repeat the shapes with new colours, so colour + shape is unique for 16 and a
-/// rejoining player keeps both with their colorIndex.
+/// The 8 player shapes (none of the quiz tiles' krug/kvadrat/trokut/romb). A
+/// slot's shape is `playerShape(colorIndex)`, so a rejoining player keeps it.
 const List<String> playerShapes = [
-  'krug', 'kvadrat', 'trokut', 'romb', 'zvijezda', 'šesterokut', 'srce', 'križ', //
+  'zvijezda', 'šesterokut', 'srce', 'križ', 'peterokut', 'mjesec', 'kap', 'munja', //
 ];
 
-String playerShape(int colorIndex) => playerShapes[colorIndex % playerShapes.length];
+/// Board UiShapeTable: slots 9-16 start 3 shapes on, so look-alike colours
+/// (2/10, 3/11, 5/13) never share a shape.
+String playerShape(int colorIndex) =>
+    playerShapes[(colorIndex < 8 ? colorIndex : colorIndex + 3) % playerShapes.length];
