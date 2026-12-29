@@ -272,6 +272,7 @@ abstract final class Strings {
       };
   static String place(int n) => '$n.';
   static const tonight = 'Večeras';
+  static const awards = 'Nagrade';
   static const gameCurve = 'Curve';
   static const gameSumo = 'Sumo';
   static String sumoRoundHead(int round, int target) => 'Runda $round · do $target';

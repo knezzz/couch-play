@@ -266,12 +266,16 @@ class _TvAppState extends State<TvApp> {
     final url = _session.joinUrl;
     final p = _session.phase;
     if (url == null || p == Phase.lobby || p == Phase.curve || p == Phase.tenkovi) return null;
-    return joinCornerFits(p, _session.playerInfos.length) ? null : joinAddress(url);
+    return joinCornerFits(p, _session.playerInfos.length) && !_threeAwards ? null : joinAddress(url);
   }
+
+  /// Three award cards (wrapped at 40 px) can reach the corner's place on the results: the corner steps aside and
+  /// the results screen's footer carries the address line instead.
+  bool get _threeAwards => joinCornerYieldsToAwards(_session.phase, _session.awards, _session.playerInfos);
 
   Widget? _joinCorner() {
     final url = _session.joinUrl;
-    if (url == null || !joinCornerFits(_session.phase, _session.playerInfos.length)) return null;
+    if (url == null || _threeAwards || !joinCornerFits(_session.phase, _session.playerInfos.length)) return null;
     return JoinCorner(url);
   }
 
@@ -445,7 +449,8 @@ class _TvAppState extends State<TvApp> {
               ? ResultsScreen(
                   placements: _session.placements,
                   players: _session.playerInfos,
-                  label: _session.lastGameLabel)
+                  label: _session.lastGameLabel,
+                  awards: _session.awards)
               : HomeScreen(
                   joinUrl: _session.joinUrl,
                   players: _session.playerInfos,

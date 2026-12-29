@@ -96,6 +96,7 @@ class _AppState extends State<App> {
   QuizReveal? _reveal;
   int _quizTotal = 0; // running total, from the last reveal
   List<Placement> _placements = const [];
+  List<Award> _awards = const [];
   final _wolf = WolfInbox();
   final _uljez = UljezInbox();
   final _objasni = ObjasniInbox();
@@ -212,6 +213,7 @@ class _AppState extends State<App> {
           _screen = _Screen.quiz;
         case Results():
           _placements = m.placements;
+          _awards = m.awards;
           _screen = _Screen.results;
         case IdejaState():
           // The 3 M€ is this phone's: confetti, once, as the TV shows it.
@@ -361,7 +363,7 @@ class _AppState extends State<App> {
       total: _quizTotal,
       key: ValueKey(_question?.number),
     ),
-    _Screen.results => ResultsScreen(_placements, _myId),
+    _Screen.results => ResultsScreen(_placements, _myId, awards: _awards, names: {for (final p in _lobby?.players ?? const <PlayerInfo>[]) p.id: p.name}),
     _Screen.tkobi =>
       _lobby == null
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
