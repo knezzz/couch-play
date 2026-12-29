@@ -145,10 +145,10 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
               ),
               for (var i = 0; i < widget.players.length; i++) _label(widget.players[i], spots[i], i, night),
               Positioned(
-                left: 660,
+                left: 640,
                 top: 505,
-                width: 600,
-                height: 330,
+                width: 640,
+                height: 350,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -157,7 +157,7 @@ class _VillageScreenState extends State<VillageScreen> with SingleTickerProvider
                             fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: 4, color: night ? const Color(0xFF8FA0D8) : const Color(0xFF7A3A2A))),
                     // The address under the kicker: the ring of houses has no free row.
                     const SizedBox(height: 4),
-                    const SizedBox(height: 30, child: JoinLine(fontSize: 24, alignment: Alignment.center)),
+                    const SizedBox(height: 48, child: JoinLine(alignment: Alignment.center)),
                     const SizedBox(height: 4),
                     // A long story scales down to fit the square.
                     ConstrainedBox(

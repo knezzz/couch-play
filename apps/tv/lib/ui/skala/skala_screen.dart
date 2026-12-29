@@ -102,13 +102,13 @@ class SkalaScreen extends StatelessWidget {
           _face(b.giver, 64),
           const SizedBox(width: 14),
           const Text('${SkalaText.gives} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          Text(b.giver.name, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
+          Flexible(child: Text(b.giver.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
           const Spacer(),
-          // The address over the clock (the header's own row is full with a long name).
+          // The address over the clock at 40 px (~620 px wide); the name ellipsizes first.
           SizedBox(
-            width: 490,
+            width: 640,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              const SizedBox(height: 30, child: JoinLine(fontSize: 24)),
+              const JoinLine(),
               if (b.reveal == null)
                 Row(children: [
                   Container(
@@ -119,7 +119,7 @@ class SkalaScreen extends StatelessWidget {
                     child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
                   ),
                   const SizedBox(width: 20),
-                  SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
+                  SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, height: 1, fontWeight: FontWeight.w700, color: tvText))),
                 ]),
             ]),
           ),

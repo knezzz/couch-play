@@ -124,18 +124,26 @@ class JekaScreen extends StatelessWidget {
           const SizedBox(width: 14),
           const Text('${JekaText.guesses} ', style: TextStyle(fontSize: 40, color: tvMuted)),
           Flexible(flex: 3, child: Text(b.guesser.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-          const Expanded(flex: 2, child: Padding(padding: EdgeInsets.symmetric(horizontal: 24), child: JoinLine())),
-          if (b.stage != JekaStageView.reveal) ...[
-            Container(
-              width: 360,
-              height: 12,
-              decoration: BoxDecoration(color: tvRaised, borderRadius: BorderRadius.circular(999)),
-              alignment: Alignment.centerLeft,
-              child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
-            ),
-            const SizedBox(width: 20),
-            SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-          ],
+          const Spacer(),
+          // The address over the clock at 40 px (~620 px wide); the name ellipsizes first.
+          SizedBox(
+            width: 640,
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const JoinLine(),
+              if (b.stage != JekaStageView.reveal)
+                Row(children: [
+                  Container(
+                    width: 360,
+                    height: 12,
+                    decoration: BoxDecoration(color: tvRaised, borderRadius: BorderRadius.circular(999)),
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
+                  ),
+                  const SizedBox(width: 20),
+                  SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, height: 1, fontWeight: FontWeight.w700, color: tvText))),
+                ]),
+            ]),
+          ),
         ]),
       );
 

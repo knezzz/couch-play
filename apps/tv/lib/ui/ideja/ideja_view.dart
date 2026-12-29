@@ -80,9 +80,9 @@ class IdejaView extends StatelessWidget {
       Text(text, textAlign: TextAlign.center, maxLines: lines, overflow: TextOverflow.ellipsis, style: style);
 
   Widget _top(String left) => Row(children: [
-        Expanded(flex: 3, child: Text(left, maxLines: 1, overflow: TextOverflow.ellipsis, style: _muted)),
+        Expanded(child: Text(left, maxLines: 1, overflow: TextOverflow.ellipsis, style: _muted)),
         const SizedBox(width: 24),
-        const Expanded(flex: 2, child: JoinLine(fontSize: 26)),
+        const JoinLine(width: 620),
         const SizedBox(width: 24),
         const Text(Strings.idejaInvestor, style: _muted),
         const SizedBox(width: 18),
@@ -92,7 +92,7 @@ class IdejaView extends StatelessWidget {
       ]);
 
   /// A centred header line with the address at its right, in the same row.
-  Widget _headed(Widget line) => Row(children: [const Spacer(flex: 3), Expanded(flex: 10, child: line), const Expanded(flex: 3, child: JoinLine(fontSize: 26))]);
+  Widget _headed(Widget line) => Row(children: [const SizedBox(width: 620), Expanded(child: line), const JoinLine(width: 620)]);
 
   Widget _chip(String text, Color color, {double size = 56}) => Container(
         padding: EdgeInsets.symmetric(horizontal: size * 0.7, vertical: size * 0.35),

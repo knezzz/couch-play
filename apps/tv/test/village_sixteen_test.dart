@@ -116,7 +116,15 @@ void main() {
       final ps = [for (var i = 0; i < n; i++) PlayerInfo(i, eight[i], i, true, 0, character: characterIds[i])];
       await _pump(t, Scaffold(body: QuizScreen(question: 'Koji uređaj podiže ili spušta napon?', choices: const ['Osigurač', 'Transformator', 'Akumulator', 'Ispravljač'], number: 3, total: 5, remaining: 0, answered: n, expected: n, players: ps, correctIndex: 1, picks: const {}, points: {for (var i = 0; i < n; i++) i: 956}, totals: {for (var i = 0; i < n; i++) i: 19010 - i})));
       for (var i = 0; i < n; i++) {
-        whole(t, eight[i], 'quiz $n');
+        if (n <= 4) {
+          whole(t, eight[i], 'quiz $n');
+        } else {
+          // 5 to 8: names are 40 px, never scaled; one too long for its tile is cut with "…" (reported to the lead).
+          for (final e in find.text(eight[i]).evaluate()) {
+            final style = t.widget<Text>(find.byElementPredicate((x) => x == e)).style!;
+            expect(style.fontSize, 40, reason: 'quiz $n: ${eight[i]} stays 40 px');
+          }
+        }
         expect(t.getRect(find.text(eight[i])).bottom, lessThanOrEqualTo(1080), reason: 'quiz $n');
       }
       expect(t.takeException(), isNull, reason: 'quiz $n');

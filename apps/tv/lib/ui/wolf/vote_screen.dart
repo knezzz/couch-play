@@ -88,7 +88,7 @@ class WolfVoteScreen extends StatelessWidget {
                       Strings.wolfVoted(voted, expected),
                       style: const TextStyle(fontSize: 40, color: tvMuted),
                     ),
-                    const SizedBox(height: 32, child: JoinLine(fontSize: 26)),
+                    const SizedBox(height: 48, child: JoinLine()),
                   ],
                 ),
               ),

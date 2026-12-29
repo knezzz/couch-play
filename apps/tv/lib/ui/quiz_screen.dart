@@ -205,20 +205,22 @@ class QuizScreen extends StatelessWidget {
         // The pack's name, and the join address after it when the corner has no room (PM, 2026-12-29).
         Expanded(child: _TitleAndLine(packTitle)),
         const SizedBox(width: 32),
-        for (final p in players)
-          if (answeredIds.contains(p.id))
-            // Above 8 the faces overlap, so the pack's name keeps its room.
-            if (players.length > 8)
-              Align(
-                widthFactor: 0.7,
-                alignment: Alignment.centerLeft,
-                child: PlayerDot(_color(p), size: 44, character: p.character),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: PlayerDot(_color(p), size: 52, character: p.character),
-              ),
+        _AnsweredFaces([
+          for (final p in players)
+            if (answeredIds.contains(p.id))
+              // Above 8 the faces overlap, so the pack's name keeps its room.
+              if (players.length > 8)
+                Align(
+                  widthFactor: 0.7,
+                  alignment: Alignment.centerLeft,
+                  child: PlayerDot(_color(p), size: 44, character: p.character),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: PlayerDot(_color(p), size: 52, character: p.character),
+                ),
+        ]),
         if (answeredIds.isNotEmpty) SizedBox(width: players.length > 8 ? 24 : 8),
         Text(
           Strings.answered(answered, expected),
@@ -442,7 +444,7 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         _strip(),
       ],
     );
@@ -555,7 +557,7 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         _strip(),
       ],
     );
@@ -576,7 +578,7 @@ class QuizScreen extends StatelessWidget {
         style: const TextStyle(fontSize: 40, color: tvMuted),
       ),
       const SizedBox(width: 32),
-      const Expanded(child: JoinLine(fontSize: 32)),
+      const Expanded(child: JoinLine()),
     ],
   );
 
@@ -719,6 +721,30 @@ class _TitleAndLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvMuted));
     if (JoinAddress.of(context) == null) return name;
-    return Row(children: [Expanded(child: name), const SizedBox(width: 24), const Flexible(child: JoinLine(fontSize: 32))]);
+    // The line is drawn at 40 px, never scaled: it takes its ~600 px and the pack's name gets the rest.
+    return LayoutBuilder(
+      builder: (context, box) => box.maxWidth < _lineRoom + 120
+          ? name
+          : Row(children: [Expanded(child: name), const SizedBox(width: 24), const JoinLine()]),
+    );
+  }
+
+  static const _lineRoom = 620.0;
+}
+
+/// The faces of those who have answered. With the join address in the header they are held to 220 px (and
+/// scale down inside it), so the address keeps its room; they are pictures, the address is text.
+class _AnsweredFaces extends StatelessWidget {
+  const _AnsweredFaces(this.faces);
+  final List<Widget> faces;
+
+  @override
+  Widget build(BuildContext context) {
+    final row = Row(mainAxisSize: MainAxisSize.min, children: faces);
+    if (JoinAddress.of(context) == null || faces.isEmpty) return row;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 220),
+      child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: row),
+    );
   }
 }

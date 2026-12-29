@@ -122,18 +122,26 @@ class ForaScreen extends StatelessWidget {
         Text(ForaText.round(b.round, b.rounds, b.pair, b.pairs), style: const TextStyle(fontSize: 40, color: tvMuted)),
         const SizedBox(width: 40),
         Flexible(child: Row(mainAxisSize: MainAxisSize.min, children: [for (final w in who) w is Flexible ? w : Flexible(child: w)])),
-        const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 24), child: JoinLine())),
-        if (b.stage != ForaStageView.reveal) ...[
-          Container(
-            width: 360,
-            height: 12,
-            decoration: BoxDecoration(color: tvRaised, borderRadius: BorderRadius.circular(999)),
-            alignment: Alignment.centerLeft,
-            child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
-          ),
-          const SizedBox(width: 20),
-          SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-        ],
+        const Spacer(),
+        // The address over the clock at 40 px (~620 px wide); the names ellipsize first.
+        SizedBox(
+          width: 640,
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            const JoinLine(),
+            if (b.stage != ForaStageView.reveal)
+              Row(children: [
+                Container(
+                  width: 360,
+                  height: 12,
+                  decoration: BoxDecoration(color: tvRaised, borderRadius: BorderRadius.circular(999)),
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
+                ),
+                const SizedBox(width: 20),
+                SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, height: 1, fontWeight: FontWeight.w700, color: tvText))),
+              ]),
+          ]),
+        ),
       ]),
     );
   }

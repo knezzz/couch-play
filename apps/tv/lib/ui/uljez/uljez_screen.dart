@@ -148,7 +148,7 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
                     Row(children: [
                       Flexible(child: Text(widget.kicker, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 4, color: Color(0xFFC9A8FF)))),
                       const SizedBox(width: 32),
-                      const Expanded(child: JoinLine(fontSize: 26)),
+                      const SizedBox(width: 640, height: 48, child: JoinLine()),
                     ]),
                     const SizedBox(height: 6),
                     FittedBox(

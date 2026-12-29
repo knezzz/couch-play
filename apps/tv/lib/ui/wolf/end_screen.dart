@@ -48,7 +48,7 @@ class WolfEndScreen extends StatelessWidget {
                 Text(Strings.wolfEndHeader,
                     style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: 4, color: Color(0xFFE7B36A))),
                 SizedBox(width: 40),
-                Expanded(child: JoinLine(fontSize: 28)),
+                Expanded(child: SizedBox(height: 48, child: JoinLine())),
               ]),
               const SizedBox(height: 8),
               Text(headline, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: tvText)),

@@ -90,6 +90,9 @@ Future<List<String>> lineProblems(WidgetTester t, Widget screen, {List<Size> siz
       continue;
     }
     final r = t.getRect(line);
+    // 40 px is the TV floor: the rendered line (a FittedBox scales it down in a narrow slot) must be 40 px tall at this scale.
+    final want = 40 * 1.15 * s.width / 1920;
+    if (r.height < want - 0.5) out.add('$w: the line is ${r.height.toStringAsFixed(1)} px tall, want at least ${want.toStringAsFixed(1)} (40 px text)');
     final screenRect = Offset.zero & s;
     if (!screenRect.inflate(0.5).contains(r.topLeft) || !screenRect.inflate(0.5).contains(r.bottomRight)) out.add('$w: the line $r leaves the screen');
     for (final e in find.byType(Text).evaluate()) {

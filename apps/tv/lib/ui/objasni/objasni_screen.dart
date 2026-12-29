@@ -131,9 +131,9 @@ class ObjasniScreen extends StatelessWidget {
         Row(children: [side(0), const SizedBox(width: 40), side(1)]),
         const SizedBox(height: 10),
         Row(children: [
-          const Spacer(flex: 3),
-          Expanded(flex: 10, child: Text(Strings.objasniTarget(b.target), textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, color: tvMuted))),
-          const Expanded(flex: 3, child: JoinLine(fontSize: 26)),
+          const SizedBox(width: 620),
+          Expanded(child: Text(Strings.objasniTarget(b.target), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 30, color: tvMuted))),
+          const JoinLine(width: 620),
         ]),
       ],
     );
