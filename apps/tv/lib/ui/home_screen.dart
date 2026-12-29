@@ -967,6 +967,7 @@ class _SettingsPanel extends StatelessWidget {
             (Strings.settingRounds, '${settings.tenkoviRounds}', 'tenkoviRounds'),
           ],
         ],
+      GameKind.postotak || GameKind.skala => const [],
       GameKind.ideja => [
           [
             (Strings.settingIdejaRounds, '${settings.idejaRounds}', 'idejaRounds'),
@@ -1164,6 +1165,7 @@ class _Backdrop extends StatelessWidget {
           GameKind.tkobi => const [Color(0xFF2A1030), Color(0xFF3A1430)],
           GameKind.sumo => const [Color(0xFF2A1020), Color(0xFF15101E)],
           GameKind.tenkovi => const [Color(0xFF0E1A2E), Color(0xFF2A1A12)],
+          GameKind.postotak || GameKind.skala => const [Color(0xFF0B1F1A), Color(0xFF12304A)],
           GameKind.ideja => const [Color(0xFF3A2E10), Color(0xFF14141E)],
         },
       ),
@@ -1317,6 +1319,9 @@ class _ArtPainter extends CustomPainter {
           final x = 300.0 + i * 630;
           canvas.drawCircle(Offset(x, hillY(x) - 22), 34, Paint()..color = playerColors[i * 3].withValues(alpha: 0.7));
         }
+      case GameKind.postotak:
+      case GameKind.skala:
+        break;
       case GameKind.ideja:
         // Cheques on the left, word cards on the right.
         void card(double x, double y, double angle, double w, double h, Color c) {
