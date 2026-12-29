@@ -1,5 +1,7 @@
 # hr-kultura-sport: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-14 (Task 13b) and re-checked on 2026-11-15 (Task 21), read-only. One line per question, in
 pack order: the fact as found, then the page. Question wording is ours; nothing is copied from quiz sites
 (see SOURCES-research.md). Questions 1-42 are from Task 13b; from 43 on they are new in Task 21. All question
@@ -219,3 +221,16 @@ pictures replaced; Q78 cropped. Q87 stays without a picture (the only other paš
 Q91 reworded: "Koga je Goran Ivanišević pobijedio u finalu Wimbledona 2001.?" -> "Koji je tenisač izgubio finale
 Wimbledona 2001.?" (choices now nominative: Pete Sampras, Andre Agassi, Patrick Rafter, Tim Henman; row 91 above
 states Ivanišević beat Rafter in that final).
+
+## From Revansh (question number, their id, the page checked)
+
+120. Revansh spo-107: https://en.wikipedia.org/wiki/Dražen_Petrović
+121. Revansh spo-108: https://en.wikipedia.org/wiki/Mirko_Cro_Cop
+122. Revansh spo-109: https://en.wikipedia.org/wiki/Picigin
+123. Revansh spo-112: https://en.wikipedia.org/wiki/Snow_Queen_Trophy
+124. Revansh spo-256: https://en.wikipedia.org/wiki/Hungarian-suited_playing_cards
+125. Revansh spo-257: https://en.wikipedia.org/wiki/Briscola
+126. Revansh spo-258: https://en.wikipedia.org/wiki/Belote
+127. Revansh spo-261: https://en.wikipedia.org/wiki/Yahtzee
+128. Revansh spo-336: https://en.wikipedia.org/wiki/Croatia_national_football_team
+129. Revansh spo-574: https://en.wikipedia.org/wiki/Dubrovnik_chess_set

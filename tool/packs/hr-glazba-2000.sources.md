@@ -1,5 +1,7 @@
 # hr-glazba-2000: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-21 (en/hr.wikipedia raw page text; one row uses enciklopedija.hr). One line per question,
 in pack order: two sources, each the page and the passage it was checked against (wiki markup stripped). Question
 wording is ours; nothing is copied from quiz, TV-quiz or quiz-site questions. Facts that can change carry a year in
@@ -113,3 +115,34 @@ A picture stays only if the question can't be answered without it (tool/packs/PI
 
 ## Pictures
 
+
+## From Revansh (question number, their id, the page checked)
+
+92. Revansh mus-35: https://en.wikipedia.org/wiki/Hang_(instrument)
+93. Revansh mus-181: https://en.wikipedia.org/wiki/Gorillaz
+94. Revansh mus-185: https://en.wikipedia.org/wiki/Lady_Gaga
+95. Revansh mus-202: https://en.wikipedia.org/wiki/Despacito
+96. Revansh mus-213: https://en.wikipedia.org/wiki/Exit_(festival)
+97. Revansh mus-242: https://en.wikipedia.org/wiki/Hamilton_(musical)
+98. Revansh mus-247: https://en.wikipedia.org/wiki/Wicked_(musical)
+99. Revansh mus-249: https://en.wikipedia.org/wiki/Six_(musical)
+100. Revansh mus-317: https://en.wikipedia.org/wiki/Buranovskiye_Babushki
+101. Revansh mus-318: https://en.wikipedia.org/wiki/Dustin_the_Turkey
+102. Revansh mus-322: https://en.wikipedia.org/wiki/Verka_Serduchka
+103. Revansh mus-463: https://en.wikipedia.org/wiki/2Cellos
+104. Revansh mus-480: https://en.wikipedia.org/wiki/Fall_Out_Boy
+105. Revansh mus-486: https://en.wikipedia.org/wiki/Måneskin
+106. Revansh mus-487: https://en.wikipedia.org/wiki/BTS
+107. Revansh mus-494: https://en.wikipedia.org/wiki/Taylor_Swift
+108. Revansh mus-495: https://en.wikipedia.org/wiki/Rihanna
+109. Revansh mus-496: https://en.wikipedia.org/wiki/Bruno_Mars
+110. Revansh mus-559: https://en.wikipedia.org/wiki/K-pop
+111. Revansh mus-560: https://en.wikipedia.org/wiki/Reggaeton
+112. Revansh mus-578: https://en.wikipedia.org/wiki/Chiptune
+113. Revansh mus-579: https://en.wikipedia.org/wiki/Lo-fi_music
+114. Revansh mus-596: https://en.wikipedia.org/wiki/Swan_dress
+115. Revansh mus-597: https://en.wikipedia.org/wiki/Meat_dress_of_Lady_Gaga
+116. Revansh mus-598: https://en.wikipedia.org/wiki/Sia
+117. Revansh mus-599: https://en.wikipedia.org/wiki/Deadmau5
+118. Revansh mus-605: https://en.wikipedia.org/wiki/Amar_pelos_dois
+119. Revansh mus-612: https://en.wikipedia.org/wiki/Nemo_(singer)

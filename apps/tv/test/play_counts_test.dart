@@ -97,9 +97,9 @@ void main() {
     await key(LogicalKeyboardKey.arrowUp);
     expect(find.text(Strings.playCountsTitle), findsOneWidget);
     double y(GameKind g) => t.getTopLeft(find.byKey(ValueKey('count-${g.name}'))).dy;
-    final order = [...GameKind.values.where((k) => k != GameKind.postotak && k != GameKind.skala && k != GameKind.fora && k != GameKind.jeka)]..sort((x, z) => y(x).compareTo(y(z)));
+    final order = [...GameKind.values.where((k) => k != GameKind.fora && k != GameKind.jeka)]..sort((x, z) => y(x).compareTo(y(z)));
     expect(order.take(2), [GameKind.blef, GameKind.sumo]);
-    expect(order, hasLength(GameKind.values.length - 4));
+    expect(order, hasLength(GameKind.values.length - 2));
     String count(GameKind g) =>
         t.widgetList<Text>(find.descendant(of: find.byKey(ValueKey('count-${g.name}')), matching: find.byType(Text))).last.data!;
     expect([count(GameKind.blef), count(GameKind.sumo), count(GameKind.quiz)], ['7', '3', '0']);

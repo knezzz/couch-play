@@ -1,5 +1,7 @@
 # hr-opce-znanje: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-15, read-only (page text fetched through the Wikipedia API). One line per question, in pack
 order. Arithmetic and definitions are marked as such. Question wording is ours; no text is copied from quiz sites
 (see SOURCES-research.md).
@@ -482,3 +484,90 @@ Picture audit 2026-12-07 (tool/packs/hr-opce-znanje.picture-audit.md): a picture
 398. photos/foto-398.webp: Colosseum,_Rome,_Italy.jpg. Christoph Strässler, {{cc-by-sa-2.0}} + FlickreviewR passed, https://commons.wikimedia.org/wiki/File:Colosseum,_Rome,_Italy.jpg (WebP, longest side 800 px). Cropped: the building-site fence is out.
 399. photos/foto-399.webp: Stonehenge_sunset.jpg. Bkamprath, {{PD-self}}, https://commons.wikimedia.org/wiki/File:Stonehenge_sunset.jpg (WebP, longest side 800 px).
 401. photos/foto-401.webp: Early_matryoshka_-_All-Russian_Decorative_Art_Museum.jpg. Лапоть, {{self|cc-zero}}, https://commons.wikimedia.org/wiki/File:Early_matryoshka_-_All-Russian_Decorative_Art_Museum.jpg (WebP, longest side 800 px).
+
+## From Revansh (question number, their id, the page checked)
+
+403. Revansh lei-160: https://en.wikipedia.org/wiki/Jigsaw_puzzle
+404. Revansh lei-161: https://en.wikipedia.org/wiki/Checkmate
+405. Revansh lei-116: https://en.wikipedia.org/wiki/Bonsai
+406. Revansh lei-134: https://en.wikipedia.org/wiki/Snakes_and_ladders
+407. Revansh spo-214: https://en.wikipedia.org/wiki/Promotion_(chess)
+408. Revansh spo-215: https://en.wikipedia.org/wiki/White_and_Black_in_chess
+409. Revansh spo-216: https://en.wikipedia.org/wiki/Stalemate
+410. Revansh spo-219: https://en.wikipedia.org/wiki/Rook_(chess)
+411. Revansh spo-220: https://en.wikipedia.org/wiki/Fool's_mate
+412. Revansh spo-223: https://en.wikipedia.org/wiki/Go_(game)
+413. Revansh spo-224: https://en.wikipedia.org/wiki/Draughts
+414. Revansh spo-226: https://en.wikipedia.org/wiki/Mancala
+415. Revansh spo-227: https://en.wikipedia.org/wiki/Mensch_ärgere_Dich_nicht
+416. Revansh spo-230: https://en.wikipedia.org/wiki/Monopoly_(game)
+417. Revansh spo-231: https://en.wikipedia.org/wiki/Scrabble
+418. Revansh spo-232: https://en.wikipedia.org/wiki/Alfred_Mosher_Butts
+419. Revansh spo-233: https://en.wikipedia.org/wiki/Cluedo
+420. Revansh spo-234: https://en.wikipedia.org/wiki/Risk_(game)
+421. Revansh spo-235: https://en.wikipedia.org/wiki/Catan
+422. Revansh spo-236: https://en.wikipedia.org/wiki/Trivial_Pursuit
+423. Revansh spo-237: https://en.wikipedia.org/wiki/Jenga
+424. Revansh spo-238: https://en.wikipedia.org/wiki/Jenga
+425. Revansh spo-239: https://en.wikipedia.org/wiki/Twister_(game)
+426. Revansh spo-240: https://en.wikipedia.org/wiki/Battleship_(game)
+427. Revansh spo-241: https://en.wikipedia.org/wiki/Connect_Four
+428. Revansh spo-242: https://en.wikipedia.org/wiki/Tic-tac-toe
+429. Revansh spo-243: https://en.wikipedia.org/wiki/Rock_paper_scissors
+430. Revansh spo-245: https://en.wikipedia.org/wiki/Mahjong
+431. Revansh spo-246: https://en.wikipedia.org/wiki/Uno_(card_game)
+432. Revansh spo-247: https://en.wikipedia.org/wiki/Uno_(card_game)
+433. Revansh spo-248: https://en.wikipedia.org/wiki/Dobble
+434. Revansh spo-249: https://en.wikipedia.org/wiki/Sudoku
+435. Revansh spo-250: https://en.wikipedia.org/wiki/Sudoku
+436. Revansh spo-251: https://en.wikipedia.org/wiki/Crossword
+437. Revansh spo-253: https://en.wikipedia.org/wiki/Rubik's_Cube
+438. Revansh spo-254: https://en.wikipedia.org/wiki/Origami
+439. Revansh spo-259: https://en.wikipedia.org/wiki/Blackjack
+440. Revansh spo-262: https://en.wikipedia.org/wiki/Knucklebones
+441. Revansh spo-263: https://en.wikipedia.org/wiki/Senet
+442. Revansh spo-264: https://en.wikipedia.org/wiki/Charades
+443. Revansh spo-265: https://en.wikipedia.org/wiki/Hopscotch
+444. Revansh spo-266: https://en.wikipedia.org/wiki/Mastermind_(board_game)
+445. Revansh spo-269: https://en.wikipedia.org/wiki/Barbie
+446. Revansh spo-271: https://en.wikipedia.org/wiki/Etch_A_Sketch
+447. Revansh spo-274: https://en.wikipedia.org/wiki/Playmobil
+448. Revansh spo-275: https://en.wikipedia.org/wiki/Matchbox_(brand)
+449. Revansh spo-276: https://en.wikipedia.org/wiki/Nerf
+450. Revansh spo-277: https://en.wikipedia.org/wiki/Mr._Potato_Head
+451. Revansh spo-309: https://en.wikipedia.org/wiki/Tag_(game)
+452. Revansh spo-310: https://en.wikipedia.org/wiki/Hide-and-seek
+453. Revansh spo-315: https://en.wikipedia.org/wiki/Checkmate
+454. Revansh spo-316: https://en.wikipedia.org/wiki/Hula_hoop
+455. Revansh spo-317: https://en.wikipedia.org/wiki/Pinball
+456. Revansh spo-322: https://en.wikipedia.org/wiki/Rubik's_Cube
+457. Revansh spo-558: https://en.wikipedia.org/wiki/Pawn_(chess)
+458. Revansh spo-559: https://en.wikipedia.org/wiki/Queen_(chess)
+459. Revansh spo-560: https://en.wikipedia.org/wiki/En_passant
+460. Revansh spo-561: https://en.wikipedia.org/wiki/Chess_piece_relative_value
+461. Revansh spo-562: https://en.wikipedia.org/wiki/Elo_rating_system
+462. Revansh spo-563: https://en.wikipedia.org/wiki/Zugzwang
+463. Revansh spo-564: https://en.wikipedia.org/wiki/Touch-move_rule
+464. Revansh spo-565: https://en.wikipedia.org/wiki/Lewis_chessmen
+465. Revansh spo-566: https://en.wikipedia.org/wiki/Knight's_tour
+466. Revansh spo-567: https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem
+467. Revansh spo-568: https://en.wikipedia.org/wiki/Human_chess
+468. Revansh spo-569: https://en.wikipedia.org/wiki/Chess960
+469. Revansh spo-570: https://en.wikipedia.org/wiki/Gambit
+470. Revansh spo-571: https://en.wikipedia.org/wiki/Bishop_(chess)
+471. Revansh spo-572: https://en.wikipedia.org/wiki/Fast_chess
+472. Revansh spo-573: https://en.wikipedia.org/wiki/Blindfold_chess
+473. Revansh spo-575: https://en.wikipedia.org/wiki/Shogi
+474. Revansh spo-576: https://en.wikipedia.org/wiki/Xiangqi
+475. Revansh spo-578: https://en.wikipedia.org/wiki/Chinese_checkers
+476. Revansh spo-579: https://en.wikipedia.org/wiki/Chinese_checkers
+477. Revansh spo-580: https://en.wikipedia.org/wiki/Nine_men's_morris
+478. Revansh spo-581: https://en.wikipedia.org/wiki/Backgammon
+479. Revansh spo-582: https://en.wikipedia.org/wiki/Pachisi
+480. Revansh spo-583: https://en.wikipedia.org/wiki/Stratego
+481. Revansh spo-585: https://en.wikipedia.org/wiki/Monopoly_(game)
+482. Revansh spo-586: https://en.wikipedia.org/wiki/Cluedo
+483. Revansh spo-587: https://en.wikipedia.org/wiki/Scrabble
+484. Revansh spo-588: https://en.wikipedia.org/wiki/Pictionary
+485. Revansh spo-589: https://en.wikipedia.org/wiki/Operation_(game)
+486. Revansh spo-590: https://en.wikipedia.org/wiki/Guess_Who%3F

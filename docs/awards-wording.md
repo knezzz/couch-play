@@ -20,7 +20,7 @@ Izvor teksta je `packages/core/lib/src/awards.dart` (`awardDefs`); test provjera
 | Fora | fora-room | Cijela soba | Odgovora koje bira cijela soba: {n} | odgovor za koji je glasala cijela soba (+2) |
 | Fora | fora-votes | Duhovitost | Dobivenih glasova: {n} | glasovi za njegove odgovore |
 | Skala | skala-bullseye | Meta | Pogodaka u metu: {n} | pogodak unutar 5 od cilja |
-| Skala | skala-giver | Jasnoća | Bodova za natuknice: {n} | bodovi kao zadavatelj natuknice |
+| Skala | skala-giver | Jasnoća | Bodova za tragove: {n} | bodovi kao zadavatelj traga |
 | Jeka | jeka-guess | Telepatija | Pogođenih riječi: {n} | pogođena riječ kao pogađač |
 | Jeka | jeka-trail | Trag | Natuknica koje vode do riječi: {n} | natuknica koja je preživjela i dovela do točnog pogotka |
 

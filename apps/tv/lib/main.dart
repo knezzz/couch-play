@@ -260,6 +260,15 @@ class _TvAppState extends State<TvApp> {
   /// Board UiJoinCornerQuiz: the small QR + address on game and results screens, never on the lobby
   /// (it has the big QR) nor on Curve and Sumo (their address is in the name strip) nor Tenkovi (a
   /// full-screen field: no board yet).
+  /// Game and results screens that have no room for the corner carry the address as a line in their own
+  /// header or footer instead (Curve/Sumo have theirs in the name strip, Tenkovi its own line).
+  String? _joinLineAddress() {
+    final url = _session.joinUrl;
+    final p = _session.phase;
+    if (url == null || p == Phase.lobby || p == Phase.curve || p == Phase.tenkovi) return null;
+    return joinCornerFits(p, _session.playerInfos.length) ? null : joinAddress(url);
+  }
+
   Widget? _joinCorner() {
     final url = _session.joinUrl;
     if (url == null || !joinCornerFits(_session.phase, _session.playerInfos.length)) return null;
@@ -362,7 +371,7 @@ class _TvAppState extends State<TvApp> {
           _session.returnToLobby();
           return true;
         },
-        child: Stack(fit: StackFit.expand, children: [EffectLayer(child: child!), ?_joinCorner()]),
+        child: JoinAddress(address: _joinLineAddress(), child: Stack(fit: StackFit.expand, children: [EffectLayer(child: child!), ?_joinCorner()])),
       ),
       theme: tvTheme(),
       home: _error != null
