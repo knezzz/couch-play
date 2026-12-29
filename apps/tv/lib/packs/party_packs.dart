@@ -22,6 +22,8 @@ Future<List<ObjasniPack>> loadObjasniPacks(AssetBundle bundle) => _load(bundle, 
 
 Future<List<KolikoPack>> loadKolikoPacks(AssetBundle bundle) => _load(bundle, 'koliko', KolikoPack.fromJson);
 
+Future<List<PostotakPack>> loadPostotakPacks(AssetBundle bundle) => _load(bundle, 'postotak', PostotakPack.fromJson);
+
 Future<List<SkalaPack>> loadSkalaPacks(AssetBundle bundle) => _load(bundle, 'skala', SkalaPack.fromJson);
 
 Future<List<BlefPack>> loadBlefPacks(AssetBundle bundle) => _load(bundle, 'blef', BlefPack.fromJson);
