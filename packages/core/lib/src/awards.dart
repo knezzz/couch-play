@@ -71,7 +71,7 @@ const Map<GameKind, List<AwardDef>> awardDefs = {
   ],
   GameKind.jeka: [
     AwardDef('jeka-guess', 'guess', 'Telepatija', 'Pogođenih riječi: {n}'),
-    AwardDef('jeka-trail', 'trail', 'Trag', 'Natuknica koje vode do riječi: {n}'),
+    AwardDef('jeka-trail', 'trail', 'Trag', 'Tragova koji su doveli do riječi: {n}'),
   ],
 };
 

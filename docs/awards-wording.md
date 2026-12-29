@@ -22,7 +22,7 @@ Izvor teksta je `packages/core/lib/src/awards.dart` (`awardDefs`); test provjera
 | Skala | skala-bullseye | Meta | Pogodaka u metu: {n} | pogodak unutar 5 od cilja |
 | Skala | skala-giver | Jasnoća | Bodova za tragove: {n} | bodovi kao zadavatelj traga |
 | Jeka | jeka-guess | Telepatija | Pogođenih riječi: {n} | pogođena riječ kao pogađač |
-| Jeka | jeka-trail | Trag | Natuknica koje vode do riječi: {n} | natuknica koja je preživjela i dovela do točnog pogotka |
+| Jeka | jeka-trail | Trag | Tragova koji su doveli do riječi: {n} | natuknica koja je preživjela i dovela do točnog pogotka |
 
 ## Predloženo, još bez brojača (igra još ne pokaže nagrade)
 
