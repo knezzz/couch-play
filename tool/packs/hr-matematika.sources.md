@@ -1,5 +1,7 @@
 # hr-matematika: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-16, read-only (hr/en.wikipedia). One line per question, in pack order: the fact as found,
 then the page; "izračun" means the answer is plain arithmetic, checked by a script that evaluates each one. Question
 wording is ours; nothing is copied from quiz sites (see SOURCES-research.md). The well-known puzzles (bat and ball,
@@ -164,3 +166,24 @@ Sources are in the numbered list above. Distractors were chosen so that no new q
 
 - Not used from the researcher's list: 39 (hr-opce-znanje Q296 already shows Euclid for a question about him), 43 (any Giza pyramid photo answers Q102 "Kakvog su oblika strane egipatske piramide u Gizi?"), 55 (no author on the file page; the solids now come in Q114/115), 59 (the same Frans Hals file is hr-opce-znanje Q132 "Koji je filozof na ovom portretu?" -> Descartes), 68 (Getaldić's house shows Dubrovnik, the answer).
 - B3: the listed tangram file is a dissection diagram with Bengali labels, so the pack uses our own drawing.
+
+## From Revansh (question number, their id, the page checked)
+
+122. Revansh sci-082: https://en.wikipedia.org/wiki/Birthday_problem
+123. Revansh sci-049: https://en.wikipedia.org/wiki/Roman_numerals
+124. Revansh sci-025: https://en.wikipedia.org/wiki/Kilogram
+125. Revansh sci-024: https://en.wikipedia.org/wiki/0
+126. Revansh sci-142: https://en.wikipedia.org/wiki/Leap_year
+127. Revansh sci-378: https://en.wikipedia.org/wiki/Hexadecimal
+128. Revansh sci-391: https://en.wikipedia.org/wiki/Unix_time
+129. Revansh sci-398: https://en.wikipedia.org/wiki/Indiana_pi_bill
+130. Revansh sci-401: https://en.wikipedia.org/wiki/Fibonacci_sequence
+131. Revansh sci-402: https://en.wikipedia.org/wiki/Fibonacci_sequence
+132. Revansh sci-404: https://en.wikipedia.org/wiki/Equals_sign
+133. Revansh sci-405: https://en.wikipedia.org/wiki/Algebra
+134. Revansh sci-406: https://en.wikipedia.org/wiki/Monty_Hall_problem
+135. Revansh sci-408: https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem
+136. Revansh sci-409: https://en.wikipedia.org/wiki/Mathematics_of_Sudoku
+137. Revansh sci-411: https://en.wikipedia.org/wiki/Truncated_icosahedron
+138. Revansh sci-413: https://en.wikipedia.org/wiki/Fermat's_Last_Theorem
+139. Revansh sci-415: https://en.wikipedia.org/wiki/Percentage
