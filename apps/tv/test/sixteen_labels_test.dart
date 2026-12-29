@@ -7,7 +7,10 @@ import 'package:tv/ui/tenkovi/tenkovi_view.dart';
 /// Task 63: with 16 on the field the name labels stay off each other.
 void main() {
   test('Curve countdown: a name pill avoids the pills already placed', () {
-    Rect place(List<Rect> taken) => CurveGame.nameRect(500, 500, 0, 5, 240, 68, 1600, 900, taken: taken);
+    // The real chip: face, a 300 px name and the shape (it grew when the shape came in).
+    final chipW = CurveGame.chipWidth(300, face: true, shape: true);
+    expect(chipW, greaterThan(240 + 34), reason: 'wider than the old chip');
+    Rect place(List<Rect> taken) => CurveGame.nameRect(500, 500, 0, 5, chipW, CurveGame.chipHeight, 1600, 900, taken: taken);
     final first = place(const []);
     final second = place([first]);
     expect(second.overlaps(first), isFalse);

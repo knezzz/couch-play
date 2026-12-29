@@ -63,6 +63,19 @@ const _margin = 16.0;
 ui.Image _bakeText(TextPainter tp, double scale) =>
     tenkoviBake(Size(tp.width + 2 * _margin, tp.height + 2 * _margin), scale, (c) => tp.paint(c, const Offset(_margin, _margin)));
 
+/// A tank's name with the player's shape in front of it (board UiShapes: the shape
+/// stands where the colour was); [shape] null draws the bare name.
+ui.Image _bakeName(TextPainter tp, double scale, String? shape, Color color) {
+  final lead = _shapeLead(shape);
+  return tenkoviBake(Size(tp.width + lead + 2 * _margin, tp.height + 2 * _margin), scale, (c) {
+    if (shape != null) paintPlayerShape(c, shape, Offset(_margin, _margin + (tp.height - _nameShape) / 2), _nameShape, color);
+    tp.paint(c, Offset(_margin + lead, _margin));
+  });
+}
+
+const _nameShape = 28.0;
+double _shapeLead(String? shape) => shape == null ? 0 : _nameShape + 6;
+
 class _Blast {
   _Blast(this.x, this.y, this.r);
   final double x, y, r;
@@ -1200,7 +1213,8 @@ class _ScenePainter extends CustomPainter {
       final np = s._names[t.id];
       if (np != null) {
         named.add(t.id);
-        wanted.add(Offset((tx - np.width / 2).clamp(4.0, Tenkovi.w - 4 - np.width), gy - 138) & np.size);
+        final nw = np.width + _shapeLead(playerShapeOfColor(s._colorOf(t.id)));
+        wanted.add(Offset((tx - nw / 2).clamp(4.0, Tenkovi.w - 4 - nw), gy - 138) & Size(nw, np.height));
       }
       bars.add(bar.outerRect);
       if (aiming && ready.contains(t.id)) {
@@ -1216,7 +1230,7 @@ class _ScenePainter extends CustomPainter {
     // Names last, each stepped up clear of the others and of every HP bar (16 tanks stand close).
     for (final (i, at) in tenkoviNameSpots(wanted, bars).indexed) {
       final id = named[i];
-      tenkoviStamp(canvas, s._nameImages[id] ??= _bakeText(s._names[id]!, scale), at.topLeft - const Offset(_margin, _margin), scale, _image);
+      tenkoviStamp(canvas, s._nameImages[id] ??= _bakeName(s._names[id]!, scale, playerShapeOfColor(s._colorOf(id)), s._colorOf(id)), at.topLeft - const Offset(_margin, _margin), scale, _image);
     }
 
     // Ljepljive bombe: on a tank (they ride with it) or on the ground, till the next volley.

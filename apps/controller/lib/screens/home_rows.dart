@@ -319,7 +319,7 @@ List<HomeRow> homeRows(GameKind k, LobbyState l) {
         (v) => copySettings(s, tenkoviRounds: v),
       ),
     ],
-    GameKind.postotak || GameKind.skala => const [],
+    GameKind.postotak || GameKind.skala || GameKind.fora || GameKind.jeka => const [],
     GameKind.ideja => [
       packs(),
       number('idejaRounds', Strings.idejaRoundsLabel, const [1, 2], (v) => copySettings(s, idejaRounds: v)),

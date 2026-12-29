@@ -11,6 +11,7 @@ enum FitProblem { bots, tooFew, tooMany }
       GameKind.objasni => (4, 16),
       GameKind.vukodlak => (5, 16),
       GameKind.postotak || GameKind.skala => (3, 16),
+      GameKind.fora || GameKind.jeka => (4, 16),
       GameKind.ideja => (3, 8),
     };
 

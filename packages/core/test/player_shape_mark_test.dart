@@ -59,4 +59,26 @@ void main() {
     await t.pumpWidget(host(const PlayerFace('fox', 40, Color(0xFF123456))));
     expect(find.byType(ShapeBadge), findsNothing);
   });
+
+  testWidgets('paintPlayerShape draws the shape in the colour, outline first', (t) async {
+    await t.pumpWidget(CustomPaint(
+      painter: _Probe(),
+      size: const Size(50, 50),
+    ));
+    expect(
+        find.byType(CustomPaint).first,
+        paints
+          ..path(color: const Color(0xFF14141E))
+          ..path(color: const Color(0xFFFF4D6D)));
+    expect(playerShapeOfColor(playerColors[4]), playerShape(4));
+    expect(playerShapeOfColor(const Color(0xFF123456)), isNull);
+  });
+}
+
+class _Probe extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) =>
+      paintPlayerShape(canvas, 'kap', const Offset(5, 5), 40, const Color(0xFFFF4D6D), outline: const Color(0xFF14141E));
+  @override
+  bool shouldRepaint(_Probe old) => false;
 }

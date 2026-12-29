@@ -52,6 +52,29 @@ Path playerShapePath(String name, double size) {
   throw ArgumentError('no such player shape: $name');
 }
 
+/// Draws [name]'s shape with its top-left at [at] on a canvas (for painters that
+/// bake a label), the same drawing as [PlayerShapeMark]. A colour that is not a
+/// player colour draws nothing: use [playerShapeOfColor] to tell.
+void paintPlayerShape(Canvas canvas, String name, Offset at, double size, Color color, {Color? outline}) {
+  final path = playerShapePath(name, size).shift(at);
+  if (outline != null) {
+    canvas.drawPath(
+        path,
+        Paint()
+          ..color = outline
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = size * 0.1
+          ..strokeJoin = StrokeJoin.round);
+  }
+  canvas.drawPath(path, Paint()..color = color);
+}
+
+/// The shape of a player colour (null if [color] is not one of [playerColors]).
+String? playerShapeOfColor(Color color) {
+  final i = playerColors.indexOf(color);
+  return i < 0 ? null : playerShape(i);
+}
+
 /// A player's shape in the player's colour. [outline] draws a dark rim (the
 /// board's "Igrači 1-16" look) so it reads on a light background.
 class PlayerShapeMark extends StatelessWidget {

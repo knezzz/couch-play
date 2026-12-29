@@ -142,7 +142,7 @@ class SumoGame extends FlameGame {
       final head = text(Strings.sumoRoundHead(sim.round, sim.target), FontWeight.w700, const Color(0xFFA9A9BC));
       final scores = [for (final h in heads) text('${sim.scores[h.id] ?? 0}', FontWeight.w900, const Color(0xFFF4F4F8))];
       final map = text(Strings.sumoMapName(sim.ice ? SumoMap.ice : SumoMap.classic), FontWeight.w400, const Color(0xFFA9A9BC));
-      final itemsW = scores.fold(0.0, (a, t) => a + 52 + 10 + t.width);
+      final itemsW = [for (var i = 0; i < scores.length; i++) 52 + 10 + (playerShapeOfColor(_color(heads[i].id)) == null ? 0 : 38) + scores[i].width].fold(0.0, (a, b) => a + b);
       final n = heads.length;
       // Fit the 1920-wide design: gaps of 30 shrink to 14; if that is still too wide (8 players with 3-digit
       // scores and a long map name) the whole bar is drawn a little smaller instead of overlapping.
@@ -173,8 +173,15 @@ class SumoGame extends FlameGame {
         CharacterFace.paintOn(c, const Size.square(52), characters[heads[i].id] ?? '', _color(heads[i].id));
         c.restore();
         rects.add(Rect.fromLTWH(x * k, (bh - 52) / 2 * k, 52 * k, 52 * k));
-        put(scores[i], x + 52 + 10);
-        x += 52 + 10 + scores[i].width + gap;
+        // Board UiShapes: the player's shape beside the face, then the score.
+        final shape = playerShapeOfColor(_color(heads[i].id));
+        final lead = shape == null ? 0.0 : 30.0 + 8;
+        if (shape != null) {
+          paintPlayerShape(c, shape, Offset(x + 52 + 8, (bh - 30) / 2), 30, _color(heads[i].id));
+          rects.add(Rect.fromLTWH((x + 52 + 8) * k, (bh - 30) / 2 * k, 30 * k, 30 * k));
+        }
+        put(scores[i], x + 52 + 10 + lead);
+        x += 52 + 10 + lead + scores[i].width + gap;
       }
       put(map, w - 40 - map.width);
       _barRects = rects;

@@ -68,7 +68,7 @@ import 'home_rows.dart';
     t1: const Color(0xFF7FD8A8),
     t2: const Color(0xFFFFB020),
   ),
-  GameKind.postotak || GameKind.skala => (
+  GameKind.postotak || GameKind.skala || GameKind.fora || GameKind.jeka => (
     a: const Color(0xFF0B1F1A),
     b: const Color(0xFF12304A),
     t1: const Color(0xFF3DDCC4),
