@@ -248,7 +248,8 @@ Players 3–16 unless stated.
 
 - **A round:** the clue-giver rotates (each once; 12 rounds max). The TV shows a scale with two ends ("Hladno" –
   "Vruće"). Only the clue-giver's phone shows a hidden target spot (random 5–95) and types one clue (≤ 30 characters,
-  Blef's field, 45 s), shown on the TV. Every other phone has a slider for the same scale and **Potvrdi** (30 s);
+  Blef's field, 45 s), shown on the TV. A clue with a digit is refused on the phone ("Bez brojeva"); numbers
+  written as words are left to the room (PM, 2026-12-29). Every other phone has a slider for the same scale and **Potvrdi** (30 s);
   the TV shows who has sent, not where.
 - **Reveal:** all guesses as the players' characters on the scale, then the target zone.
 - **Points:** each guesser 3 within 5, 2 within 10, 1 within 15. The clue-giver gets the guessers' average, rounded.
