@@ -103,4 +103,26 @@ void main() {
     expect(late.sent.whereType<PostotakAsk>(), isEmpty);
     s.dispose();
   });
+
+  test('a setter\'s socket closing keeps the turn; a kick skips the round', () async {
+    setUpSession(4);
+    ps[0].say(const StartGame(GameKind.postotak, null));
+    final m = s.postotak!;
+    final setter = peerOf(m.setterId);
+    expect(setter, isNot(ps[0]), reason: 'seed 1 picks a non-host setter; keep it so the test is not empty');
+    final i = ps.indexOf(setter);
+    await setter.drop();
+    expect(m.stage.name, 'set');
+    final again = join(s, 'P$i', token: 't$i');
+    again.say(const PostotakSet(40));
+    expect(m.stage.name, 'guess');
+    s.dispose();
+    setUpSession(4);
+    ps[0].say(const StartGame(GameKind.postotak, null));
+    final target = peerOf(s.postotak!.setterId);
+    expect(target, isNot(ps[0]));
+    ps[0].say(Kick(idOf(target)));
+    expect(s.postotak!.stage.name, 'reveal');
+    s.dispose();
+  });
 }

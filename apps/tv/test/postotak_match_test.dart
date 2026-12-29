@@ -82,11 +82,35 @@ void main() {
     m.dispose();
   });
 
-  testWidgets('a setter who drops out ends the round at once', (t) async {
+  testWidgets('a setter who drops keeps the turn and can still set after coming back', (t) async {
     setUpMatch();
-    m.setAway(m.setterId, true);
+    final s = m.setterId;
+    m.setAway(s, true);
+    expect(m.stage, PostotakStageTv.set);
+    await t.pump(const Duration(seconds: 20));
+    m.setAway(s, false);
+    m.rejoin(s);
+    expect(sent.last.$2, isA<PostotakAsk>());
+    m.onSet(s, const PostotakSet(70));
+    expect(m.stage, PostotakStageTv.guess);
+    m.dispose();
+  });
+
+  testWidgets('a kicked setter ends the round at once', (t) async {
+    setUpMatch();
+    m.setAway(m.setterId, true, kicked: true);
     expect(m.stage, PostotakStageTv.reveal);
     expect(m.totals.values.every((v) => v == 0), isTrue);
+    m.dispose();
+  });
+
+  testWidgets('the buzz goes to the setter first, then to the guessers only', (t) async {
+    setUpMatch();
+    final s = m.setterId;
+    expect([for (final e in sent) if (e.$2 is YourMove) e.$1], [s]);
+    sent.clear();
+    m.onSet(s, const PostotakSet(10));
+    expect({for (final e in sent) if (e.$2 is YourMove) e.$1}, others().toSet());
     m.dispose();
   });
 

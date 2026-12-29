@@ -114,7 +114,8 @@ class PostotakMatch {
   void _sendAsk() {
     for (final id in ids) {
       send(id, _askMsg(id));
-      send(id, const YourMove());
+      // The buzz only for who can act now: the setter, then the guessers.
+      if ((id == setterId) == (stage == PostotakStageTv.set)) send(id, const YourMove());
     }
   }
 
@@ -176,11 +177,13 @@ class PostotakMatch {
     onOver?.call(_game.sessionScores);
   }
 
-  void setAway(int id, bool away) {
+  /// A dropped setter keeps the 30 s turn (a locked phone comes back); only a
+  /// [kicked] one ends the round at once.
+  void setAway(int id, bool away, {bool kicked = false}) {
     if (!ids.contains(id) || stage == PostotakStageTv.over) return;
     _game.setAway(id, away);
-    if (away && stage == PostotakStageTv.set && id == _game.setter) {
-      _setTimeout(); // nobody to wait for: the round is skipped at once
+    if (kicked && stage == PostotakStageTv.set && id == _game.setter) {
+      _setTimeout();
       return;
     }
     if (stage == PostotakStageTv.guess && _game.allGuessed && _game.answered.isNotEmpty) _reveal();
