@@ -2,6 +2,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../postotak/postotak_screen.dart' show scoreCards;
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _cold = Color(0xFF22B8F0), _hot = Color(0xFFFF4D6D);
@@ -103,17 +104,25 @@ class SkalaScreen extends StatelessWidget {
           const Text('${SkalaText.gives} ', style: TextStyle(fontSize: 40, color: tvMuted)),
           Text(b.giver.name, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
           const Spacer(),
-          if (b.reveal == null) ...[
-            Container(
-              width: 360,
-              height: 12,
-              decoration: BoxDecoration(color: tvRaised, borderRadius: BorderRadius.circular(999)),
-              alignment: Alignment.centerLeft,
-              child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
-            ),
-            const SizedBox(width: 20),
-            SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
-          ],
+          // The address over the clock (the header's own row is full with a long name).
+          SizedBox(
+            width: 490,
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const SizedBox(height: 30, child: JoinLine(fontSize: 24)),
+              if (b.reveal == null)
+                Row(children: [
+                  Container(
+                    width: 360,
+                    height: 12,
+                    decoration: BoxDecoration(color: tvRaised, borderRadius: BorderRadius.circular(999)),
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(widthFactor: (b.secondsLeft / b.seconds).clamp(0.0, 1.0), child: Container(decoration: BoxDecoration(color: tvAccent, borderRadius: BorderRadius.circular(999)))),
+                  ),
+                  const SizedBox(width: 20),
+                  SizedBox(width: 110, child: Text('${b.secondsLeft} s', key: const ValueKey('seconds'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))),
+                ]),
+            ]),
+          ),
         ]),
       );
 

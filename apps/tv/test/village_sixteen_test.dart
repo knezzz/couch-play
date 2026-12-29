@@ -155,8 +155,11 @@ void main() {
             expect(tile.expandToInclude(r), tile, reason: '$why: answer $i out of its tile');
             expect(tile.bottom, lessThanOrEqualTo(1080), reason: why);
           }
-          for (final p in ps) {
-            expect(t.renderObject<RenderParagraph>(find.descendant(of: find.text(p.name), matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: '$why: ${p.name} cut');
+          // The score strip lists everyone up to 8 players, and only the scorers (nobody here) above that.
+          if (n <= 8) {
+            for (final p in ps) {
+              expect(t.renderObject<RenderParagraph>(find.descendant(of: find.text(p.name), matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: '$why: ${p.name} cut');
+            }
           }
           if (right == 0 && !pic) await _shot('quiz-long-answers-$n');
         }
@@ -170,9 +173,9 @@ void main() {
     double top(int i) => t.getRect(find.byKey(ValueKey('tile-$i'))).top;
     await show(const ['Zapadna Slavonija', 'Lika', 'Banovina', 'Kordun']);
     expect(top(1), top(3));
-    await show(const ['Zapadna Slavonija', 'Lika', 'Banovina', 'Hrvatsko podunavlje']);
+    await show(const ['Zapadna Slavonija', 'Lika', 'Banovina', 'Hrvatsko podunavlje, Baranja i zapadni Srijem']);
     expect(top(1), lessThan(top(3)));
-    final text = find.text('Hrvatsko podunavlje');
+    final text = find.text('Hrvatsko podunavlje, Baranja i zapadni Srijem');
     expect(t.renderObject<RenderParagraph>(find.descendant(of: text, matching: find.byType(RichText))).didExceedMaxLines, isFalse);
     await _shot('quiz-short-answers-8');
   });

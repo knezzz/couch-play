@@ -4,6 +4,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../../strings.dart';
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 /// One player at the table. There is deliberately no word here.
@@ -144,7 +145,11 @@ class _UljezScreenState extends State<UljezScreen> with SingleTickerProviderStat
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.kicker, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 4, color: Color(0xFFC9A8FF))),
+                    Row(children: [
+                      Flexible(child: Text(widget.kicker, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 4, color: Color(0xFFC9A8FF)))),
+                      const SizedBox(width: 32),
+                      const Expanded(child: JoinLine(fontSize: 26)),
+                    ]),
                     const SizedBox(height: 6),
                     FittedBox(
                       fit: BoxFit.scaleDown,

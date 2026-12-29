@@ -2,6 +2,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../../strings.dart';
+import '../join_corner.dart';
 import '../tv_theme.dart';
 import 'village_screen.dart';
 
@@ -78,10 +79,17 @@ class WolfVoteScreen extends StatelessWidget {
               ),
               Positioned(
                 right: 96,
-                top: 96,
-                child: Text(
-                  Strings.wolfVoted(voted, expected),
-                  style: const TextStyle(fontSize: 40, color: tvMuted),
+                top: 80,
+                width: 640,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      Strings.wolfVoted(voted, expected),
+                      style: const TextStyle(fontSize: 40, color: tvMuted),
+                    ),
+                    const SizedBox(height: 32, child: JoinLine(fontSize: 26)),
+                  ],
                 ),
               ),
               Positioned(

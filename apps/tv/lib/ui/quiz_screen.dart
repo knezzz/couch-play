@@ -5,6 +5,8 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'join_corner.dart';
+import 'score_strip.dart';
 import 'tv_theme.dart';
 import '../strings.dart';
 
@@ -15,7 +17,6 @@ const _tileColors = [
   Color(0xFFFFB020),
   Color(0xFF2ECC71),
 ];
-const _green = Color(0xFF2ECC71);
 const _amber = Color(0xFFFFB020);
 const _red = Color(0xFFFF4D6D);
 
@@ -201,14 +202,8 @@ class QuizScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 32),
-        Expanded(
-          child: Text(
-            packTitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 40, color: tvMuted),
-          ),
-        ),
+        // The pack's name, and the join address after it when the corner has no room (PM, 2026-12-29).
+        Expanded(child: _TitleAndLine(packTitle)),
         const SizedBox(width: 32),
         for (final p in players)
           if (answeredIds.contains(p.id))
@@ -415,43 +410,25 @@ class QuizScreen extends StatelessWidget {
     ],
   );
 
-  /// Over 8 (Task 63) the scores need two columns, so the answers get narrower.
+  /// Over 8 players the voters on a tile are a compact stack.
   bool get _many => totals.length > 8;
-
-  /// The scores leave the question half the width: a long one is set smaller, never cut (PM, 12-07).
-  bool get _longBesideScores => _many && question.length > 60;
 
   Widget _reveal() {
     final right = correctIndex!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: Strings.questionOf(number, total),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: tvText,
-                      ),
-                    ),
-                    const TextSpan(text: Strings.answerIs),
-                  ],
-                ),
-                style: const TextStyle(fontSize: 40, color: tvMuted),
-              ),
+              _revealLabel(),
               const SizedBox(height: 32),
               Text(
                 question,
-                maxLines: _many ? null : 3,
-                overflow: _many ? null : TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: _longBesideScores ? 56 : 72,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 72,
                   fontWeight: FontWeight.w900,
                   height: 1.1,
                   letterSpacing: -1,
@@ -465,11 +442,14 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: _many ? 40 : 64),
-        SizedBox(width: _many ? 888 : 520, child: _scores()),
+        const SizedBox(height: 12),
+        _strip(),
       ],
     );
   }
+
+  /// Board UiScoreStrip: who scored what, along the bottom of the reveal.
+  Widget _strip() => ScoreStrip(players: [for (final p in players) if (totals.containsKey(p.id)) p], totals: totals, points: points);
 
   Widget _correctTile(int right, double height) => Container(
     key: ValueKey('tile-$right'),
@@ -516,7 +496,6 @@ class QuizScreen extends StatelessWidget {
         ],
       ],
     );
-    if (_many) return stacked();
     return LayoutBuilder(
       builder: (context, box) {
         // Side by side only if all three read whole at full size; else one under another, full width.
@@ -542,8 +521,7 @@ class QuizScreen extends StatelessWidget {
 
   Widget _revealPicture(VoidCallback onBroken) {
     final right = correctIndex!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
       children: [
         Expanded(
           child: Column(
@@ -553,10 +531,10 @@ class QuizScreen extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 question,
-                maxLines: _many ? null : 2,
-                overflow: _many ? null : TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: _longBesideScores ? 44 : 56,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 56,
                   fontWeight: FontWeight.w900,
                   height: 1.1,
                   letterSpacing: -1,
@@ -577,23 +555,29 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: _many ? 40 : 48),
-        SizedBox(width: _many ? 888 : 520, child: _scores()),
+        const SizedBox(height: 12),
+        _strip(),
       ],
     );
   }
 
-  Widget _revealLabel() => Text.rich(
-    TextSpan(
-      children: [
+  Widget _revealLabel() => Row(
+    children: [
+      Text.rich(
         TextSpan(
-          text: Strings.questionOf(number, total),
-          style: const TextStyle(fontWeight: FontWeight.w700, color: tvText),
+          children: [
+            TextSpan(
+              text: Strings.questionOf(number, total),
+              style: const TextStyle(fontWeight: FontWeight.w700, color: tvText),
+            ),
+            const TextSpan(text: Strings.answerIs),
+          ],
         ),
-        const TextSpan(text: Strings.answerIs),
-      ],
-    ),
-    style: const TextStyle(fontSize: 40, color: tvMuted),
+        style: const TextStyle(fontSize: 40, color: tvMuted),
+      ),
+      const SizedBox(width: 32),
+      const Expanded(child: JoinLine(fontSize: 32)),
+    ],
   );
 
   Widget _wrongTile(int i, double height) => Container(
@@ -627,81 +611,6 @@ class QuizScreen extends StatelessWidget {
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerLeft,
       child: Text(text, maxLines: 1, style: style),
-    );
-  }
-
-  /// A name on its own line, so long names read in full.
-  Widget _tallScore(PlayerInfo p) => Padding(
-    padding: const EdgeInsets.only(bottom: 4),
-    child: Row(
-      children: [
-        PlayerDot(_color(p), character: p.character),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: FittedBox(fit: BoxFit.scaleDown, child: Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.1, color: tvText))),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  _points(p),
-                  const SizedBox(width: 16),
-                  Text(grouped(totals[p.id] ?? 0), style: const TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w700, color: tvText)),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-
-  Text _points(PlayerInfo p) {
-    final won = (points[p.id] ?? 0) > 0;
-    return Text(
-      '+${points[p.id] ?? 0}',
-      style: TextStyle(
-        fontSize: 32,
-        fontWeight: won ? FontWeight.w700 : FontWeight.w400,
-        color: won ? _green : tvMuted,
-      ),
-    );
-  }
-
-  Widget _scores() {
-    final byTotal = [
-      for (final p in players)
-        if (totals.containsKey(p.id)) p,
-    ]..sort((a, b) => (totals[b.id] ?? 0).compareTo(totals[a.id] ?? 0));
-    final gap = byTotal.length > 5 ? 4.0 : 24.0; // 8 two-line rows fill the panel
-    return Container(
-      padding: _many ? const EdgeInsets.symmetric(horizontal: 28, vertical: 24) : const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        color: tvSurface,
-        borderRadius: BorderRadius.circular(32),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            Strings.quizScores,
-            style: TextStyle(
-              fontSize: 44,
-              fontWeight: FontWeight.w700,
-              color: tvText,
-            ),
-          ),
-          SizedBox(height: gap),
-          if (_many)
-            twoColumns([for (final p in byTotal) _tallScore(p)], gap: 32)
-          else
-            for (final p in byTotal) ...[_tallScore(p), SizedBox(height: gap)],
-        ],
-      ),
     );
   }
 }
@@ -798,5 +707,18 @@ class _Voters extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// The header's pack name; with a join address it shares the room with it (the name ellipsizes first).
+class _TitleAndLine extends StatelessWidget {
+  const _TitleAndLine(this.title);
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, color: tvMuted));
+    if (JoinAddress.of(context) == null) return name;
+    return Row(children: [Expanded(child: name), const SizedBox(width: 24), const Flexible(child: JoinLine(fontSize: 32))]);
   }
 }

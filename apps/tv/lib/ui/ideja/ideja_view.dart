@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../session/ideja_match.dart';
 import '../../strings.dart';
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _gold = Color(0xFFFFC94D), _green = Color(0xFF7CE38B), _amber = Color(0xFFFFB020), _red = Color(0xFFFF4D6D);
@@ -79,14 +80,19 @@ class IdejaView extends StatelessWidget {
       Text(text, textAlign: TextAlign.center, maxLines: lines, overflow: TextOverflow.ellipsis, style: style);
 
   Widget _top(String left) => Row(children: [
-        Expanded(child: Text(left, maxLines: 1, overflow: TextOverflow.ellipsis, style: _muted)),
-        const SizedBox(width: 40),
+        Expanded(flex: 3, child: Text(left, maxLines: 1, overflow: TextOverflow.ellipsis, style: _muted)),
+        const SizedBox(width: 24),
+        const Expanded(flex: 2, child: JoinLine(fontSize: 26)),
+        const SizedBox(width: 24),
         const Text(Strings.idejaInvestor, style: _muted),
         const SizedBox(width: 18),
         _face(match.investor, 64),
         const SizedBox(width: 14),
         Text(_name(match.investor), style: _big(40)),
       ]);
+
+  /// A centred header line with the address at its right, in the same row.
+  Widget _headed(Widget line) => Row(children: [const Spacer(flex: 3), Expanded(flex: 10, child: line), const Expanded(flex: 3, child: JoinLine(fontSize: 26))]);
 
   Widget _chip(String text, Color color, {double size = 56}) => Container(
         padding: EdgeInsets.symmetric(horizontal: size * 0.7, vertical: size * 0.35),
@@ -95,7 +101,7 @@ class IdejaView extends StatelessWidget {
       );
 
   Widget _order() => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Text(Strings.idejaOrderTitle, style: _muted),
+        _headed(const Text(Strings.idejaOrderTitle, textAlign: TextAlign.center, style: _muted)),
         const SizedBox(height: 28),
         for (final (i, id) in match.investorOrder.indexed)
           Padding(
@@ -212,7 +218,7 @@ class IdejaView extends StatelessWidget {
 
   Widget _invest() => Column(children: [
         _face(match.investor, 120),
-        _line(Strings.idejaInvesting(_name(match.investor)), _big(68)),
+        _headed(_line(Strings.idejaInvesting(_name(match.investor)), _big(68))),
         _line(match.problem, _muted),
         if (match.waiting) _line(Strings.idejaWaiting, _big(40, _gold)),
         Expanded(
@@ -235,7 +241,7 @@ class IdejaView extends StatelessWidget {
     final (money, id) = shown.last;
     final idea = match.ideas.firstWhere((i) => i.id == id);
     return Column(children: [
-      _line(Strings.idejaInvests(_name(match.investor)), _muted),
+      _headed(_line(Strings.idejaInvests(_name(match.investor)), _muted)),
       const Spacer(),
       Transform.rotate(angle: -0.05, child: _chip('$money M€', _chequeColor[money]!, size: 130)),
       const SizedBox(height: 44),
@@ -280,7 +286,7 @@ class IdejaView extends StatelessWidget {
   }
 
   Widget _standings() => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        _line(Strings.idejaStandings, _big(64)),
+        _headed(_line(Strings.idejaStandings, _big(64))),
         if (match.skipped) _line(Strings.idejaSkipped, _muted),
         const SizedBox(height: 30),
         _bars(),
@@ -296,7 +302,7 @@ class IdejaView extends StatelessWidget {
     final best = totals[ranked.first]!;
     final winners = [for (final id in ranked) if (totals[id] == best) _name(id)];
     return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Text(Strings.idejaBest, style: _muted),
+      _headed(const Text(Strings.idejaBest, textAlign: TextAlign.center, style: _muted)),
       FittedBox(fit: BoxFit.scaleDown, child: Text('${winners.join(' i ')} · $best M€', style: _big(96))),
       const SizedBox(height: 40),
       _bars(),

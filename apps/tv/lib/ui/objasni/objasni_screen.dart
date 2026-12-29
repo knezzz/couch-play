@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../session/objasni_match.dart' show ObjasniStageTv;
 import '../../strings.dart';
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _amber = Color(0xFFFFB020), _red = Color(0xFFFF4D6D), _green = Color(0xFF2ECC71);
@@ -129,7 +130,11 @@ class ObjasniScreen extends StatelessWidget {
       children: [
         Row(children: [side(0), const SizedBox(width: 40), side(1)]),
         const SizedBox(height: 10),
-        Text(Strings.objasniTarget(b.target), style: const TextStyle(fontSize: 30, color: tvMuted)),
+        Row(children: [
+          const Spacer(flex: 3),
+          Expanded(flex: 10, child: Text(Strings.objasniTarget(b.target), textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, color: tvMuted))),
+          const Expanded(flex: 3, child: JoinLine(fontSize: 26)),
+        ]),
       ],
     );
   }

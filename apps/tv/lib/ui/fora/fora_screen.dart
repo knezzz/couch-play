@@ -2,6 +2,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../postotak/postotak_screen.dart' show scoreCards;
+import '../join_corner.dart';
 import '../tv_theme.dart';
 
 const _green = Color(0xFF2ECC71);
@@ -121,7 +122,7 @@ class ForaScreen extends StatelessWidget {
         Text(ForaText.round(b.round, b.rounds, b.pair, b.pairs), style: const TextStyle(fontSize: 40, color: tvMuted)),
         const SizedBox(width: 40),
         Flexible(child: Row(mainAxisSize: MainAxisSize.min, children: [for (final w in who) w is Flexible ? w : Flexible(child: w)])),
-        const Spacer(),
+        const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 24), child: JoinLine())),
         if (b.stage != ForaStageView.reveal) ...[
           Container(
             width: 360,
