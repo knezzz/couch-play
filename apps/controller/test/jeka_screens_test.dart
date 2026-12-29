@@ -46,35 +46,49 @@ void main() {
         expect(find.text('bicikl'), findsNothing, reason: 'the sent screen has no word');
       });
 
+      testWidgets('writer: the secret word itself is refused, as are look-alikes of it', (t) async {
+        final sent = <String>[];
+        await _show(t, JekaWriteScreen(me: _me, word: 'bicikl', guesserName: 'Marko', seconds: 45, onSend: sent.add), size);
+        await t.enterText(find.byKey(const ValueKey('blef-field')), ' BICIKL ');
+        await t.tap(find.byKey(const ValueKey('blef-send')));
+        await t.pump();
+        expect(find.text('To je tajna riječ'), findsOneWidget);
+        expect(sent, isEmpty);
+        await t.enterText(find.byKey(const ValueKey('blef-field')), 'pedala');
+        await t.tap(find.byKey(const ValueKey('blef-send')));
+        await t.pump();
+        expect(sent, ['pedala']);
+      });
+
       testWidgets('guesser waits: no word anywhere', (t) async {
         await _show(t, JekaGuesserWaitScreen(me: _me), size);
         expect(find.text('Ti pogađaš'), findsOneWidget);
       });
 
-      testWidgets('host: two taps cross two look-alikes, identical ones are already out; Gotovo sends the new ones', (t) async {
-        final got = <Set<int>>[];
-        const clues = [JekaHostClue('kotač', true), JekaHostClue('Kotač', true), JekaHostClue('kotači', false), JekaHostClue('pedala', false), JekaHostClue('sajla', false), JekaHostClue('vozač', false)];
-        await _show(t, JekaHostScreen(me: _me, clues: clues, seconds: 15, onDone: got.add), size);
-        expect(find.text('isti, prekriženo'), findsNWidgets(2));
+      testWidgets('host: two taps send the pair at once; Gotovo ends the screen', (t) async {
+        final got = <(int, int)>[];
+        await _show(t, JekaHostScreen(me: _me, clues: const ['kotači', 'pedala', 'sajla', 'vozač'], seconds: 15, onCross: (a, b) => got.add((a, b))), size);
         await t.tap(find.byKey(const ValueKey('clue-0')));
-        await t.pump();
-        await t.tap(find.byKey(const ValueKey('clue-2')));
         await t.pump();
         expect(find.text('odabrano'), findsOneWidget);
         await t.tap(find.byKey(const ValueKey('clue-3')));
         await t.pump();
-        expect(find.text('prekriženo'), findsNWidgets(2));
+        expect(got, [(0, 3)]);
+        expect(find.text('odabrano'), findsNothing);
         await t.tap(find.byKey(const ValueKey('done')));
         await t.pump();
-        expect(got, [
-          {2, 3}
-        ]);
         expect(find.text('Poslano'), findsOneWidget);
       });
 
       testWidgets('host with 15 clues scrolls and still has Gotovo', (t) async {
-        await _show(t, JekaHostScreen(me: _me, clues: [for (var i = 0; i < 15; i++) JekaHostClue('trag $i', false)], seconds: 15, onDone: (_) {}), size);
+        await _show(t, JekaHostScreen(me: _me, clues: [for (var i = 0; i < 15; i++) 'trag $i'], seconds: 15, onCross: (_, __) {}), size);
         expect(find.byKey(const ValueKey('done')), findsOneWidget);
+      });
+
+      testWidgets('result: word, guess, points', (t) async {
+        await _show(t, JekaResultScreen(me: _me, word: 'bicikl', guess: 'bicikl', right: true, points: 2, total: 7), size);
+        expect(find.text('+2'), findsOneWidget);
+        expect(find.text('✓ bicikl'), findsOneWidget);
       });
 
       testWidgets('guesser types a word of up to 30 characters; Pošalji pogodak pinned', (t) async {

@@ -57,6 +57,9 @@ class JekaMatch {
   Set<int> get written => _game.written;
   Map<int, int> get totals => Map.of(_game.totals);
 
+  /// How many clues are left while the checker works: a number only, the texts stay off the TV until the guess step.
+  int get survivorCount => stage == JekaStageTv.cross || stage == JekaStageTv.guess ? _game.survivors.length : 0;
+
   /// The surviving clues without names: only from the guess step on.
   List<String> get clues =>
       stage == JekaStageTv.guess || stage == JekaStageTv.reveal ? [for (final s in _game.survivors) s.$2] : const [];
