@@ -76,7 +76,7 @@ class PostotakGame {
   PostotakGame(List<int> ids, PostotakPack pack, {Random? random}) : ids = List.unmodifiable(ids) {
     if (ids.length < 3 || ids.length > 16) throw ArgumentError('Postotak is for 3 to 16 players');
     final rnd = random ?? Random();
-    _setters = ([...ids]..shuffle(rnd)).take(maxRounds).toList();
+    _setters = ([...ids]..shuffle(rnd)).take(min(maxRounds, pack.surveys.length)).toList();
     _surveys = ([...pack.surveys]..shuffle(rnd)).take(_setters.length).toList();
     for (final id in ids) {
       totals[id] = 0;
@@ -109,6 +109,7 @@ class PostotakGame {
   /// The setter's number; the TV shows it from the guessing step on.
   int? get setterValue => _value;
   Set<int> get answered => {..._guesses.keys};
+  bool? guessOf(int id) => _guesses[id];
   Set<int> get away => Set.unmodifiable(_away);
 
   bool _present(int id) => !_away.contains(id) && !_missed.contains(id);

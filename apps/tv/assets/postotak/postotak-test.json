@@ -1,0 +1,90 @@
+{
+ "id": "postotak-test",
+ "title": "PROBNI PAKET (nije pravi sadržaj)",
+ "surveys": [
+  {
+   "q": "PROBA 1: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 73,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 2: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 50,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 3: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 12,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 4: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 88,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 5: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 35,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 6: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 64,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 7: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 5,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 8: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 95,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 9: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 41,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 10: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 27,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 11: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 59,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  },
+  {
+   "q": "PROBA 12: Koliko od 100 ljudi je odgovorilo da?",
+   "percent": 80,
+   "who": "100 ispitanika (izmišljeno)",
+   "year": 2025,
+   "source": "probni podaci, ne stvarna anketa"
+  }
+ ]
+}
