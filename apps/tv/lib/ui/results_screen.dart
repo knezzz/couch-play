@@ -322,13 +322,13 @@ class _Awards extends StatelessWidget {
           children: [
             const Text(Strings.awards, style: TextStyle(fontSize: 44, fontWeight: FontWeight.w700, color: tvText)),
             for (final a in awards) ...[
-              const SizedBox(height: 18),
+              const SizedBox(height: 8),
               Builder(builder: (_) {
                 final p = byId[a.playerId]!;
                 final color = playerColors[p.colorIndex % playerColors.length];
                 return Container(
                   key: ValueKey('award-${a.id}'),
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 6),
                   decoration: BoxDecoration(
                     color: tvSurface,
                     borderRadius: BorderRadius.circular(24),
@@ -339,15 +339,17 @@ class _Awards extends StatelessWidget {
                     const SizedBox(width: 24),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        _fit(Text.rich(
+                        // Never scaled down: 40 px or more, long lines wrap (two lines each at most).
+                        Text.rich(
                           TextSpan(children: [
                             TextSpan(text: a.name, style: const TextStyle(fontWeight: FontWeight.w900)),
                             TextSpan(text: ' · ${p.name}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700)),
                           ]),
-                          maxLines: 1,
-                          style: const TextStyle(fontSize: 44, height: 1.15, color: tvText),
-                        )),
-                        _fit(Text(a.reason, maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.15, color: tvMuted))),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 44, height: 1.0, color: tvText),
+                        ),
+                        Text(a.reason, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, height: 1.0, color: tvMuted)),
                       ]),
                     ),
                   ]),

@@ -1,5 +1,6 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/ui/join_corner.dart';
 import 'package:tv/ui/results_screen.dart';
@@ -29,7 +30,8 @@ Future<void> _at(WidgetTester t, Size s, Widget w) async {
   addTearDown(t.view.reset);
   await t.pumpWidget(w);
   await t.pump(const Duration(milliseconds: 300));
-  expect(t.takeException(), isNull);
+  final ex = t.takeException();
+  expect(ex, isNull, reason: '$ex');
 }
 
 void main() {
@@ -84,6 +86,49 @@ void main() {
     await t.pump(const Duration(milliseconds: 2800));
     expect(find.byKey(const ValueKey('tonight')), findsOneWidget);
     expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('long award lines wrap at 40 px or more, never scale down, and stay clear of the corner', (t) async {
+    await t.runAsync(loadFonts);
+    final reasons = [for (final d in awardDefs.values.expand((x) => x)) d.reason.replaceAll('{n}', '12')]..sort((a, b) => b.length.compareTo(a.length));
+    final defs = [for (final d in awardDefs.values.expand((x) => x)) d]..sort((a, b) => (b.reason.length + b.name.length).compareTo(a.reason.length + a.name.length));
+    // One 16-character wide name wins the longest award; the others have ordinary names.
+    final players = [for (var i = 0; i < 4; i++) PlayerInfo(i, i == 0 ? 'WWWWWWWWWWWWWWWW' : 'Ana', i, true, 4 - i)];
+    final awards = [Award(defs[0].id, 0, 12), Award(defs[1].id, 1, 12), Award(defs[2].id, 2, 12)];
+    for (final s in const [Size(1920, 1080), Size(960, 540)]) {
+      await _at(t, s, _app(awards, players: players));
+      final scale = s.width / 1920;
+      final panel = t.getRect(find.byKey(const ValueKey('awards')));
+      for (final a in awards) {
+        final card = find.byKey(ValueKey('award-${a.id}'));
+        final texts = find.descendant(of: card, matching: find.byType(RichText));
+        for (final e in texts.evaluate()) {
+          final r = e.renderObject as RenderParagraph;
+          final style = r.text.style!;
+          // A text is never shrunk by a FittedBox: its on-screen size is its real size times the screen scale only.
+          expect((style.fontSize ?? 0) * scale, greaterThanOrEqualTo(40 * scale), reason: a.id);
+          expect(r.didExceedMaxLines, isFalse, reason: '${a.id} fits in two lines');
+        }
+        final rect = t.getRect(card);
+        expect(rect.bottom, lessThanOrEqualTo(540 * (s.height / 540) - 40 * scale), reason: '${a.id} stays on the screen');
+        expect(rect.left, greaterThanOrEqualTo(panel.left - 0.5));
+        expect(rect.right, lessThanOrEqualTo(panel.right + 0.5));
+      }
+      expect(t.getRect(find.byKey(ValueKey('award-${awards.last.id}'))).bottom, lessThan(s.height), reason: 'the last card is on the screen');
+      final covered = await coveredByCorner(t, _app(awards, players: players), sizes: [s]);
+      expect(covered, isEmpty, reason: covered.join('\n'));
+      await t.pumpWidget(const SizedBox());
+    }
+    expect(reasons.first, isNotEmpty);
+  });
+
+  testWidgets('the extreme: one wide-name player wins all three longest awards: it still fits the screen without overflow (it may reach the join corner)', (t) async {
+    await t.runAsync(loadFonts);
+    final defs = [for (final d in awardDefs.values.expand((x) => x)) d]..sort((a, b) => (b.reason.length + b.name.length).compareTo(a.reason.length + a.name.length));
+    final players = [for (var i = 0; i < 4; i++) PlayerInfo(i, 'WWWWWWWWWWWWWWWW', i, true, 4 - i)];
+    await _at(t, const Size(1920, 1080), _app([for (var i = 0; i < 3; i++) Award(defs[i].id, 0, 12)], players: players));
+    expect(t.getRect(find.byKey(ValueKey('award-${defs[2].id}'))).bottom, lessThan(1040));
     await t.pumpWidget(const SizedBox());
   });
 }
