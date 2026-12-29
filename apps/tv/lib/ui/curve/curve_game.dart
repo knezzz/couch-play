@@ -293,6 +293,14 @@ class CurveGame extends FlameGame {
     tp.paint(canvas, Offset((w - tp.width) / 2, h - 36 - tp.height));
   }
 
+  static const chipPad = 6.0, chipTail = 20.0, chipFace = 56.0, chipBetween = 10.0, chipShape = 34.0;
+  static const chipHeight = chipFace + 2 * chipPad;
+
+  /// The name pill's width for a name [textWidth] wide: the face, the name, then the player's shape
+  /// (or a plain tail when the colour has none).
+  static double chipWidth(double textWidth, {required bool face, required bool shape}) =>
+      chipPad + (face ? chipFace + chipBetween : 0) + textWidth + (shape ? chipBetween + chipShape + chipPad : chipTail);
+
   /// A name on a dark pill with the player's face in it (TvCountdown: 64 px face, 44 px white
   /// name on a 1080p screen; in arena units a little less). Above the head, or below it when
   /// the start arrow points mostly up; kept inside the arena.
@@ -307,11 +315,11 @@ class CurveGame extends FlameGame {
       ellipsis: '…',
     )..layout(maxWidth: arenaW / 4); // keeps clamp() below valid for any name
     final face = characters[id] ?? '';
-    const pad = 6.0, tail = 20.0, faceSize = 56.0, between = 10.0, shapeSize = 34.0;
-    final chipH = faceSize + 2 * pad;
+    const pad = chipPad, faceSize = chipFace, between = chipBetween, shapeSize = chipShape;
+    final chipH = chipHeight;
     final lead = face.isEmpty ? 0.0 : faceSize + between;
     final shape = playerShapeOfColor(_color(id)); // board UiShapes: the shape stands where the dot was
-    final chipW = pad + lead + tp.width + (shape == null ? tail : between + shapeSize + pad);
+    final chipW = chipWidth(tp.width, face: face.isNotEmpty, shape: shape != null);
     // Never over the dot or the arrow (that is what the countdown is for), never into the hint band.
     final base = sim.config.lineWidth;
     final rect = _pills[id] ??= nameRect(x, y, heading, base, chipW, chipH, arenaW, arenaH, taken: [

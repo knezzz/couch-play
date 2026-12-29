@@ -176,7 +176,10 @@ class SumoGame extends FlameGame {
         // Board UiShapes: the player's shape beside the face, then the score.
         final shape = playerShapeOfColor(_color(heads[i].id));
         final lead = shape == null ? 0.0 : 30.0 + 8;
-        if (shape != null) paintPlayerShape(c, shape, Offset(x + 52 + 8, (bh - 30) / 2), 30, _color(heads[i].id));
+        if (shape != null) {
+          paintPlayerShape(c, shape, Offset(x + 52 + 8, (bh - 30) / 2), 30, _color(heads[i].id));
+          rects.add(Rect.fromLTWH((x + 52 + 8) * k, (bh - 30) / 2 * k, 30 * k, 30 * k));
+        }
         put(scores[i], x + 52 + 10 + lead);
         x += 52 + 10 + lead + scores[i].width + gap;
       }
