@@ -123,11 +123,11 @@ void main() {
     expect(reasons.first, isNotEmpty);
   });
 
-  testWidgets('the extreme: one wide-name player wins all three longest awards: it still fits the screen without overflow (it may reach the join corner)', (t) async {
+  testWidgets('three awards with three 16-character wide names: no overflow, all on the screen', (t) async {
     await t.runAsync(loadFonts);
     final defs = [for (final d in awardDefs.values.expand((x) => x)) d]..sort((a, b) => (b.reason.length + b.name.length).compareTo(a.reason.length + a.name.length));
     final players = [for (var i = 0; i < 4; i++) PlayerInfo(i, 'WWWWWWWWWWWWWWWW', i, true, 4 - i)];
-    await _at(t, const Size(1920, 1080), _app([for (var i = 0; i < 3; i++) Award(defs[i].id, 0, 12)], players: players));
+    await _at(t, const Size(1920, 1080), _app([for (var i = 0; i < 3; i++) Award(defs[i].id, i, 12)], players: players));
     expect(t.getRect(find.byKey(ValueKey('award-${defs[2].id}'))).bottom, lessThan(1040));
     await t.pumpWidget(const SizedBox());
   });

@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -17,6 +18,11 @@ bool joinCornerFits(Phase phase, int players) => switch (phase) {
       Phase.uljez || Phase.koliko || Phase.tkobi || Phase.results => players <= 4,
       _ => false,
     };
+
+/// Three award cards (wrapped at 40 px) can reach the corner's place on the results screen: then the corner
+/// steps aside and the results footer carries the address line. Awards for players not in the game don't count.
+bool joinCornerYieldsToAwards(Phase phase, List<Award> awards, List<PlayerInfo> players) =>
+    phase == Phase.results && awards.where((a) => players.any((p) => p.id == a.playerId)).length >= 3;
 
 /// The join address for the header/footer line of a screen that has no room for the corner's QR
 /// (PM, 2026-12-29, option 1). main.dart provides it where the corner is not shown; null = no line.

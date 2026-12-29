@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
+import 'join_corner.dart';
 import 'tv_theme.dart';
 import '../strings.dart';
 
@@ -179,6 +180,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
                       Strings.backToLobby((left / 1000).ceil().clamp(0, 99)),
                       style: const TextStyle(fontSize: 40, color: tvMuted),
                     ),
+                    // Only when main.dart gave an address (the corner stepped aside for three awards).
+                    const Expanded(child: JoinLine(fontSize: 40)),
                   ],
                 ),
               ],
