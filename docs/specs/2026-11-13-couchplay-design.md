@@ -380,7 +380,9 @@ strip). Game rules don't change.
    adds nothing; the address already shows under the QR (PM call, told to the person).
 3. **Join corner on every screen:** a small QR + address in a TV corner during games and results, so a newcomer can
    join now and play from the next game. Dimmed and small so it never covers play. Curve: only the address, in its
-   top bar (a QR small enough to fit would not scan from the couch).
+   top bar (a QR small enough to fit would not scan from the couch). Where a screen has no free corner (most games,
+   and most screens with 5+ players), a one-line "Pridruži se: <adresa>" goes into that screen's existing header or
+   footer instead; the QR shows only where it fits. Play is never narrowed or covered for it (PM, 2026-12-29).
 4. **Game card details:** the home card adds one line "3–16 igrača · ~10 min" (counts from the same rule as Task 64, rough length per game)
    and, under it, "Ana bira igru i pokreće" (the host's name).
 5. **Score strip with +N:** at every scoring reveal, a strip of player tiles (character, shape, name, score) along the
