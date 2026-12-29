@@ -276,4 +276,54 @@ void main() {
     await t.pump(JekaMatch.revealTime);
     m.dispose();
   });
+
+  testWidgets('Gotovo from the checker ends the cross step at once; the crossed clues are gone from the guess', (t) async {
+    setUpMatch();
+    final w = writers();
+    m.onClue(w[0], const JekaClue('kuća'));
+    m.onClue(w[1], const JekaClue('kuce'));
+    m.onClue(w[2], const JekaClue('pas'));
+    expect(m.stage, JekaStageTv.cross);
+    m.onCross(m.checkerId, const JekaCross(0, 1));
+    m.onDone(m.checkerId);
+    expect(m.stage, JekaStageTv.guess);
+    expect(m.clues, ['pas']);
+    await t.pump(const Duration(seconds: JekaGame.guessSeconds));
+    await t.pump(JekaMatch.revealTime);
+    m.dispose();
+  });
+
+  testWidgets('Gotovo from anyone else, or out of the cross stage, does nothing', (t) async {
+    setUpMatch();
+    final w = writers();
+    m.onDone(m.checkerId); // still writing
+    expect(m.stage, JekaStageTv.clue);
+    for (final id in w) {
+      m.onClue(id, JekaClue('trag$id'));
+    }
+    expect(m.stage, JekaStageTv.cross);
+    final other = [1, 2, 3, 4].firstWhere((i) => i != m.checkerId);
+    m.onDone(other);
+    expect(m.stage, JekaStageTv.cross, reason: 'not the checker');
+    m.onDone(m.checkerId);
+    expect(m.stage, JekaStageTv.guess);
+    m.onDone(m.checkerId); // a second one in the guess step
+    expect(m.stage, JekaStageTv.guess);
+    await t.pump(const Duration(seconds: JekaGame.guessSeconds));
+    await t.pump(JekaMatch.revealTime);
+    m.dispose();
+  });
+
+  testWidgets('with nobody tapping Gotovo the 15 s timer still ends the cross step', (t) async {
+    setUpMatch();
+    for (final id in writers()) {
+      m.onClue(id, JekaClue('trag$id'));
+    }
+    expect(m.stage, JekaStageTv.cross);
+    await t.pump(const Duration(seconds: JekaGame.crossSeconds));
+    expect(m.stage, JekaStageTv.guess);
+    await t.pump(const Duration(seconds: JekaGame.guessSeconds));
+    await t.pump(JekaMatch.revealTime);
+    m.dispose();
+  });
 }

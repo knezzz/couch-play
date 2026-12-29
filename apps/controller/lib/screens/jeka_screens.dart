@@ -130,12 +130,15 @@ class JekaGuesserWaitScreen extends StatelessWidget {
 /// The checker (the next player when the host guesses): tap one clue, then a look-alike, and the pair goes to the TV
 /// at once. The list stays as sent for the whole step; this phone strikes out the rows it crossed.
 class JekaHostScreen extends StatefulWidget {
-  const JekaHostScreen({required this.me, required this.clues, required this.seconds, required this.onCross, this.score, super.key});
+  const JekaHostScreen({required this.me, required this.clues, required this.seconds, required this.onCross, required this.onDone, this.score, super.key});
   final PlayerInfo me;
   final List<String> clues;
   final int seconds;
   final int? score;
   final void Function(int a, int b) onCross;
+
+  /// Gotovo: the TV ends the cross-out step at once.
+  final VoidCallback onDone;
 
   @override
   State<JekaHostScreen> createState() => _HostState();
@@ -210,7 +213,10 @@ class _HostState extends State<JekaHostScreen> with ScreenClock<JekaHostScreen> 
       const SizedBox(height: 12),
       SizedBox(
         height: 64,
-        child: FilledButton(key: const ValueKey('done'), onPressed: () => setState(() => _done = true), child: const Text(JekaStrings.done)),
+        child: FilledButton(key: const ValueKey('done'), onPressed: () {
+            setState(() => _done = true);
+            widget.onDone();
+          }, child: const Text(JekaStrings.done)),
       ),
     ]);
   }

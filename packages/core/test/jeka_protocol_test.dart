@@ -6,6 +6,7 @@ void main() {
     final ms = <Message>[
       const JekaClue('čaša'),
       const JekaCross(0, 3),
+      const JekaDone(),
       const JekaGuess('Šećer'),
       const JekaWrite(number: 1, total: 4, seconds: 45, guesserId: 2, word: 'Jezero'),
       const JekaWrite(number: 1, total: 4, seconds: 40, guesserId: 2),

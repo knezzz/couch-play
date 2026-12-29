@@ -189,6 +189,13 @@ class JekaMatch {
     notify?.call();
   }
 
+  /// Gotovo from the checker ends the cross-out step at once; from anyone else, or in another stage, nothing.
+  /// A checker who never taps (or drops) is covered by the step's own timer.
+  void onDone(int id) {
+    if (stage != JekaStageTv.cross || id != _game.checker) return;
+    _closeCross();
+  }
+
   void onGuess(int id, JekaGuess m) {
     if (stage != JekaStageTv.guess || !_game.guess(id, m.text)) return;
     send(id, _guessMsg(id)); // the ack

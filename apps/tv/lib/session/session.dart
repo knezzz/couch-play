@@ -430,6 +430,9 @@ class Session {
       case JekaCross():
         final p = _playerOf(peer);
         if (p != null) _jeka?.onCross(p.id, m);
+      case JekaDone():
+        final p = _playerOf(peer);
+        if (p != null) _jeka?.onDone(p.id);
       case JekaGuess():
         final p = _playerOf(peer);
         if (p != null) _jeka?.onGuess(p.id, m);
