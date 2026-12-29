@@ -110,6 +110,20 @@
     {"q": "Što se svaki dan u podne događa na kuli Lotrščak u Zagrebu?", "choices": ["Svira truba", "Čisti se zvono", "Puca top", "Mijenja se zastava"], "answer": 2},
     {"q": "Što prikazuju šareni crjepovi na krovu crkve sv. Marka u Zagrebu?", "choices": ["Kartu grada", "Sunce i mjesec", "Dva grba", "Lava i medvjeda"], "answer": 2},
     {"q": "Što je neobično u gradnji katedrale u Šibeniku?", "choices": ["Građena je od drva", "Nema prozora", "Sva je od kamena", "Gotova je u godinu dana"], "answer": 2},
-    {"q": "Kakav su oblik graditelji dali staroj utvrdi u središtu Karlovca?", "choices": ["Oblik šesterokrake zvijezde", "Oblik potkove", "Oblik ribe", "Oblik pravilnog kruga"], "answer": 0}
+    {"q": "Kakav su oblik graditelji dali staroj utvrdi u središtu Karlovca?", "choices": ["Oblik šesterokrake zvijezde", "Oblik potkove", "Oblik ribe", "Oblik pravilnog kruga"], "answer": 0},
+    {"q": "Rijeka Drava čini dio hrvatske granice s kojom zemljom?", "choices": ["S Mađarskom", "S Crnom Gorom", "Sa Srbijom", "S Bosnom i Hercegovinom"], "answer": 0},
+    {"q": "Što radi vrh plaže Zlatni rat na Braču?", "choices": ["Tone svake zime", "Svijetli noću", "Pluta na moru", "Mijenja oblik s valovima"], "answer": 3},
+    {"q": "Zašto je otočić Galešnjak kod Zadra omiljen za Valentinovo?", "choices": ["Ondje je živio sveti Valentin", "Pun je crvenih ruža", "Ima ružičasti pijesak", "Ima oblik srca"], "answer": 3},
+    {"q": "Koje se ptice šepure po otoku Lokrumu kraj Dubrovnika?", "choices": ["Nojevi", "Plamenci", "Pingvini", "Paunovi"], "answer": 3},
+    {"q": "Kako se Rijeka zove na talijanskom, također po rijeci?", "choices": ["Pola", "Zara", "Spalato", "Fiume"], "answer": 3},
+    {"q": "Koji jezik uz hrvatski stoji na mnogim natpisima u Istri?", "choices": ["Talijanski", "Mađarski", "Grčki", "Njemački"], "answer": 0},
+    {"q": "Tko je Titu darovao mnoge egzotične životinje na Brijunima?", "choices": ["Ribari", "Strani državnici", "Vlasnici cirkusa", "Učenici"], "answer": 1},
+    {"q": "Koje rijetke velike ptice gnijezde se na liticama Cresa?", "choices": ["Pelikani", "Snježne sove", "Bjeloglavi supovi", "Kondori"], "answer": 2},
+    {"q": "Što su ronioci s otočića Zlarina kraj Šibenika vadili iz mora?", "choices": ["Rimsko zlato", "Jantar", "Crne bisere", "Crveni koralj"], "answer": 3},
+    {"q": "Po što već dugo rone stanovnici otočića Krapnja kraj Šibenika?", "choices": ["Po bisere", "Po olupine", "Po jastoge", "Po spužve"], "answer": 3},
+    {"q": "Po čemu je Brač poznat među graditeljima u svijetu?", "choices": ["Po crnom staklu", "Po bijelom kamenu", "Po plavom mramoru", "Po crvenoj glini"], "answer": 1},
+    {"q": "Po kojoj je ljubičastoj biljci poznat Hvar?", "choices": ["Po tulipanu", "Po vrijesku", "Po cikli", "Po lavandi"], "answer": 3},
+    {"q": "Koja planina dijeli Liku od mora?", "choices": ["Medvednica", "Papuk", "Velebit", "Biokovo"], "answer": 2},
+    {"q": "Koje dvije rijeke omeđuju Slavoniju sa sjevera i juga?", "choices": ["Drava i Sava", "Mura i Krka", "Kupa i Una", "Dunav i Tisa"], "answer": 0}
   ]
 }

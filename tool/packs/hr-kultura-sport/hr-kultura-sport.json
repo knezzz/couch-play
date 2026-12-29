@@ -121,6 +121,16 @@
     {"q": "Koji je ovo stadion?", "image": "photos/foto-05.webp", "choices": ["Gradski vrt u Osijeku", "Maksimir u Zagrebu", "Poljud u Splitu", "Rujevica u Rijeci"], "answer": 2},
     {"q": "Koja se viteška igra vidi na ovoj fotografiji?", "image": "photos/foto-06.webp", "choices": ["Moreška", "Kumpanija", "Trka na prstenac", "Sinjska alka"], "answer": 3},
     {"q": "Kako se zove ovaj ukrašeni kolač iz sjeverne Hrvatske?", "image": "photos/slika-118.webp", "choices": ["Licitar", "Kroštula", "Bučnica", "Paprenjak"], "answer": 0},
-    {"q": "Koji se pokladni ophodnici vide na ovoj fotografiji?", "image": "photos/foto-08.webp", "choices": ["Krampusi", "Zvončari", "Bušari", "Kurenti"], "answer": 1}
+    {"q": "Koji se pokladni ophodnici vide na ovoj fotografiji?", "image": "photos/foto-08.webp", "choices": ["Krampusi", "Zvončari", "Bušari", "Kurenti"], "answer": 1},
+    {"q": "Po kojem je skladatelju košarkaš Dražen Petrović dobio nadimak?", "choices": ["Po Chopinu", "Po Bachu", "Po Beethovenu", "Po Mozartu"], "answer": 3},
+    {"q": "Po kojem je poslu borac Mirko Filipović dobio nadimak „Cro Cop“?", "choices": ["Po poslu policajca", "Po poslu pilota", "Po poslu pekara", "Po poslu vatrogasca"], "answer": 0},
+    {"q": "Gdje se u Splitu igra picigin?", "choices": ["Na zaleđenom jezeru", "Na krovu", "Na trgu ispred crkve", "U morskom plićaku"], "answer": 3},
+    {"q": "Na kojoj su se planini iznad glavnog grada vozile „Snježne kraljice“?", "choices": ["Na Sljemenu", "Na Avali", "Na Trebeviću", "Na Vitoši"], "answer": 0},
+    {"q": "Koja od ovih boja postoji na mađaricama?", "choices": ["Žir", "Ključ", "Riba", "Gljiva"], "answer": 0},
+    {"q": "Koja je karta najjača u boji kad se igra briškula?", "choices": ["Konj", "Sedmica", "Kralj", "As"], "answer": 3},
+    {"q": "Koji je adut najjači u beli?", "choices": ["Kralj", "Dečko", "Desetka", "As"], "answer": 1},
+    {"q": "Što moraš baciti da upišeš jamb?", "choices": ["Ukupno deset", "Same neparne brojeve", "Pet različitih brojeva", "Pet jednakih brojeva"], "answer": 3},
+    {"q": "Odakle kockice na dresu hrvatskih nogometaša?", "choices": ["S grba", "Sa starog stolnjaka", "Iz šahovskog kluba", "S igraćih karata"], "answer": 0},
+    {"q": "Kojem je prvaku bio drag šah „Dubrovnik“ iz 1950.?", "choices": ["Magnusu Carlsenu", "Garriju Kasparovu", "Bobbyju Fischeru", "Emanuelu Laskeru"], "answer": 2}
   ]
 }

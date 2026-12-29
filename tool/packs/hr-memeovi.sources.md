@@ -1,5 +1,7 @@
 # hr-memeovi: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-16, read-only (en.wikipedia; Know Your Meme for about 25 meme origins). One line per
 question, in pack order: the fact as found, then the page. Question wording is ours; nothing is copied from quiz
 sites (see SOURCES-research.md). Meme images are mostly copyrighted and the repo is public, so the pictures (added 2026-11-20, list at the end)
@@ -142,3 +144,34 @@ positions; old numbers in brackets.
 13. images/foto-013.webp: Grumpy Cat (14556024763) (cropped). Gage Skidmore from Peoria, AZ, United States of America, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Grumpy_Cat_(14556024763)_(cropped).jpg (WebP, 800 px wide)
 21. images/foto-020.webp: Psy NRJ Music Awards 2013. Georges Biard, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Psy_NRJ_Music_Awards_2013.jpg (WebP, 800 px wide)
 52. images/foto-052.webp: Keep-calm-and-carry-on-scan. UK Government, Public domain, https://commons.wikimedia.org/wiki/File:Keep-calm-and-carry-on-scan.jpg (WebP, 800 px wide)
+
+## From Revansh (question number, their id, the page checked)
+
+111. Revansh lei-118: https://en.wikipedia.org/wiki/Pong
+112. Revansh spo-260: https://en.wikipedia.org/wiki/Microsoft_Solitaire
+113. Revansh spo-279: https://en.wikipedia.org/wiki/Pac-Man
+114. Revansh spo-280: https://en.wikipedia.org/wiki/Mario
+115. Revansh spo-281: https://en.wikipedia.org/wiki/Mario
+116. Revansh spo-283: https://en.wikipedia.org/wiki/Creeper_(Minecraft)
+117. Revansh spo-284: https://en.wikipedia.org/wiki/Minecraft
+118. Revansh spo-285: https://en.wikipedia.org/wiki/Pikachu
+119. Revansh spo-287: https://en.wikipedia.org/wiki/Pokémon_Go
+120. Revansh spo-289: https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(character)
+121. Revansh spo-290: https://en.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)
+122. Revansh spo-291: https://en.wikipedia.org/wiki/The_Legend_of_Zelda
+123. Revansh spo-292: https://en.wikipedia.org/wiki/Angry_Birds
+124. Revansh spo-294: https://en.wikipedia.org/wiki/Minesweeper_(video_game)
+125. Revansh spo-295: https://en.wikipedia.org/wiki/Konami_Code
+126. Revansh spo-296: https://en.wikipedia.org/wiki/Adventure_(1980_video_game)
+127. Revansh spo-297: https://en.wikipedia.org/wiki/PlayStation_(console)
+128. Revansh spo-298: https://en.wikipedia.org/wiki/Game_Boy
+129. Revansh spo-299: https://en.wikipedia.org/wiki/Atari_video_game_burial
+130. Revansh spo-300: https://en.wikipedia.org/wiki/Atari,_Inc.
+131. Revansh spo-301: https://en.wikipedia.org/wiki/Lara_Croft
+132. Revansh spo-302: https://en.wikipedia.org/wiki/Among_Us
+133. Revansh spo-303: https://en.wikipedia.org/wiki/Flappy_Bird
+134. Revansh spo-304: https://en.wikipedia.org/wiki/Kirby_(character)
+135. Revansh spo-305: https://en.wikipedia.org/wiki/Dinosaur_Game
+136. Revansh spo-306: https://en.wikipedia.org/wiki/Dance_Dance_Revolution
+137. Revansh spo-307: https://en.wikipedia.org/wiki/Speedrunning
+138. Revansh spo-308: https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)
