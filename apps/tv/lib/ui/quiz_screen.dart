@@ -260,17 +260,25 @@ class QuizScreen extends StatelessWidget {
       const SizedBox(height: 36),
       for (var r = 0; r < 2; r++) ...[
         if (r == 1) const SizedBox(height: 24),
-        Row(
-          children: [
-            for (var c = 0; c < 2; c++) ...[
-              if (c == 1) const SizedBox(width: 24),
-              Expanded(child: _tile(r * 2 + c)),
+        // The tiles end before the join corner (board UiJoinCornerQuiz keeps the foot of the right side free).
+        Padding(
+          padding: const EdgeInsets.only(right: cornerRoomW),
+          child: Row(
+            children: [
+              for (var c = 0; c < 2; c++) ...[
+                if (c == 1) const SizedBox(width: 24),
+                Expanded(child: _tile(r * 2 + c, narrow: true)),
+              ],
             ],
-          ],
+          ),
         ),
       ],
     ],
   );
+
+  /// The join corner's room at the foot of the right side, on the 1920x1080 design: it is 628 px wide
+  /// and 188 tall at 48/40 px from the corner, so the play stops 700 px / 220 px short of it.
+  static const cornerRoomW = 700.0, cornerRoomH = 176.0;
 
   // --- a picture question: the picture gets what the other parts leave ---
 
@@ -349,6 +357,8 @@ class QuizScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     _tile(i, compact: true),
                   ],
+                  // Room for the join corner under the answers.
+                  const SizedBox(height: cornerRoomH),
                 ],
               ),
             ),
@@ -359,8 +369,8 @@ class QuizScreen extends StatelessWidget {
   );
 
   /// [compact]: the 112 px tile beside a picture, 44/36 px text.
-  Widget _tile(int i, {bool compact = false}) {
-    final long = choices[i].length > (compact ? 20 : 24);
+  Widget _tile(int i, {bool compact = false, bool narrow = false}) {
+    final long = choices[i].length > (compact ? 20 : (narrow ? 11 : 24));
     return Container(
       key: ValueKey('tile-$i'),
       height: compact ? 112 : 200,
@@ -465,7 +475,8 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: _many ? 40 : 64),
+        // 80 px: the answers stop left of the join corner (628 px wide, it reaches 108 px past the score column).
+        SizedBox(width: _many ? 40 : 80),
         SizedBox(width: _many ? 888 : 520, child: _scores()),
       ],
     );
@@ -577,7 +588,7 @@ class QuizScreen extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: _many ? 40 : 48),
+        SizedBox(width: _many ? 40 : 80),
         SizedBox(width: _many ? 888 : 520, child: _scores()),
       ],
     );
@@ -632,7 +643,8 @@ class QuizScreen extends StatelessWidget {
 
   /// A name on its own line, so long names read in full.
   Widget _tallScore(PlayerInfo p) => Padding(
-    padding: const EdgeInsets.only(bottom: 4),
+    // 16 players: tighter rows (still 40 px text) so the list ends above the join corner.
+    padding: EdgeInsets.only(bottom: _many ? 0 : 4),
     child: Row(
       children: [
         PlayerDot(_color(p), character: p.character),
@@ -643,14 +655,14 @@ class QuizScreen extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.centerLeft,
-                child: FittedBox(fit: BoxFit.scaleDown, child: Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.1, color: tvText))),
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(p.name, maxLines: 1, style: TextStyle(fontSize: 40, height: _many ? 1.0 : 1.1, color: tvText))),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   _points(p),
                   const SizedBox(width: 16),
-                  Text(grouped(totals[p.id] ?? 0), style: const TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w700, color: tvText)),
+                  Text(grouped(totals[p.id] ?? 0), style: TextStyle(fontSize: 40, height: _many ? 1.0 : 1.1, fontWeight: FontWeight.w700, color: tvText)),
                 ],
               ),
             ],

@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../session/session.dart' show Phase;
 import '../strings.dart';
 import 'tv_theme.dart';
 
 /// "192.168.1.5:8080" from the join URL (the lobby shows it the same way).
 String joinAddress(String url) => url.replaceFirst('http://', '').replaceFirst(RegExp(r'/$'), '');
+
+/// Whether the corner has room on [phase] with [players] joined. test/join_room_*_test.dart renders every
+/// screen under the corner and proves the `true` ones leave play alone. The others have a full-width
+/// bottom row, a ring of houses or a long list down there: no room without squeezing play, so the
+/// corner stays away (a newcomer still sees the address in the lobby and between games).
+/// shortcut: whole phases are hidden, not single stages; make room screen by screen and widen this.
+bool joinCornerFits(Phase phase, int players) => switch (phase) {
+      Phase.quiz => true,
+      Phase.uljez || Phase.koliko || Phase.tkobi || Phase.results => players <= 4,
+      _ => false,
+    };
 
 /// Board UiJoinCornerQuiz: a small dimmed QR and the address, bottom right, on the game and
 /// results screens, so a newcomer can join now and play from the next game. Drawn on the 1920x1080

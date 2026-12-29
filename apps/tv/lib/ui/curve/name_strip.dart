@@ -22,8 +22,30 @@ class NameStrip extends StatelessWidget {
   final List<StripName> names;
 
   /// The join address (board UiJoinCornerCurve: a QR would not scan from the couch), the last item of
-  /// the last line, so it scales with the names and never covers the field or a name.
+  /// the last line. It is shown only when the line still fits at full size with it: names are never
+  /// scaled down for the address (TV text stays 40 px or more), so a crowded strip goes without.
   final String? address;
+
+  static const _nameStyle = TextStyle(fontSize: 44, height: 1.15, fontWeight: FontWeight.w700);
+  static const _addressStyle = TextStyle(fontSize: 32, height: 1.15, color: Color(0xFFA9A9BC));
+
+  /// Measured with the style the Text will inherit (the theme's font), not the painter's default.
+  double _width(BuildContext context, String text, TextStyle style) => (TextPainter(
+          text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
+          textDirection: TextDirection.ltr,
+          maxLines: 1)
+        ..layout())
+      .width;
+
+  /// Whether the last line, names and address together, fits [maxWidth] without scaling.
+  bool _addressFits(BuildContext context, double maxWidth) {
+    final from = names.length > 8 ? (names.length + 1) ~/ 2 : 0;
+    var w = 0.0;
+    for (var i = from; i < names.length; i++) {
+      w += _width(context, names[i].alive ? names[i].name : '× ${names[i].name}', _nameStyle) + (i > from ? 28 : 0);
+    }
+    return w + 48 + _width(context, '${Strings.joinCornerCurve} $address', _addressStyle) <= maxWidth;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +56,25 @@ class NameStrip extends StatelessWidget {
       // instead of cutting names (a cut name is not the player's name any more).
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Center(
-        // Over 8, two lines (the band under the field holds both) rather than half-size names.
-        child: names.length > 8
-            ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [_line(0, (names.length + 1) ~/ 2), _line((names.length + 1) ~/ 2, names.length)],
-              )
-            : _line(0, names.length),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final withAddress = address != null && _addressFits(context, c.maxWidth);
+            return Center(
+              // Over 8, two lines (the band under the field holds both) rather than half-size names.
+              child: names.length > 8
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [_line(0, (names.length + 1) ~/ 2, false), _line((names.length + 1) ~/ 2, names.length, withAddress)],
+                    )
+                  : _line(0, names.length, withAddress),
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _line(int from, int to) => FittedBox(
+  Widget _line(int from, int to, bool withAddress) => FittedBox(
         fit: BoxFit.scaleDown,
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -64,10 +91,9 @@ class NameStrip extends StatelessWidget {
                 ),
               ),
             ],
-            if (address != null && to == names.length) ...[
+            if (withAddress) ...[
               const SizedBox(width: 48),
-              Text('${Strings.joinCornerCurve} $address',
-                  maxLines: 1, style: const TextStyle(fontSize: 32, height: 1.15, color: Color(0xFFA9A9BC))),
+              Text('${Strings.joinCornerCurve} $address', maxLines: 1, style: _addressStyle),
             ],
           ],
         ),
