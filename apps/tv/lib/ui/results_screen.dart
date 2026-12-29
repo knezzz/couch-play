@@ -20,11 +20,15 @@ class ResultsScreen extends StatefulWidget {
     required this.placements,
     required this.players,
     this.label = '',
+    this.awards = const [],
     super.key,
   });
   final List<Placement> placements;
   final List<PlayerInfo> players;
   final String label;
+
+  /// Up to 3 awards of the game (UiAwards). Shown in the evening's panel for the first half of the hold; none, no panel.
+  final List<Award> awards;
 
   @override
   State<ResultsScreen> createState() => _ResultsScreenState();
@@ -62,6 +66,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
       for (final pl in widget.placements)
         if (pl.place == 1) byId[pl.playerId]?.name ?? Strings.unknownPlayer,
     ];
+    // An award for a player who is not in the results is skipped, never drawn with an empty name.
+    final awards = [for (final a in widget.awards.take(3)) if (byId.containsKey(a.playerId)) a];
     final dense = widget.placements.length > 4;
     final left = (resultsHold - _elapsed).inMilliseconds;
     return Scaffold(
@@ -111,7 +117,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     // Two columns need the whole width: first this game, then the evening.
                     child: Align(
                       alignment: Alignment.topCenter,
-                      child: left > resultsHold.inMilliseconds / 2
+                      child: (awards.isEmpty ? left > resultsHold.inMilliseconds / 2 : left > resultsHold.inMilliseconds * 2 / 3)
                           ? twoColumns([
                               for (final pl in widget.placements)
                                 Padding(
@@ -119,7 +125,9 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                   child: _PlaceRow(pl, byId[pl.playerId], dense: true, tight: true),
                                 ),
                             ])
-                          : _Tonight(byScore),
+                          : awards.isNotEmpty && left > resultsHold.inMilliseconds / 3
+                              ? _Awards(awards, byId)
+                              : _Tonight(byScore),
                     ),
                   )
                 else
@@ -146,7 +154,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                         ),
                       ),
                       const SizedBox(width: 64),
-                      _Tonight(byScore),
+                      if (awards.isNotEmpty && left > resultsHold.inMilliseconds / 2) _Awards(awards, byId) else _Tonight(byScore),
                     ],
                   ),
                 ),
@@ -297,4 +305,56 @@ class _Tonight extends StatelessWidget {
         ),
       );
   }
+}
+
+/// UiAwards: "Nagrade", one card per award: the player's face (with the shape badge), "Name · player", the reason.
+class _Awards extends StatelessWidget {
+  const _Awards(this.awards, this.byId);
+  final List<Award> awards;
+  final Map<int, PlayerInfo> byId;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        key: const ValueKey('awards'),
+        width: 640,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(Strings.awards, style: TextStyle(fontSize: 44, fontWeight: FontWeight.w700, color: tvText)),
+            for (final a in awards) ...[
+              const SizedBox(height: 18),
+              Builder(builder: (_) {
+                final p = byId[a.playerId]!;
+                final color = playerColors[p.colorIndex % playerColors.length];
+                return Container(
+                  key: ValueKey('award-${a.id}'),
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                  decoration: BoxDecoration(
+                    color: tvSurface,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border(left: BorderSide(color: color, width: 10)),
+                  ),
+                  child: Row(children: [
+                    PlayerDot(color, size: 72, character: p.character),
+                    const SizedBox(width: 24),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        _fit(Text.rich(
+                          TextSpan(children: [
+                            TextSpan(text: a.name, style: const TextStyle(fontWeight: FontWeight.w900)),
+                            TextSpan(text: ' · ${p.name}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700)),
+                          ]),
+                          maxLines: 1,
+                          style: const TextStyle(fontSize: 44, height: 1.15, color: tvText),
+                        )),
+                        _fit(Text(a.reason, maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.15, color: tvMuted))),
+                      ]),
+                    ),
+                  ]),
+                );
+              }),
+            ],
+          ],
+        ),
+      );
 }

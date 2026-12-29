@@ -518,6 +518,7 @@ abstract final class Strings {
   static const sumoBlurb = 'Gurni ostale s ringa.';
 
   // Results
+  static const awards = 'Nagrade';
   static const gameOver = 'Igra je gotova.';
   static String placed(int place) => 'Tvoje mjesto: $place.';
   static String sessionPoints(int n) => '+$n ${points(n)} za ovu večer';

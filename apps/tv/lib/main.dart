@@ -436,7 +436,8 @@ class _TvAppState extends State<TvApp> {
               ? ResultsScreen(
                   placements: _session.placements,
                   players: _session.playerInfos,
-                  label: _session.lastGameLabel)
+                  label: _session.lastGameLabel,
+                  awards: _session.awards)
               : HomeScreen(
                   joinUrl: _session.joinUrl,
                   players: _session.playerInfos,
