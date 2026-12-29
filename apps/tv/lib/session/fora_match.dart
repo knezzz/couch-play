@@ -222,12 +222,15 @@ class ForaMatch {
   /// A reload: the open step with the phone's own answer or vote, or its result.
   void rejoin(int id) {
     if (!ids.contains(id) || stage == ForaStageTv.over) return;
-    send(
-        id,
-        switch (stage) {
-          ForaStageTv.write => _writeMsg(id),
-          ForaStageTv.vote => _ballotMsg(id),
-          _ => _resultMsg(id),
-        });
+    switch (stage) {
+      case ForaStageTv.write:
+        send(id, _writeMsg(id));
+      case ForaStageTv.vote:
+        send(id, _ballotMsg(id));
+      default:
+        // The phone's reveal screen needs the ballot (answers, its own pick) as well as the result.
+        send(id, _ballotMsg(id));
+        send(id, _resultMsg(id));
+    }
   }
 }
