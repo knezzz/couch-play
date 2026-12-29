@@ -72,3 +72,43 @@ Future<void> expectCornerClear(WidgetTester t, Widget screen, {List<Size> sizes 
   final c = await coveredByCorner(t, screen, sizes: sizes);
   expect(c, isEmpty, reason: 'the join corner covers play:\n${c.join('\n')}');
 }
+
+/// The address line (JoinLine) inside [screen]: shown once, on screen, never over another text, key box or
+/// tile, at 1920x1080 and 960x540. [sizes] to narrow it.
+Future<List<String>> lineProblems(WidgetTester t, Widget screen, {List<Size> sizes = cornerSizes}) async {
+  final out = <String>[];
+  for (final s in sizes) {
+    t.view
+      ..physicalSize = s
+      ..devicePixelRatio = 1;
+    await t.pumpWidget(MaterialApp(theme: tvTheme(), home: JoinAddress(address: '192.168.100.100:8080', child: screen)));
+    await t.pump(const Duration(milliseconds: 600));
+    final w = '${s.width.toInt()}';
+    final line = find.byKey(const ValueKey('join-line'));
+    if (line.evaluate().length != 1) {
+      out.add('$w: ${line.evaluate().length} address lines, want 1');
+      continue;
+    }
+    final r = t.getRect(line);
+    final screenRect = Offset.zero & s;
+    if (!screenRect.inflate(0.5).contains(r.topLeft) || !screenRect.inflate(0.5).contains(r.bottomRight)) out.add('$w: the line $r leaves the screen');
+    for (final e in find.byType(Text).evaluate()) {
+      final tw = e.widget as Text;
+      if (tw.key == const ValueKey('join-line') || (tw.data ?? tw.textSpan?.toPlainText() ?? '').trim().isEmpty) continue;
+      final o = t.getRect(find.byWidget(tw).first);
+      if (o.deflate(1).overlaps(r.deflate(1))) out.add('$w: the line $r touches text "${tw.data ?? tw.textSpan?.toPlainText()}" $o');
+    }
+    for (final e in find.byWidgetPredicate((x) => x.key is ValueKey<String> && RegExp(r'^(tile|timer|score)').hasMatch((x.key! as ValueKey<String>).value)).evaluate()) {
+      final o = t.getRect(find.byElementPredicate((x) => x == e));
+      if (o.deflate(1).overlaps(r.deflate(1))) out.add('$w: the line $r touches ${(e.widget.key! as ValueKey).value} $o');
+    }
+    if (t.takeException() != null) out.add('$w: exception while drawing');
+  }
+  t.view.reset();
+  return out;
+}
+
+Future<void> expectLineClear(WidgetTester t, Widget screen, {List<Size> sizes = cornerSizes}) async {
+  final p = await lineProblems(t, screen, sizes: sizes);
+  expect(p, isEmpty, reason: 'the address line:\n${p.join('\n')}');
+}

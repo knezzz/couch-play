@@ -18,6 +18,44 @@ bool joinCornerFits(Phase phase, int players) => switch (phase) {
       _ => false,
     };
 
+/// The join address for the header/footer line of a screen that has no room for the corner's QR
+/// (PM, 2026-12-29, option 1). main.dart provides it where the corner is not shown; null = no line.
+class JoinAddress extends InheritedWidget {
+  const JoinAddress({required this.address, required super.child, super.key});
+  final String? address;
+
+  static String? of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<JoinAddress>()?.address;
+
+  @override
+  bool updateShouldNotify(JoinAddress old) => old.address != address;
+}
+
+/// "Pridruži se: 192.168.1.5:8080", one muted line to go inside a screen's existing header or footer.
+/// Nothing (and no room taken) when there is no address. Scales down rather than wrapping or cutting.
+class JoinLine extends StatelessWidget {
+  const JoinLine({this.fontSize = 28, this.alignment = Alignment.centerRight, super.key});
+  final double fontSize;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = JoinAddress.of(context);
+    if (a == null) return const SizedBox.shrink();
+    return Align(
+      alignment: alignment,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          '${Strings.joinCornerCurve} $a',
+          key: const ValueKey('join-line'),
+          maxLines: 1,
+          style: TextStyle(fontSize: fontSize, height: 1.15, color: const Color(0xFFA9A9BC)),
+        ),
+      ),
+    );
+  }
+}
+
 /// Board UiJoinCornerQuiz: a small dimmed QR and the address, bottom right, on the game and
 /// results screens, so a newcomer can join now and play from the next game. Drawn on the 1920x1080
 /// design and scaled with the window; it ignores touches and keys.
