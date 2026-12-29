@@ -68,8 +68,8 @@ Owner: PM (`product-pm@couchplay`). Plan: `docs/plans/2026-11-13-couchplay.md`.
 | 68 | Shown name CouchPlay: Mac app (was "tv"), phone manifest (was "controller") (person, 2026-12-10) | done (5f7dc66; TV 1111, controller 462; review clean; QA PASS: Dock, menu, About, window title, Chrome tab, manifest); Mac app is now CouchPlay.app; on the TV in fccd4db (launcher still showed cached "tv" after install) | lead; app + controller |
 | 69 | Postotak: guess what share of people (person, 2026-12-29) | in progress: rules/parser/protocol 9dd52f0, 053102a in review; session next; screens wait for board | lead; core |
 | 70 | Skala: one clue on a scale (person, 2026-12-29) | in progress: rules d54b0b0 in review; protocol next; screens wait for board | lead; app |
-| 71 | Fora: the funnier answer (person, 2026-12-29) | todo | lead |
-| 72 | Jeka: one clue each, equal clues cancel (person, 2026-12-29) | todo | lead |
+| 71 | Fora: the funnier answer (person, 2026-12-29) | todo: boards accepted (99baa71) | lead |
+| 72 | Jeka: one clue each, equal clues cancel (person, 2026-12-29) | todo: boards accepted (99baa71) | lead |
 | 73 | UI ideas from Revansh: player shapes, join corner, card line, score strip, progress bar, awards (person, 2026-12-29) | in progress: boards accepted (eba02b2, page "ui", 11 boards); 155f720 shapes to be replaced by UiShapeTable | lead; core |
 | 67 | App icon: red couch with play button (A6 red), Mac, Android TV, Windows, phone tab (person, 2026-12-10) | done (962e0b4, 3931cfc; TV 1111, controller 462; review clean after 1 fix; QA PASS: Dock, app icon, Chrome tab); on the TV in fccd4db (launcher cache showed old icon); not seen on Windows or a phone home screen | lead; app + controller |
 | 66 | Resizable TV window: every screen scaled to fit, min size (person, 2026-12-09) | done (6840981, a9fad52; TV 1111; review clean after 1 fix; no visual QA, person's choice); no window opened live; Windows min size skipped | lead; app |
@@ -126,11 +126,12 @@ Answered:
 | app | build-app@couchplay | 2026-11-13 | starting seat |
 | qa | check-qa@couchplay | 2026-11-13 | starting seat |
 | review | check-review@couchplay | 2026-11-13 | starting seat |
-| design | check-design@couchplay | 2026-12-29 | added: boards for Tasks 69-73 |
+| design | check-design@couchplay | 2026-12-29 | added: boards for Tasks 69-73 (all accepted; remove once its last fixes land) |
+| builder-2 | build-builder-2@couchplay | 2026-12-29 | added: Postotak + Skala screens (lead asked) |
 
 | builder-2 | (removed 2026-12-07) | 2026-12-07 | Task 62 packs (70f8e77, 3a9ca1e); removed when done |
 
-Added seats running: 1 of 3 (design).
+Added seats running: 2 of 3 (design, builder-2).
 
 ## Changelog
 
@@ -467,3 +468,4 @@ Added seats running: 1 of 3 (design).
 - 2026-12-29: Person asked to mine github.com/crnc3vic/Revansh (MIT code, content CC BY 4.0) for game ideas, UI ideas and quiz content. Findings: docs/research/2026-12-29-revansh.md (10,904 EN+HR quiz questions vs our 2,639; Blef 256, Koliko 314, Objasni/Uljez ~1,200 words; 8 game ideas, 7 UI ideas). Content import routed to content-lead@content-audit-questions (qitem-20261229204719-21c45a6cf921d889): verify, dedupe, credit, Kviz first. Game/UI ideas wait on the person's pick.
 - 2026-12-29: Person: "i like the new games only. dont change anything", "yes to all ui changes". Spec §7-10 (Postotak, Skala, Fora, Jeka) + "UI ideas from Revansh"; plan Tasks 69-73. Room code (UI item 2) not built: LAN play already needs the address, a code adds nothing (PM call, told to the person). Added check.design (1 of 3) for boards. Routed: boards to design, 69 + 73 core to lead, game packs to content-lead.
 - 2026-12-29: Task 73 boards accepted after one revision (eba02b2): shapes zvijezda…munja (no quiz-tile clash), look-alike colours get different shapes, Curve corner address only, 9+ strip scorers only, awards gender-neutral, Curve card 2–16. Skala: clues with a digit refused (PM call, 144f8fb). Not checked: badge on the real character art (boards used a plain circle).
+- 2026-12-29: Boards for 69/70 (546134a, 71b5ea5) and 71/72 (99baa71, two small fixes asked) accepted. Added build.builder-2 (2 of 3) for the Postotak + Skala screens. Merged content audit/questions into main: Skala pack 256 scales (from 303), Objasni +284 words + 2 new packs (Kuća i stvari 164, Likovi i situacije 135), Uljez +88 pairs; PM ran 5 content test files: 16 pass. Still with content: Postotak (fact-check), Fora, Jeka, Kviz batches.
