@@ -114,6 +114,13 @@ class ForaGame {
   Set<int> get voters => {for (final id in ids) if (!currentGroup.contains(id)) id};
   Set<int> get voted => {..._votes.keys};
 
+  /// The group (index into [groups]) this player writes for this round.
+  int groupOf(int id) => _groups.indexWhere((g) => g.contains(id));
+  String? answerOf(int id) => _answers[id];
+
+  /// Which ballot entry [id] voted for in the open group; null if none.
+  int? voteOf(int id) => _votes[id];
+
   bool _present(int id) => !_away.contains(id) && !_missed.contains(id);
 
   static String _key(List<int> g) => (g.toList()..sort()).join('-');
