@@ -29,6 +29,7 @@ import 'ui/results_screen.dart';
 import 'ui/blef/blef_view.dart';
 import 'ui/ideja/ideja_view.dart';
 import 'ui/koliko/koliko_view.dart';
+import 'ui/postotak/postotak_view.dart';
 import 'ui/skala/skala_view.dart';
 import 'ui/tenkovi/tenkovi_view.dart';
 import 'ui/tkobi/tkobi_view.dart';
@@ -396,6 +397,8 @@ class _TvAppState extends State<TvApp> {
               ? ObjasniView(match: _session.objasni!, players: _session.playerInfos)
               : _session.phase == Phase.koliko && _session.koliko != null
               ? KolikoView(match: _session.koliko!, players: _session.playerInfos)
+              : _session.phase == Phase.postotak && _session.postotak != null
+              ? PostotakView(match: _session.postotak!, players: _session.playerInfos)
               : _session.phase == Phase.skala && _session.skala != null
               ? SkalaView(match: _session.skala!, players: _session.playerInfos)
               : _session.phase == Phase.blef && _session.blef != null
