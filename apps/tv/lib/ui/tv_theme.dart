@@ -41,19 +41,32 @@ class PlayerDot extends StatelessWidget {
   final bool ring;
   final String character;
 
+  /// Faces smaller than this carry no badge (board UiShapes draws 56 px and up).
+  static const badgeMin = 56.0;
+
   @override
   Widget build(BuildContext context) {
+    // Board UiShapes: the slot's shape (found by its colour) goes on the face as a badge,
+    // or stands in for the dot where there is no face.
+    final i = playerColors.indexOf(color);
+    final shape = i < 0 ? null : playerShape(i);
     if (character.isNotEmpty) {
-      if (!ring) return CharacterFace(character, size, color);
-      final pad = size * 0.1;
-      return Container(
-        width: size,
-        height: size,
-        padding: EdgeInsets.all(pad),
-        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-        child: CharacterFace(character, size - 2 * pad, color),
-      );
+      var face = CharacterFace(character, size, color);
+      Widget out = face;
+      if (ring) {
+        final pad = size * 0.1;
+        out = Container(
+          width: size,
+          height: size,
+          padding: EdgeInsets.all(pad),
+          decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+          child: CharacterFace(character, size - 2 * pad, color),
+        );
+      }
+      if (shape == null || size < badgeMin) return out;
+      return SizedBox(width: size, height: size, child: Stack(clipBehavior: Clip.none, children: [out, ShapeBadge(shape: shape, color: color, size: size)]));
     }
+    if (shape != null) return PlayerShapeMark(shape, size, color, outline: ring ? Colors.white : null);
     return _dot();
   }
 

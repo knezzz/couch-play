@@ -123,6 +123,24 @@
     {"q": "Kako se zove ova naprava?", "image": "photos/slika-118.webp", "choices": ["Šestar", "Kutomjer", "Planimetar", "Logaritamsko računalo"], "answer": 3},
     {"q": "Kako se zove ovaj fraktal?", "image": "photos/slika-119.webp", "choices": ["Trokut Sierpińskog", "Juliin skup", "Mengerova spužva", "Cantorov skup"], "answer": 0},
     {"q": "Kako se zove ovaj poznati fraktal?", "image": "photos/slika-120.webp", "choices": ["Cantorov skup", "Mandelbrotov skup", "Kochova krivulja", "Mengerova spužva"], "answer": 1},
-    {"q": "Za koji je grad Euler 1736. dokazao da se njime ne može prošetati tako da se svaki od sedam mostova prijeđe točno jednom?", "choices": ["Prag", "Venecija", "Königsberg", "Amsterdam"], "answer": 2}
+    {"q": "Za koji je grad Euler 1736. dokazao da se njime ne može prošetati tako da se svaki od sedam mostova prijeđe točno jednom?", "choices": ["Prag", "Venecija", "Königsberg", "Amsterdam"], "answer": 2},
+    {"q": "Koliko najmanje ljudi treba da dvoje vjerojatno ima isti rođendan?", "choices": ["23", "366", "57", "183"], "answer": 0},
+    {"q": "Koji broj nema svoju rimsku brojku?", "choices": ["Pedeset", "Tisuća", "Petsto", "Nula"], "answer": 3},
+    {"q": "Koliko grama ima kilogram?", "choices": ["100", "1.000", "10", "10.000"], "answer": 1},
+    {"q": "Koliko je milijun puta nula?", "choices": ["Milijun", "Deset", "Jedan", "Nula"], "answer": 3},
+    {"q": "Koja od ovih godina nije bila prijestupna?", "choices": ["2000.", "1900.", "1904.", "1996."], "answer": 1},
+    {"q": "Koliko različitih znamenaka ima heksadekadski sustav?", "choices": ["60", "8", "6", "16"], "answer": 3},
+    {"q": "Od početka koje godine mnoga računala broje sekunde?", "choices": ["1900.", "2000.", "1945.", "1970."], "answer": 3},
+    {"q": "Koju je pogrešnu vrijednost broju pi zamalo dao zakon u Indiani 1897.?", "choices": ["2", "3,2", "10", "5,5"], "answer": 1},
+    {"q": "Koje je životinje Fibonacci brojio u zadatku po kojem su mu brojevi slavni?", "choices": ["Pčele", "Puževe", "Konje", "Zečeve"], "answer": 3},
+    {"q": "Što slijedi: 1, 1, 2, 3, 5, 8?", "choices": ["16", "13", "11", "9"], "answer": 1},
+    {"q": "Zašto je Robert Recorde 1557. za „jednako“ uzeo dvije usporedne crte?", "choices": ["Predstavljaju dva oka", "Podsjećaju na most", "Lako su se tiskale", "Ništa nije jednakije od njih"], "answer": 3},
+    {"q": "Iz kojeg jezika dolazi riječ „algebra“?", "choices": ["Iz latinskog", "Iz arapskog", "Iz hindskog", "Iz grčkog"], "answer": 1},
+    {"q": "Troja vrata, jedan auto. Voditelj otvori vrata s kozom. Što ti se isplati?", "choices": ["Uzeti otvorena vrata", "Svejedno je", "Promijeniti izbor", "Ostati pri prvom izboru"], "answer": 2},
+    {"q": "Na 1. polju ploče jedno zrno, na svakom idućem dvostruko. Koliko ih je na 10.?", "choices": ["10 000", "100", "20", "512"], "answer": 3},
+    {"q": "Koliko najmanje zadanih brojeva treba sudoku da ima samo jedno rješenje?", "choices": ["5", "9", "40", "17"], "answer": 3},
+    {"q": "Od kojih se likova sastoji klasična crno-bijela nogometna lopta?", "choices": ["Od kvadrata i trokuta", "Samo od šesterokuta", "Od krugova i kvadrata", "Od peterokuta i šesterokuta"], "answer": 3},
+    {"q": "Zašto Fermat, kako je napisao, nije zapisao svoj slavni dokaz?", "choices": ["Kralj mu je zabranio", "Ponestalo mu je tinte", "Bio je prelagan", "Na margini nije bilo mjesta"], "answer": 3},
+    {"q": "„Posto“ znači od koliko?", "choices": ["Od 1000", "Od 50", "Od 10", "Od 100"], "answer": 3}
   ]
 }

@@ -123,6 +123,17 @@
     {"q": "U kojem je gradu rođen slikar Miroslav Kraljević?", "choices": ["U Gospiću", "U Požegi", "U Senju", "U Karlovcu"], "answer": 0},
     {"q": "Koji je naivni slikar iz Batinske uz svoje ime dodao \"Croata\"?", "choices": ["Ivan Generalić", "Ivan Lacković", "Ivan Rabuzin", "Mijo Kovačić"], "answer": 1},
     {"q": "Koji je slikar impresionizma rođen i umro u Splitu (1870. – 1953.)?", "choices": ["Emanuel Vidović", "Vlaho Bukovac", "Mato Celestin Medović", "Bela Čikoš Sesija"], "answer": 0},
-    {"q": "U kojem je mjestu rođen Ivan Generalić, začetnik hrvatske naivne umjetnosti?", "choices": ["U Molvama", "U Đelekovcu", "U Hlebinama", "U Koprivnici"], "answer": 2}
+    {"q": "U kojem je mjestu rođen Ivan Generalić, začetnik hrvatske naivne umjetnosti?", "choices": ["U Molvama", "U Đelekovcu", "U Hlebinama", "U Koprivnici"], "answer": 2},
+    {"q": "Koja je životinja, prema legendi, othranila Romula i Rema?", "choices": ["Lavica", "Medvjedica", "Vučica", "Koza"], "answer": 2},
+    {"q": "Čega je bog Thor, po kojem su Englezi nazvali četvrtak?", "choices": ["Ljubavi", "Mora", "Rata", "Groma"], "answer": 3},
+    {"q": "S glavom koje se životinje često prikazivala egipatska božica Bastet?", "choices": ["Krave", "Krokodila", "Guske", "Mačke"], "answer": 3},
+    {"q": "Što je po egipatskom vjerovanju stajalo na vagi nasuprot srcu pokojnika?", "choices": ["Zlatnik", "Pero", "Zrno pijeska", "Kap vode"], "answer": 1},
+    {"q": "Čime je vladao rimski bog Neptun?", "choices": ["Žetvom", "Vatrom", "Morem", "Snom"], "answer": 2},
+    {"q": "Kako je, prema legendi, kineski vladar Shennong otkrio čaj?", "choices": ["Poslužio ga je redovnik", "Sanjao ga je", "Lišće mu je palo u vodu", "Donijela ga je ptica"], "answer": 2},
+    {"q": "Asteci su, prema legendi, sagradili prijestolnicu ondje gdje je orao stajao na čemu?", "choices": ["Na kaktusu", "Na kanuu", "Na kornjači", "Na vulkanu"], "answer": 0},
+    {"q": "Što je, prema legendi, Vilim Tell strijelom skinuo sa sinove glave?", "choices": ["Šešir", "Ptičje gnijezdo", "Svijeću", "Jabuku"], "answer": 3},
+    {"q": "Kakvog je oblika bio stol legendarnog kralja Arthura?", "choices": ["Zvjezdast", "Kvadratan", "Dug i uzak", "Okrugao"], "answer": 3},
+    {"q": "Što je bio Excalibur kralja Arthura?", "choices": ["Bijeli konj", "Čarobni mač", "Dvorac", "Leteći brod"], "answer": 1},
+    {"q": "S kojim je oružjem, prema legendi, Robin Hood bio nepobjediv?", "choices": ["Sa sjekirom", "S bičem", "S lukom i strijelom", "S kopljem"], "answer": 2}
   ]
 }

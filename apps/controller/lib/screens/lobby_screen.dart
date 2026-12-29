@@ -153,21 +153,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
         children: [
           Opacity(
             opacity: p.connected ? 1 : 0.6,
-            child: p.character.isEmpty
-                ? Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    child: Container(
-                      width: 24,
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  )
-                : CharacterFace(p.character, 40, color),
+            child: PlayerFace(p.character, 40, color),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -554,20 +540,27 @@ class _HomeHeader extends StatelessWidget {
             if (p != null && p.character.isNotEmpty)
               KeyedSubtree(
                 key: ValueKey('my-character-${p.character}'),
-                child: Container(
+                child: SizedBox(
                   width: 40,
                   height: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
-                  child: CharacterFace(p.character, 34, color),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
+                        child: CharacterFace(p.character, 34, color),
+                      ),
+                      if (playerColors.contains(color))
+                        ShapeBadge(shape: playerShape(playerColors.indexOf(color)), color: color, size: 40),
+                    ],
+                  ),
                 ),
               )
             else
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-              ),
+              PlayerFace('', 36, color),
             const SizedBox(width: 10),
             Expanded(
               child: Row(

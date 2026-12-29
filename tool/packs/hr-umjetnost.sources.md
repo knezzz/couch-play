@@ -1,5 +1,7 @@
 # hr-umjetnost: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 One source per question; the phrases in brackets are what the page states.
 
 1. https://en.wikipedia.org/wiki/The_Night_Watch (states: rembrandt)
@@ -219,3 +221,17 @@ Resized to 800 px wide, WebP. "Work" = the artist of the pictured work and why i
   - 41 Starry Night: the same painting is hr-opce-znanje Q215's picture; replaced by Wheat Field with Cypresses.
   - 85 museum building: replaced by a photo of the warriors in Pit 1.
 - Researcher's spares used: 84 Altamira, 95 Buvina doors, 107 Kačić Miošić. Not used: 116 Minčeta (a Dubrovnik wall tower next to text naming Dubrovnik would echo hr-geografija Q83 "Koji je ovo grad?").
+
+## From Revansh (question number, their id, the page checked)
+
+122. Revansh his-008: https://en.wikipedia.org/wiki/Romulus_and_Remus
+123. Revansh his-033: https://en.wikipedia.org/wiki/Thursday
+124. Revansh his-015: https://en.wikipedia.org/wiki/Bastet
+125. Revansh his-110: https://en.wikipedia.org/wiki/Maat
+126. Revansh his-191: https://en.wikipedia.org/wiki/Neptune_(mythology)
+127. Revansh his-207: https://en.wikipedia.org/wiki/Shennong
+128. Revansh his-235: https://en.wikipedia.org/wiki/Tenochtitlan
+129. Revansh his-305: https://en.wikipedia.org/wiki/William_Tell
+130. Revansh his-312: https://en.wikipedia.org/wiki/Round_Table
+131. Revansh his-313: https://en.wikipedia.org/wiki/Excalibur
+132. Revansh his-314: https://en.wikipedia.org/wiki/Robin_Hood

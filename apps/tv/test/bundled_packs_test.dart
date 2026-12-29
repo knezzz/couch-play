@@ -30,7 +30,7 @@ void main() {
         'hr-opce-znanje', 'hr-zemljopis-svijeta', 'hr-znanost', 'hr-film-glazba', 'hr-zastave', 'hr-oblici',
         'hr-psihologija', 'hr-matematika', 'hr-memeovi', 'hr-fizika', 'hr-umjetnost', 'hr-ljudsko-tijelo',
         'hr-hrana-pice', 'hr-sport-svijet', 'hr-zivotinje', 'hr-jezik',
-        'hr-pop-kultura', 'hr-glazba-2000']));
+        'hr-pop-kultura', 'hr-glazba-2000', 'hr-svjetska-povijest']));
     expect(total, greaterThanOrEqualTo(300));
   });
 
@@ -52,7 +52,7 @@ void main() {
     final dir = Directory.systemTemp.createTempSync('packs');
     addTearDown(() => dir.deleteSync(recursive: true));
     final store = await PackStore.load(bundled: [for (final f in _files()) f.readAsBytesSync()], userDir: dir);
-    expect(store.infos.length, 22);
+    expect(store.infos.length, 23);
 
     final s = Session()..packStore = store;
     expect(s.packLookup(null)!.id, 'hr-opce-znanje');

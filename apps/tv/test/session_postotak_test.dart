@@ -29,9 +29,10 @@ void main() {
   int idOf(FakePeer p) => p.sent.whereType<Welcome>().first.playerId;
   FakePeer peerOf(int id) => ps.firstWhere((p) => idOf(p) == id);
 
-  testWidgets('the bundled test pack loads', (t) async {
+  testWidgets('only the real pack is bundled', (t) async {
     final packs = await loadPostotakPacks(rootBundle);
-    expect(packs.single.surveys.length, greaterThanOrEqualTo(12));
+    expect(packs.single.id, 'postotak-osnovno');
+    expect(packs.single.surveys.length, greaterThanOrEqualTo(60));
   });
 
   test('3 to 16 humans, no bots, only the host, a pack', () {
