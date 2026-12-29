@@ -1,5 +1,7 @@
 # hr-fizika: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-16, read-only (hr/en.wikipedia, enciklopedija.hr). One line per question, in pack order:
 the fact as found, then the page; "izračun" means the answer is plain arithmetic, checked by a script that evaluates
 each one. Question wording is ours; nothing is copied from quiz sites (see SOURCES-research.md). Facts already asked
@@ -132,3 +134,42 @@ A picture stays only if the question can't be answered without it (tool/packs/PI
 From tool/packs/hr-fizika.pictures.md, each one looked at; licence template read on the Commons file page. Files in photos/, named by question number; the project SVGs in img/ are unchanged. US federal government works (no agency logo in view): 38 (PD-USGov-DOE), 45 (PD-USGov-NASA).
 
 106. photos/foto-108.webp: April_8_2024_Solar_Eclipse_Totality.jpg. Lambda, {{self|cc-by-sa-4.0}}, https://commons.wikimedia.org/wiki/File:April_8_2024_Solar_Eclipse_Totality.jpg (WebP, 800 px; picture pass 2, 2026-11-21)
+
+## From Revansh (question number, their id, the page checked)
+
+109. Revansh sci-007: https://en.wikipedia.org/wiki/Moon
+110. Revansh sci-073: https://en.wikipedia.org/wiki/Moon
+111. Revansh sci-063: https://en.wikipedia.org/wiki/Fahrenheit
+112. Revansh sci-018: https://en.wikipedia.org/wiki/Magnet
+113. Revansh sci-097: https://en.wikipedia.org/wiki/Global_Positioning_System
+114. Revansh sci-030: https://en.wikipedia.org/wiki/Thermometer
+115. Revansh sci-055: https://en.wikipedia.org/wiki/Sound
+116. Revansh sci-066: https://en.wikipedia.org/wiki/Odometer
+117. Revansh sci-124: https://en.wikipedia.org/wiki/Black_hole
+118. Revansh sci-235: https://en.wikipedia.org/wiki/Thunder
+119. Revansh sci-236: https://en.wikipedia.org/wiki/Whipcracking
+120. Revansh sci-237: https://en.wikipedia.org/wiki/Doppler_effect
+121. Revansh sci-238: https://en.wikipedia.org/wiki/Angular_momentum
+122. Revansh sci-240: https://en.wikipedia.org/wiki/Boiling_point
+123. Revansh sci-241: https://en.wikipedia.org/wiki/Lava_lamp
+124. Revansh sci-243: https://en.wikipedia.org/wiki/Earth's_magnetic_field
+125. Revansh sci-244: https://en.wikipedia.org/wiki/David_Scott
+126. Revansh sci-246: https://en.wikipedia.org/wiki/Eiffel_Tower
+127. Revansh sci-248: https://en.wikipedia.org/wiki/Horsepower
+128. Revansh sci-250: https://en.wikipedia.org/wiki/Luigi_Galvani
+129. Revansh sci-252: https://en.wikipedia.org/wiki/Electricity
+130. Revansh sci-253: https://en.wikipedia.org/wiki/Twinkling
+131. Revansh sci-254: https://en.wikipedia.org/wiki/Mirage
+132. Revansh sci-255: https://en.wikipedia.org/wiki/Flame
+133. Revansh sci-257: https://en.wikipedia.org/wiki/Airbag
+134. Revansh sci-259: https://en.wikipedia.org/wiki/Induction_cooking
+135. Revansh sci-260: https://en.wikipedia.org/wiki/Refrigerator
+136. Revansh sci-261: https://en.wikipedia.org/wiki/Optical_fiber
+137. Revansh sci-263: https://en.wikipedia.org/wiki/Radar
+138. Revansh sci-264: https://en.wikipedia.org/wiki/Quartz_clock
+139. Revansh sci-265: https://en.wikipedia.org/wiki/Radiocarbon_dating
+140. Revansh sci-266: https://en.wikipedia.org/wiki/Pitch_drop_experiment
+141. Revansh sci-268: https://en.wikipedia.org/wiki/Friction
+142. Revansh sci-270: https://en.wikipedia.org/wiki/Echo
+143. Revansh sci-271: https://en.wikipedia.org/wiki/Lever
+144. Revansh sci-351: https://en.wikipedia.org/wiki/Parachute

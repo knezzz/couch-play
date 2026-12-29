@@ -1,5 +1,7 @@
 # hr-ljudsko-tijelo: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 One source per question; the phrases in brackets are what the page states.
 
 1. https://en.wikipedia.org/wiki/Clavicle (states: strut between the scapula and the sternum)
@@ -166,3 +168,40 @@ Choices and answers are unchanged.
 - Dropped after the picture check: 92 thermometer (37 °C answers hr-fizika Q82, mercury hints hr-znanost Q30) and 32 pituitary micrograph (labels; the question duplicates hr-znanost Q95). Both questions stay, without a picture.
 - Not used from the researcher's list: 16 (dried bull gallbladder), 25 (rib count visible; neck vertebrae answer Q24), 47 (a child's mouth), 51 ("Duodenum" printed on the plate), 58 (karyotype: 46 is countable, hr-znanost asks it), 73 original (Boer War X-ray, shrapnel), 79 original (human brain in a jar), 95 (otoscope photo, labels name the malleus, Q96), 21 (seahorse shape answers hr-psihologija "S morskim konjićem"), 84 (rhesus macaque answers hr-psihologija "Makakima rezusima"), 54 (journal figure, licence unclear), 57 original (taken from a commercial blog, licence unclear).
 - Tried and dropped: a heart drawing for 63 (answers hr-znanost "Koji organ pumpa krv?"), a crescent moon for 30 (answers hr-memeovi "Mjesec"), choir photos for 69 (shop signs, identifiable children), a blood bag for 85 (blood).
+
+## From Revansh (question number, their id, the page checked)
+
+107. Revansh sci-081: https://en.wikipedia.org/wiki/Human_body
+108. Revansh sci-078: https://en.wikipedia.org/wiki/Human_skeleton
+109. Revansh sci-079: https://en.wikipedia.org/wiki/Liver
+110. Revansh sci-020: https://en.wikipedia.org/wiki/Biceps
+111. Revansh sci-080: https://en.wikipedia.org/wiki/Ulnar_nerve
+112. Revansh sci-153: https://en.wikipedia.org/wiki/Twin
+113. Revansh sci-154: https://en.wikipedia.org/wiki/Goose_bumps
+114. Revansh sci-155: https://en.wikipedia.org/wiki/Hiccup
+115. Revansh sci-156: https://en.wikipedia.org/wiki/Appendix_(anatomy)
+116. Revansh sci-157: https://en.wikipedia.org/wiki/Tongue_map
+117. Revansh sci-158: https://en.wikipedia.org/wiki/Umami
+118. Revansh sci-160: https://en.wikipedia.org/wiki/Lung
+119. Revansh sci-163: https://en.wikipedia.org/wiki/Kidney
+120. Revansh sci-165: https://en.wikipedia.org/wiki/Wisdom_tooth
+121. Revansh sci-168: https://en.wikipedia.org/wiki/Achilles_tendon
+122. Revansh sci-169: https://en.wikipedia.org/wiki/Photic_sneeze_reflex
+123. Revansh sci-170: https://en.wikipedia.org/wiki/Cold-stimulus_headache
+124. Revansh sci-171: https://en.wikipedia.org/wiki/Yawn
+125. Revansh sci-172: https://en.wikipedia.org/wiki/Tickling
+126. Revansh sci-175: https://en.wikipedia.org/wiki/Anosmia
+127. Revansh sci-176: https://en.wikipedia.org/wiki/Smile
+128. Revansh sci-177: https://en.wikipedia.org/wiki/Gluteus_maximus
+129. Revansh sci-178: https://en.wikipedia.org/wiki/Blood
+130. Revansh sci-180: https://en.wikipedia.org/wiki/Perspiration
+131. Revansh sci-183: https://en.wikipedia.org/wiki/Vitamin_A_deficiency
+132. Revansh sci-188: https://en.wikipedia.org/wiki/Mitochondrial_DNA
+133. Revansh sci-189: https://en.wikipedia.org/wiki/Fontanelle
+134. Revansh sci-190: https://en.wikipedia.org/wiki/Heart_sounds
+135. Revansh sci-191: https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep
+136. Revansh sci-194: https://en.wikipedia.org/wiki/Handedness
+137. Revansh sci-195: https://en.wikipedia.org/wiki/Synesthesia
+138. Revansh sci-197: https://en.wikipedia.org/wiki/Pupil
+139. Revansh sci-198: https://en.wikipedia.org/wiki/Tears
+140. Revansh sci-199: https://en.wikipedia.org/wiki/Skull
