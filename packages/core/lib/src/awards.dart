@@ -18,8 +18,9 @@ class Award {
   Map<String, Object?> toJson() => {'id': id, 'playerId': playerId, 'value': value};
 
   /// The award's name and its one-line reason (Croatian), from [awardDefs].
-  String get name => _def(id).name;
-  String get reason => _def(id).reason.replaceAll('{n}', '$value');
+  /// An id this build does not know (a newer TV) shows the id and the number.
+  String get name => _def(id)?.name ?? id;
+  String get reason => _def(id)?.reason.replaceAll('{n}', '$value') ?? '$value';
 
   @override
   bool operator ==(Object other) => other is Award && other.id == id && other.playerId == playerId && other.value == value;
@@ -54,11 +55,19 @@ const Map<GameKind, List<AwardDef>> awardDefs = {
   ],
   GameKind.blef: [
     AwardDef('blef-truth', 'truth', 'Detektiv', 'Pronađenih pravih odgovora: {n}'),
-    AwardDef('blef-fooled', 'fooled', 'Iluzija', 'Nasamarenih igrača: {n}'),
+    AwardDef('blef-fooled', 'fooled', 'Iluzija', 'Uspjelih nasamarivanja: {n}'),
   ],
   GameKind.postotak: [
     AwardDef('postotak-right', 'right', 'Njuh', 'Ispravnih smjerova: {n}'),
     AwardDef('postotak-setter', 'setter', 'Procjena', 'Bodova za pogođene postotke: {n}'),
+  ],
+  GameKind.fora: [
+    AwardDef('fora-room', 'room', 'Cijela soba', 'Odgovora koje bira cijela soba: {n}'),
+    AwardDef('fora-votes', 'votes', 'Duhovitost', 'Dobivenih glasova: {n}'),
+  ],
+  GameKind.skala: [
+    AwardDef('skala-bullseye', 'bullseye', 'Meta', 'Pogodaka u metu: {n}'),
+    AwardDef('skala-giver', 'giver', 'Jasnoća', 'Bodova za natuknice: {n}'),
   ],
   GameKind.jeka: [
     AwardDef('jeka-guess', 'guess', 'Telepatija', 'Pogođenih riječi: {n}'),
@@ -66,7 +75,7 @@ const Map<GameKind, List<AwardDef>> awardDefs = {
   ],
 };
 
-AwardDef _def(String id) => [for (final l in awardDefs.values) ...l].firstWhere((d) => d.id == id);
+AwardDef? _def(String id) => [for (final l in awardDefs.values) ...l].where((d) => d.id == id).firstOrNull;
 
 /// Up to [max] awards for [game] from its [stats]; [gameScores] only breaks ties.
 List<Award> pickAwards(GameKind game, AwardStats stats, Map<int, int> gameScores, {int max = 3}) {

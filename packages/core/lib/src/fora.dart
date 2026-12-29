@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Fora: the funnier answer, pure Dart.
 ///
 /// Rule readings (simplest):
@@ -96,6 +98,7 @@ class ForaGame {
   late final List<String> _prompts;
   var _promptAt = 0;
   final Map<int, int> totals = {};
+  final Map<int, int> _votesGot = {}, _room = {};
   final Map<int, String> _answers = {};
   final Set<int> _away = {};
   final Set<int> _missed = {};
@@ -237,6 +240,8 @@ class ForaGame {
       final bonus = count[i] >= 2 && count[i] == _votes.length && !silentPresent;
       final pts = count[i] + (bonus ? 2 : 0);
       totals[_ballot[i]] = totals[_ballot[i]]! + pts;
+      if (count[i] > 0) _votesGot[_ballot[i]] = (_votesGot[_ballot[i]] ?? 0) + count[i];
+      if (bonus) _room[_ballot[i]] = (_room[_ballot[i]] ?? 0) + 1;
       entries.add(ForaEntry(_ballot[i], _answers[_ballot[i]]!, count[i], pts, bonus, voters: [for (final v in _votes.entries) if (v.value == i) v.key]));
     }
     _phase = ForaPhase.revealed;
@@ -249,6 +254,9 @@ class ForaGame {
     if (_phase == ForaPhase.voting) reveal();
     _advance();
   }
+
+  /// Counters for the awards: votes received, answers the whole room chose.
+  AwardStats get awardStats => {'votes': Map.of(_votesGot), 'room': Map.of(_room)};
 
   /// The game's points per player; empty until the game is over.
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};

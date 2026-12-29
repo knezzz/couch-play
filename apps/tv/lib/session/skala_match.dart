@@ -43,6 +43,7 @@ class SkalaMatch {
   var _left = 0;
   Duration _stageEnd = Duration.zero;
 
+  AwardStats get awardStats => _game.awardStats;
   int get number => _game.number;
   int get total => _game.total;
   int get giverId => _game.giver;

@@ -14,9 +14,13 @@ Izvor teksta je `packages/core/lib/src/awards.dart` (`awardDefs`); test provjera
 | Koliko? | koliko-exact | Snajper | Točnih pogodaka: {n} | točan pogodak |
 | Koliko? | koliko-closest | Preciznost | Najbližih odgovora: {n} | pitanja gdje je odgovor bio najbliži |
 | Blef | blef-truth | Detektiv | Pronađenih pravih odgovora: {n} | pronađen pravi odgovor |
-| Blef | blef-fooled | Iluzija | Nasamarenih igrača: {n} | igrači koji su odabrali njegov lažni odgovor |
+| Blef | blef-fooled | Iluzija | Uspjelih nasamarivanja: {n} | koliko je puta netko odabrao njegov lažni odgovor |
 | Postotak | postotak-right | Njuh | Ispravnih smjerova: {n} | točan Više/Manje |
 | Postotak | postotak-setter | Procjena | Bodova za pogođene postotke: {n} | bodovi kao postavljač |
+| Fora | fora-room | Cijela soba | Odgovora koje bira cijela soba: {n} | odgovor za koji je glasala cijela soba (+2) |
+| Fora | fora-votes | Duhovitost | Dobivenih glasova: {n} | glasovi za njegove odgovore |
+| Skala | skala-bullseye | Meta | Pogodaka u metu: {n} | pogodak unutar 5 od cilja |
+| Skala | skala-giver | Jasnoća | Bodova za natuknice: {n} | bodovi kao zadavatelj natuknice |
 | Jeka | jeka-guess | Telepatija | Pogođenih riječi: {n} | pogođena riječ kao pogađač |
 | Jeka | jeka-trail | Trag | Natuknica koje vode do riječi: {n} | natuknica koja je preživjela i dovela do točnog pogotka |
 
@@ -32,6 +36,4 @@ Izvor teksta je `packages/core/lib/src/awards.dart` (`awardDefs`); test provjera
 | Vukodlak | Njuh | Točnih glasova: {n} | glas za stvarnog vukodlaka |
 | Uljez | Detektiv | Glasova za pravog uljeza: {n} | glas za uljeza |
 | Tko bi? | Miljenik | Dobivenih glasova: {n} | primljeni glasovi |
-| Fora | Duhovitost | Dobivenih glasova: {n} | glasovi za odgovore |
-| Fora | Cijela soba | Odgovora koje cijela soba bira: {n} | bonus +2 |
-| Objasni, Ideja za milijun, Skala | (nema prijedloga) | | |
+| Objasni, Ideja za milijun | (nema prijedloga) | | |
