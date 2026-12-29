@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Koliko?: guess the number, pure Dart.
 ///
 /// Rule readings (simplest):
@@ -85,6 +87,7 @@ class KolikoGame {
   final List<int> ids;
   late final List<KolikoQuestion> _drawn;
   final Map<int, int> totals = {};
+  final Map<int, int> _closest = {}, _exact = {};
   final Map<int, double> _answers = {};
   final Set<int> _away = {};
   final Set<int> _missed = {}; // away at some point during this question
@@ -147,6 +150,8 @@ class KolikoGame {
       final exact = d == 0;
       final pts = (rank <= _rankPoints.length ? _rankPoints[rank - 1] : 0) + (exact ? 500 : 0);
       totals[ranked[i].key] = totals[ranked[i].key]! + pts;
+      if (rank == 1) _closest[ranked[i].key] = (_closest[ranked[i].key] ?? 0) + 1;
+      if (exact) _exact[ranked[i].key] = (_exact[ranked[i].key] ?? 0) + 1;
       entries.add(KolikoEntry(ranked[i].key, ranked[i].value, d, rank, pts, exact));
     }
     for (final id in ids) {
@@ -165,6 +170,9 @@ class KolikoGame {
     _revealed = false;
     lastReveal = null;
   }
+
+  /// Counters for the awards: questions answered closest, exact hits.
+  AwardStats get awardStats => {'closest': Map.of(_closest), 'exact': Map.of(_exact)};
 
   /// The game's points per player; empty until the game is over.
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};

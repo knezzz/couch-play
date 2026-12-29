@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'awards.dart';
 import 'blef.dart' show blefFold;
 
 /// Jeka: one clue each, pure Dart.
@@ -91,6 +92,7 @@ class JekaGame {
   late final List<int> _guessers;
   late final List<String> _words;
   final Map<int, int> totals = {};
+  final Map<int, int> _guessed = {}, _trail = {};
   final Map<int, String> _clues = {};
   final Set<int> _crossed = {};
   final Set<int> _away = {};
@@ -205,8 +207,10 @@ class JekaGame {
     final right = _guess != null && live.isNotEmpty && blefFold(_guess!) == blefFold(word);
     if (right) {
       totals[guesser] = totals[guesser]! + 2;
+      _guessed[guesser] = (_guessed[guesser] ?? 0) + 1;
       for (final id in live) {
         totals[id] = totals[id]! + 1;
+        _trail[id] = (_trail[id] ?? 0) + 1;
       }
     }
     _phase = JekaPhase.revealed;
@@ -224,6 +228,9 @@ class JekaGame {
     lastReveal = null;
     _phase = _i >= _guessers.length ? JekaPhase.over : JekaPhase.clues;
   }
+
+  /// Counters for the awards: words guessed, clues that led to a right guess.
+  AwardStats get awardStats => {'guess': Map.of(_guessed), 'trail': Map.of(_trail)};
 
   /// The game's points per player; empty until the game is over.
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};

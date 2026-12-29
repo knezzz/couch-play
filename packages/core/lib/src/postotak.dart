@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Postotak: what share of people, pure Dart.
 ///
 /// Rule readings (simplest):
@@ -91,6 +93,7 @@ class PostotakGame {
   late final List<int> _setters;
   late final List<PostotakSurvey> _surveys;
   final Map<int, int> totals = {};
+  final Map<int, int> _rights = {}, _setterPts = {};
   final Map<int, bool> _guesses = {};
   final Set<int> _away = {};
   final Set<int> _missed = {};
@@ -160,12 +163,14 @@ class PostotakGame {
     final diff = said == null ? null : (truth - said).abs();
     final setterPts = diff == null ? 0 : (diff <= 5 ? 3 : diff <= 10 ? 2 : diff <= 20 ? 1 : 0);
     totals[setter] = totals[setter]! + setterPts;
+    if (setterPts > 0) _setterPts[setter] = (_setterPts[setter] ?? 0) + setterPts;
     final entries = <PostotakEntry>[];
     for (final id in ids) {
       if (id == setter) continue;
       final g = _guesses[id];
       final pts = (g != null && diff != null && diff > 2 && g == (truth > said!)) ? 1 : 0;
       totals[id] = totals[id]! + pts;
+      if (pts > 0) _rights[id] = (_rights[id] ?? 0) + 1;
       entries.add(PostotakEntry(id, g, pts));
     }
     return lastReveal = PostotakReveal(truth, setter, said, setterPts, entries);
@@ -182,6 +187,9 @@ class PostotakGame {
     _phase = PostotakPhase.setting;
     lastReveal = null;
   }
+
+  /// Counters for the awards: right directions, points as the setter.
+  AwardStats get awardStats => {'right': Map.of(_rights), 'setter': Map.of(_setterPts)};
 
   /// The game's points per player; empty until the game is over.
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};

@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'awards.dart';
+
 /// Blef: bluff trivia, pure Dart.
 ///
 /// Rule readings (simplest):
@@ -104,6 +106,7 @@ class BlefGame {
   final Random _random;
   late final List<BlefQuestion> _drawn;
   final Map<int, int> totals = {};
+  final Map<int, int> _truths = {}, _fooled = {};
   final Map<int, String> _fakes = {};
   final Set<int> _away = {};
   final Set<int> _missed = {};
@@ -201,10 +204,12 @@ class BlefGame {
       if (e.isTruth) {
         for (final p in e.pickers) {
           pts[p] = pts[p]! + 1000;
+          _truths[p] = (_truths[p] ?? 0) + 1;
         }
       } else {
         for (final w in e.writers) {
           pts[w] = pts[w]! + 500 * e.pickers.length;
+          if (e.pickers.isNotEmpty) _fooled[w] = (_fooled[w] ?? 0) + e.pickers.length;
         }
       }
     }
@@ -216,6 +221,9 @@ class BlefGame {
     ];
     lastReveal = BlefReveal(order, pts);
   }
+
+  /// Counters for the awards: true answers found, players fooled by a fake.
+  AwardStats get awardStats => {'truth': Map.of(_truths), 'fooled': Map.of(_fooled)};
 
   void next() {
     if (phase == BlefPhase.over) return;
