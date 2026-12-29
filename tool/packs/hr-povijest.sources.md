@@ -1,5 +1,7 @@
 # hr-povijest: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-14, read-only (page text fetched through the Wikipedia API). One line per question, in pack order. ✱ = least sure (see the end).
 
 1. Tomislav "tradicionalno se smatra" kraljem od 925. (pismo pape Ivana X.): https://hr.wikipedia.org/wiki/Tomislav
@@ -152,3 +154,29 @@ Each image keeps its own licence (author, licence, file page). Changes: resized 
 109. photos/foto-08.webp: Ruđer Bošković. unknown, Public domain, https://commons.wikimedia.org/wiki/File:Rudjer_Boskovic.jpg (resized, WebP)
 110. photos/foto-10.webp: Bašćanska ploča. unknown, Public domain, https://commons.wikimedia.org/wiki/File:Bascanska_ploca.jpg (resized, WebP)
 111. photos/foto-112.webp: Nehaj_Senj_Croatia_01.jpg. K. Korlević (Commons user KorK, the uploader), {{PD-user|KorK}}, https://commons.wikimedia.org/wiki/File:Nehaj_Senj_Croatia_01.jpg (WebP, 800 px; author = uploader: the upload by Kork is signed "K. Korlević" and the template says "released into the public domain by its author, KorK"; picture pass 2, 2026-11-21)
+
+## From Revansh (question number, their id, the page checked)
+
+112. Revansh his-452: https://en.wikipedia.org/wiki/Zastava_750
+113. Revansh his-454: https://en.wikipedia.org/wiki/1987_Summer_Universiade
+114. Revansh his-455: https://en.wikipedia.org/wiki/Croatia
+115. Revansh his-479: https://en.wikipedia.org/wiki/Pula_Arena
+116. Revansh his-481: https://en.wikipedia.org/wiki/Gregory_of_Nin
+117. Revansh his-486: https://en.wikipedia.org/wiki/Croatian_Apoxyomenos
+118. Revansh his-487: https://en.wikipedia.org/wiki/Roger_Joseph_Boscovich
+119. Revansh his-488: https://en.wikipedia.org/wiki/Sinjska_alka
+120. Revansh his-521: https://en.wikipedia.org/wiki/Croatian_euro_coins
+121. Revansh his-636: https://en.wikipedia.org/wiki/Korčula
+122. Revansh his-673: https://en.wikipedia.org/wiki/Diocletian's_Palace
+123. Revansh his-675: https://en.wikipedia.org/wiki/Trsat
+124. Revansh his-676: https://en.wikipedia.org/wiki/Walls_of_Dubrovnik
+125. Revansh his-692: https://en.wikipedia.org/wiki/Yugoslav_training_ship_Galeb
+126. Revansh his-724: https://hr.wikipedia.org/wiki/Pa%C5%A1ka_%C4%8Dipka
+127. Revansh his-761: https://en.wikipedia.org/wiki/Matthias_Corvinus
+128. Revansh his-790: https://en.wikipedia.org/wiki/Zagreb_Funicular
+129. Revansh his-791: https://en.wikipedia.org/wiki/Nikola_Tesla
+130. Revansh his-818: https://en.wikipedia.org/wiki/Dubrovnik
+131. Revansh geo-215: https://en.wikipedia.org/wiki/Republic_of_Ragusa
+132. Revansh geo-217: https://en.wikipedia.org/wiki/Diocletian's_Palace
+133. Revansh geo-220: https://en.wikipedia.org/wiki/Vis_(island)
+134. Revansh geo-326: https://en.wikipedia.org/wiki/Glagolitic_script

@@ -102,6 +102,14 @@
     {"q": "U kojem se gradu nalazi ova utvrda?", "image": "photos/foto-15.webp", "choices": ["U Karlovcu", "U Varaždinu", "U Koprivnici", "U Čakovcu"], "answer": 1},
     {"q": "U kojem se gradu nalazi ova građevina?", "image": "photos/foto-16.webp", "choices": ["U Osijeku", "U Vinkovcima", "U Vukovaru", "U Iloku"], "answer": 2},
     {"q": "Koji je ovo grad?", "image": "photos/foto-17.webp", "choices": ["Pula", "Šibenik", "Zadar", "Split"], "answer": 2},
-    {"q": "U kojem se gradu nalazi ova katedrala?", "image": "photos/foto-18.webp", "choices": ["U Osijeku", "U Đakovu", "U Varaždinu", "U Zagrebu"], "answer": 3}
+    {"q": "U kojem se gradu nalazi ova katedrala?", "image": "photos/foto-18.webp", "choices": ["U Osijeku", "U Đakovu", "U Varaždinu", "U Zagrebu"], "answer": 3},
+    {"q": "Koji grad Bosni i Hercegovini daje kratak komad morske obale?", "choices": ["Herceg Novi", "Cavtat", "Neum", "Makarska"], "answer": 2},
+    {"q": "Što vozači na putu za Dubrovnik mogu izbjeći otkad postoji Pelješki most?", "choices": ["Prolazak kroz tunel", "Prolazak kroz drugu državu", "Plaćanje goriva", "Vožnju uz more"], "answer": 1},
+    {"q": "Koje se drvo krije u imenu Dubrovnika?", "choices": ["Bukva", "Maslina", "Bor", "Hrast"], "answer": 3},
+    {"q": "Što je stvorilo prirodne barijere između Plitvičkih jezera?", "choices": ["Dabrovi", "Lava", "Vapnenac i mahovina", "Srednjovjekovni redovnici"], "answer": 2},
+    {"q": "Što se svaki dan u podne događa na kuli Lotrščak u Zagrebu?", "choices": ["Svira truba", "Čisti se zvono", "Puca top", "Mijenja se zastava"], "answer": 2},
+    {"q": "Što prikazuju šareni crjepovi na krovu crkve sv. Marka u Zagrebu?", "choices": ["Kartu grada", "Sunce i mjesec", "Dva grba", "Lava i medvjeda"], "answer": 2},
+    {"q": "Što je neobično u gradnji katedrale u Šibeniku?", "choices": ["Građena je od drva", "Nema prozora", "Sva je od kamena", "Gotova je u godinu dana"], "answer": 2},
+    {"q": "Kakav su oblik graditelji dali staroj utvrdi u središtu Karlovca?", "choices": ["Oblik šesterokrake zvijezde", "Oblik potkove", "Oblik ribe", "Oblik pravilnog kruga"], "answer": 0}
   ]
 }

@@ -88,6 +88,16 @@
     {"q": "Što znači izraz 'Judini poljubac'?", "choices": ["Poljubac pomirenja", "Oproštajni pozdrav", "Ljubaznost koja prikriva podle namjere", "Pozdrav među braćom"], "answer": 2},
     {"q": "Što je, prema Bibliji, spriječilo dovršenje babilonske kule?", "choices": ["Potres", "Potop", "Požar", "Jahve je pomiješao jezike graditelja"], "answer": 3},
     {"q": "Tko je, prema Bibliji, kamenom iz praćke ubio Golijata?", "choices": ["David", "Samson", "Saul", "Jošua"], "answer": 0},
-    {"q": "Koji su osvajači tražili legendarnu zemlju zlata Eldorado?", "choices": ["Portugalski", "Španjolski", "Engleski", "Nizozemski"], "answer": 1}
+    {"q": "Koji su osvajači tražili legendarnu zemlju zlata Eldorado?", "choices": ["Portugalski", "Španjolski", "Engleski", "Nizozemski"], "answer": 1},
+    {"q": "Od čega je nastala riječ „alfabet“?", "choices": ["Od imena grada", "Od dva latinska glagola", "Od dva grčka slova", "Od imena kralja"], "answer": 2},
+    {"q": "Kakav je dar koji zovu bijeli slon?", "choices": ["Star i svet", "Malen i sladak", "Skup i beskoristan", "Jeftin i ukusan"], "answer": 2},
+    {"q": "Zašto su se španjolski plemići hvalili plavom krvlju?", "choices": ["Zbog plavoga prstenja", "Zbog mnogo plave ribe", "Zbog vena na blijedoj koži", "Zbog podrijetla s mora"], "answer": 2},
+    {"q": "Što izgleda da doslovno znači grčka riječ od koje dolazi tragedija?", "choices": ["Jarčeva pjesma", "Duga noć", "Slomljeno srce", "Crna maska"], "answer": 0},
+    {"q": "Što je posebno u palindromu?", "choices": ["Nema samoglasnika", "Ima samo jedno slovo", "Isto se čita i unatrag", "Ni s čim se ne rimuje"], "answer": 2},
+    {"q": "Koje je po redu omega u grčkome alfabetu?", "choices": ["Drugo", "Prvo", "Zadnje", "Deseto"], "answer": 2},
+    {"q": "Tko je crna ovca u obitelji?", "choices": ["Onaj najbogatiji", "Onaj koji najbolje kuha", "Onaj koji odudara", "Onaj najstariji"], "answer": 2},
+    {"q": "Što radiš kad s nekim „zakopaš ratnu sjekiru“?", "choices": ["Miriš se", "Gradiš kuću", "Pokrećeš posao", "Izvodiš psinu"], "answer": 0},
+    {"q": "Što na japanskome znači „e“ u riječi emoji?", "choices": ["Elektronički", "Smiješno", "Slika", "Osjećaj"], "answer": 2},
+    {"q": "Čije je prezime postalo riječ silueta?", "choices": ["Francuskoga ministra", "Belgijske plesačice", "Talijanskoga čarobnjaka", "Švicarskoga urara"], "answer": 0}
   ]
 }

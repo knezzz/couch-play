@@ -63,6 +63,20 @@
     {"q": "Koliko je kuna vrijedio jedan euro po fiksnom tečaju zamjene 2023.?", "answer": 7.5345, "unit": "kn", "source": "pegged_with = Euro, 1 EUR = 7.53450 HRK: https://en.wikipedia.org/wiki/Croatian_kuna"},
     {"q": "Koliko je zlatnih olimpijskih medalja u alpskom skijanju osvojila Janica Kostelić?", "answer": 4, "unit": "", "source": "the only woman to win four gold medals in alpine skiing at the Winter Olympics: https://en.wikipedia.org/wiki/Janica_Kostelić"},
     {"q": "Koliko je centimetara iznosio najbolji skok u vis Blanke Vlašić?", "answer": 208, "unit": "cm", "source": "personal_best = 2.08 m (Zagreb 2009): https://en.wikipedia.org/wiki/Blanka_Vlašić"},
-    {"q": "Koje je mjesto hrvatska nogometna reprezentacija osvojila na Svjetskom prvenstvu 1998.?", "answer": 3, "unit": "", "source": "1998. godine u Francuskoj kada je završila na trećem mjestu: https://hr.wikipedia.org/wiki/Hrvatska_nogometna_reprezentacija"}
+    {"q": "Koje je mjesto hrvatska nogometna reprezentacija osvojila na Svjetskom prvenstvu 1998.?", "answer": 3, "unit": "", "source": "1998. godine u Francuskoj kada je završila na trećem mjestu: https://hr.wikipedia.org/wiki/Hrvatska_nogometna_reprezentacija"},
+    {"q": "Koliko kvadratnih kilometara ima Hrvatska, bez mora?", "answer": 56594, "unit": "km²", "source": "https://en.wikipedia.org/wiki/Croatia"},
+    {"q": "Koja je po redu članica Europske unije bila Hrvatska kad je ušla?", "answer": 28, "unit": "", "source": "https://en.wikipedia.org/wiki/Croatia"},
+    {"q": "Koje je godine Dubrovnik uveo prvu karantenu?", "answer": 1377, "unit": "", "source": "https://en.wikipedia.org/wiki/Dubrovnik"},
+    {"q": "Koje je godine otvorena stara ljekarna u Dubrovniku?", "answer": 1317, "unit": "", "source": "https://en.wikipedia.org/wiki/Dubrovnik"},
+    {"q": "Koje je godine ukinuta Dubrovačka Republika?", "answer": 1808, "unit": "", "source": "https://en.wikipedia.org/wiki/Dubrovnik"},
+    {"q": "Koliko je metara visok gradski zvonik u Dubrovniku?", "answer": 31, "unit": "m", "source": "https://en.wikipedia.org/wiki/Dubrovnik"},
+    {"q": "Koliko je metara zadnje Plitvičko jezero niže od prvog?", "answer": 133, "unit": "m", "source": "https://en.wikipedia.org/wiki/Plitvice_Lakes_National_Park"},
+    {"q": "Koliko lukova ima jedan kat pulske Arene?", "answer": 72, "unit": "", "source": "https://en.wikipedia.org/wiki/Pula_Arena"},
+    {"q": "Koje je godine Venecija htjela rastaviti pulsku Arenu i odnijeti je?", "answer": 1583, "unit": "", "source": "https://en.wikipedia.org/wiki/Pula_Arena"},
+    {"q": "Koliko je metara visoko Sljeme iznad Zagreba?", "answer": 1035, "unit": "m", "source": "https://en.wikipedia.org/wiki/Zagreb"},
+    {"q": "Koje je godine Zagrebom vozio prvi konjski tramvaj?", "answer": 1891, "unit": "", "source": "https://en.wikipedia.org/wiki/Zagreb"},
+    {"q": "Koje je godine Zagreb postao slobodni kraljevski grad?", "answer": 1242, "unit": "", "source": "https://en.wikipedia.org/wiki/Zagreb"},
+    {"q": "Koliko gradskih četvrti ima Zagreb?", "answer": 17, "unit": "", "source": "https://en.wikipedia.org/wiki/Zagreb"},
+    {"q": "Od koje godine počinje priča zagrebačkog Kaptola?", "answer": 1094, "unit": "", "source": "https://en.wikipedia.org/wiki/Zagreb"}
   ]
 }

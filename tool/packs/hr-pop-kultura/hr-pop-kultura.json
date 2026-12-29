@@ -101,6 +101,23 @@
     {"q": "U kojoj je grupi Doris Dragović pjevala početkom 1980-ih?", "choices": ["Srebrna krila", "Novi fosili", "Grupa 220", "More"], "answer": 3},
     {"q": "Tko je vodio prve četiri sezone 'Kviskoteke' (1980. – 1984.)?", "choices": ["Ivan Hetrich", "Duško Ćurlić", "Mirko Fodor", "Davor Dretar"], "answer": 0},
     {"q": "Tko je od ovih jedan od autora humoristične serije 'Stipe u gostima' (2008. – 2014.)?", "choices": ["Ognjen Sviličić", "Bogdan Žižić", "Ante Peterlić", "Branko Bauer"], "answer": 0},
-    {"q": "Kojim su nadimkom mediji zvali hrvatske rukometaše do 2009.?", "choices": ["Gusari", "Pakleni", "Delfini", "Orlovi"], "answer": 1}
+    {"q": "Kojim su nadimkom mediji zvali hrvatske rukometaše do 2009.?", "choices": ["Gusari", "Pakleni", "Delfini", "Orlovi"], "answer": 1},
+    {"q": "Što je Tintin po zanimanju?", "choices": ["Mornar", "Pilot", "Detektiv", "Novinar"], "answer": 3},
+    {"q": "Što Asterixu daje nadljudsku snagu?", "choices": ["Zlatni prsten", "Meso vepra", "Sretna kaciga", "Čarobni napitak"], "answer": 3},
+    {"q": "U što je Obelix upao kao dijete?", "choices": ["U kotao s napitkom", "U zaleđeno jezero", "U bačvu meda", "U rimsku zamku"], "answer": 0},
+    {"q": "Zašto Obelixov psić tužno zavija?", "choices": ["Kad netko loše pjeva", "Kad je pun mjesec", "Kad Rimljani izgube", "Kad netko iščupa drvo"], "answer": 3},
+    {"q": "Što je osamdesetih zamijenilo cigaretu Luckyja Lukea?", "choices": ["Zviždaljka", "Vlat trave", "Četkica za zube", "Lizalica"], "answer": 1},
+    {"q": "S kojeg planeta dolazi Superman?", "choices": ["S Kriptona", "S Tatooinea", "S Vulkana", "S Neptuna"], "answer": 0},
+    {"q": "Kako se Superman kretao u prvim stripovima, prije nego što je mogao letjeti?", "choices": ["Na letećem konju", "Na motociklu", "Golemim skokovima", "Kroz zrcala"], "answer": 2},
+    {"q": "Gdje Snoopy najradije leži?", "choices": ["Ispod klavira", "Na krovu svoje kućice", "U visećoj mreži", "U košari za rublje"], "answer": 1},
+    {"q": "Koja je sretna amajlija Baje Patka?", "choices": ["Djetelina s četiri lista", "Zlatni zub", "Prvi zarađeni novčić", "Stari cilindar"], "answer": 2},
+    {"q": "Kakva je igračka Hobbes, koja oživi samo za dječaka Calvina?", "choices": ["Dinosaur", "Zec", "Medvjed", "Tigar"], "answer": 3},
+    {"q": "Kako se čita japanski strip manga?", "choices": ["Zdesna nalijevo", "U spirali", "Svaku drugu stranicu", "Odozdo prema gore"], "answer": 0},
+    {"q": "Što se dogodilo ušima robotskoga mačka Doraemona?", "choices": ["Rastopile su se", "Prodao ih je", "Pale su u more", "Pojeli su ih miševi"], "answer": 3},
+    {"q": "Koju hranu mrzi Mafalda, pametna djevojčica iz argentinskoga stripa?", "choices": ["Sir", "Ribu", "Juhu", "Brokulu"], "answer": 2},
+    {"q": "Iza čega se skrivaju švorc tajni agenti iz Alana Forda?", "choices": ["Iza trgovine igračaka", "Iza brijačnice", "Iza pekarnice", "Iza cvjećarnice"], "answer": 3},
+    {"q": "Što istražuje strip-junak Dylan Dog?", "choices": ["Noćne more", "Krađe slika", "Nestale ljubimce", "Potonule brodove"], "answer": 0},
+    {"q": "Što nedostaje na licu Hello Kitty?", "choices": ["Brkovi", "Oči", "Usta", "Nos"], "answer": 2},
+    {"q": "Što u stripu pokazuje oblačić s mjehurićima iznad nečije glave?", "choices": ["Misao", "Vika", "Kihanje", "Vrijeme"], "answer": 0}
   ]
 }
