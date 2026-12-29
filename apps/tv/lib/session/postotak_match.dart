@@ -49,7 +49,16 @@ class PostotakMatch {
   String get q => _game.current.q;
   String get who => _game.current.who;
   int get year => _game.current.year;
-  String get source => _game.current.source;
+
+  /// Only who ran the survey: the pack's source is "Org: URL" and the URL can hold the answer
+  /// ("32-of-americans"), so everything after the first ":" stays in the pack. No ":" falls back to [who].
+  String get source => _org(_game.current.source, _game.current.who);
+
+  static String _org(String source, String who) {
+    final i = source.indexOf(':');
+    final org = i < 0 ? '' : source.substring(0, i).trim();
+    return org.isEmpty ? who : org;
+  }
   int get secondsLeft => _left;
 
   /// The setter's number, from the guessing step on; null while they are setting.
@@ -82,7 +91,7 @@ class PostotakMatch {
       q: _game.current.q,
       who: _game.current.who,
       year: _game.current.year,
-      source: _game.current.source,
+      source: source,
       setterId: _game.setter,
       said: said,
       mine: _game.guessOf(id));
