@@ -6,9 +6,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/ui/join_corner.dart';
 import 'package:tv/ui/tv_theme.dart';
 
+/// The SDK the tests run under: FLUTTER_ROOT, else the folder above `bin/cache` on the test runner's path.
+String _flutterRoot() {
+  final env = Platform.environment['FLUTTER_ROOT'];
+  if (env != null && env.isNotEmpty) return env;
+  var d = File(Platform.resolvedExecutable).parent;
+  while (d.path != d.parent.path) {
+    if (Directory('${d.path}/bin/cache/artifacts/material_fonts').existsSync()) return d.path;
+    d = d.parent;
+  }
+  throw StateError('Flutter SDK not found: set FLUTTER_ROOT');
+}
+
 /// The real fonts, so text measures as on the TV (the test font is far wider).
 Future<void> loadFonts() async {
-  final dir = '${Platform.environment['FLUTTER_ROOT'] ?? '/Users/llama/fvm/versions/3.47.7'}/bin/cache/artifacts/material_fonts';
+  final dir = '${_flutterRoot()}/bin/cache/artifacts/material_fonts';
   Future<ByteData> f(String n) async => ByteData.sublistView(File('$dir/$n').readAsBytesSync());
   final r = FontLoader('Roboto');
   for (final w in ['Regular', 'Medium', 'Bold', 'Black']) {

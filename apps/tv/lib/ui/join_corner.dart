@@ -11,10 +11,9 @@ String joinAddress(String url) => url.replaceFirst('http://', '').replaceFirst(R
 /// Whether the corner has room on [phase] with [players] joined. test/join_room_*_test.dart renders every
 /// screen under the corner and proves the `true` ones leave play alone. The others have a full-width
 /// bottom row, a ring of houses or a long list down there: no room without squeezing play, so the
-/// corner stays away (a newcomer still sees the address in the lobby and between games).
+/// corner stays away; the Quiz is hidden too: at full answer width every state but one covers a tile or a score (a newcomer still sees the address in the lobby and between games).
 /// shortcut: whole phases are hidden, not single stages; make room screen by screen and widen this.
 bool joinCornerFits(Phase phase, int players) => switch (phase) {
-      Phase.quiz => true,
       Phase.uljez || Phase.koliko || Phase.tkobi || Phase.results => players <= 4,
       _ => false,
     };

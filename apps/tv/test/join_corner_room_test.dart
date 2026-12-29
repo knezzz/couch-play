@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/ui/quiz_screen.dart';
 
+import 'package:tv/session/session.dart' show Phase;
+import 'package:tv/ui/join_corner.dart';
+
 import 'corner_room.dart';
 
 const _svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="red"/></svg>';
@@ -33,12 +36,11 @@ QuizScreen quiz({int players = 4, int? correct, bool picture = true}) => QuizScr
 void main() {
   setUpAll(() => TestWidgetsFlutterBinding.ensureInitialized());
 
-  testWidgets('Quiz: asking and revealing, 4 and 16 players', (t) async {
-    await t.runAsync(loadFonts);
-    for (final n in [4, 16]) {
-      await expectCornerClear(t, quiz(players: n));
-      await expectCornerClear(t, quiz(players: n, correct: 1));
-      await expectCornerClear(t, quiz(players: n, picture: false));
+  // At full answer width the corner covers a tile or a score in every Quiz state but one (4 players, text,
+  // reveal), and narrowing the tiles cut real answers (quiz_answer_fit_test): so the Quiz has no corner.
+  test('the Quiz never shows the corner', () {
+    for (final n in [1, 4, 8, 16]) {
+      expect(joinCornerFits(Phase.quiz, n), isFalse);
     }
   });
 }
