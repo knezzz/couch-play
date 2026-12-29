@@ -132,7 +132,6 @@ class _TvAppState extends State<TvApp> {
       _session.kolikoPacks = await loadKolikoPacks(rootBundle);
       _session.foraPacks = await loadForaPacks(rootBundle);
       _session.jekaPacks = await loadJekaPacks(rootBundle);
-      _session.jekaPacks = await loadJekaPacks(rootBundle);
       _session.postotakPacks = await loadPostotakPacks(rootBundle);
       _session.skalaPacks = await loadSkalaPacks(rootBundle);
       _session.blefPacks = await loadBlefPacks(rootBundle);
