@@ -77,6 +77,15 @@ class SkalaReveal {
   final bool noClue;
 }
 
+/// What is wrong with a clue, null if nothing: the one rule the game and the giver's phone both use.
+SkalaClueResult? skalaClueProblem(String text) {
+  final t = text.trim();
+  if (t.isEmpty) return SkalaClueResult.empty;
+  if (t.runes.length > skalaClueMax) return SkalaClueResult.tooLong;
+  if (RegExp(r'\p{Nd}', unicode: true).hasMatch(t)) return SkalaClueResult.hasDigit;
+  return null;
+}
+
 class SkalaGame {
   SkalaGame(List<int> ids, SkalaPack pack, {Random? random})
       : ids = List.unmodifiable(ids),
@@ -145,11 +154,9 @@ class SkalaGame {
     if (over || _phase != SkalaPhase.clue) return SkalaClueResult.closed;
     if (id != giver) return SkalaClueResult.notGiver;
     if (_clue.isNotEmpty) return SkalaClueResult.alreadySent;
-    final t = text.trim();
-    if (t.isEmpty) return SkalaClueResult.empty;
-    if (t.runes.length > skalaClueMax) return SkalaClueResult.tooLong;
-    if (RegExp(r'\p{Nd}', unicode: true).hasMatch(t)) return SkalaClueResult.hasDigit;
-    _clue = t;
+    final bad = skalaClueProblem(text);
+    if (bad != null) return bad;
+    _clue = text.trim();
     return SkalaClueResult.ok;
   }
 
