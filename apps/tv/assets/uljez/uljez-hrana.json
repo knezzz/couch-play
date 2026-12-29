@@ -45,6 +45,19 @@
     ["Šampanjac", "Prošek"],
     ["Torta", "Pita od jabuka"],
     ["Orasi", "Lješnjaci"],
-    ["Maslinovo ulje", "Ocat"]
+    ["Maslinovo ulje", "Ocat"],
+    ["Brokula", "Cvjetača"],
+    ["Breskva", "Marelica"],
+    ["Šljiva", "Smokva"],
+    ["Kivi", "Mango"],
+    ["Badem", "Kikiriki"],
+    ["Kobasica", "Hrenovka"],
+    ["Kupus", "Blitva"],
+    ["Jaje na oko", "Kuhano jaje"],
+    ["Šećerna vuna", "Lizalica"],
+    ["Doručak", "Večera"],
+    ["Sendvič", "Tost"],
+    ["Pomfrit", "Pire krumpir"],
+    ["Odrezak", "Kotlet"]
   ]
 }

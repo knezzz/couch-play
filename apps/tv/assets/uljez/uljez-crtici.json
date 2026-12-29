@@ -44,6 +44,19 @@
     ["Gandalf", "Dumbledore"],
     ["Yoda", "E.T."],
     ["Darth Vader", "Lord Voldemort"],
-    ["Sherlock Holmes", "Herkul Poirot"]
+    ["Sherlock Holmes", "Herkul Poirot"],
+    ["Vještica", "Čarobnjak"],
+    ["Vampir", "Vukodlak"],
+    ["Vila", "Sirena"],
+    ["Div", "Patuljak"],
+    ["Mumija", "Zombi"],
+    ["Anđeo", "Vrag"],
+    ["Sveti Nikola", "Djed Božićnjak"],
+    ["Uskršnji zec", "Zubić vila"],
+    ["Princ", "Vitez"],
+    ["Kraljica", "Princeza"],
+    ["Zmaj", "Jednorog"],
+    ["Gusar", "Viking"],
+    ["Duh", "Kostur"]
   ]
 }

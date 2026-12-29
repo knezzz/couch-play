@@ -43,6 +43,10 @@
     ["Krojač", "Postolar"],
     ["Psiholog", "Psihijatar"],
     ["Trener", "Sportaš"],
-    ["Arheolog", "Povjesničar"]
+    ["Arheolog", "Povjesničar"],
+    ["Detektiv", "Špijun"],
+    ["Žongler", "Krotitelj lavova"],
+    ["Kauboj", "Pastir"],
+    ["Perač prozora", "Dimnjačar"]
   ]
 }
