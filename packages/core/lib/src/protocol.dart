@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'awards.dart';
 import 'ideja.dart';
 import 'tenkovi.dart';
 import 'uljez.dart';
@@ -539,7 +540,8 @@ sealed class Message with _JsonEq {
             round: m['round'] as int?,
             end: m['end'] == null ? null : RoundEnd.values.byName(m['end'] as String),
             sumo: (m['sumo'] as bool?) ?? false),
-        'results' => Results(list('placements', Placement.fromJson)),
+        'results' => Results(list('placements', Placement.fromJson),
+            awards: m['awards'] == null ? const [] : list('awards', Award.fromJson)),
         'effect' => Effect(m['name'] as String),
         'role' => RoleMsg(WolfRole.values.byName(m['role'] as String),
             [for (final e in m['mates'] as List) e as int],
@@ -1037,12 +1039,17 @@ class CurveStatus extends Message {
 
 class Results extends Message {
   final List<Placement> placements;
-  const Results(this.placements);
+
+  /// Up to 3 awards from the game's own numbers (empty for a game with none).
+  final List<Award> awards;
+  const Results(this.placements, {this.awards = const []});
   @override
   String get type => 'results';
   @override
-  Map<String, Object?> get fields =>
-      {'placements': [for (final p in placements) p.toJson()]};
+  Map<String, Object?> get fields => {
+        'placements': [for (final p in placements) p.toJson()],
+        if (awards.isNotEmpty) 'awards': [for (final a in awards) a.toJson()],
+      };
 }
 
 class Effect extends Message {

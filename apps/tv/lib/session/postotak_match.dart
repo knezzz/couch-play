@@ -64,6 +64,7 @@ class PostotakMatch {
   /// The setter's number, from the guessing step on; null while they are setting.
   int? get said => stage == PostotakStageTv.set ? null : _game.setterValue;
   Set<int> get answered => _game.answered;
+  AwardStats get awardStats => _game.awardStats;
   Map<int, int> get totals => Map.of(_game.totals);
 
   /// Only after the guessing step (null before): the true percent and the points.

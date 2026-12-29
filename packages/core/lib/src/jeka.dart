@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'awards.dart';
 import 'blef.dart' show blefFold;
 
 /// Jeka: one clue each, pure Dart.
@@ -14,12 +15,13 @@ import 'blef.dart' show blefFold;
 ///    ([blefFold]) are all crossed out, however many (a pair too).
 ///  * Then the checker (the host; the next player when the host guesses) has
 ///    [crossSeconds] to cross out near-matches by naming two surviving clues;
-///    both go. If the checker is away nothing is waited for.
+///    both go. An away checker cannot cross anything out until they are back;
+///    the session only ends the step early for a kick.
 ///  * The guesser has [guessSeconds] for one guess (1-40 characters), matched the
 ///    same way. Right: guesser +2, each player whose clue survived +1. Wrong or
 ///    none: nobody. With no surviving clue the guess step is skipped.
-///  * A player who drops out is not waited for while away and keeps their points;
-///    coming back while the step is open puts them in again for it.
+///  * An away player cannot act (write, check, guess) until they come back, and
+///    keeps their points. How long the others wait for them is the session's call.
 ///  * The game's points are the totals; they go through placementPoints.
 class JekaPack {
   const JekaPack(this.id, this.title, this.words);
@@ -90,10 +92,10 @@ class JekaGame {
   late final List<int> _guessers;
   late final List<String> _words;
   final Map<int, int> totals = {};
+  final Map<int, int> _guessed = {}, _trail = {};
   final Map<int, String> _clues = {};
   final Set<int> _crossed = {};
   final Set<int> _away = {};
-  final Set<int> _missed = {};
   var _i = 0;
   var _phase = JekaPhase.clues;
   String? _guess;
@@ -124,17 +126,15 @@ class JekaGame {
           if (!_crossed.contains(e.key)) (e.key, e.value)
       ];
 
-  bool _present(int id) => !_away.contains(id) && !_missed.contains(id);
+  bool _present(int id) => !_away.contains(id);
 
-  /// A player drops out or comes back: they miss the rest of this step.
+  /// A player drops out or comes back; while away they cannot act.
   void setAway(int id, bool away) {
     if (!ids.contains(id)) return;
     if (away) {
       _away.add(id);
-      _missed.add(id);
     } else {
       _away.remove(id);
-      _missed.remove(id);
     }
   }
 
@@ -164,7 +164,6 @@ class JekaGame {
     }
     // A clue equal to the word gives it away: crossed out, scores nothing.
     _crossed.addAll(groups[blefFold(word)] ?? const []);
-    _missed.clear();
     _phase = JekaPhase.cancelling;
     if (survivors.isEmpty) reveal(); // nothing to guess from
   }
@@ -181,7 +180,6 @@ class JekaGame {
   /// The cancelling step is over: on to the guess (or the reveal if nothing is left).
   void closeCancelling() {
     if (_phase != JekaPhase.cancelling) return;
-    _missed.clear();
     if (survivors.isEmpty) {
       reveal();
     } else {
@@ -209,8 +207,10 @@ class JekaGame {
     final right = _guess != null && live.isNotEmpty && blefFold(_guess!) == blefFold(word);
     if (right) {
       totals[guesser] = totals[guesser]! + 2;
+      _guessed[guesser] = (_guessed[guesser] ?? 0) + 1;
       for (final id in live) {
         totals[id] = totals[id]! + 1;
+        _trail[id] = (_trail[id] ?? 0) + 1;
       }
     }
     _phase = JekaPhase.revealed;
@@ -224,11 +224,13 @@ class JekaGame {
     _i++;
     _clues.clear();
     _crossed.clear();
-    _missed.clear();
     _guess = null;
     lastReveal = null;
     _phase = _i >= _guessers.length ? JekaPhase.over : JekaPhase.clues;
   }
+
+  /// Counters for the awards: words guessed, clues that led to a right guess.
+  AwardStats get awardStats => {'guess': Map.of(_guessed), 'trail': Map.of(_trail)};
 
   /// The game's points per player; empty until the game is over.
   Map<int, int> get sessionScores => over ? Map.of(totals) : const {};

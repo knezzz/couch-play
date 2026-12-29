@@ -1,0 +1,62 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tv/ui/join_corner.dart';
+import 'package:tv/ui/tv_theme.dart';
+
+/// The real fonts, so text measures as on the TV (the test font is far wider).
+Future<void> loadFonts() async {
+  final dir = '${Platform.environment['FLUTTER_ROOT'] ?? '/Users/llama/fvm/versions/3.47.7'}/bin/cache/artifacts/material_fonts';
+  Future<ByteData> f(String n) async => ByteData.sublistView(File('$dir/$n').readAsBytesSync());
+  final r = FontLoader('Roboto');
+  for (final w in ['Regular', 'Medium', 'Bold', 'Black']) {
+    r.addFont(f('Roboto-$w.ttf'));
+  }
+  await r.load();
+  await (FontLoader('MaterialIcons')..addFont(f('MaterialIcons-Regular.otf'))).load();
+}
+
+const cornerSizes = [Size(1920, 1080), Size(960, 540)];
+
+/// Shows [screen] under the join corner at each size in [sizes] and returns what the corner covers:
+/// every visible Text, and every `tile-*` / `timer*` / `score*` keyed box, that its rect touches.
+/// Empty = the corner never covers play.
+Future<List<String>> coveredByCorner(WidgetTester t, Widget screen, {List<Size> sizes = cornerSizes}) async {
+  final out = <String>[];
+  for (final s in sizes) {
+    t.view
+      ..physicalSize = s
+      ..devicePixelRatio = 1;
+    await t.pumpWidget(MaterialApp(
+      theme: tvTheme(),
+      home: Stack(fit: StackFit.expand, children: [Positioned.fill(child: screen), const JoinCorner('http://192.168.100.100:8080/')]),
+    ));
+    await t.pump(const Duration(milliseconds: 600));
+    final corner = t.getRect(find.byKey(const ValueKey('join-corner')));
+    final inCorner = find.descendant(of: find.byKey(const ValueKey('join-corner')), matching: find.byType(Text));
+    final skip = {for (final e in inCorner.evaluate()) e.widget};
+    for (final e in find.byType(Text).evaluate()) {
+      final w = e.widget as Text;
+      if (skip.contains(w) || (w.data ?? w.textSpan?.toPlainText() ?? '').trim().isEmpty) continue;
+      final r = t.getRect(find.byWidget(w).first);
+      if (r.overlaps(corner)) out.add('${s.width.toInt()}: text "${(w.data ?? w.textSpan?.toPlainText())}" $r vs corner $corner');
+    }
+    for (final e in find.byWidgetPredicate((w) {
+      final k = w.key;
+      return k is ValueKey<String> && RegExp(r'^(tile|timer|score)').hasMatch(k.value);
+    }).evaluate()) {
+      final r = t.getRect(find.byElementPredicate((x) => x == e));
+      if (r.overlaps(corner)) out.add('${s.width.toInt()}: ${(e.widget.key as ValueKey).value} $r vs corner $corner');
+    }
+  }
+  t.view.reset();
+  return out;
+}
+
+/// `expect(await coveredByCorner(...), isEmpty)` with a readable failure.
+Future<void> expectCornerClear(WidgetTester t, Widget screen, {List<Size> sizes = cornerSizes}) async {
+  final c = await coveredByCorner(t, screen, sizes: sizes);
+  expect(c, isEmpty, reason: 'the join corner covers play:\n${c.join('\n')}');
+}

@@ -83,6 +83,9 @@ void main() {
     }
     expect(s.phase, Phase.results);
     expect(s.lastGameLabel, PartyText.postotakName);
+    // every setter was exact (3 points each): one award, by the tie rule, and it reaches the phones
+    expect(s.awards.map((a) => a.id), ['postotak-setter']);
+    expect(ps[0].last<Results>()!.awards, s.awards);
     s.returnToLobby();
     expect(s.postotak, isNull);
     s.dispose();

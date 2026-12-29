@@ -134,7 +134,6 @@ class _TvAppState extends State<TvApp> {
       _session.kolikoPacks = await loadKolikoPacks(rootBundle);
       _session.foraPacks = await loadForaPacks(rootBundle);
       _session.jekaPacks = await loadJekaPacks(rootBundle);
-      _session.jekaPacks = await loadJekaPacks(rootBundle);
       _session.postotakPacks = await loadPostotakPacks(rootBundle);
       _session.skalaPacks = await loadSkalaPacks(rootBundle);
       _session.blefPacks = await loadBlefPacks(rootBundle);
@@ -263,14 +262,9 @@ class _TvAppState extends State<TvApp> {
   /// full-screen field: no board yet).
   Widget? _joinCorner() {
     final url = _session.joinUrl;
-    if (url == null || !_cornerPhases.contains(_session.phase)) return null;
+    if (url == null || !joinCornerFits(_session.phase, _session.playerInfos.length)) return null;
     return JoinCorner(url);
   }
-
-  static const _cornerPhases = {
-    Phase.quiz, Phase.wolf, Phase.uljez, Phase.objasni, Phase.koliko, Phase.blef, Phase.tkobi, Phase.ideja,
-    Phase.postotak, Phase.skala, Phase.fora, Phase.jeka, Phase.results, //
-  };
 
   Widget? _stripOverlay() {
     final sim = _gameSim;

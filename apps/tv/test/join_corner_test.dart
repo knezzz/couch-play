@@ -37,6 +37,10 @@ void main() {
   });
 
   testWidgets('Curve and Sumo: the address ends the name strip, on its last line', (t) async {
+    t.view
+      ..physicalSize = const Size(1920, 1080)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     const names = [StripName(name: 'Ana', colorIndex: 0, alive: true), StripName(name: 'Luka', colorIndex: 1, alive: true)];
     await t.pumpWidget(const MaterialApp(home: SizedBox(width: 1920, height: 80, child: NameStrip(names: names, address: '192.168.1.5:8080'))));
     expect(find.text('Pridruži se: 192.168.1.5:8080'), findsOneWidget);

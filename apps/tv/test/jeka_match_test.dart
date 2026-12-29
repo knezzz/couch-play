@@ -117,7 +117,7 @@ void main() {
     m.dispose();
   });
 
-  testWidgets('a dropped guesser keeps the turn; a kicked one ends the step', (t) async {
+  testWidgets('a dropped guesser keeps the turn; a kicked one loses the round', (t) async {
     setUpMatch();
     final w = writers();
     for (var i = 0; i < 3; i++) {
@@ -127,9 +127,81 @@ void main() {
     await t.pump(const Duration(seconds: 15));
     m.setAway(m.guesserId, true);
     expect(m.stage, JekaStageTv.guess);
-    m.setAway(m.guesserId, false);
-    m.setAway(m.guesserId, true, kicked: true);
-    expect(m.stage, JekaStageTv.reveal);
+    final g = m.guesserId;
+    m.setAway(g, false);
+    m.setAway(g, true, kicked: true);
+    expect(m.stage, JekaStageTv.clue, reason: 'the kicked guesser\'s round is skipped');
+    expect(m.guesserId, isNot(g));
+    expect(m.totals.values.every((v) => v == 0), isTrue, reason: 'a skipped round scores nothing');
+    m.dispose();
+  });
+
+  testWidgets('a dropped writer keeps the step open; coming back they can still write', (t) async {
+    setUpMatch();
+    final w = writers();
+    m.setAway(w[0], true);
+    m.onClue(w[1], const JekaClue('a'));
+    m.onClue(w[2], const JekaClue('b'));
+    expect(m.stage, JekaStageTv.clue);
+    m.setAway(w[0], false);
+    m.onClue(w[0], const JekaClue('c'));
+    expect(m.stage, JekaStageTv.cross);
+    m.dispose();
+  });
+
+  testWidgets('a kicked writer lets the step close once the others wrote', (t) async {
+    setUpMatch();
+    final w = writers();
+    final gone = w.firstWhere((i) => i != m.checkerId);
+    final rest = w.where((i) => i != gone).toList();
+    m.onClue(rest[0], const JekaClue('a'));
+    m.onClue(rest[1], const JekaClue('b'));
+    expect(m.stage, JekaStageTv.clue);
+    m.setAway(gone, true, kicked: true);
+    expect(m.stage, JekaStageTv.cross);
+    m.dispose();
+  });
+
+  testWidgets('a kicked future guesser\'s round is skipped', (t) async {
+    setUpMatch();
+    final x = [1, 2, 3, 4].firstWhere((i) => i != m.guesserId);
+    m.setAway(x, true, kicked: true);
+    final seen = <int>[];
+    while (m.stage != JekaStageTv.over) {
+      seen.add(m.guesserId);
+      for (final id in writers().where((i) => i != x)) {
+        m.onClue(id, JekaClue('c$id${seen.length}'));
+      }
+      await t.pump(const Duration(seconds: 15));
+      await t.pump(const Duration(seconds: 30));
+      await t.pump(JekaMatch.revealTime);
+    }
+    expect(seen.contains(x), isFalse);
+    expect(seen.length, 3);
+    m.dispose();
+  });
+
+  testWidgets('a kicked checker\'s cross step closes at once in every later round', (t) async {
+    setUpMatch(host: 2);
+    m.setAway(2, true, kicked: true); // the host checks, and is gone
+    for (var round = 0; round < 2; round++) {
+      final w = writers().where((i) => i != 2).toList();
+      for (final id in w) {
+        m.onClue(id, JekaClue('clue$round$id'));
+      }
+      expect(m.stage, JekaStageTv.guess, reason: 'round $round: no 15 s wait for a checker who is gone');
+      await t.pump(const Duration(seconds: 30));
+      await t.pump(JekaMatch.revealTime);
+    }
+    m.dispose();
+  });
+
+  testWidgets('a kicked current guesser ends the round at once', (t) async {
+    setUpMatch();
+    final g = m.guesserId;
+    m.setAway(g, true, kicked: true);
+    expect(m.guesserId, isNot(g));
+    expect(m.stage, JekaStageTv.clue);
     m.dispose();
   });
 
