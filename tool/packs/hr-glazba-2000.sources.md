@@ -1,5 +1,7 @@
 # hr-glazba-2000: sources
 
+Adapted from Revansh by Gamerr contributors, CC BY 4.0, https://github.com/crnc3vic/Revansh. Questions taken from it are marked "Revansh <id>"; each was reworded where needed and fact-checked against the page given.
+
 Checked online on 2026-11-21 (en/hr.wikipedia raw page text; one row uses enciklopedija.hr). One line per question,
 in pack order: two sources, each the page and the passage it was checked against (wiki markup stripped). Question
 wording is ours; nothing is copied from quiz, TV-quiz or quiz-site questions. Facts that can change carry a year in
@@ -113,3 +115,14 @@ A picture stays only if the question can't be answered without it (tool/packs/PI
 
 ## Pictures
 
+
+## From Revansh (question number, their id, the page checked)
+
+92. Revansh mus-35: https://en.wikipedia.org/wiki/Hang_(instrument)
+93. Revansh mus-181: https://en.wikipedia.org/wiki/Gorillaz
+94. Revansh mus-185: https://en.wikipedia.org/wiki/Lady_Gaga
+95. Revansh mus-202: https://en.wikipedia.org/wiki/Despacito
+96. Revansh mus-213: https://en.wikipedia.org/wiki/Exit_(festival)
+97. Revansh mus-242: https://en.wikipedia.org/wiki/Hamilton_(musical)
+98. Revansh mus-247: https://en.wikipedia.org/wiki/Wicked_(musical)
+99. Revansh mus-249: https://en.wikipedia.org/wiki/Six_(musical)

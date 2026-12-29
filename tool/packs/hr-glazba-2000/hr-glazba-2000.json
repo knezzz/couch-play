@@ -93,6 +93,14 @@
     {"q": "Iz koje je zemlje DJ i producent Calvin Harris?", "choices": ["Iz Walesa", "Iz Kanade", "Iz Irske", "Iz Škotske"], "answer": 3},
     {"q": "Iz koje je zemlje DJ Tiësto?", "choices": ["Iz Nizozemske", "Iz Belgije", "Iz Njemačke", "Iz Danske"], "answer": 0},
     {"q": "Koja se država 2011. vratila na Euroviziju, prvi put nakon 1997.?", "choices": ["Španjolska", "Italija", "Njemačka", "Francuska"], "answer": 1},
-    {"q": "Koje je godine na Euroviziji uvedeno polufinale?", "choices": ["2012.", "2000.", "2004.", "2008."], "answer": 2}
+    {"q": "Koje je godine na Euroviziji uvedeno polufinale?", "choices": ["2012.", "2000.", "2004.", "2008."], "answer": 2},
+    {"q": "U kojoj je zemlji izumljen hang, bubanj nalik letećem tanjuru?", "choices": ["U Indiji", "U Švicarskoj", "Na Novom Zelandu", "Na Jamajci"], "answer": 1},
+    {"q": "Što je neobično kod članova grupe Gorillaz?", "choices": ["Svi su blizanci", "Crtani su likovi", "Nikad ne pjevaju", "Pravi su gorile"], "answer": 1},
+    {"q": "Umjetničko ime Lady Gage dolazi iz pjesme koje grupe?", "choices": ["Queen", "Blondie", "ABBA", "The Beatles"], "answer": 0},
+    {"q": "Što znači „despacito“?", "choices": ["Ljetna noć", "Dragi moj", "Zbogom", "Polako"], "answer": 3},
+    {"q": "Gdje je festival Exit u Novom Sadu našao svoj slavni dom?", "choices": ["U rudniku soli", "Na splavi", "U željezničkom spremištu", "Na tvrđavi"], "answer": 3},
+    {"q": "Koju glazbu izvode američki očevi domovine u mjuziklu „Hamilton“?", "choices": ["Hip-hop", "Techno", "Heavy metal", "Reggae"], "answer": 0},
+    {"q": "Koje je boje koža Elphabe u mjuziklu „Wicked“?", "choices": ["Zelene", "Narančaste", "Ljubičaste", "Plave"], "answer": 0},
+    {"q": "Tko je šest pjevačica u mjuziklu „Six“?", "choices": ["Napoleonove sestre", "Žene Henrika VIII.", "Zeusove kćeri", "Egipatske kraljice"], "answer": 1}
   ]
 }
