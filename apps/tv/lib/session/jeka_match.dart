@@ -44,6 +44,7 @@ class JekaMatch {
   late JekaGame _game;
   JekaStageTv stage = JekaStageTv.clue;
   Timer? _tick, _timer;
+  final _kicked = <int>{};
   var _left = 0;
   Duration _stageEnd = Duration.zero;
   // What the checker's phone was last sent, so a tap on position i means that clue.
@@ -94,8 +95,17 @@ class JekaMatch {
     });
   }
 
+  /// Writing closes early only when every writer still in the game has written,
+  /// away ones included (a locked phone keeps its place); else the clock runs.
+  bool get _everyoneWrote =>
+      ids.where((i) => i != _game.guesser && !_kicked.contains(i)).every(_game.written.contains);
+
   /// Show whatever the rules are now at.
   void _enter() {
+    // A kicked player's own turn to guess is skipped.
+    while (_game.phase == JekaPhase.clues && _kicked.contains(_game.guesser)) {
+      _game.next();
+    }
     switch (_game.phase) {
       case JekaPhase.clues:
         stage = JekaStageTv.clue;
@@ -158,7 +168,7 @@ class JekaMatch {
     if (stage != JekaStageTv.clue || !_game.clue(id, m.text)) return;
     send(id, _writeMsg(id)); // the ack
     notify?.call();
-    if (_game.allWritten) _closeClues();
+    if (_everyoneWrote) _closeClues();
   }
 
   void onCross(int id, JekaCross m) {
@@ -224,13 +234,23 @@ class JekaMatch {
   }
 
   /// A drop keeps the clock running (a locked phone comes back); a [kicked]
-  /// guesser or checker is gone for good, so their step closes at once.
+  /// player is gone for good: a writer's step closes once the rest wrote, a
+  /// kicked guesser's round is skipped and a kicked checker's step ends at once.
   void setAway(int id, bool away, {bool kicked = false}) {
     if (!ids.contains(id) || stage == JekaStageTv.over) return;
     _game.setAway(id, away);
-    if (kicked && stage == JekaStageTv.cross && id == _game.checker) return _closeCross();
-    if (kicked && stage == JekaStageTv.guess && id == _game.guesser) return _closeGuess();
-    if (stage == JekaStageTv.clue && _game.allWritten && _game.written.isNotEmpty) return _closeClues();
+    if (!kicked) {
+      notify?.call();
+      return;
+    }
+    _kicked.add(id);
+    if (id == _game.guesser && stage != JekaStageTv.reveal) {
+      _tick?.cancel();
+      _game.next();
+      return _enter();
+    }
+    if (stage == JekaStageTv.cross && id == _game.checker) return _closeCross();
+    if (stage == JekaStageTv.clue && _game.written.isNotEmpty && _everyoneWrote) return _closeClues();
     notify?.call();
   }
 
