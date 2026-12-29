@@ -82,11 +82,17 @@ void main() {
         expect(find.text('Broj je preblizu: nema bodova'), findsOneWidget);
         await res();
         expect(find.text('Bez odgovora'), findsOneWidget);
+        expect(find.byKey(const ValueKey('points')), findsNothing, reason: 'no points: no big number that reads as "you sent 0"');
+        expect(find.text('0'), findsNothing);
         await res(setter: true, points: 3);
         expect(find.text('Tvoj broj: 58 %'), findsOneWidget);
         expect(find.text('+3'), findsOneWidget);
         await res(setter: true, said: null);
         expect(find.text('Nisi poslao broj'), findsOneWidget);
+        expect(find.byKey(const ValueKey('points')), findsNothing);
+        expect(find.text('0'), findsNothing);
+        await res(mine: false);
+        expect(find.byKey(const ValueKey('points')), findsNothing, reason: 'a wrong guess says netočno and shows no 0 either');
       });
 
       testWidgets('result: the standings list and a countdown to the next round', (t) async {

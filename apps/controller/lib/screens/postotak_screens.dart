@@ -343,8 +343,11 @@ class _ResultState extends State<PostotakResultScreen> with ScreenClock<Postotak
           decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(20)),
           child: Column(children: [
             Text(_label, key: const ValueKey('label'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: muted)),
-            const SizedBox(height: 6),
-            Text(points > 0 ? '+$points' : '0', key: const ValueKey('points'), style: TextStyle(fontSize: 64, fontWeight: FontWeight.w900, height: 1, color: points > 0 ? _green : muted)),
+            // No points: no big number (the board has none either); a grey 0 read as "you sent 0".
+            if (points > 0) ...[
+              const SizedBox(height: 6),
+              Text('+$points', key: const ValueKey('points'), style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w900, height: 1, color: _green)),
+            ],
           ]),
         ),
         if (standings.isNotEmpty) ...[
