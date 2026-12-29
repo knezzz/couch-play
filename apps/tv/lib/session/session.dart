@@ -853,7 +853,7 @@ class Session {
     _objasni?.setAway(target.id, true); // and Objasni counts it as gone
     _objasni?.kicked(target.id);
     _koliko?.setAway(target.id, true);
-    _fora?.setAway(target.id, true);
+    _fora?.setAway(target.id, true, kicked: true);
     _postotak?.setAway(target.id, true, kicked: true);
     _skala?.setAway(target.id, true);
     _blef?.setAway(target.id, true);
