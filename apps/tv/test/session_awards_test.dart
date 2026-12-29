@@ -24,25 +24,36 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Curve: the longest time alive in a round reaches the right player as Žilavost', (t) async {
+  testWidgets('Curve: the longest time alive in a round reaches a player who is not first by score', (t) async {
     final s = Session(random: Random(1));
-    final a = join(s, 'Ana', token: 'ta'), b = join(s, 'Ben', token: 'tb');
-    a.say(const StartGame(GameKind.curve, null));
+    final ps = [join(s, 'Ana', token: 'ta'), join(s, 'Ben', token: 'tb'), join(s, 'Cva', token: 'tc')];
+    ps[0].say(const StartGame(GameKind.curve, null));
     await t.pump();
-    final aid = a.sent.whereType<Welcome>().first.playerId, bid = b.sent.whereType<Welcome>().first.playerId;
+    final id = [for (final p in ps) p.sent.whereType<Welcome>().first.playerId];
     final sim = s.sim!;
     for (var i = 0; i < 60 * 300 && !sim.roundOver; i++) {
       sim.tick();
     }
-    final lived = sim.awardStats['survival']!; // by colour: 0 is Ana, 1 is Ben
-    s.finishGame({aid: 9, bid: 1});
-    final want = lived[1]! > lived[0]! ? (bid, lived[1]!) : (aid, lived[0]!);
-    final got = s.awards.where((x) => x.id == 'curve-survival').toList();
-    if (want.$2 == 0) {
-      expect(got, isEmpty);
-    } else {
-      expect([got.single.playerId, got.single.value], [want.$1, want.$2]);
-    }
+    final lived = sim.awardStats['survival']!; // by colour 0..2, same order as ps
+    final most = lived.values.reduce((x, y) => x > y ? x : y);
+    final first = lived.entries.firstWhere((e) => e.value < most, orElse: () => fail('all lived equally long: $lived')).key;
+    s.finishGame({for (var c = 0; c < 3; c++) id[c]: c == first ? 9 : 1}); // the shortest-lived is first by score
+    expect(s.placements.first.playerId, id[first]);
+    final award = s.awards.where((x) => x.id == 'curve-survival').single;
+    expect(award.playerId, isNot(id[first]));
+    expect(award.value, most);
+    s.dispose();
+  });
+
+  test('Ideja: the best single round wins the award, not the one first by score', () {
+    final s = Session(random: Random(1));
+    final ps = <FakePeer>[for (var i = 0; i < 3; i++) join(s, 'P$i', token: 't$i')];
+    final id = [for (final p in ps) p.sent.whereType<Welcome>().first.playerId];
+    s.finishGame({id[0]: 20, id[1]: 9, id[2]: 8}, game: 'Ideja', kind: GameKind.ideja, stats: {
+      'millions': {id[0]: 3, id[1]: 5},
+    });
+    expect(s.placements.first.playerId, id[0]);
+    expect(s.awards.single, Award('ideja-millions', id[1], 5));
     s.dispose();
   });
 
