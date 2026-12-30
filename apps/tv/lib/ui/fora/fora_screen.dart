@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../postotak/postotak_screen.dart' show scoreCards;
 import '../join_corner.dart';
+import '../status_strip.dart';
 import '../tv_theme.dart';
 
 const _green = Color(0xFF2ECC71);
@@ -19,7 +20,6 @@ class ForaText {
   static const everyone = 'svi';
   static const vote = 'Glasaju:';
   static const everyoneButPair = 'svi osim para';
-  static const pair = 'Par:';
   static const finishOnPhone = 'Dovrši odgovorom na mobitelu';
   static const writeHint = 'Najviše 60 znakova. Nitko ne zna tko ima isti zadatak.';
   static const written = 'Napisali:';
@@ -112,7 +112,7 @@ class ForaScreen extends StatelessWidget {
     final who = switch (b.stage) {
       ForaStageView.write => [const Text('${ForaText.write} ', style: TextStyle(fontSize: 40, color: tvMuted)), const Text(ForaText.everyone, style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))],
       ForaStageView.vote => [const Text('${ForaText.vote} ', style: TextStyle(fontSize: 40, color: tvMuted)), const Text(ForaText.everyoneButPair, style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText))],
-      ForaStageView.reveal => [const Text('${ForaText.pair} ', style: TextStyle(fontSize: 40, color: tvMuted)), Flexible(child: Text(b.group.map((p) => p.name).join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)))],
+      ForaStageView.reveal => const <Widget>[], // the cards name the authors
     };
     return SizedBox(
       height: 96,
@@ -167,32 +167,45 @@ class ForaScreen extends StatelessWidget {
   Widget _card(int i, String head, String text, {List<Widget> foot = const []}) => Expanded(
         child: Container(
           key: ValueKey('card-$i'),
-          padding: const EdgeInsets.all(48),
+          padding: const EdgeInsets.all(28),
           decoration: BoxDecoration(color: tvSurface, border: Border(top: BorderSide(color: _letterColors[i], width: 14))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(head, style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: _letterColors[i])),
-            const SizedBox(height: 24),
-            Expanded(
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 700), child: Text(ForaText.quoted(text), style: const TextStyle(fontSize: 80, fontWeight: FontWeight.w900, height: 1.1, color: tvText)))),
-              ),
-            ),
+            const SizedBox(height: 16),
+            Expanded(child: Align(alignment: Alignment.centerLeft, child: _answer(text))),
             ...foot,
           ]),
         ),
       );
 
+  /// The answer at the biggest size that fits the room it has, never under 40 px (a long one wraps instead of shrinking).
+  Widget _answer(String text) => LayoutBuilder(builder: (context, c) {
+        final quoted = ForaText.quoted(text);
+        final base = DefaultTextStyle.of(context).style;
+        TextStyle style(double size) => base.merge(TextStyle(fontSize: size, fontWeight: FontWeight.w900, height: 1.1, color: tvText));
+        var size = 40.0;
+        for (final s in const [80.0, 64.0, 52.0, 44.0]) {
+          final tp = TextPainter(text: TextSpan(text: quoted, style: style(s)), textDirection: TextDirection.ltr)..layout(maxWidth: c.maxWidth);
+          final fits = tp.height <= c.maxHeight;
+          tp.dispose();
+          if (fits) {
+            size = s;
+            break;
+          }
+        }
+        return Text(quoted, style: style(size));
+      });
+
   Widget _cards(List<Widget> cards) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 30),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 460),
+          constraints: const BoxConstraints(maxHeight: 560),
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (var i = 0; i < cards.length; i++) ...[if (i > 0) const SizedBox(width: 56), cards[i]]]),
         ),
       );
 
   Widget _promptLine() => Padding(
-        padding: const EdgeInsets.only(top: 30),
+        padding: const EdgeInsets.only(top: 16),
         child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(b.prompt ?? '', key: const ValueKey('prompt'), style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w700, color: tvText))),
       );
 
@@ -210,54 +223,32 @@ class ForaScreen extends StatelessWidget {
         ),
       ]);
 
-  /// Voter faces (six at most, then "+N"), the count and the points; the room bonus gets its own line.
+  /// The count and the points (wrapping, never shrinking), the voter faces (six at most, then "+N"); the room bonus gets its own line.
   Widget _votes(ForaEntryView e) {
     final n = e.voters.length;
-    if (n == 0) return Text(ForaText.votes(0), style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: tvMuted));
+    final count = Text(ForaText.votes(n), style: TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: n == 0 ? tvMuted : tvText));
+    if (n == 0) return count;
     final shown = e.voters.take(6).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 14),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [for (final p in shown) Transform.translate(offset: const Offset(-14, 0), child: _face(p, 56))]),
-        ),
-        if (n > 6) Text('+${n - 6}', style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: tvText)),
-        const SizedBox(width: 24),
-        Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(ForaText.votes(n), style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: tvText)))),
-        const SizedBox(width: 20),
+      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 20, runSpacing: 4, children: [
+        count,
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
           decoration: const BoxDecoration(color: _green),
           child: Text(e.bonus ? '+$n +2' : '+$n', style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: tvInk)),
         ),
       ]),
+      const SizedBox(height: 8),
+      Row(children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 14),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [for (final p in shown) Transform.translate(offset: const Offset(-14, 0), child: _face(p, 56))]),
+        ),
+        if (n > 6) Text('+${n - 6}', style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: tvText)),
+      ]),
       if (e.bonus) const Text(ForaText.roomForOne, style: TextStyle(fontSize: 40, color: tvMuted)),
     ]);
   }
 
-  Widget _strip(String label, List<PlayerInfo> who, Set<int> done, String note) => SizedBox(
-        height: 56,
-        child: Row(children: [
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(children: [
-                Text('$label ', style: const TextStyle(fontSize: 40, color: tvMuted)),
-                for (final p in who)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 22),
-                    child: Opacity(
-                      key: ValueKey('done-${p.id}-${done.contains(p.id) ? 'yes' : 'no'}'),
-                      opacity: done.contains(p.id) ? 1 : 0.4,
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [_face(p, 56), const SizedBox(width: 8), Text(done.contains(p.id) ? '✓' : '…', style: const TextStyle(fontSize: 40, color: tvText))]),
-                    ),
-                  ),
-              ]),
-            ),
-          ),
-          const SizedBox(width: 24),
-          Text(note, style: const TextStyle(fontSize: 40, color: tvMuted)),
-        ]),
-      );
+  Widget _strip(String label, List<PlayerInfo> who, Set<int> done, String note) => StatusStrip(label: label, players: who, done: done, note: note, keyPrefix: 'done');
 }

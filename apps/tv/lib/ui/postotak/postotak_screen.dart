@@ -4,6 +4,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../join_corner.dart';
+import '../status_strip.dart';
 import '../tv_theme.dart';
 
 const _green = Color(0xFF2ECC71);
@@ -70,6 +71,8 @@ class PostotakBoard {
   final Set<int> answered;
   final PostotakRevealData? reveal;
 }
+
+const _gaugeScale = 0.8;
 
 /// Postotak on the TV: the setter picks, the others vote Više/Manje on a needle, then 100 figures fill to the truth.
 class PostotakScreen extends StatelessWidget {
@@ -176,63 +179,29 @@ class PostotakScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 40),
-          Padding(padding: const EdgeInsets.only(top: 20), child: SizedBox(width: 1200, height: 620, child: CustomPaint(painter: PostotakGauge(b.said!)))),
+          // 0.8 of the board's 1200 x 620 gauge: the question gets the room (its numbers are still drawn at 40 px).
+          Padding(padding: const EdgeInsets.only(top: 20), child: SizedBox(width: 1200 * _gaugeScale, height: 620 * _gaugeScale, child: CustomPaint(painter: PostotakGauge(b.said!)))),
         ]),
       );
 
-  Widget _voted() => SizedBox(
-        height: 56,
-        child: Row(children: [
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(children: [
-                const Text('${PostotakText.voted} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-                for (final p in b.players)
-                  if (p.id != b.setter.id)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 18),
-                      child: Opacity(
-                        key: ValueKey('voted-${p.id}-${b.answered.contains(p.id) ? 'yes' : 'no'}'),
-                        opacity: b.answered.contains(p.id) ? 1 : 0.4,
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          _face(p, 56),
-                          const SizedBox(width: 8),
-                          Text(b.answered.contains(p.id) ? '✓' : '…', style: const TextStyle(fontSize: 40, color: tvText)),
-                        ]),
-                      ),
-                    ),
-              ]),
-            ),
-          ),
-          const SizedBox(width: 24),
-          const Text(PostotakText.voteHidden, style: TextStyle(fontSize: 40, color: tvMuted)),
-        ]),
-      );
+  Widget _voted() => StatusStrip(label: PostotakText.voted, players: [for (final p in b.players) if (p.id != b.setter.id) p], done: b.answered, note: PostotakText.voteHidden, keyPrefix: 'voted');
 
+  /// Label and scores at 40 px; a crowd wraps onto a second row rather than shrinking.
   Widget _scores() {
     final names = b.players.length <= 8;
-    return SizedBox(
-      height: 56,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Row(children: [
-          const Text('${PostotakText.points}  ', style: TextStyle(fontSize: 40, color: tvMuted)),
-          for (final p in b.players)
-            Padding(
-              padding: const EdgeInsets.only(right: 28),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                _face(p, 48),
-                const SizedBox(width: 8),
-                Text(names ? '${p.name} ' : '', style: const TextStyle(fontSize: 40, color: tvText)),
-                Text('${b.totals[p.id] ?? 0}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
-              ]),
-            ),
-        ]),
-      ),
-    );
+    return Wrap(crossAxisAlignment: WrapCrossAlignment.center, runSpacing: 8, children: [
+      const Text('${PostotakText.points}  ', style: TextStyle(fontSize: 40, color: tvMuted)),
+      for (final p in b.players)
+        Padding(
+          padding: const EdgeInsets.only(right: 28),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            _face(p, 48),
+            const SizedBox(width: 8),
+            Text(names ? '${p.name} ' : '', style: const TextStyle(fontSize: 40, color: tvText)),
+            Text('${b.totals[p.id] ?? 0}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: tvText)),
+          ]),
+        ),
+    ]);
   }
 
   Widget _reveal(PostotakRevealData r) {
@@ -363,6 +332,8 @@ class PostotakGauge extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final k = size.width / 1200; // drawn in the board's 1200 x 620, scaled to the box; the tick numbers stay 40 px
+    canvas.scale(k);
     canvas.drawArc(Rect.fromCircle(center: _c, radius: 480), pi, pi, false, Paint()
       ..color = tvRaised
       ..style = PaintingStyle.stroke
@@ -373,7 +344,7 @@ class PostotakGauge extends CustomPainter {
       ..strokeWidth = 6;
     for (final v in [0, 25, 50, 75, 100]) {
       canvas.drawLine(_at(v.toDouble(), 452), _at(v.toDouble(), 487), tick);
-      final tp = TextPainter(text: TextSpan(text: '$v', style: const TextStyle(fontSize: 40, color: tvMuted)), textDirection: TextDirection.ltr)..layout();
+      final tp = TextPainter(text: TextSpan(text: '$v', style: TextStyle(fontSize: 40 / k, color: tvMuted)), textDirection: TextDirection.ltr)..layout();
       final o = v == 0 ? const Offset(70, 560) : v == 100 ? const Offset(1130, 560) : _at(v.toDouble(), 535);
       tp.paint(canvas, o - Offset(tp.width / 2, tp.height / 2));
     }

@@ -2,7 +2,6 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tv/ui/fora/fora_screen.dart';
 import 'package:tv/ui/jeka/jeka_screen.dart';
 import 'package:tv/ui/join_corner.dart';
 import 'package:tv/ui/skala/skala_screen.dart';
@@ -10,7 +9,7 @@ import 'package:tv/ui/tv_theme.dart';
 
 import 'corner_room.dart';
 
-/// A normal 16-letter name shows whole in the header of Fora, Jeka and Skala at 1920, with the address line
+/// A normal 16-letter name shows whole in the header of Jeka and Skala (Fora's reveal names the pair in the card heads) at 1920, with the address line
 /// (640 px) beside it: the name's slot is every pixel the header has left, not a share of it.
 const _name = 'Konstantina Mari';
 
@@ -71,35 +70,6 @@ void main() {
         seconds: 30,
         secondsLeft: 17,
         answered: const {1},
-      )),
-    );
-  });
-
-  testWidgets('Fora: the pair\'s name shows whole at the reveal', (t) async {
-    await t.runAsync(loadFonts);
-    final ps = _ps();
-    await _whole(
-      t,
-      ForaScreen(ForaBoard(
-        stage: ForaStageView.reveal,
-        round: 2,
-        rounds: 3,
-        pair: 4,
-        pairs: 8,
-        prompt: 'Najgore ime za zubara',
-        players: ps,
-        totals: {for (final p in ps) p.id: 12},
-        seconds: 60,
-        secondsLeft: 33,
-        answered: const {2, 3},
-        voters: const {2, 3},
-        voted: const {3},
-        ballot: const ['Doktor Zubić', 'Zubo Zubić'],
-        group: [ps[0]],
-        entries: [
-          ForaEntryView(ps[0], 'Doktor Zubić', [ps[2]], 1, true),
-          ForaEntryView(ps[1], 'Zubo Zubić', const [], 0, false),
-        ],
       )),
     );
   });
