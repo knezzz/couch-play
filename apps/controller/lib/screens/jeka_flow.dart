@@ -50,13 +50,14 @@ class JekaFlow extends StatelessWidget {
       if (g.canGuess) {
         return JekaGuessScreen(key: ValueKey('jeka-guess-$tag'), me: me, seconds: g.seconds, sent: g.sent != null, onSend: (t) => conn.send(JekaGuess(t)));
       }
-      return JekaGuesserWaitScreen(key: ValueKey('jeka-look-$tag'), me: me, note: JekaStrings.lookAtTv);
+      return JekaGuesserWaitScreen(key: ValueKey('jeka-look-$tag'), me: me, title: JekaStrings.watchTv, note: JekaStrings.lookAtTv);
     }
     if (c != null) {
       if (c.canCheck) {
         return JekaHostScreen(key: ValueKey('jeka-check-$tag'), me: me, clues: c.clues, seconds: c.seconds, onCross: (a, b) => conn.send(JekaCross(a, b)), onDone: () => conn.send(const JekaDone()));
       }
-      return JekaGuesserWaitScreen(key: ValueKey('jeka-wait-$tag'), me: me, note: JekaStrings.hostChecking);
+      // The guesser keeps "Ti pogađaš"; writers who are done watch the TV.
+      return JekaGuesserWaitScreen(key: ValueKey('jeka-wait-$tag'), me: me, title: w.guesserId == myId ? JekaStrings.youGuess : JekaStrings.watchTv, note: JekaStrings.hostChecking);
     }
     if (w.guesserId == myId) return JekaGuesserWaitScreen(key: ValueKey('jeka-guesser-$tag'), me: me);
     final guesserName = lobby.players.where((p) => p.id == w.guesserId).firstOrNull?.name ?? '';

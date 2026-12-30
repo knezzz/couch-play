@@ -15,6 +15,7 @@ class JekaStrings {
   static const sendClue = 'Pošalji trag';
   static const clueSent = 'Trag je poslan.';
   static const youGuess = 'Ti pogađaš';
+  static const watchTv = 'Gledaj TV';
   static const lookAtTv = 'Pogledaj tragove na TV-u.';
   static const hostChecking = 'Domaćin provjerava tragove.';
   static const youGuessNote = 'Ne gledaj tuđe mobitele. Ostali pišu tragove.';
@@ -102,11 +103,15 @@ class _WriteState extends State<JekaWriteScreen> with ScreenClock<JekaWriteScree
   }
 }
 
-/// The guesser while the others write and the host checks: nothing to do, and no word.
+/// A waiting screen: the guesser while the others write and the host checks (nothing to do, and no word), or
+/// anyone else with something to watch on the TV ([title] "Gledaj TV").
 class JekaGuesserWaitScreen extends StatelessWidget {
-  const JekaGuesserWaitScreen({required this.me, this.score, this.note = JekaStrings.youGuessNote, super.key});
+  const JekaGuesserWaitScreen({required this.me, this.score, this.note = JekaStrings.youGuessNote, this.title = JekaStrings.youGuess, super.key});
   final PlayerInfo me;
   final String note;
+
+  /// "Ti pogađaš" only for the guesser; everybody else waiting gets "Gledaj TV".
+  final String title;
   final int? score;
 
   @override
@@ -118,7 +123,7 @@ class JekaGuesserWaitScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(20)),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              const Text(JekaStrings.youGuess, textAlign: TextAlign.center, style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900)),
+              Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900)),
               const SizedBox(height: 12),
               Text(note, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: muted, height: 1.3)),
             ]),

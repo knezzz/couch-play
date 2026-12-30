@@ -108,4 +108,38 @@ void main() {
     await _send(t, c, const JekaResult(word: 'bicikl', guess: 'x', right: false, points: 0, total: 0));
     expect(find.text('bicikl'), findsOneWidget);
   });
+
+  testWidgets('Jeka: only the guesser is told "Ti pogađaš"; writers and the checker who are done watch the TV', (t) async {
+    // The guesser (id 1): write step, check step.
+    var c = await _app(t, 1);
+    await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 45, guesserId: 1));
+    expect(find.text('Ti pogađaš'), findsOneWidget);
+    await _send(t, c, const JekaCheck(seconds: 15, canCheck: false, clues: []));
+    expect(find.text('Ti pogađaš'), findsOneWidget, reason: 'the guesser keeps it while the host checks');
+    await _send(t, c, const JekaGuessAsk(seconds: 30, canGuess: true, clues: ['a']));
+    expect(find.byKey(const ValueKey('blef-field')), findsOneWidget);
+
+    // A writer (id 2) who is waiting: the check step, then the guess step.
+    c = await _app(t, 2);
+    await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 45, guesserId: 1, word: 'bicikl', sent: 'pedala'));
+    await _send(t, c, const JekaCheck(seconds: 15, canCheck: false, clues: []));
+    expect(find.text('Ti pogađaš'), findsNothing);
+    expect(find.text('Gledaj TV'), findsOneWidget);
+    expect(find.text('Domaćin provjerava tragove.'), findsOneWidget);
+    await _send(t, c, const JekaGuessAsk(seconds: 30, canGuess: false, clues: ['a']));
+    expect(find.text('Ti pogađaš'), findsNothing);
+    expect(find.text('Gledaj TV'), findsOneWidget);
+    expect(find.text('Pogledaj tragove na TV-u.'), findsOneWidget);
+
+    // The checker (id 0) after Gotovo: the sent screen, then the guess step: watch the TV.
+    c = await _app(t, 0);
+    await _send(t, c, const JekaWrite(number: 1, total: 4, seconds: 45, guesserId: 1, word: 'bicikl'));
+    await _send(t, c, const JekaCheck(seconds: 15, canCheck: true, clues: ['A', 'B']));
+    await t.tap(find.byKey(const ValueKey('done')));
+    await t.pump();
+    expect(find.text('Ti pogađaš'), findsNothing);
+    await _send(t, c, const JekaGuessAsk(seconds: 30, canGuess: false, clues: ['A']));
+    expect(find.text('Ti pogađaš'), findsNothing);
+    expect(find.text('Gledaj TV'), findsOneWidget);
+  });
 }
