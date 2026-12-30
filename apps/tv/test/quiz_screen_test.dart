@@ -266,6 +266,7 @@ void main() {
       final tile = find.byKey(const ValueKey('tile-1'));
       expect(find.descendant(of: tile, matching: find.byType(PlayerDot)).evaluate().length, lessThanOrEqualTo(3));
       expect(find.descendant(of: tile, matching: find.text('+6')), findsOneWidget, reason: '8 voters: 2 dots and +6');
+      expect(t.getRect(find.descendant(of: tile, matching: find.text('+6'))).height, greaterThanOrEqualTo(40 - 0.5), reason: 'the +N marker is drawn at 40 px');
       final answer = find.descendant(of: tile, matching: find.text('A fairly long wrong answer here'));
       expect(t.getSize(answer).width, greaterThan(150), reason: 'the answer keeps its room');
       // 1 or 2 voters never show a +N.

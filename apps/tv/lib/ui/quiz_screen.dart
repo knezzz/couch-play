@@ -654,8 +654,11 @@ class _Voters extends StatelessWidget {
 
   static const _dot = 44.0, _step = 24.0, _max = 3;
 
+  /// The "+N" marker is a pill, 40 px text ("+13" at 16 players).
+  static const _more = 84.0;
+
   /// How much of a tile the faces of [n] voters take, with the gap before them.
-  static double width(int n) => n == 0 ? 0 : 12 + _dot + _step * (min(n, _max) - 1);
+  static double width(int n) => n == 0 ? 0 : n > _max ? 12 + _step * (_max - 1) + _more : 12 + _dot + _step * (n - 1);
 
   @override
   Widget build(BuildContext context) {
@@ -666,7 +669,7 @@ class _Voters extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: 12),
       child: SizedBox(
-        width: _dot + _step * (count - 1),
+        width: more ? _step * shown + _more : _dot + _step * (count - 1),
         height: _dot,
         child: Stack(
           children: [
@@ -684,12 +687,12 @@ class _Voters extends StatelessWidget {
               Positioned(
                 left: shown * _step,
                 child: Container(
-                  width: _dot,
+                  width: _more,
                   height: _dot,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: tvRaised,
-                    shape: BoxShape.circle,
+                    borderRadius: BorderRadius.circular(_dot / 2),
                     border: Border.all(color: Colors.white, width: 2),
                   ),
                   child: Text(
@@ -698,7 +701,8 @@ class _Voters extends StatelessWidget {
                     softWrap: false,
                     overflow: TextOverflow.visible,
                     style: const TextStyle(
-                      fontSize: 22,
+                      fontSize: 40,
+                      height: 1.0,
                       fontWeight: FontWeight.w700,
                       color: tvText,
                     ),

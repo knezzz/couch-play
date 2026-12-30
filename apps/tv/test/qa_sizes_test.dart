@@ -45,6 +45,9 @@ void main() {
       await t.runAsync(loadFonts);
       final ps = _ps(n);
       await _at(t, Scaffold(body: Padding(padding: const EdgeInsets.all(48), child: Align(alignment: Alignment.bottomCenter, child: ScoreStrip(players: ps, totals: {for (final p in ps) p.id: 11700}, points: {for (final p in ps.take(scorers)) p.id: 880})))));
+      // The gains are on screen while the chips show (they fade after 3 s, by design: see below).
+      expect(find.text('+880'), findsNWidgets(scorers), reason: '$n players: one +880 per scorer');
+      expect(t.widget<FadeTransition>(find.byKey(const ValueKey('strip-chip-0')).first.evaluate().isEmpty ? find.byType(FadeTransition).first : find.ancestor(of: find.byKey(const ValueKey('strip-chip-0')), matching: find.byType(FadeTransition)).first).opacity.value, 1.0);
       final texts = [for (final e in find.descendant(of: find.byKey(const ValueKey('score-strip')), matching: find.byType(Text)).evaluate()) e];
       expect(texts, isNotEmpty);
       if (n == 16 && scorers == 16) {
@@ -69,6 +72,16 @@ void main() {
       }
     });
   }
+
+  testWidgets('Quiz strip: the +N chips fade after 3 s (by design): a render taken later shows totals only', (t) async {
+    await t.runAsync(loadFonts);
+    final ps = _ps(4);
+    await _at(t, Scaffold(body: ScoreStrip(players: ps, totals: {for (final p in ps) p.id: 11700}, points: {for (final p in ps) p.id: 880})));
+    FadeTransition chip() => t.widget<FadeTransition>(find.ancestor(of: find.byKey(const ValueKey('strip-chip-0')), matching: find.byType(FadeTransition)).first);
+    expect(chip().opacity.value, 1.0);
+    await t.pump(const Duration(seconds: 4));
+    expect(chip().opacity.value, 0.0);
+  });
 
   testWidgets('Results with 3 awards at 4 players: rank scores drawn at 40 px', (t) async {
     await t.runAsync(loadFonts);
