@@ -222,7 +222,7 @@ class SkalaScreen extends StatelessWidget {
   }
 
   Widget _legend(Color c, String t) => Row(mainAxisSize: MainAxisSize.min, children: [
-        Text('■ ', style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: c)),
+        Container(width: 28, height: 28, margin: const EdgeInsets.only(right: 12), decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(6))),
         Text(t, style: const TextStyle(fontSize: 40, color: tvMuted)),
       ]);
 

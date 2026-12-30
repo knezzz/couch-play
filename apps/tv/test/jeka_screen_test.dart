@@ -79,8 +79,10 @@ void main() {
       JekaEntryView(_ps[3], 'kotač', true, 0),
     ]);
     await _show(t, _b(JekaStageView.reveal, reveal: r));
-    expect(find.text('bicikl'), findsOneWidget, reason: 'the word; the guess line reads "✓ Igrac0: bicikl"');
-    expect(find.text('✓ Igrac0: bicikl'), findsOneWidget);
+    expect(find.text('bicikl'), findsOneWidget, reason: 'the word; the guess line is a check icon, then "Igrac0: bicikl"');
+    final line = find.byKey(const ValueKey('guess'));
+    expect(t.widget<Text>(line).textSpan!.toPlainText(includePlaceholders: false), 'Igrac0: bicikl');
+    expect(find.descendant(of: line, matching: find.byIcon(Icons.check)), findsOneWidget);
     expect(find.text('+1'), findsNWidgets(4), reason: 'two pills and two score cards');
     expect(find.text('+2'), findsOneWidget);
     final crossed = t.widget<Text>(find.text('kotač'));
