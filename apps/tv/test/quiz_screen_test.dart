@@ -8,6 +8,8 @@ import 'package:tv/strings.dart';
 import 'package:tv/ui/quiz_screen.dart';
 import 'package:tv/ui/tv_theme.dart';
 
+import 'corner_room.dart';
+
 const _svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="red"/></svg>';
 final _long = 'Extraordinarily long answer text that goes on and on ' * 3;
 
@@ -38,7 +40,8 @@ QuizScreen _quiz({int? correct, List<String>? choices, bool svg = true, Map<int,
       totals: const {0: 0, 1: 2710, 2: 12480, 3: 0},
     );
 
-Future<void> _pump(WidgetTester t, QuizScreen s) {
+Future<void> _pump(WidgetTester t, QuizScreen s) async {
+  await t.runAsync(loadFonts); // real widths: the strip's 40 px lines do not fit in the test font
   _big(t);
   return t.pumpWidget(MaterialApp(theme: tvTheme(), home: s));
 }
@@ -182,7 +185,7 @@ void main() {
       expect(t.widget<FadeTransition>(find.ancestor(of: find.byKey(const ValueKey('strip-chip-1')), matching: find.byType(FadeTransition)).first).opacity.value, 0);
     });
 
-    testWidgets('Score strip, 16 players: only the scorers, names 40 px, two rows past 8', (t) async {
+    testWidgets('Score strip, 16 players: only the scorers, names 40 px, rows of 4 past 8', (t) async {
       _big(t);
       final ps = [for (var i = 0; i < 16; i++) PlayerInfo(i, 'Igrac $i', i, true, 0, character: characterIds[i % characterIds.length])];
       await t.pumpWidget(MaterialApp(
@@ -207,7 +210,7 @@ void main() {
         expect(find.byKey(ValueKey('strip-tile-$i')), i < 12 ? findsOneWidget : findsNothing, reason: 'player $i');
       }
       final tops = {for (var i = 0; i < 12; i++) t.getTopLeft(find.byKey(ValueKey('strip-tile-$i'))).dy};
-      expect(tops, hasLength(2), reason: '12 scorers: two rows of 6');
+      expect(tops, hasLength(3), reason: '12 scorers: three rows of 4');
       expect(_fs(t, find.text('Igrac 3')), 40);
     });
 

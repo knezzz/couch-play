@@ -5,10 +5,10 @@ import 'tv_theme.dart';
 
 /// Board UiScoreStrip / UiScoreStrip16: a strip of player tiles along the bottom of a scoring reveal.
 /// Each tile has the player's character (with their shape), name and score; a "+N" chip shows for [chipSeconds]
-/// for those who scored, then fades. Up to 4 players: everyone, one row of big tiles, the chip above the tile.
-/// 5 to 8: everyone, two compact rows of up to 4 (no face), the chip on the tile's corner. Every name and
-/// score is 40 px (the TV floor), never scaled: a long name is cut with "…".
-/// From 9 players only the scorers are shown (names 40 px, no face), rows of up to 6.
+/// for those who scored, then fades. Every name, total and chip is 40 px (the TV floor), never scaled: a long
+/// name is cut with "…". Up to 4 players: everyone, one row of tiles with face, name, and total + chip below it.
+/// 5 to 8: the same without the face, two rows of 4. From 9 players only the scorers, chip and name (no
+/// total: it does not fit at 40 px), rows of 4.
 class ScoreStrip extends StatefulWidget {
   const ScoreStrip({required this.players, required this.totals, required this.points, this.chipSeconds = 3, super.key});
 
@@ -51,8 +51,8 @@ class _ScoreStripState extends State<ScoreStrip> with SingleTickerProviderStateM
         if (!_scorersOnly || _won(p) > 0) p,
     ];
     if (shown.isEmpty) return const SizedBox.shrink(key: ValueKey('score-strip'));
-    // Scorers only (9+): rows of up to 6, evenly filled; else rows of 4.
-    final perRow = _scorersOnly ? 6 : 4;
+    // Rows of 4, evenly filled.
+    const perRow = 4;
     final lines = (shown.length + perRow - 1) ~/ perRow;
     final each = (shown.length + lines - 1) ~/ lines;
     final rows = [for (var i = 0; i < shown.length; i += each) shown.sublist(i, i + each > shown.length ? shown.length : i + each)];
@@ -60,11 +60,9 @@ class _ScoreStripState extends State<ScoreStrip> with SingleTickerProviderStateM
       key: const ValueKey('score-strip'),
       mainAxisSize: MainAxisSize.min,
       children: [
-        // The corner chips of the compact rows hang over the tiles' top edge.
-        if (_compact) const SizedBox(height: 14),
         for (final row in rows)
           Padding(
-            padding: EdgeInsets.only(top: rows.length > 1 && row != rows.first ? 8 : 0),
+            padding: EdgeInsets.only(top: row != rows.first ? 8 : 0),
             child: Row(
               children: [
                 for (final p in row) ...[
@@ -80,89 +78,57 @@ class _ScoreStripState extends State<ScoreStrip> with SingleTickerProviderStateM
 
   Color _color(PlayerInfo p) => playerColors[p.colorIndex % playerColors.length];
 
-  Widget _chip(PlayerInfo p, double fontSize) => FadeTransition(
+  Widget _chip(PlayerInfo p) => FadeTransition(
         opacity: _fade,
         child: Container(
           key: ValueKey('strip-chip-${p.id}'),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(color: const Color(0xFF2ECC71), borderRadius: BorderRadius.circular(999)),
-          child: Text('+${_won(p)}', style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w900, height: 1.1, color: tvInk)),
+          child: Text('+${_won(p)}', maxLines: 1, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, height: 1.0, color: tvInk)),
         ),
       );
 
-  /// Up to 8 players: the chip above, then the face, the name and the total.
-  Widget _tile(PlayerInfo p) => Column(
-        mainAxisSize: MainAxisSize.min,
+  /// The name over the total (and the chip beside it), 40 px each.
+  Widget _lines(PlayerInfo p, {Color? nameColor}) => Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 30, child: _won(p) > 0 ? Align(alignment: Alignment.bottomCenter, child: _chip(p, 26)) : null),
-          const SizedBox(height: 4),
-          Container(
-            key: ValueKey('strip-tile-${p.id}'),
-            height: 92,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(24)),
-            child: Row(
-              children: [
-                PlayerDot(_color(p), size: 60, character: p.character),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // 40 px, never scaled: a name too long for the tile is cut with "…" (16 letters is the longest).
-                      Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _text),
-                      Text(grouped(widget.totals[p.id] ?? 0), maxLines: 1, style: _text.copyWith(fontWeight: FontWeight.w900)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _text.copyWith(color: nameColor ?? tvText)),
+          Row(children: [
+            Text(grouped(widget.totals[p.id] ?? 0), maxLines: 1, style: _text.copyWith(fontWeight: FontWeight.w900)),
+            if (_won(p) > 0) ...[const SizedBox(width: 12), _chip(p)],
+          ]),
         ],
       );
 
-  /// 5 to 8 players: name and total on one line (no face: it would take the name's room), the chip on the
-  /// corner. 40 px; a name that does not fit is cut with "…".
-  Widget _small(PlayerInfo p) => Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            key: ValueKey('strip-tile-${p.id}'),
-            height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(20)),
-            child: Row(
-              children: [
-                Expanded(child: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _text.copyWith(color: _color(p)))),
-                const SizedBox(width: 10),
-                Text(grouped(widget.totals[p.id] ?? 0), maxLines: 1, style: _text.copyWith(fontWeight: FontWeight.w900)),
-              ],
-            ),
-          ),
-          if (_won(p) > 0) Positioned(top: -14, right: 10, child: _chip(p, 24)),
-        ],
+  /// Up to 4 players: the face, then name over total + chip.
+  Widget _tile(PlayerInfo p) => Container(
+        key: ValueKey('strip-tile-${p.id}'),
+        height: 100,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(24)),
+        child: Row(children: [PlayerDot(_color(p), size: 60, character: p.character), const SizedBox(width: 12), Expanded(child: _lines(p))]),
       );
 
-  /// From 9 players: one tile per scorer, the chip first, the name at 40 px.
+  /// 5 to 8 players: no face (it would take the name's room); the name in the player's colour.
+  Widget _small(PlayerInfo p) => Container(
+        key: ValueKey('strip-tile-${p.id}'),
+        height: 100,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(20)),
+        child: _lines(p, nameColor: _color(p)),
+      );
+
+  /// From 9 players: one tile per scorer, the chip then the name.
   Widget _inline(PlayerInfo p) => Container(
         key: ValueKey('strip-tile-${p.id}'),
-        height: 54,
+        height: 56,
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(color: tvSurface, borderRadius: BorderRadius.circular(16)),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _chip(p, 28),
-              const SizedBox(width: 10),
-              Text(p.name, maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.1, color: tvText)),
-              const SizedBox(width: 12),
-              Text(grouped(widget.totals[p.id] ?? 0), maxLines: 1, style: const TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w900, color: tvText)),
-            ],
-          ),
-        ),
+        child: Row(children: [
+          _chip(p),
+          const SizedBox(width: 10),
+          Expanded(child: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _text.copyWith(color: _color(p)))),
+        ]),
       );
 }

@@ -98,10 +98,11 @@ class _ProgressBarState extends State<ProgressBar> with SingleTickerProviderStat
                 builder: (_, child) => Transform.scale(scale: 1 + 0.15 * _pulse.value, child: child),
                 child: Container(
                   key: const ValueKey('progress-target'),
-                  width: 64,
-                  height: 64,
+                  // A disc for 1-2 digits; 100 and 150 (the largest real targets) widen it to a pill, the number stays 40 px.
+                  constraints: const BoxConstraints(minWidth: 64, minHeight: 64),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: tvText, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: tvText, borderRadius: BorderRadius.circular(32)),
                   child: Text('$t', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: tvInk)),
                 ),
               ),

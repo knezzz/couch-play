@@ -142,7 +142,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.topLeft,
                           child: SizedBox(
-                            width: 1104,
+                            width: 1024, // 1728 - 64 - the 640 px awards panel: no scaling with three awards
                             child: Column(
                               children: [
                                 for (final pl in widget.placements) ...[

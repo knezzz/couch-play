@@ -10,6 +10,8 @@ import 'package:tv/strings.dart';
 import 'package:tv/ui/curve/round_break_card.dart';
 import 'package:tv/ui/tv_theme.dart';
 
+import 'corner_room.dart';
+
 import 'session_test.dart' show join;
 
 /// Task 37: no bar during play; after each round the scores show for a few seconds
@@ -21,7 +23,8 @@ List<BreakPlayer> _four() => const [
       BreakPlayer(name: 'Robot 1', colorIndex: 4, character: 'panda', score: 4),
     ];
 
-Future<void> _pump(WidgetTester t, Widget w) {
+Future<void> _pump(WidgetTester t, Widget w) async {
+  await t.runAsync(loadFonts); // real widths: a 2-digit target is a 64 px disc, not a wider pill
   t.view
     ..physicalSize = const Size(1920, 1080)
     ..devicePixelRatio = 1;

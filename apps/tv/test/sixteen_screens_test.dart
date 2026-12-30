@@ -46,6 +46,17 @@ Future<void> fonts() async {
 
 final _shots = Platform.environment['SHOTS'] != null;
 
+/// A name in a Quiz score-strip tile at 5+ players is cut with "…" by design (40 px, never scaled; reported).
+bool _inStrip(RenderParagraph o) {
+  var strip = false;
+  (o.debugCreator as DebugCreator?)?.element.visitAncestorElements((e) {
+    final k = e.widget.key;
+    if (k is ValueKey<String> && k.value.startsWith('strip-tile-')) strip = true;
+    return !strip;
+  });
+  return strip;
+}
+
 /// What is wrong with the screen as laid out: cut text, text off the screen, text on text.
 List<String> faults(WidgetTester t) {
   final bad = <String>[];
@@ -54,7 +65,7 @@ List<String> faults(WidgetTester t) {
     if (o is RenderOpacity) opacity *= o.opacity;
     if (o is RenderParagraph && opacity > 0) {
       final text = o.text.toPlainText();
-      if (o.didExceedMaxLines) bad.add('cut "$text"');
+      if (o.didExceedMaxLines && !_inStrip(o)) bad.add('cut "$text"');
       // The glyphs, not the box: a stretched or padded box may be wider than what is painted.
       final boxes = o.getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: text.length));
       if (boxes.isNotEmpty && text.codeUnits.any((c) => c < 0xE000)) {

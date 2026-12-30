@@ -9,6 +9,7 @@ import 'package:tv/main.dart';
 import 'package:tv/session/session.dart';
 
 import 'session_test.dart' show join;
+import 'corner_room.dart';
 
 /// The BRAVIA logged 60 frames a second on the home (3624-3639 a minute). An idle home
 /// must ask for no frames at all while nothing changes, not one per vsync.
@@ -81,6 +82,7 @@ void main() {
   // The BRAVIA logged 60 frames a second (12-24 tickers) on the home AFTER phones joined and a game was
   // played. This walks that real path: join four phones, play a whole quiz, results, back to the home.
   testWidgets('the home after joined phones and a whole quiz game asks for no frames', (t) async {
+    await t.runAsync(loadFonts); // real widths: the Quiz strip's 40 px lines do not fit in the test font
     t.view
       ..physicalSize = const Size(1920, 1080)
       ..devicePixelRatio = 1;
