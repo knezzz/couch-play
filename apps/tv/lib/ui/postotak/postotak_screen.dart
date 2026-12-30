@@ -276,7 +276,7 @@ Widget scoreCards({required List<PlayerInfo> players, required Map<int, int> tot
     child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
       for (final p in players)
         Padding(
-          padding: EdgeInsets.only(right: wide ? 20 : 12),
+          padding: EdgeInsets.only(right: wide ? 15 : 12), // 8 x (200 + 15) fits the 1728 px row
           child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
             Container(
               width: w,

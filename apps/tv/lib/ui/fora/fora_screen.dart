@@ -170,7 +170,7 @@ class ForaScreen extends StatelessWidget {
           padding: const EdgeInsets.all(28),
           decoration: BoxDecoration(color: tvSurface, border: Border(top: BorderSide(color: _letterColors[i], width: 14))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(head, style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: _letterColors[i])),
+            Text(head, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: _letterColors[i])),
             const SizedBox(height: 16),
             Expanded(child: Align(alignment: Alignment.centerLeft, child: _answer(text))),
             ...foot,
