@@ -24,6 +24,8 @@ const homeGames = [
   GameKind.ideja,
   GameKind.postotak,
   GameKind.skala,
+  GameKind.fora,
+  GameKind.jeka,
 ];
 
 /// The console home (docs/design/couchplay-screens/V2Home.dc.html), on a 1920x1080

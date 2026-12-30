@@ -54,6 +54,26 @@ Future<FakeConnection> _show(
 }
 
 void main() {
+  for (final kind in [GameKind.fora, GameKind.jeka]) {
+    testWidgets('${kind.name} is in the list, and the host\'s Igraj starts it', (t) async {
+      expect(supportedGames, contains(kind));
+      expect(supportedGames.indexOf(kind), greaterThan(supportedGames.indexOf(GameKind.skala)), reason: 'after Skala');
+      final four = LobbyState(
+        hostId: 0,
+        packs: _packs,
+        selected: kind,
+        settings: const GameSettings(),
+        players: [for (var i = 0; i < 4; i++) PlayerInfo(i, 'P$i', i, true, 0, character: characterIds[i])],
+      );
+      final c = await _show(t, four, 0);
+      expect(find.text(Strings.gameName(kind)), findsWidgets);
+      expect(find.byKey(const ValueKey('play')), findsOneWidget);
+      await t.ensureVisible(find.byKey(const ValueKey('play')));
+      await t.tap(find.byKey(const ValueKey('play')));
+      expect(c.sent.last, StartGame(kind, null));
+    });
+  }
+
   group('the game card and dots', () {
     testWidgets('the banner line follows the TV: players, then each setting', (
       t,
@@ -100,7 +120,7 @@ void main() {
         matching: find.byType(AnimatedContainer),
       );
       expect(dots, findsNWidgets(supportedGames.length));
-      expect(supportedGames.length, GameKind.values.length - 2); // no card yet for Fora, Jeka
+      expect(supportedGames.length, GameKind.values.length);
       double w(int i) => t.getSize(dots.at(i)).width;
       expect(w(0), 24 + 6); // 24 + the 3 px margins
       expect(w(1), 8 + 6);

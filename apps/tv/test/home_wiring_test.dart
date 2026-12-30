@@ -8,11 +8,11 @@ import 'package:tv/main.dart';
 import 'package:tv/session/session.dart';
 import 'package:tv/ui/home_screen.dart';
 
+import 'corner_room.dart';
 import 'session_test.dart' show FakePeer, join;
 
 /// The home inside the real app: what the host's phone and the remote do to it.
-// Postotak and Skala have no card until the board is accepted (Tasks 69, 70).
-final _games = GameKind.values.where((k) => k != GameKind.fora && k != GameKind.jeka).toList();
+final _games = GameKind.values.toList();
 
 void main() {
   late Session s;
@@ -62,6 +62,28 @@ void main() {
       expect(s.phase, isNot(Phase.curve));
       expect(s.phase, isNot(Phase.quiz));
       await t.pump(const Duration(seconds: 5)); // the notice goes away
+    });
+  }
+
+  for (final (kind, phase) in [(GameKind.fora, Phase.fora), (GameKind.jeka, Phase.jeka)]) {
+    testWidgets('${kind.name} is on the home after Skala, and the host\'s Igraj starts it', (t) async {
+      expect(homeGames.indexOf(kind), greaterThan(homeGames.indexOf(GameKind.skala)));
+      await t.runAsync(loadFonts); // the game's own screen draws 40 px lines: real widths
+      await start(t);
+      s.foraPacks = [ForaPack('p', 'P', [for (var i = 0; i < 24; i++) 'Prompt $i'])];
+      s.jekaPacks = [JekaPack('p', 'P', [for (var i = 0; i < 12; i++) 'Zvjezdarnica$i'])];
+      join(s, 'Cvita', token: 'tc');
+      join(s, 'Dino', token: 'td');
+      await t.pump();
+      a.say(SelectGame(kind));
+      await t.pump();
+      expect(s.selectedGame, kind);
+      a.say(StartGame(kind, null)); // the host's Igraj on the phone
+      await t.pump();
+      expect(s.phase, phase);
+      await t.pumpWidget(const SizedBox());
+      s.dispose();
+      await t.pump(const Duration(seconds: 5));
     });
   }
 

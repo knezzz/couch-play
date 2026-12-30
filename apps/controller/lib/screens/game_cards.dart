@@ -15,4 +15,6 @@ const supportedGames = [
   GameKind.ideja,
   GameKind.postotak,
   GameKind.skala,
+  GameKind.fora,
+  GameKind.jeka,
 ];
