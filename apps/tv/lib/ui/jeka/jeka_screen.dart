@@ -248,7 +248,14 @@ class JekaScreen extends StatelessWidget {
         // The guess is the point of the round: its own row, the whole line (name and up to 40 characters) wrapping if it must.
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: Text(r.guess == null ? '${b.guesser.name}: ${JekaText.noGuess}' : '${r.right ? '✓' : '✗'} ${b.guesser.name}: ${r.guess}', key: const ValueKey('guess'), style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: r.right ? _green : tvMuted)),
+          child: Text.rich(
+            key: const ValueKey('guess'),
+            TextSpan(children: [
+              if (r.guess != null) WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: const EdgeInsets.only(right: 10), child: Icon(r.right ? Icons.check : Icons.close, size: 44, color: r.right ? _green : tvMuted))),
+              TextSpan(text: r.guess == null ? '${b.guesser.name}: ${JekaText.noGuess}' : '${b.guesser.name}: ${r.guess}'),
+            ]),
+            style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: r.right ? _green : tvMuted),
+          ),
         ),
         SizedBox(height: r.entries.length <= 10 ? 20 : 12),
         Wrap(spacing: 24, runSpacing: r.entries.length <= 6 ? 24 : 12, children: [

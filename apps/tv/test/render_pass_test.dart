@@ -141,6 +141,17 @@ void main() {
         secondsLeft: 17,
         answered: answered,
       );
+  testWidgets('skala reveal legend: coloured boxes, not a glyph', (t) async {
+    await t.runAsync(loadFonts);
+    t.view
+      ..physicalSize = const Size(1920, 1080)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(app(SkalaScreen(SkalaBoard(number: 5, total: 12, giver: ps[14], left: 'a', right: 'b', clue: 'c', players: ps, totals: totals, seconds: 30, secondsLeft: 17, reveal: SkalaRevealData(target: 63, giverPoints: 2, rows: [for (final g in ps.take(7)) SkalaRow(g, 20 + g.id * 4, 1)])))));
+    await t.pump(const Duration(seconds: 3));
+    expect(find.text('■ '), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is Container && w.constraints?.maxWidth == 28 && w.constraints?.maxHeight == 28), findsNWidgets(3));
+  });
   scene('skala guess, 16 players', SkalaScreen(sb(answered: {0, 1, 2, 3, 4, 5, 6, 7, 8})));
   scene('skala guess, longest scale pair, longest giver name', SkalaScreen(sb(answered: {0, 1, 2, 3, 4, 5, 6, 7, 8}, wide: true, clue: 'Dvadeset i devet znakova ukupno')));
 
@@ -229,7 +240,9 @@ void main() {
   scene('jeka guess, 16 players', JekaScreen(jb(JekaStageView.guess)));
   for (final n in [2, 8, 14]) {
     scene('jeka reveal, ${ps[n].name.length}-letter guesser, 40-character guess whole', JekaScreen(jb(JekaStageView.reveal, guesser: n, guess: guess40)), also: (t) {
-      expect(t.widget<Text>(find.byKey(const ValueKey('guess'))).data, '✗ ${ps[n].name}: $guess40');
+      final line = find.byKey(const ValueKey('guess'));
+      expect(t.widget<Text>(line).textSpan!.toPlainText(includePlaceholders: false), '${ps[n].name}: $guess40');
+      expect(find.descendant(of: line, matching: find.byIcon(Icons.close)), findsOneWidget, reason: 'the cross is an icon, not a glyph');
     });
   }
 
