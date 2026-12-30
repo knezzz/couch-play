@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../postotak/postotak_screen.dart' show scoreCards;
 import '../join_corner.dart';
+import '../status_strip.dart';
 import '../tv_theme.dart';
 
 const _cold = Color(0xFF22B8F0), _hot = Color(0xFFFF4D6D);
@@ -144,47 +145,23 @@ class SkalaScreen extends StatelessWidget {
         Expanded(
           child: SizedBox(
             width: _barW,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                if (b.clue.isEmpty)
-                  Text(SkalaText.typing(b.giver.name), key: const ValueKey('typing'), style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w900, color: tvMuted))
-                else ...[
-                  Text(SkalaText.clueFrom(b.giver.name), style: const TextStyle(fontSize: 40, color: tvMuted)),
-                  Text(SkalaText.quoted(b.clue), key: const ValueKey('clue'), style: const TextStyle(fontSize: 120, fontWeight: FontWeight.w900, letterSpacing: -2, color: tvText)),
-                ],
-              ]),
-            ),
+            // Only the clue shrinks to fit; "Trag: name" stays 40 px.
+            child: Column(children: [
+              if (b.clue.isNotEmpty) Text(SkalaText.clueFrom(b.giver.name), style: const TextStyle(fontSize: 40, color: tvMuted)),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: b.clue.isEmpty
+                      ? Text(SkalaText.typing(b.giver.name), key: const ValueKey('typing'), style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w900, color: tvMuted))
+                      : Text(SkalaText.quoted(b.clue), key: const ValueKey('clue'), style: const TextStyle(fontSize: 120, fontWeight: FontWeight.w900, letterSpacing: -2, color: tvText)),
+                ),
+              ),
+            ]),
           ),
         ),
       ]);
 
-  Widget _sent() => SizedBox(
-        height: 56,
-        child: Row(children: [
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(children: [
-                const Text('${SkalaText.sentLabel} ', style: TextStyle(fontSize: 40, color: tvMuted)),
-                for (final p in b.players)
-                  if (p.id != b.giver.id)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 28),
-                      child: Opacity(
-                        key: ValueKey('sent-${p.id}-${b.answered.contains(p.id) ? 'yes' : 'no'}'),
-                        opacity: b.answered.contains(p.id) ? 1 : 0.4,
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [_face(p, 56), const SizedBox(width: 8), Text(b.answered.contains(p.id) ? '✓' : '…', style: const TextStyle(fontSize: 40, color: tvText))]),
-                      ),
-                    ),
-              ]),
-            ),
-          ),
-          const SizedBox(width: 24),
-          const Text(SkalaText.hidden, style: TextStyle(fontSize: 40, color: tvMuted)),
-        ]),
-      );
+  Widget _sent() => StatusStrip(label: SkalaText.sentLabel, players: [for (final p in b.players) if (p.id != b.giver.id) p], done: b.answered, note: SkalaText.hidden, keyPrefix: 'sent');
 
   Widget _zone(int target, int half, Color c, double opacity) {
     final lo = (target - half).clamp(0, 100), hi = (target + half).clamp(0, 100);

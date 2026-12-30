@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../postotak/postotak_screen.dart' show scoreCards;
 import '../join_corner.dart';
+import '../status_strip.dart';
 import '../tv_theme.dart';
 
 const _green = Color(0xFF2ECC71), _struck = Color(0xFF6A6A80);
@@ -237,18 +238,19 @@ class JekaScreen extends StatelessWidget {
   Widget _reveal() {
     final r = b.reveal!;
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
+      padding: EdgeInsets.only(top: r.entries.length > 10 ? 8 : 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
           const Text(JekaText.wordWas, style: TextStyle(fontSize: 40, color: tvMuted)),
           const SizedBox(width: 30),
-          Text(r.word, key: const ValueKey('word'), style: const TextStyle(fontSize: 160, fontWeight: FontWeight.w900, height: 1, color: tvText)),
-          const SizedBox(width: 30),
-          Flexible(
-            child: Text(r.guess == null ? '${b.guesser.name}: ${JekaText.noGuess}' : '${r.right ? '✓' : '✗'} ${b.guesser.name}: ${r.guess}', key: const ValueKey('guess'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 64, fontWeight: FontWeight.w900, color: r.right ? _green : tvMuted)),
-          ),
+          Flexible(child: Text(r.word, key: const ValueKey('word'), style: TextStyle(fontSize: r.entries.length > 10 ? 112 : 120, fontWeight: FontWeight.w900, height: 1, color: tvText))),
         ]),
-        SizedBox(height: r.entries.length <= 10 ? 28 : 16),
+        // The guess is the point of the round: its own row, the whole line (name and up to 40 characters) wrapping if it must.
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(r.guess == null ? '${b.guesser.name}: ${JekaText.noGuess}' : '${r.right ? '✓' : '✗'} ${b.guesser.name}: ${r.guess}', key: const ValueKey('guess'), style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: r.right ? _green : tvMuted)),
+        ),
+        SizedBox(height: r.entries.length <= 10 ? 20 : 12),
         Wrap(spacing: 24, runSpacing: r.entries.length <= 6 ? 24 : 12, children: [
           for (var i = 0; i < r.entries.length; i++)
             _pill(r.entries[i].text, r.entries.length, crossed: r.entries[i].crossed, foot: [_face(r.entries[i].author, r.entries.length <= 10 ? 56 : 48), if (!r.entries[i].crossed && r.entries[i].points > 0) _chip('+${r.entries[i].points}')]),
@@ -259,29 +261,5 @@ class JekaScreen extends StatelessWidget {
     );
   }
 
-  Widget _strip(String label, List<PlayerInfo> who, Set<int> done, String note) => SizedBox(
-        height: 56,
-        child: Row(children: [
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(children: [
-                Text('$label ', style: const TextStyle(fontSize: 40, color: tvMuted)),
-                for (final p in who)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 22),
-                    child: Opacity(
-                      key: ValueKey('done-${p.id}-${done.contains(p.id) ? 'yes' : 'no'}'),
-                      opacity: done.contains(p.id) ? 1 : 0.4,
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [_face(p, 56), const SizedBox(width: 8), Text(done.contains(p.id) ? '✓' : '…', style: const TextStyle(fontSize: 40, color: tvText))]),
-                    ),
-                  ),
-              ]),
-            ),
-          ),
-          const SizedBox(width: 24),
-          Text(note, style: const TextStyle(fontSize: 40, color: tvMuted)),
-        ]),
-      );
+  Widget _strip(String label, List<PlayerInfo> who, Set<int> done, String note) => StatusStrip(label: label, players: who, done: done, note: note, keyPrefix: 'done');
 }
