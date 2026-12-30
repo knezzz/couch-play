@@ -195,21 +195,50 @@ void main() {
       r.match.dispose();
     });
 
-    testWidgets('a giver kicked earlier has no turn: nobody waits for their clue', (t) async {
+    testWidgets('a giver kicked earlier loses their turn: no round, no reveal, the count shrinks', (t) async {
       final r = Rig();
       final later = r.guessers.first; // not the giver of round 1; their turn comes later
       r.match.setAway(later, true, kicked: true);
-      for (var round = 0; round < 4; round++) {
-        if (r.giver != later) {
-          r.match.onClue(r.giver, const SkalaClue('toplo'));
-          for (final id in r.guessers.where((id) => id != later)) {
-            r.match.onGuess(id, const SkalaGuess(50));
-          }
-          expect(r.match.stage, SkalaStageTv.reveal);
+      expect(r.match.total, 3);
+      final numbers = <int>[];
+      for (var round = 0; round < 3; round++) {
+        expect(r.giver, isNot(later));
+        numbers.add(r.match.number);
+        r.match.onClue(r.giver, const SkalaClue('toplo'));
+        for (final id in r.guessers.where((id) => id != later)) {
+          r.match.onGuess(id, const SkalaGuess(50));
         }
-        await r.wait(t, 9); // a reveal lasts 8 s; the kicked giver's round adds no 45 s
+        expect(r.match.stage, SkalaStageTv.reveal);
+        await r.wait(t, 9);
       }
-      expect(r.result, isNotNull, reason: 'four rounds in about 4 reveals');
+      expect(numbers, [1, 2, 3]);
+      expect(r.match.stage, SkalaStageTv.over, reason: 'the game ends after the last real round');
+      expect(r.result, isNotNull);
+    });
+
+    testWidgets('a kicked player who had the last turn: the game ends after the previous round', (t) async {
+      final r = Rig();
+      final order = <int>[];
+      // Learn the order on a twin game with the same seed.
+      final twin = Rig();
+      for (var i = 0; i < 4; i++) {
+        order.add(twin.giver);
+        twin.match.onClue(twin.giver, const SkalaClue('x'));
+        for (final id in twin.guessers) {
+          twin.match.onGuess(id, const SkalaGuess(50));
+        }
+        await twin.wait(t, 9);
+      }
+      r.match.setAway(order.last, true, kicked: true);
+      expect(r.match.total, 3);
+      for (var i = 0; i < 3; i++) {
+        r.match.onClue(r.giver, const SkalaClue('x'));
+        for (final id in r.guessers.where((id) => id != order.last)) {
+          r.match.onGuess(id, const SkalaGuess(50));
+        }
+        await r.wait(t, 9);
+      }
+      expect(r.match.stage, SkalaStageTv.over);
     });
   });
 }

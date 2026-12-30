@@ -111,7 +111,6 @@ class SkalaMatch {
       send(id, _askMsg(id));
     }
     notify?.call();
-    if (_kicked.contains(_game.giver)) _reveal(); // their turn came after they were kicked: no clue, no wait
   }
 
   /// The giver's clue (the game checks who and how long).
@@ -177,12 +176,10 @@ class SkalaMatch {
     onOver?.call(_game.sessionScores);
   }
 
-  final _kicked = <int>{};
-
   void setAway(int id, bool away, {bool kicked = false}) {
     if (!ids.contains(id) || stage == SkalaStageTv.over) return;
     _game.setAway(id, away);
-    if (kicked) _kicked.add(id);
+    if (kicked) _game.dropTurns(id);
     // A kicked giver ends the round at once (a drop keeps the clock, and the giver may come back).
     if (kicked && id == _game.giver && (stage == SkalaStageTv.clue || stage == SkalaStageTv.guess)) return _reveal();
     if (stage == SkalaStageTv.guess && _game.allGuessed) _reveal();

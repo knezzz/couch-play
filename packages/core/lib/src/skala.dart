@@ -153,6 +153,16 @@ class SkalaGame {
     }
   }
 
+  /// A kicked player's later turns as giver are dropped, so "Runda N od M" shrinks with them.
+  void dropTurns(int id) {
+    for (var k = _givers.length - 1; k > _i; k--) {
+      if (_givers[k] == id) {
+        _givers.removeAt(k);
+        _scales.removeAt(k);
+      }
+    }
+  }
+
   SkalaClueResult sendClue(int id, String text) {
     if (over || _phase != SkalaPhase.clue) return SkalaClueResult.closed;
     if (id != giver) return SkalaClueResult.notGiver;
