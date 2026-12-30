@@ -1212,6 +1212,16 @@ class _Backdrop extends StatelessWidget {
   );
 }
 
+/// Where the Skala card's scale and needle are drawn (1920x1080 space, stroke widths included).
+@visibleForTesting
+const skalaArtRects = [Rect.fromLTRB(156, 881, 1764, 929), Rect.fromLTRB(1210, 840, 1270, 937)];
+
+/// Fora's and Jeka's art, the same way (never under the title, tagline, facts line or dots).
+@visibleForTesting
+const foraArtRects = [Rect.fromLTRB(230, 470, 530, 850), Rect.fromLTRB(1410, 550, 1690, 770)];
+@visibleForTesting
+const jekaArtRects = [Rect.fromLTRB(240, 455, 525, 865), Rect.fromLTRB(1405, 595, 1690, 665)];
+
 class _ArtPainter extends CustomPainter {
   const _ArtPainter(this.kind);
   final GameKind kind;
@@ -1355,17 +1365,53 @@ class _ArtPainter extends CustomPainter {
         canvas.drawArc(pie.translate(26, -26), -pi / 2 + 2 * pi * 0.62, 2 * pi * 0.38, true, Paint()..color = const Color(0x40FF4D6D));
         canvas.drawCircle(const Offset(1500, 600), 340, Paint()..color = const Color(0x1AFFFFFF)..style = PaintingStyle.stroke..strokeWidth = 10);
       case GameKind.skala:
-        // A scale with its ticks and a needle on it, cold to hot.
+        // A scale with its ticks and a needle on it, cold to hot. It sits in the free band between the pager
+        // dots (y 820-834) and the key hints (y 990+), clear of the card's text and the dots (PM, Task 70).
         final scale = Paint()..color = const Color(0x55FFFFFF)..strokeWidth = 8..strokeCap = StrokeCap.round;
-        canvas.drawLine(const Offset(160, 820), const Offset(1760, 820), scale);
+        canvas.drawLine(const Offset(160, 905), const Offset(1760, 905), scale);
         for (var i = 0; i <= 10; i++) {
-          canvas.drawLine(Offset(160 + i * 160.0, 795), Offset(160 + i * 160.0, 845), scale);
+          canvas.drawLine(Offset(160 + i * 160.0, 885), Offset(160 + i * 160.0, 925), scale);
         }
-        canvas.drawLine(const Offset(1240, 700), const Offset(1240, 860), Paint()..color = const Color(0xAAFF4D6D)..strokeWidth = 14..strokeCap = StrokeCap.round);
-        canvas.drawCircle(const Offset(1240, 690), 30, Paint()..color = const Color(0xAAFF4D6D));
+        canvas.drawLine(const Offset(1240, 880), const Offset(1240, 930), Paint()..color = const Color(0xAAFF4D6D)..strokeWidth = 14..strokeCap = StrokeCap.round);
+        canvas.drawCircle(const Offset(1240, 870), 30, Paint()..color = const Color(0xAAFF4D6D));
       case GameKind.fora:
+        // Two answer cards on the left (the funnier one tinted), vote marks on the right.
+        void answer(double x, double y, double angle, Color c) {
+          canvas.save();
+          canvas.translate(x, y);
+          canvas.rotate(angle);
+          canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 280, height: 150), const Radius.circular(28)), Paint()..color = c);
+          final line = Paint()..color = const Color(0x66FFFFFF)..strokeWidth = 14..strokeCap = StrokeCap.round;
+          canvas.drawLine(const Offset(-80, -20), const Offset(80, -20), line);
+          canvas.drawLine(const Offset(-80, 24), const Offset(10, 24), line);
+          canvas.restore();
+        }
+        answer(375, 560, -0.08, const Color(0x667CE38B));
+        answer(385, 760, 0.06, const Color(0x4DE0A070));
+        for (var i = 0; i < 5; i++) {
+          canvas.drawCircle(Offset(1440 + i * 54.0, 580), 22, Paint()..color = playerColors[i * 3 % playerColors.length].withValues(alpha: 0.85));
+        }
+        for (var i = 0; i < 3; i++) {
+          canvas.drawCircle(Offset(1440 + i * 54.0, 740), 22, Paint()..color = playerColors[(i * 3 + 1) % playerColors.length].withValues(alpha: 0.6));
+        }
       case GameKind.jeka:
-        break;
+        // Clue notes on the left, the hidden word as empty letter boxes on the right.
+        void note(double x, double y, double angle, Color c) {
+          canvas.save();
+          canvas.translate(x, y);
+          canvas.rotate(angle);
+          canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 160, height: 140), const Radius.circular(24)), Paint()..color = c);
+          canvas.drawLine(const Offset(-40, 0), const Offset(40, 0), Paint()..color = const Color(0x66FFFFFF)..strokeWidth = 14..strokeCap = StrokeCap.round);
+          canvas.restore();
+        }
+        note(335, 540, -0.15, const Color(0x66FFC94D));
+        note(430, 650, 0.1, const Color(0x5922B8F0));
+        note(345, 780, 0.05, const Color(0x59FF4D6D));
+        for (var i = 0; i < 4; i++) {
+          final box = RRect.fromRectAndRadius(Rect.fromLTWH(1410 + i * 72.0, 600, 60, 60), const Radius.circular(14));
+          canvas.drawRRect(box, Paint()..color = i == 2 ? const Color(0x4D7CE38B) : const Color(0x1AFFFFFF));
+          canvas.drawRRect(box, Paint()..color = const Color(0x55FFFFFF)..style = PaintingStyle.stroke..strokeWidth = 5);
+        }
       case GameKind.ideja:
         // Cheques on the left, word cards on the right.
         void card(double x, double y, double angle, double w, double h, Color c) {
