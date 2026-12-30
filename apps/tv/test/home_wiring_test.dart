@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tv/main.dart';
+import 'package:tv/packs/party_packs.dart';
 import 'package:tv/session/session.dart';
 import 'package:tv/ui/home_screen.dart';
 
@@ -85,6 +86,40 @@ void main() {
       s.dispose();
       await t.pump(const Duration(seconds: 5));
     });
+  }
+
+  // The remote: walk right to the card, OK. Real packs, a connected host, nothing open over the home.
+  for (final (kind, phase) in [(GameKind.fora, Phase.fora), (GameKind.jeka, Phase.jeka)]) {
+    for (final n in [4, 3]) {
+      testWidgets('remote: walk to ${kind.name} and OK with $n players ${n >= 4 ? 'starts it' : 'says too few'}', (t) async {
+        await t.runAsync(loadFonts);
+        await start(t);
+        await t.runAsync(() async {
+          s.foraPacks = await loadForaPacks(rootBundle);
+          s.jekaPacks = await loadJekaPacks(rootBundle);
+        });
+        for (var i = 3; i <= n; i++) {
+          join(s, 'Igrac$i', token: 'x$i');
+        }
+        await t.pump();
+        for (var i = 0; i < homeGames.length && s.selectedGame != kind; i++) {
+          await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+          await t.pump();
+        }
+        expect(s.selectedGame, kind);
+        await t.sendKeyEvent(LogicalKeyboardKey.select);
+        await t.pump();
+        if (n >= 4) {
+          expect(s.phase, phase);
+        } else {
+          expect(s.phase, Phase.lobby);
+          expect(find.textContaining('Treba barem 4 igrača, vas je 3'), findsWidgets);
+        }
+        await t.pumpWidget(const SizedBox());
+        s.dispose();
+        await t.pump(const Duration(seconds: 5));
+      });
+    }
   }
 
   testWidgets('the remote can walk to every game and the session follows', (t) async {
