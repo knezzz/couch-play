@@ -167,11 +167,11 @@ class ForaScreen extends StatelessWidget {
   Widget _card(int i, String head, String text, {List<Widget> foot = const []}) => Expanded(
         child: Container(
           key: ValueKey('card-$i'),
-          padding: const EdgeInsets.all(28),
+          padding: const EdgeInsets.fromLTRB(28, 20, 28, 20),
           decoration: BoxDecoration(color: tvSurface, border: Border(top: BorderSide(color: _letterColors[i], width: 14))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(head, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: _letterColors[i])),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             Expanded(child: Align(alignment: Alignment.centerLeft, child: _answer(text))),
             ...foot,
           ]),
@@ -186,7 +186,7 @@ class ForaScreen extends StatelessWidget {
         var size = 40.0;
         for (final s in const [80.0, 64.0, 52.0, 44.0]) {
           final tp = TextPainter(text: TextSpan(text: quoted, style: style(s)), textDirection: TextDirection.ltr)..layout(maxWidth: c.maxWidth);
-          final fits = tp.height <= c.maxHeight;
+          final fits = tp.height <= c.maxHeight - 12; // a margin: line metrics differ a little between machines
           tp.dispose();
           if (fits) {
             size = s;
@@ -238,11 +238,11 @@ class ForaScreen extends StatelessWidget {
           child: Text(e.bonus ? '+$n +2' : '+$n', style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: tvInk)),
         ),
       ]),
-      const SizedBox(height: 8),
+      const SizedBox(height: 4),
       Row(children: [
         Padding(
-          padding: const EdgeInsets.only(left: 14),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [for (final p in shown) Transform.translate(offset: const Offset(-14, 0), child: _face(p, 56))]),
+          padding: const EdgeInsets.only(left: 12),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [for (final p in shown) Transform.translate(offset: const Offset(-12, 0), child: _face(p, 44))]),
         ),
         if (n > 6) Text('+${n - 6}', style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w900, color: tvText)),
       ]),

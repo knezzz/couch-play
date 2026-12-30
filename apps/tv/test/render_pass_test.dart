@@ -184,7 +184,22 @@ void main() {
   scene('fora reveal, pair', ForaScreen(fb(ForaStageView.reveal, group: pair)));
   scene('fora reveal, trio: the 16-letter name shows whole in its card head', ForaScreen(fb(ForaStageView.reveal, group: trio)), also: (t) => expect(find.textContaining('C · Franjo Mlinarić'), findsOneWidget));
   scene('fora reveal, pair with the room bonus', ForaScreen(fb(ForaStageView.reveal, group: pair, bonus: true)));
-  scene('fora reveal, trio with the room bonus', ForaScreen(fb(ForaStageView.reveal, group: trio, bonus: true)));
+  // The answer gives way to the vote row: it ends with room to spare above the count (8 px: QA's render has
+  // slightly different line metrics than this test's, and lost half a line to the row at 0).
+  void answerClearsVotes(WidgetTester t) {
+    for (final (k, ans) in [(0, '„Najviše'), (1, '„Ne“'), (2, '„Sir iz')]) {
+      if (find.byKey(ValueKey('card-$k')).evaluate().isEmpty) continue;
+      final card = t.getRect(find.byKey(ValueKey('card-$k')));
+      if (k > 0 && find.descendant(of: find.byKey(ValueKey('card-$k')), matching: find.textContaining('glasova')).evaluate().isEmpty) continue;
+      final answer = t.getRect(find.descendant(of: find.byKey(ValueKey('card-$k')), matching: find.textContaining(ans)));
+      final votes = t.getRect(find.descendant(of: find.byKey(ValueKey('card-$k')), matching: find.textContaining('glasov')));
+      expect(answer.bottom + 8, lessThanOrEqualTo(votes.top), reason: 'card $k: the answer runs into the vote row');
+      expect(answer.top, greaterThanOrEqualTo(card.top));
+    }
+  }
+
+  scene('fora reveal, trio with the room bonus: the answer clears the vote row', ForaScreen(fb(ForaStageView.reveal, group: trio, bonus: true)), also: answerClearsVotes);
+  scene('fora reveal, pair with the room bonus: the answer clears the vote row', ForaScreen(fb(ForaStageView.reveal, group: pair, bonus: true)), also: answerClearsVotes);
 
   final words = [for (final s in pack('jeka/jeka-osnovno.json')['words'] as List) s as String];
   final longWord = (words.toList()..sort((a, b) => b.length.compareTo(a.length))).first;
