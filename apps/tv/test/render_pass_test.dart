@@ -217,4 +217,14 @@ void main() {
       expect(t.widget<Text>(find.byKey(const ValueKey('guess'))).data, '✗ ${ps[n].name}: $guess40');
     });
   }
+
+  // Exactly 8 players: the score cards (200 px + padding each) must fit the 1728 px row on every reveal.
+  // Ordinary names: a 200 px score card cuts one past ~8 letters with an ellipsis (as before; reported to the lead).
+  final eight = [for (final i in const [0, 1, 2, 3, 4, 5, 9, 10]) ps[i]];
+  final eightTotals = {for (final p in eight) p.id: totals[p.id]!};
+  const eightGroup = [0, 5];
+  scene('postotak reveal, 8 players', PostotakScreen(PostotakBoard(number: 7, total: 12, question: longQ['q'] as String, subline: 'Anketa: ${org(longQ)}', setter: eight[7], players: eight, totals: eightTotals, seconds: 15, secondsLeft: 9, said: 37, reveal: PostotakRevealData(percent: 40, setterPoints: 3, rows: [for (final g in eight.take(7)) PostotakRow(g, g.id.isEven, 1)]))));
+  scene('skala reveal, 8 players', SkalaScreen(SkalaBoard(number: 5, total: 12, giver: eight[7], left: 'Hladna hrana', right: 'Vruća hrana', clue: 'Kao oluja', players: eight, totals: eightTotals, seconds: 30, secondsLeft: 17, reveal: SkalaRevealData(target: 63, giverPoints: 2, rows: [for (final g in eight.take(7)) SkalaRow(g, 20 + g.id * 4, 1)]))));
+  scene('fora reveal, 8 players', ForaScreen(ForaBoard(stage: ForaStageView.reveal, round: 2, rounds: 2, pair: 2, pairs: 4, prompt: longPrompt, players: eight, totals: eightTotals, seconds: 60, secondsLeft: 31, group: [eight[0], eight[5]], entries: [for (final i in eightGroup) ForaEntryView(eight[i], ans[i == 0 ? 1 : 2], [eight[1], eight[2]], 2, false)])));
+  scene('jeka reveal, 8 players', JekaScreen(JekaBoard(stage: JekaStageView.reveal, number: 4, total: 12, guesser: eight[7], players: eight, totals: eightTotals, seconds: 45, secondsLeft: 0, reveal: JekaRevealData(word: longWord, guess: 'plaža', right: false, guesserPoints: 0, entries: [for (final p in eight.take(7)) JekaEntryView(p, clues[p.id % clues.length], false, 1)]))));
 }
